@@ -187,58 +187,215 @@ def get_target_path(res_type: str, name: str) -> Path:
 
 def neutralize_text(content: str) -> Tuple[str, List[str]]:
     """
-    Standardizes content for universal cross-agent compatibility
-    (Claude Code, Antigravity, GitHub Copilot, Codex).
-    Leaves functional logic intact while generalizing vendor/model locks.
+    Surgically standardizes content for universal cross-agent compatibility across
+    Antigravity, Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, and Gemini CLI.
+    Preserves upstream functional logic and style 100% intact while neutralizing
+    frontmatter model/vendor locks, vendor directory paths, and assistant-coupled phrasing.
     """
     changes: List[str] = []
 
-    # 1. Frontmatter model / vendor lock removal
+    # 1. Frontmatter model / vendor / agent lock removal
     fm_match = re.match(r"^(---\r?\n)(.*?)(\r?\n---\r?\n)(.*)$", content, re.DOTALL)
     if fm_match:
         prefix, fm_body, suffix, rest = fm_match.groups()
         new_fm_lines = []
         for line in fm_body.splitlines():
-            if re.match(r"^\s*model\s*:\s*.*", line, re.IGNORECASE):
-                changes.append(f"Neutralize model lock '{line.strip()}' -> model-agnostic")
-                continue
-            if re.match(r"^\s*vendor\s*:\s*.*", line, re.IGNORECASE):
-                changes.append(f"Remove vendor lock '{line.strip()}'")
+            if re.match(r"^\s*(?:model|vendor|agent|provider)\s*:\s*.*", line, re.IGNORECASE):
+                changes.append(f"Neutralize frontmatter lock '{line.strip()}' -> model/vendor-agnostic")
                 continue
             new_fm_lines.append(line)
         content = prefix + "\n".join(new_fm_lines) + suffix + rest
 
-    # 2. Path normalization to canonical .agents/
+    # 2. Path normalization to canonical .agents/ across all 7 ecosystems
     path_replacements = [
-        (r"\.claude/skills/", ".agents/skills/"),
-        (r"\.claude/agents/", ".agents/agents/"),
-        (r"\.claude/", ".agents/"),
-        (r"\.cursor/rules/", ".agents/instructions/"),
-        (r"\.gemini/skills/", ".agents/skills/"),
-        (r"\.gemini/agents/", ".agents/agents/"),
+        (r"~/\.copilot/installed-plugins/[^/\s]*/skills/", ".agents/skills/"),
+        (r"~/\.copilot/installed-plugins", ".agents/skills"),
+        (r"(?:~/|\B)\.(?:claude|gemini|cursor|copilot|windsurf|codex)/skills/", ".agents/skills/"),
+        (r"(?:~/|\B)\.(?:claude|gemini|cursor|copilot|windsurf|codex)/agents/", ".agents/agents/"),
+        (r"(?:~/|\B)\.(?:claude|gemini|cursor|copilot|windsurf|codex)/(?:rules|instructions)/", ".agents/instructions/"),
+        (r"(?:~/|\B)\.(?:claude|gemini|cursor|copilot|windsurf|codex)/prompts/", ".agents/prompts/"),
+        (r"(?:~/|\B)\.(?:claude|gemini|cursor|copilot|windsurf|codex)/hooks/", ".agents/hooks/"),
+        (r"\.github/prompts/", ".agents/prompts/"),
+        (r"\.github/instructions/", ".agents/instructions/"),
+        (r"(?:~/|\B)\.(?:claude|gemini|copilot|windsurf|codex)/", ".agents/"),
     ]
     for pattern, repl in path_replacements:
         if re.search(pattern, content):
             content = re.sub(pattern, repl, content)
-            changes.append(f"Normalize path '{pattern}' -> '{repl}'")
+            changes.append(f"Normalize vendor path '{pattern}' -> '{repl}'")
 
-    # 3. Model/Assistant persona generalization
+    # 3. Assistant / CLI / Tool persona generalization (7 target assistants)
     persona_replacements = [
-        (r"\bYou are Claude Code\b", "You are an AI coding assistant"),
-        (r"\bYou are Claude\b", "You are an AI coding assistant"),
-        (r"\bYou are Gemini\b", "You are an AI coding assistant"),
-        (r"\bYou are ChatGPT\b", "You are an AI coding assistant"),
-        (r"\bYou are GitHub Copilot\b", "You are an AI coding assistant"),
-        (r"\bAs Claude,\b", "As an AI assistant,"),
-        (r"\bAs Gemini,\b", "As an AI assistant,"),
-        (r"\bClaude-specific\b", "Agent-specific"),
+        (
+            r"\bYou are (?:Claude(?:\s+Code)?|GitHub\s+Copilot|Copilot|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?|ChatGPT)\b",
+            "You are an AI coding assistant",
+        ),
+        (
+            r"\bAs (?:Claude(?:\s+Code)?|GitHub\s+Copilot|Copilot|Cursor|Windsurf|Antigravity|Codex|Gemini),\b",
+            "As an AI assistant,",
+        ),
+        (
+            r"\bWhen you ask (?:GitHub\s+Copilot|Copilot|Claude(?:\s+Code)?|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?) to\b",
+            "When asked to",
+        ),
+        (
+            r"\b(?:ask|tell|instruct) (?:GitHub\s+Copilot|Copilot|Claude(?:\s+Code)?|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?) to\b",
+            "ask the AI assistant to",
+        ),
+        (
+            r"\b(?:Claude|Copilot|Cursor|Windsurf|Antigravity|Codex|Gemini)-specific\b",
+            "Agent-specific",
+        ),
     ]
     for pattern, repl in persona_replacements:
         if re.search(pattern, content, flags=re.IGNORECASE):
             content = re.sub(pattern, repl, content, flags=re.IGNORECASE)
-            changes.append(f"Neutralize persona reference: '{pattern}'")
+            changes.append(f"Neutralize assistant-coupled phrasing: '{pattern}' -> '{repl}'")
 
     return content, changes
+
+
+ALLOWED_SKILL_DIRS = {"scripts", "references", "assets"}
+ALLOWED_SKILL_ROOT_FILES = {"SKILL.md", "LICENSE", "LICENSE.txt", "LICENSE.md"}
+SKILL_SCRIPT_EXTS = {".py", ".sh", ".bash", ".js", ".cjs", ".mjs"}
+SKILL_DOC_EXTS = {".md", ".txt", ".yml", ".yaml"}
+
+
+def _is_executable_skill_script(fpath: Path, skill_dir: Path) -> bool:
+    """True if fpath lives in scripts/tools/bin with a script extension or starts with a shebang."""
+    if not fpath.is_file() or fpath.name.startswith(".") or "__pycache__" in fpath.parts:
+        return False
+    if fpath.name.endswith(".d.ts") or ".test." in fpath.name or ".spec." in fpath.name:
+        return False
+    rel_parts = fpath.relative_to(skill_dir).parts
+    if len(rel_parts) > 1 and rel_parts[0] in ("scripts", "tools", "bin") and fpath.suffix in SKILL_SCRIPT_EXTS:
+        return True
+    if fpath.suffix in (SKILL_SCRIPT_EXTS | {".ts"}):
+        try:
+            with open(fpath, "rb") as f:
+                return f.read(2) == b"#!"
+        except Exception:
+            return False
+    return False
+
+
+def normalize_skill_anatomy(skill_dir: Path, apply: bool = False, origin: str = "user") -> List[str]:
+    """
+    Dual-Origin Skill Directory & Permission Normalizer:
+    - For 'remote' skills: preserves upstream folder/file layout 100% intact for clean
+      upstream Git sync ('agents-manager.py update'), ensuring only chmod +x on executable scripts.
+    - For 'user' skills: enforces mandatory Standard Directory Anatomy at the skill root
+      (SKILL.md + optional {scripts/, references/, assets/}) and chmod +x on scripts.
+    """
+    actions: List[str] = []
+    if not skill_dir.is_dir() or not (skill_dir / "SKILL.md").exists():
+        return actions
+
+    if origin == "user":
+        planned_moves: List[Tuple[Path, Path, str, str]] = []
+        dirs_to_remove: List[Path] = []
+        reserved_targets: set = set()
+
+        for bucket in ALLOWED_SKILL_DIRS:
+            bdir = skill_dir / bucket
+            if bdir.is_dir():
+                for existing in bdir.rglob("*"):
+                    if existing.is_file():
+                        reserved_targets.add(existing.relative_to(skill_dir).as_posix())
+
+        def alloc_dest(bucket: str, rel_subpath: str, fallback_prefix: str = "") -> Tuple[Path, str]:
+            cand_rel = f"{bucket}/{rel_subpath}"
+            if cand_rel in reserved_targets and fallback_prefix:
+                p = Path(rel_subpath)
+                prefixed_name = f"{fallback_prefix}--{p.name}"
+                cand_rel = (
+                    f"{bucket}/{(p.parent / prefixed_name).as_posix()}"
+                    if str(p.parent) != "."
+                    else f"{bucket}/{prefixed_name}"
+                )
+            reserved_targets.add(cand_rel)
+            return skill_dir / cand_rel, cand_rel
+
+        vendor_agents_dir = skill_dir / "agents"
+        if vendor_agents_dir.is_dir():
+            actions.append("Remove non-standard vendor metadata directory 'agents/'")
+            dirs_to_remove.append(vendor_agents_dir)
+
+        for item in sorted(skill_dir.iterdir(), key=lambda p: p.name):
+            if item.name.startswith(".") or not item.is_dir():
+                continue
+            if item.name in ALLOWED_SKILL_DIRS or item.name == "agents":
+                continue
+
+            for subfile in sorted(item.rglob("*")):
+                if not subfile.is_file() or subfile.name.startswith("."):
+                    continue
+                old_rel = subfile.relative_to(skill_dir).as_posix()
+                rel_inside = subfile.relative_to(item).as_posix()
+                if item.name in ("tools", "bin"):
+                    bucket = "scripts"
+                elif item.name in ("templates", "examples", "schemas", "resources"):
+                    bucket = "assets"
+                elif item.name in ("guides", "docs"):
+                    bucket = "references"
+                elif subfile.suffix in SKILL_SCRIPT_EXTS:
+                    bucket = "scripts"
+                elif subfile.suffix in SKILL_DOC_EXTS:
+                    bucket = "references"
+                else:
+                    bucket = "assets"
+
+                dst_path, new_rel = alloc_dest(bucket, rel_inside, fallback_prefix=item.name)
+                planned_moves.append((subfile, dst_path, old_rel, new_rel))
+                actions.append(f"Move '{old_rel}' -> '{new_rel}'")
+            dirs_to_remove.append(item)
+
+        for item in sorted(skill_dir.iterdir(), key=lambda p: p.name):
+            if item.name.startswith(".") or not item.is_file():
+                continue
+            if item.name in ALLOWED_SKILL_ROOT_FILES:
+                continue
+            old_rel = item.name
+            if item.suffix in SKILL_SCRIPT_EXTS:
+                bucket = "scripts"
+            elif item.suffix in SKILL_DOC_EXTS:
+                bucket = "references"
+            else:
+                bucket = "assets"
+            dst_path, new_rel = alloc_dest(bucket, item.name)
+            planned_moves.append((item, dst_path, old_rel, new_rel))
+            actions.append(f"Move loose root file '{old_rel}' -> '{new_rel}'")
+
+        if apply and (planned_moves or dirs_to_remove):
+            for src, dst, _, _ in planned_moves:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(src), str(dst))
+            for d in dirs_to_remove:
+                if d.exists():
+                    shutil.rmtree(d, ignore_errors=True)
+
+            skill_md = skill_dir / "SKILL.md"
+            if skill_md.exists():
+                txt = skill_md.read_text(encoding="utf-8")
+                orig_txt = txt
+                for _, _, old_r, new_r in planned_moves:
+                    if "/" in old_r:
+                        txt = txt.replace(old_r, new_r)
+                    else:
+                        txt = txt.replace(f"]({old_r})", f"]({new_r})")
+                        txt = txt.replace(f"](./{old_r})", f"]({new_r})")
+                if txt != orig_txt:
+                    skill_md.write_text(txt, encoding="utf-8")
+
+    # Ensure chmod +x on executable scripts (both 'user' and 'remote' skills)
+    for sfile in sorted(skill_dir.rglob("*"), key=lambda p: p.as_posix()):
+        if _is_executable_skill_script(sfile, skill_dir) and not os.access(sfile, os.X_OK):
+            rel_s = sfile.relative_to(skill_dir).as_posix()
+            actions.append(f"Set executable permission (chmod +x) on '{rel_s}'")
+            if apply:
+                sfile.chmod(sfile.stat().st_mode | 0o111)
+
+    return actions
 
 
 def preview_neutralization(target_path: Path) -> Dict[Path, Tuple[str, List[str]]]:
@@ -291,9 +448,10 @@ def prompt_and_apply_neutralization(
         for ch in changes:
             print(f"     • {ch}")
     print("--------------------------------------------------------------------------")
-    print("Neutralizing will remove hardcoded model locks and vendor paths so that")
-    print("this resource runs universally on Claude Code, Antigravity, and Copilot.")
-    print("Functional logic and steps are kept 100% intact.")
+    print("Surgical neutralization removes ONLY frontmatter model/vendor locks,")
+    print("vendor paths, and single-assistant phrasing so this resource runs identically on")
+    print("Antigravity, Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, and Gemini CLI.")
+    print("Upstream functional logic, structure, and style are kept 100% intact.")
     print("==========================================================================")
 
     confirmed = False
@@ -618,7 +776,12 @@ def install_from_repo(
 
     shutil.rmtree(temp_clone_dir, ignore_errors=True)
 
-    # Cross-Agent Neutralization with confirmation prompt
+    # Preserve upstream folder layout on imported ('remote') skills; only set chmod +x on scripts + neutralize locks
+    if not raw and res_type == "skill" and target_path.exists():
+        perm_actions = normalize_skill_anatomy(target_path, apply=True, origin="remote")
+        if perm_actions:
+            print(f"[*] Ensured executable permissions on '{name}' scripts ({len(perm_actions)} script(s)).")
+
     if not raw and res_type not in ("mcp", "schema") and target_path.exists():
         prompt_and_apply_neutralization(target_path, name, auto_yes=auto_yes)
 
@@ -1041,6 +1204,20 @@ def cmd_verify(args: argparse.Namespace) -> None:
                         passed += 1
                 except Exception as e:
                     issues.append(("ERROR", f"Skill '{skill_dir.name}' failed to read SKILL.md: {e}"))
+
+            # 3b. Dual-origin directory anatomy ('user' only) & executable script permissions (all skills)
+            skill_origin = tracked.get(skill_dir.name, {}).get("origin", "user")
+            anat_preview = normalize_skill_anatomy(skill_dir, apply=False, origin=skill_origin)
+            if anat_preview:
+                if fix:
+                    normalize_skill_anatomy(skill_dir, apply=True, origin=skill_origin)
+                    print(f"[FIX] Applied {len(anat_preview)} skill check fix(es) on '{skill_dir.name}' (origin: {skill_origin})")
+                    passed += 1
+                else:
+                    for act in anat_preview:
+                        issues.append(("ERROR", f"Skill '{skill_dir.name}' (origin: {skill_origin}): {act} (use --fix to resolve)"))
+            else:
+                passed += 1
 
     # 4. Plugins validation (plugin.json exists)
     plugins_dir = AGENTS_DIR / "plugins"

@@ -24,8 +24,9 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
    - Never modify or append rules to assistant adapter files (`GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md`).
 
 2. **Cross-Agent Neutrality & Mandatory User Confirmation**:
-   - Detect hardcoded model locks (`model: ...`) and vendor-specific paths.
-   - **User Approval Required**: Always display detected locks to the user and prompt for confirmation before modifying files.
+   - Read and apply the [audit-skill](../skills/audit-skill/SKILL.md) skill (`python3 .agents/skills/audit-skill/scripts/audit_skills.py`) whenever a skill is created, imported, or audited.
+   - Detect hardcoded model locks (`model: ...`), vendor-specific paths (`.claude/`, `.gemini/`, `.cursor/`), and specification violations against [docs/agent-skills-specification-guide.md](../../docs/agent-skills-specification-guide.md).
+   - **User Approval Required**: Always display detected locks or audit findings to the user and prompt for confirmation before modifying files.
 
 3. **English Language Standard**:
    - Write all AI configurations, instructions, rules, prompts, and skills strictly in English. English produces optimal tokenization, clearer instruction following, and lower token consumption across modern LLMs.
@@ -105,3 +106,14 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
 1. Review available presets: `python3 .agents/scripts/agents-manager.py mcp templates`.
 2. Add a template (e.g. `filesystem`, `sqlite`, `fetch`) or custom server with `mcp add`.
 3. Run `mcp sync` to generate `.vscode/mcp.json` and `.mcp.json` so Claude Code, Cursor, and VS Code Copilot share tools instantly.
+
+### C. Auditing Existing & Newly Added Skills (`audit-skill`)
+1. **Read the Skill:** Always load [`.agents/skills/audit-skill/SKILL.md`](../skills/audit-skill/SKILL.md) before auditing skills.
+2. **Respect Dual-Origin Policy (`remote` vs. `user`):**
+   - **Imported Skills (`origin: "remote"`):** Preserve the upstream folder structure and prose **intact** (per `agentskills.io` `... # Any additional files or directories`) so internal script paths never break and `agents-manager.py update` stays clean. Ensure `SKILL.md` exists, executable scripts have `chmod +x`, and strictly audit/neutralize **Frontmatter** (`model:`, `vendor:`, assistant-locked descriptions) and **Body** model/assistant/tool locks across **Antigravity, Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, and Gemini CLI**.
+   - **User-Created Skills (`origin: "user"`):** Strictly enforce **Standard Directory Anatomy** at the root (`SKILL.md` + only optional `scripts/`, `references/`, `assets/`), **Cross-Agent Neutrality**, and full `agentskills.io` authoring standards (`What + When + Do not use for`, `< 500` lines, 1-hop direct reference links from `SKILL.md`).
+3. **Run the Deterministic Auditor:** Immediately after `create skill`, `add skill`, `discover --import-recommended`, or on-demand audits, run:
+   ```bash
+   python3 .agents/skills/audit-skill/scripts/audit_skills.py [skill-name]
+   ```
+4. **Remediate Surgically with User Approval:** Present any `[ERROR]` or `[WARN]` findings (or run `python3 .agents/scripts/agents-manager.py neutralize <skill-name>`) to preview exact changes and apply them **only after explicit user confirmation**.

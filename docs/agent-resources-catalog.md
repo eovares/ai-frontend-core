@@ -9,11 +9,11 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (91 Resources)
+                                  .agents/ ARTIFACT REGISTRY (98 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
- │  26 Skills, 1 MCP (27 assets)           │  5 Skills, 1 MCP, 1 Inst, 1 Agent (8 assets)          │
+ │  26 Skills, 1 MCP (27 assets)           │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
  │                                                                                                  │
  │  🧪 Web App Testing & Playwright        │  📝 Documentation & Visual Diagramming                 │
  │  6 Skills, 3 Instructions, 2 Agents,    │  9 Skills, 2 Instructions, 1 Agent (12 assets)          │
@@ -122,13 +122,24 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 2.4. Web Accessibility & WCAG 2.2 Standards (Instructions & Agents)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **Agent** | `accessibility.md` | `.agents/agents/accessibility.md` | Lead accessibility orchestrator coordinating design tokens, component diffs, Playwright/axe tests, and runtime audits. |
+| **Agent** | `accessibility.md` | `.agents/agents/accessibility.md` | Lead accessibility orchestrator coordinating design tokens, specialized domain skills (ARIA, modals, keyboard, forms, tables, charts, i18n), CI gating, Playwright/axe tests, and runtime audits. |
 | **Instruction** | `a11y` | `.agents/instructions/a11y.md` | Comprehensive WCAG 2.2 AA accessibility standards, 38+ anti-patterns, legal compliance (EAA, ADA), and framework-specific patterns. |
 
 #### 2.5. Model Context Protocol Language Intelligence (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **MCP** | `typescript-lsp` | `.agents/mcp.json` (`typescript-language-server` bridge) | Universal TypeScript/JavaScript Language Server Protocol (LSP) bridge for code intelligence, definitions, and diagnostics. Guide: [typescript-mcp-guide.md](../docs/typescript-mcp-guide.md). |
+
+#### 2.6. Specialized Web Accessibility Engineering (Skills)
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Skill** | `modal-specialist` | `.agents/skills/modal-specialist/SKILL.md` | Dialogs, drawers, popovers, and overlays: focus trap, return focus, and dismissal patterns. |
+| **Skill** | `keyboard-navigator` | `.agents/skills/keyboard-navigator/SKILL.md` | Tab order, focus management, keyboard shortcuts, skip links, and focus indicator visibility. |
+| **Skill** | `aria-specialist` | `.agents/skills/aria-specialist/SKILL.md` | ARIA roles, states, and properties for custom widgets, dynamic landmarks, and accessible names. |
+| **Skill** | `forms-specialist` | `.agents/skills/forms-specialist/SKILL.md` | Form labels, validation, accessible error announcements, multi-step wizards, and autocomplete. |
+| **Skill** | `tables-data-specialist` | `.agents/skills/tables-data-specialist/SKILL.md` | Data tables and grids: semantic headers, scope, captions, column sorting, and responsive tables. |
+| **Skill** | `data-visualization-accessibility` | `.agents/skills/data-visualization-accessibility/SKILL.md` | Charts, graphs, and dashboards: SVG ARIA, table alternatives, CVD-safe palettes, and keyboard navigation. |
+| **Skill** | `ci-accessibility` | `.agents/skills/ci-accessibility/SKILL.md` | CI/CD automated accessibility pipelines: axe-core baselines, SARIF reports, and regression PR gating. |
 
 ---
 
@@ -227,7 +238,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Schema** | `registry.schema.json` | `.agents/schemas/registry.schema.json` | JSON Schema validating the structure, metadata, and provenance of `.agents/registry.json`. |
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 91 local and imported resources. |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 98 local and imported resources. |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -341,7 +352,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 
 ### Active Workspace Categories
 1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (26 Skills, 1 MCP)
-2. **💻 2. Front End Development** — 5 Subcategories (5 Skills, 1 MCP, 1 Instruction, 1 Agent)
+2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 5 Subcategories (9 Skills, 2 Instructions, 1 Agent)
 5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (13 Skills, 2 Instructions, 1 Agent, 1 Script, 2 Schemas, 1 MCP, Registry & Policies)

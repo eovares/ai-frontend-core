@@ -177,7 +177,7 @@
       "target_path": ".agents/skills/cc-figma-component",
       "created_at": "2026-11-24T14:32:43.866458+00:00",
       "updated_at": "2026-11-24T14:32:43.866458+00:00",
-      "description": "Generate a Figma component set from a component contract. Use when the user wants to build or update a Figma component from a contract definition — e.g. 'build the Button Figma component', 'generate Figma component from contract', 'sync the Accordion to Figma', 'create component variants in Figma'. PREREQUISITE: the cc-figma-tokens skill must have been run first — Primitive and Semantic variable collections must exist in the target Figma file. Requires the figma-use and figma-generate-library skills."
+      "description": "Generate a Figma component set from a component contract. Use when the user wants to build or update a Figma component from a contract definition \u2014 e.g. 'build the Button Figma component', 'generate Figma component from contract', 'sync the Accordion to Figma', 'create component variants in Figma'. PREREQUISITE: the cc-figma-tokens skill must have been run first \u2014 Primitive and Semantic variable collections must exist in the target Figma file. Requires the figma-use and figma-generate-library skills."
     },
     "cc-figma-tokens": {
       "name": "cc-figma-tokens",
@@ -190,7 +190,7 @@
       "target_path": ".agents/skills/cc-figma-tokens",
       "created_at": "2026-11-24T14:32:44.511874+00:00",
       "updated_at": "2026-11-24T14:32:44.511874+00:00",
-      "description": "Build or update Figma variable collections (Primitives and Semantic) from component-contracts token files. Use when the user wants to sync their design token definitions into Figma as native variables — e.g. 'build the token library', 'sync tokens to Figma', 'create Figma variables from tokens', 'update the variable collections'. This skill is a PREREQUISITE for cc-figma-component — tokens must exist in Figma before components can be built. Requires the figma-use and figma-generate-library skills."
+      "description": "Build or update Figma variable collections (Primitives and Semantic) from component-contracts token files. Use when the user wants to sync their design token definitions into Figma as native variables \u2014 e.g. 'build the token library', 'sync tokens to Figma', 'create Figma variables from tokens', 'update the variable collections'. This skill is a PREREQUISITE for cc-figma-component \u2014 tokens must exist in Figma before components can be built. Requires the figma-use and figma-generate-library skills."
     },
     "figma-3d-transforms": {
       "name": "figma-3d-transforms",
@@ -203,7 +203,7 @@
       "target_path": ".agents/skills/figma-3d-transforms",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "Add or edit 3D transforms — depth, perspective, z-axis rotation, tilt, isometric, and parallax looks that flat 2D rotation cannot express. Use whenever a request reaches into the third dimension — \"make it 3D\", \"add depth/perspective\", \"tilt/rotate it back\", \"z-plane\", \"isometric\", \"flip it like a card\", \"parallax\", \"vanishing point\", \"receding into the distance\", \"make it pop out\"."
+      "description": "Add or edit 3D transforms \u2014 depth, perspective, z-axis rotation, tilt, isometric, and parallax looks that flat 2D rotation cannot express. Use whenever a request reaches into the third dimension \u2014 \"make it 3D\", \"add depth/perspective\", \"tilt/rotate it back\", \"z-plane\", \"isometric\", \"flip it like a card\", \"parallax\", \"vanishing point\", \"receding into the distance\", \"make it pop out\"."
     },
     "figma-code-connect": {
       "name": "figma-code-connect",
@@ -255,7 +255,7 @@
       "target_path": ".agents/skills/figma-design-to-code",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped."
+      "description": "**MANDATORY prerequisite** \u2014 you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped."
     },
     "figma-generate-diagram": {
       "name": "figma-generate-diagram",
@@ -268,7 +268,7 @@
       "target_path": ".agents/skills/figma-generate-diagram",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger whenever the user asks to create, generate, draw, render, sketch, or build a diagram — flowchart, architecture diagram, sequence diagram, ERD or entity-relationship diagram, state diagram or state machine, gantt chart, or timeline. Also trigger when the user mentions Mermaid syntax or wants a system architecture, decision tree, dependency graph, API call flow, auth handshake, schema, or pipeline visualized in FigJam. Routes to type-specific guidance, sets universal Mermaid constraints, and tells you when to use a different diagram type or skip the tool entirely (mindmaps, pie charts, class diagrams, etc.)."
+      "description": "MANDATORY prerequisite \u2014 load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger whenever the user asks to create, generate, draw, render, sketch, or build a diagram \u2014 flowchart, architecture diagram, sequence diagram, ERD or entity-relationship diagram, state diagram or state machine, gantt chart, or timeline. Also trigger when the user mentions Mermaid syntax or wants a system architecture, decision tree, dependency graph, API call flow, auth handshake, schema, or pipeline visualized in FigJam. Routes to type-specific guidance, sets universal Mermaid constraints, and tells you when to use a different diagram type or skip the tool entirely (mindmaps, pie charts, class diagrams, etc.)."
     },
     "figma-generative-plugins": {
       "name": "figma-generative-plugins",
@@ -281,7 +281,7 @@
       "target_path": ".agents/skills/figma-generative-plugins",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "**MANDATORY prerequisite** — load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin."
+      "description": "**MANDATORY prerequisite** \u2014 load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin."
     },
     "figma-implement-motion": {
       "name": "figma-implement-motion",
@@ -294,7 +294,7 @@
       "target_path": ".agents/skills/figma-implement-motion",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions \"implement this motion\", \"add animation from Figma\", \"animate this component\", provides a Figma URL whose node is animated, or when `get_design_context` returns motion data or instructs you to call `get_motion_context`."
+      "description": "Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design \u2014 user mentions \"implement this motion\", \"add animation from Figma\", \"animate this component\", provides a Figma URL whose node is animated, or when `get_design_context` returns motion data or instructs you to call `get_motion_context`."
     },
     "figma-shaders": {
       "name": "figma-shaders",
@@ -307,7 +307,7 @@
       "target_path": ".agents/skills/figma-shaders",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "**MANDATORY prerequisite** — load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a shader effect, shader fill, custom effect, custom fill, or procedural shader in Figma."
+      "description": "**MANDATORY prerequisite** \u2014 load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a shader effect, shader fill, custom effect, custom fill, or procedural shader in Figma."
     },
     "figma-spec": {
       "name": "figma-spec",
@@ -333,7 +333,7 @@
       "target_path": ".agents/skills/figma-swiftui",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design → code), or pushing SwiftUI views / screens / tokens back into a Figma file (code → design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code → design path."
+      "description": "SwiftUI \u2194 Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad \u2014 in EITHER direction \u2014 translating a Figma design into SwiftUI (design \u2192 code), or pushing SwiftUI views / screens / tokens back into a Figma file (code \u2192 design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code \u2192 design path."
     },
     "figma-use-figjam": {
       "name": "figma-use-figjam",
@@ -359,7 +359,7 @@
       "target_path": ".agents/skills/figma-use-motion",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside figma-use whenever a task involves adding, editing, or inspecting animation on a node. Also covers working with custom animation styles."
+      "description": "Motion / animation context for the `use_figma` MCP tool \u2014 animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside figma-use whenever a task involves adding, editing, or inspecting animation on a node. Also covers working with custom animation styles."
     },
     "figma-use-slides": {
       "name": "figma-use-slides",
@@ -464,7 +464,7 @@
       "target_path": ".agents/skills/documentation-writer",
       "created_at": "2026-11-24T15:47:39.449119+00:00",
       "updated_at": "2026-11-24T15:47:39.449119+00:00",
-      "description": "Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework."
+      "description": "Di\u00e1taxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Di\u00e1taxis technical documentation authoring framework."
     },
     "docs-sync-audit": {
       "name": "docs-sync-audit",
@@ -633,7 +633,7 @@
       "author": "Edward Ovares",
       "target_path": ".agents/agents/accessibility.md",
       "created_at": "2026-11-24T21:25:33.776860+00:00",
-      "updated_at": "2026-11-24T21:25:33.776860+00:00",
+      "updated_at": "2026-11-25T13:25:50.000000+00:00",
       "description": "Lead accessibility orchestrator and reviewer. Coordinates tokens, component diffs, automated tests, and runtime audits across React, Angular, Vue, Web Components, Lit, and TypeScript"
     },
     "web-component-specialist": {
@@ -1148,6 +1148,104 @@
       "created_at": "2026-11-25T06:43:05.077421+00:00",
       "updated_at": "2026-11-25T06:43:05.077421+00:00",
       "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons."
+    },
+    "modal-specialist": {
+      "name": "modal-specialist",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/modal-specialist",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/modal-specialist",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "Dialogs, drawers, popovers and overlays: focus trap, return and dismissal.",
+      "locally_modified": true
+    },
+    "keyboard-navigator": {
+      "name": "keyboard-navigator",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/keyboard-navigator",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/keyboard-navigator",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "Tab order, focus management, shortcuts, skip links and focus visibility.",
+      "locally_modified": true
+    },
+    "aria-specialist": {
+      "name": "aria-specialist",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/aria-specialist",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/aria-specialist",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "ARIA roles, states and properties for custom widgets and dynamic content.",
+      "locally_modified": true
+    },
+    "forms-specialist": {
+      "name": "forms-specialist",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/forms-specialist",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/forms-specialist",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "Labels, validation, error handling, multi-step wizards and autocomplete.",
+      "locally_modified": true
+    },
+    "tables-data-specialist": {
+      "name": "tables-data-specialist",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/tables-data-specialist",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/tables-data-specialist",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "Data tables and grids: headers, scope, captions, sorting and complex tables.",
+      "locally_modified": true
+    },
+    "data-visualization-accessibility": {
+      "name": "data-visualization-accessibility",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/data-visualization-accessibility",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/data-visualization-accessibility",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "Charts, graphs and dashboards: SVG ARIA, table alternatives, safe palettes.",
+      "locally_modified": true
+    },
+    "ci-accessibility": {
+      "name": "ci-accessibility",
+      "type": "skill",
+      "origin": "remote",
+      "source_url": "https://github.com/Community-Access/accessibility-agents.git",
+      "source_subpath": "skills/ci-accessibility",
+      "ref": "main",
+      "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+      "target_path": ".agents/skills/ci-accessibility",
+      "created_at": "2026-11-25T07:33:55.587734+00:00",
+      "updated_at": "2026-11-25T07:33:55.587734+00:00",
+      "description": "Set up and debug accessibility CI: baselines, SARIF and PR gating.",
+      "locally_modified": true
     }
   }
 }

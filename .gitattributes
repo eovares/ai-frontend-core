@@ -1,0 +1,2 @@
+# Read-only upstream mirror: keep bytes identical on every platform
+.agents/skills/design-tokens/references/** -text

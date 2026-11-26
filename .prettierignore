@@ -3,3 +3,6 @@ dist/
 build/
 .cache/
 package-lock.json
+
+# Read-only upstream mirror (updated only by sync_spec.py)
+.agents/skills/design-tokens/references/

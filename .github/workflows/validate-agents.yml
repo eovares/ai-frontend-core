@@ -25,6 +25,15 @@ jobs:
         run: |
           python3 .agents/scripts/agents-manager.py verify
 
+      - name: Verify Design Token Spec Mirror Is Unmodified
+        run: |
+          python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify
+
+      - name: Validate Design Token Files
+        run: |
+          python3 .agents/skills/design-tokens/scripts/validate_tokens.py
+          python3 -m unittest discover -s .agents/skills/design-tokens/scripts -p 'test_*.py'
+
       - name: Run Environment & Architecture Doctor
         run: |
           python3 .agents/scripts/agents-manager.py doctor

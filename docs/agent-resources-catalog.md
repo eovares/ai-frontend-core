@@ -44,7 +44,8 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `cc-figma-tokens` | `.agents/skills/cc-figma-tokens/SKILL.md` | Builds and updates Figma native variable collections (Primitives & Semantic) from component-contract token definitions. |
 | **Skill** | `sync-figma-token` | `.agents/skills/sync-figma-token/SKILL.md` | Token synchronization workflow between codebases, design tokens, and Figma files. |
 | **Skill** | `rad-spacing` | `.agents/skills/rad-spacing/SKILL.md` | Hierarchical spacing using Gestalt proximity in 8px/4px library variable increments. |
-| **Skill** | `design-tokens` | `.agents/skills/design-tokens/SKILL.md` | Code-first W3C DTCG (draft) token workflow: add, rename, deprecate, Resolver themes, and CSS outputs. Bundles the synced draft spec sources (`scripts/sync_spec.py`), the 2025.10 reports converted to Markdown (`scripts/import_stable.py`), and a token and resolver validator with tests (`scripts/validate_tokens.py`, `scripts/test_validate_tokens.py`). |
+| **Skill** | `design-tokens` | `.agents/skills/design-tokens/SKILL.md` | Concepts of design tokens: anatomy, tiers, types, aliases, groups, naming rules, modes and resolvers, and the W3C DTCG spec references (drafts and 2025.10). Holds the synced spec sources (`references/`), `scripts/sync_spec.py`, `scripts/import_stable.py`, and the validator with tests (`scripts/validate_tokens.py`, `scripts/test_validate_tokens.py`). |
+| **Skill** | `design-tokens-workflow` | `.agents/skills/design-tokens-workflow/SKILL.md` | Procedure for adding, renaming, deprecating, and regenerating tokens and themes, maintaining the spec references, and validating token and resolver files. |
 | **Instruction** | `tokens` | `.agents/instructions/tokens.md` | Tier, naming, component usage, and governance rules for design tokens. |
 
 #### 1.2. Component Architecture & Code Connect (Skills)

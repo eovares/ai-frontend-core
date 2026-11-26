@@ -1277,8 +1277,8 @@
       "author": "Edward Ovares",
       "target_path": ".agents/skills/design-tokens",
       "created_at": "2026-11-25T23:26:24.949599+00:00",
-      "updated_at": "2026-11-25T23:56:13.980389+00:00",
-      "description": "Create, rename, deprecate, and regenerate design tokens following the W3C DTCG draft, with a synced local copy of the Format, Color, and Resolver spec sources.",
+      "updated_at": "2026-11-26T05:26:36.994230+00:00",
+      "description": "Concepts of design tokens: anatomy, tiers, types, aliases, groups, naming rules, modes and resolvers, and the W3C DTCG spec references (drafts and 2025.10).",
       "upstream_references": {
         "drafts": {
           "source_url": "https://github.com/design-tokens/community-group",
@@ -1300,6 +1300,16 @@
       "created_at": "2026-11-25T23:26:24.949599+00:00",
       "updated_at": "2026-11-25T23:26:24.949599+00:00",
       "description": "Tier, naming, usage, and governance rules for design tokens (primitive, semantic, component)."
+    },
+    "design-tokens-workflow": {
+      "name": "design-tokens-workflow",
+      "type": "skill",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/design-tokens-workflow",
+      "created_at": "2026-11-26T05:26:36.994230+00:00",
+      "updated_at": "2026-11-26T05:26:36.994230+00:00",
+      "description": "Procedure for adding, renaming, deprecating, and regenerating tokens and themes, maintaining the spec references, and validating token and resolver files."
     }
   }
 }

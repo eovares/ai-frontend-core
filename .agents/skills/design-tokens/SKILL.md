@@ -48,6 +48,26 @@ Read this as: `color.action.primary` is a color, and it is an alias of `color.pa
 
 Two tiers suit most projects. Several brands or tenants make the third tier necessary.
 
+A chain of three levels, from the value to the decision:
+
+```
+color.action.disabled.background  →  color.palette.gray.200  →  "#e6e6e6"
+(semantic, public)                    (primitive, private)        (raw value)
+```
+
+The semantic token is an alias of a primitive, and the primitive holds the raw value. A semantic token never aliases another semantic token. Applications consume the semantic token; the primitive can change without breaking them.
+
+The dotted paths are notation for the JSON nesting (see the naming rules in the project rules file, if it exists). The same chain is written in JSON as nested groups, with `"$value": "{color.palette.gray.200}"` at the semantic level.
+
+With a component tier, the chain has four levels. The component token says where a style is used; it never points to a primitive:
+
+```
+button.primary.background  →  color.action.primary  →  color.palette.blue.500  →  "#0265dc"
+(component, where)            (semantic, how)           (primitive, what)           (raw value)
+```
+
+Each level points only to the level directly below it. Adding a component token adds one level at most; it does not justify a new layer for every component.
+
 ## Types
 
 Base types: `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number`.
@@ -97,7 +117,7 @@ DTCG rules:
 - Names cannot contain `{`, `}`, or `.`.
 - Names that differ only by case are discouraged.
 
-Project conventions are in `.agents/instructions/tokens.md`. The main ones:
+Project conventions are in the project rules file, if one exists. The main ones:
 - Semantic tokens follow `category.role.variant[.state]`, e.g. `color.action.primary`.
 - Names describe the role, not the appearance: `color.action.primary`, not `color.blue.button`.
 - Spell words out. Avoid abbreviations.
@@ -115,9 +135,13 @@ Values often depend on context, such as light or dark mode, or a brand. DTCG han
 
 Tokens Studio uses the same idea with token sets and themes. The concepts match; the file format does not.
 
+Figma Variables uses collections and modes for the same purpose: a collection groups variables, and each variable has one value per mode. The W3C DTCG 2025.10 format defines neither collections nor themes. The mapping to sets and modifiers is an interpretation, not part of the specification. Source: Contentful, "Design token system" (2024), which describes the Figma model.
+
 ## Other tools
 
-Tools such as Tokens Studio and Style Dictionary, and Figma variables, read token data with their own keys. For example, Tokens Studio uses `value`, `type`, and `description`, not `$value`, `$type`, and `$description`. This workspace keeps the DTCG `$` keys in the source. Conversion belongs in the build step.
+Tools such as Style Dictionary and Figma variables read token data with their own keys. This workspace keeps the DTCG `$` keys in the source. Conversion belongs in the build step.
+
+Tokens Studio is a Figma plugin, not a standalone system, and this workspace does not use it. Its default format is legacy (`value`, `type`, `description`). It also has an optional DTCG mode (`$value`, `$type`, `$description`), chosen in its settings and possibly different per Git branch. In DTCG mode it rejects `{`, `}`, and `$` in token names and needs Style Dictionary v4 with SD-Transforms to build. Source: Tokens Studio documentation, token format and Figma import and export pages (read in review; some of its pages give different token type counts, so none of them is used here).
 
 ## Source of truth
 
@@ -153,9 +177,12 @@ Other links:
 - Technical reports: https://www.designtokens.org/technical-reports/
 - Code of conduct: https://github.com/design-tokens/community-group/blob/main/CODE_OF_CONDUCT.md
 
+Secondary sources (not the specification; use for structure and examples only):
+- Contentful, "Design token system" (2024): https://www.contentful.com/blog/design-token-system/. The page is promotional, and its final sections were not read in full. Its architecture, tiers, and Figma collection model are used as examples, not as rules.
+
 Rules:
 - **Read-only.** Never edit, reformat, add, or delete anything under `references/`. `drafts/` changes only through `scripts/sync_spec.py`; `2025.10/` only through `scripts/import_stable.py`.
-- **They win over everything local.** When this skill, `.agents/instructions/tokens.md`, another source, or your memory disagrees about the format, follow the references. Project conventions may be stricter than the spec but must not contradict it.
+- **They win over everything local.** When this skill, the project rules file, another source, or your memory disagrees about the format, follow the references. Project conventions may be stricter than the spec but must not contradict it.
 - The draft is labelled "preview draft" and says not to reference it as authoritative. This workspace keeps it as principal by the user's decision, backed by 2025.10.
 
 ## Resolving contradictions

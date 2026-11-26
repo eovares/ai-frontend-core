@@ -124,6 +124,27 @@ class TokenTests(unittest.TestCase):
         self.assertNotIn("error", levels)
 
 
+class DuplicateKeyTests(unittest.TestCase):
+    def check_text(self, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "t.tokens.json"
+            path.write_text(text, encoding="utf-8")
+            report = V.Report()
+            V.Checker(report).check_file(path)
+            return [message for level, _, _, message in report.items if level == "error"]
+
+    def test_repeated_key_in_same_group_is_an_error(self):
+        text = ('{"color": {"$type": "color", '
+                '"primary": {"$value": {"colorSpace": "srgb", "components": [0, 0, 0]}}, '
+                '"primary": {"$value": {"colorSpace": "srgb", "components": [1, 1, 1]}}}}')
+        messages = self.check_text(text)
+        self.assertTrue(any("duplicate key 'primary'" in m for m in messages), messages)
+
+    def test_unique_keys_are_not_reported(self):
+        text = '{"a": {"$type": "number", "$value": 1}, "b": {"$type": "number", "$value": 2}}'
+        self.assertEqual(self.check_text(text), [])
+
+
 class ResolverTests(unittest.TestCase):
     def resolver(self, **overrides):
         base = {

@@ -61,6 +61,22 @@ HEX = re.compile(r"#[0-9a-fA-F]{6}")
 BAD_NAME_CHARS = re.compile(r"[{}.]")
 
 
+class DupDict(dict):
+    """A JSON object that remembers keys which appeared more than once."""
+
+    dups: list
+
+
+def _object_hook(pairs):
+    obj = DupDict()
+    obj.dups = []
+    for key, value in pairs:
+        if key in obj:
+            obj.dups.append(key)
+        obj[key] = value
+    return obj
+
+
 def is_num(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
@@ -512,14 +528,27 @@ class Checker:
             return
         self.seen.add(key)
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_object_hook)
         except (OSError, UnicodeDecodeError, ValueError) as error:
             self.report.add("error", str(path), "", f"cannot read or parse JSON: {error}")
             return
+        self.report_duplicates(str(path), data, [])
         if path.name.endswith(RESOLVER_SUFFIX):
             self.check_resolver(path, data)
         else:
             TokenDoc(self.report, str(path), data).run()
+
+    def report_duplicates(self, file, node, segs):
+        """JSON keeps only the last of repeated keys; report them so nothing is lost silently."""
+        if isinstance(node, dict):
+            for key in getattr(node, "dups", []):
+                self.report.add("error", file, pointer(segs),
+                                f"duplicate key '{key}': JSON keeps only the last value")
+            for key, value in node.items():
+                self.report_duplicates(file, value, segs + [key])
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                self.report_duplicates(file, value, segs + [str(index)])
 
     def check_source(self, path: Path, doc, segs, source):
         file = str(path)

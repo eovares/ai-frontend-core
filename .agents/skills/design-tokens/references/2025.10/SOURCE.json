@@ -1,0 +1,47 @@
+{
+  "version": "2025.10",
+  "status": "Final Community Group Report, 28 October 2025",
+  "official": {
+    "format": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/",
+    "color": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/",
+    "resolver": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/"
+  },
+  "support": {
+    "format": "https://www.designtokens.org/tr/2025.10/format/",
+    "color": "https://www.designtokens.org/tr/2025.10/color/",
+    "resolver": "https://www.designtokens.org/tr/2025.10/resolver/"
+  },
+  "source_sha256": {
+    "format": "2d7287f0f842f31ee4af8b154ccbe721e94735962197365778965775f117ef5b",
+    "color": "0f43774b2251128f77991bf72b8225c67ec34b0f927ea0d69312e4d2b08e1e61",
+    "resolver": "c134d696f523e60f1e8aa47362ca134acd0ddef7c76c1b13c97e26e10161aa60"
+  },
+  "files": {
+    "NOTICE.md": "aeb9cc628186ec3cdf4b7b9582b306f9410746b929f8c3fcf66f7173d3f5306d",
+    "color/appendix.md": "cf943ca1f30881c3b9c0d53410e4663d6c69ce2fb6ae5a4cbdcbb70f17264d16",
+    "color/color-terminology.md": "8ec976e5fe80e6a719842c9e64e97cc4d2d9b6dd72b8116bebd15310f8c00763",
+    "color/color-type.md": "33202c43bc2ec04bf0c1c22287291a5a03eafb7b7f2c297e1b9ac2ddb6da87aa",
+    "color/gamut-mapping.md": "4fe43cde48b6eee12bd49b572a1c12de50183623c9f564934441260227e7a803",
+    "color/interpolation.md": "bc45e34ff21ef4e80aea40367154ca117a06a0d10f7caf5d095aaddf1fd5a74f",
+    "color/overview.md": "2ede78312c3ccd7e10ff826df02e180087d387f9c93f89aa1dc6d4db32f55f31",
+    "color/token-naming.md": "7d44d667b72fb98532a538fa8b53a1f877d84be773fabe233b7cb2de7287c373",
+    "format/aliases-references.md": "3c9525908f8a3196fd5de525c82aba9942bbefcaeaa7ded8dd6df85b90ac670d",
+    "format/appendix.md": "a51dfd6c0b18d2f75151cc1e7367ad3c87e95d09c1301221213f43a368910338",
+    "format/composite-types.md": "790fc188426b37b578b9f6fd652dbaad26b10baede406c290d49eace4862ea6b",
+    "format/design-token.md": "dc88c0d47d9abeae5a21ab599776eaffe0b94737e1b946659189bd76304e2ff8",
+    "format/file-format.md": "2d32dedbb88e20d6e7e91ee4d665c59b4fc607738f5c106db456510a511f17f1",
+    "format/group-progressive-disclosure.png": "57604a1b72468931316e6212c9ed201587b64e16225fc0c932c4e58c9984ed20",
+    "format/groups.md": "ddd04ed9bd3ef190208c4af43a95c003a09b4b87f3ea12c6cf62d8a423e7a7fa",
+    "format/overview.md": "ae65169eed51e14c18c10ceacdfee463bd1b9145c563ec4a6fbac438baa2715a",
+    "format/terminology.md": "3f0909379ab382e3ec6e42725d856384713d53181088550b91ec1dc71ac91c42",
+    "format/types.md": "af9194187540cbc19f956dd65b582c8b52a44dc9ee2ac33b2a451773753e3610",
+    "resolver/appendix.md": "8a87677f6e50ebf678ee177eb8d5159572f4d3ac5f91185a85b6ab9fdf560c81",
+    "resolver/bundling.md": "3cc0c051e3462d2c9e0dc2b6e6eb2940e6747ba031c44a46b7cb9426d78be8c8",
+    "resolver/filetype.md": "c8914fe64110c953b3f8ac12e07eb16571869a12f382d36348a4503d89e9d7c3",
+    "resolver/inputs.md": "d4228c61f2bc60f55385312838ca7e0e369ce138281a9291e8048c41e2f28749",
+    "resolver/overview.md": "f283ebc238902da6f1c1398f91cb074cece389dee2347f74e8296c27f3397091",
+    "resolver/resolution-logic.md": "355546f01aeac4833b85a70eb3552bead80a670238768a5236ebcf609d5283b8",
+    "resolver/syntax.md": "ee8a5d106404ccd080a291e2be49a8ebdc8c599f8d84aa3b5d78ee688d72e623",
+    "resolver/terminology.md": "72fb4d918f26483945bb599efc2818885517259b5cb390c167bfee073e814baf"
+  }
+}

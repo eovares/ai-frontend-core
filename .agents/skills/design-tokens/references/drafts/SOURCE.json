@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/design-tokens/community-group",
+  "ref": "main",
+  "commit": "882ebd6716abef9a46d8ef5fb12e82009d6cee2e",
+  "commit_date": "2026-09-08T17:13:45-06:00",
+  "license": "W3C Software and Document License (see UPSTREAM-LICENSE.md)",
+  "files": {
+    "UPSTREAM-LICENSE.md": "bf4cbbb7857eed7a71daf931386435bddf72a261610faa6a50c2e8016a8a028d",
+    "color/color-terminology.md": "396ff53780c35a405047ecabe68dffcb793283f8e6c974b176e24dc1e87b1a22",
+    "color/color-type.md": "5f1fbc38fb0385086a9d2a1f02341ec55fec20cbf412634d243cbfc7e2dc45a8",
+    "color/gamut-mapping.md": "f4e777cca9380aebf26e2809a6874a8f1c2064ee44f7d21a5a1776171d67404d",
+    "color/interpolation.md": "e469830a32b9d29419d76450dcce5e9a677bbd9598989560c914e43a46550fe6",
+    "color/overview.md": "5084cdf56d5c86b648eb3946594237736b4462bfbefaaf909918214e2772b40f",
+    "color/token-naming.md": "469c1aad234d1f380bf21a5ba4668f700577f205a77bcd3b0dd8c34794a7d51f",
+    "format/aliases.md": "fc661bee448f748789c8e6765e34d74e80bd1b54c02d7f855d27ee81e22da301",
+    "format/composite-types.md": "296a4abd15fb73c783675c0561e77f0caf9bc3aa818dfccaeb2d21777528c99b",
+    "format/design-token.md": "820787b0a534e045b855350c25ad8bbe18c0d450d271ffad267d1d1f01159a57",
+    "format/file-format.md": "cb97f27a60b6908bd0e05ea9e07977686dbbdd9ac069859fa31778b0ba259eff",
+    "format/groups.md": "eb2fa3dc972fd494aff995f6c5b89f87646d6a70371239fc16ba451a7334b058",
+    "format/terminology.md": "720731bca3f8e9013de9b9d69fc0b9bf16eb3910527de724ef2eaa9282c493ee",
+    "format/types.md": "42ab333b39894f13299ddb9832bb06a49ccfb1a18a730701a589f376eadca051",
+    "resolver/CHANGELOG.md": "c8a2f3d8f0a439864813605cf3f43eead210e6ae8793f41176db557956a63db6",
+    "resolver/bundling.md": "d860f06ba039335bd39a0ca6543d11a536d690e6c51bc06e94af45854e759552",
+    "resolver/conformance.md": "43aaabc34f8a43b58fcbb5643964aebc5fc6c4bde1985562107ed8dec57e7438",
+    "resolver/filetype.md": "78340b99841a1a763cac4719c2253d93fb5381862913089a8372c4e6f423e1af",
+    "resolver/http-headers.md": "ee483210bf044f0dfd673a6a271196d99881cc315126f63b4bf4d79906ada732",
+    "resolver/inputs.md": "c0fa7b274434e743bce40bd194234f37ef6ce4986cb40fd174c6653df971d8fd",
+    "resolver/introduction.md": "f0999ae2dc51de1718f800c2b40369fbe5d26c15524c18812b04f035cd8e275f",
+    "resolver/resolution-logic.md": "63747f880faedd40d8515faa61e13b5e71fba4687a4173d15d13aca126aa3553",
+    "resolver/syntax.md": "9444432aa0d13bfd585b55b21fec2089b4b750772ad14e6a9a8ecf936f06075c",
+    "resolver/terminology.md": "b003eb5c83bbb434426e7c422b753ab28c5dae3f7af657f6f0234c6f62d0679f"
+  }
+}

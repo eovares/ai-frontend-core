@@ -1,17 +1,22 @@
 # Design Tokens Standards
 
-Rules for design tokens in this workspace. Procedure lives in `.agents/skills/design-tokens/SKILL.md`.
+Rules for design tokens in this workspace. Concepts live in the `design-tokens` skill; procedures live in `design-tokens-workflow` (both under `.agents/skills/`).
 
 Spec references (paths under `.agents/skills/design-tokens/`):
-- **Principal:** the working draft in `references/drafts/{format,color,resolver}/` (https://www.designtokens.org/tr/drafts/format/, https://www.designtokens.org/tr/drafts/color/, https://www.designtokens.org/tr/drafts/resolver/).
-- **Support and official:** the 2025.10 Final Community Group Report in `references/2025.10/{format,color,resolver}/`.
+- **Principal:** the working draft in `.agents/skills/design-tokens/references/drafts/{format,color,resolver}/` (https://www.designtokens.org/tr/drafts/format/, https://www.designtokens.org/tr/drafts/color/, https://www.designtokens.org/tr/drafts/resolver/).
+- **Support and official:** the 2025.10 Final Community Group Report in `.agents/skills/design-tokens/references/2025.10/{format,color,resolver}/`.
 - **When anything contradicts, verify it in 2025.10 and use what it says.** The procedure and known cases are in the skill under "Resolving contradictions".
-- **Never modify `references/`.** Drafts change only through `scripts/sync_spec.py`, 2025.10 only through `scripts/import_stable.py`.
+- **Never modify `.agents/skills/design-tokens/references/`.** Drafts change only through `.agents/skills/design-tokens/scripts/sync_spec.py`, 2025.10 only through `.agents/skills/design-tokens/scripts/import_stable.py`.
 
 ## Source of truth
 
-- For token values, token JSON files (`*.tokens.json`, DTCG format) are the only source. Do not hand-edit generated CSS or other outputs.
-- Figma variables are synced from code through `cc-figma-tokens` and `sync-figma-token`. Do not create Figma-only tokens.
+- For token values, token JSON files (`*.tokens.json`, DTCG format) are the only source.
+- Decided: the token source format is DTCG in JSON. YAML and other formats are not used as sources; convert to DTCG JSON before validating. Do not hand-edit generated CSS or other outputs.
+- **The Git repository is the source of truth for token values, names, and structure.** Figma is where tokens are authored, not where they are kept.
+- Changes enter the repository only through a pull request. A Figma export (a plugin or script) is one way to open that pull request; it does not write to the main branch.
+- A value that exists only in Figma is not a token. Every token Figma uses must exist in the merged JSON.
+- Figma receives tokens from the repository (for example through `cc-figma-tokens` or a manual workflow), not the other way around, except through an export that goes through a pull request.
+- Do not edit generated outputs (CSS, Swift, JSON for platforms). Change the token JSON through a pull request.
 
 ## Tiers
 
@@ -41,6 +46,7 @@ Add the component tier only when a semantic token cannot express the difference 
 ## Naming
 
 - Lowercase, dot-separated paths. Use kebab-case within a segment only when the segment is a multi-word concept (`font-size`), otherwise single words.
+- The dot notation is a path, not a JSON key. `color.action.primary` means the token `primary` nested in the groups `action` and `color`. In the JSON file each segment is a nested object, and a `.` is never part of a name. The spec forbids `.` in names (2025.10 §5.1.1), and token paths are formed by joining group and token names with periods (draft `format/groups.md`, Path Construction). Use the dotted form only in aliases such as `{color.action.primary}`, in documentation, and in the validator's messages.
 - Semantic tokens use `category.role.variant[.state]`, e.g. `color.action.primary`, `color.text.muted`. Primitives (`color.palette.blue.500`) and component tokens (`button.background.default`, which starts with the component) are the exceptions. Each tier's pattern is applied everywhere.
 - Order from general to specific.
 - A name is either a token or a group, never both. When a token needs states, make it a group with `$root` for the base: `color.action.primary.$root` and `color.action.primary.hover`.
@@ -69,7 +75,7 @@ Add the component tier only when a semantic token cannot express the difference 
 
 - Set `$type` on the nearest group when all children share it.
 - Never infer a type from a value.
-- Use only types defined in the Format and Color modules. Read `.agents/skills/design-tokens/references/drafts/format/` before using a composite type, and `references/drafts/color/` before writing a color.
+- Use only types defined in the Format and Color modules. Read `.agents/skills/design-tokens/references/drafts/format/` before using a composite type, and `.agents/skills/design-tokens/references/drafts/color/` before writing a color.
 
 ## Anti-patterns
 
@@ -81,7 +87,7 @@ Add the component tier only when a semantic token cannot express the difference 
 
 ## Governance
 
-- Git is the source of truth for tokens, not a design tool.
+- Git is the source of truth for tokens. Figma is the authoring tool; a merged pull request is what makes a change official.
 - Pipeline: check (schema and alias validation), build (generate outputs), test (visual and accessibility checks where they exist), publish, notify consumers of changes.
 - Changes to high-risk tokens (for example the primary brand color) require a manual approval step.
 - Breaking renames require a deprecation step first.
@@ -90,7 +96,7 @@ Add the component tier only when a semantic token cannot express the difference 
 
 ## Sources
 
-- W3C DTCG working draft (principal; mirrored in the skill's `references/drafts/`): https://www.designtokens.org/tr/drafts/
+- W3C DTCG working draft (principal; mirrored in the skill's `.agents/skills/design-tokens/references/drafts/`): https://www.designtokens.org/tr/drafts/
 - W3C DTCG 2025.10 official reports (support, decide contradictions): https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/
 - W3C DTCG 2025.10 support pages: https://www.designtokens.org/tr/2025.10/
 - Fowler, Design token-based UI architecture: https://martinfowler.com/articles/design-token-based-ui-architecture.html

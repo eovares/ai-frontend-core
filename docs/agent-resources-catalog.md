@@ -105,11 +105,14 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 ### 2. 💻 Front End Development
 *Modern web platform standards, distinctive user interface aesthetics, and browser runtime capabilities.*
 
-#### 2.1. Web Standards, Modern APIs & Accessibility (Skills)
+#### 2.1. Web Standards, Modern APIs & Accessibility (Skills & Instructions)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Skill** | `modern-web-guidance` | `.agents/skills/modern-web-guidance/SKILL.md` | Search tool and guidelines for modern HTML/CSS/JS APIs (dialogs, popovers, container queries, view transitions, a11y). |
 | **Skill** | `web-component-specialist` | `.agents/skills/web-component-specialist/SKILL.md` | Custom elements and shadow DOM accessibility (ElementInternals, cross-shadow ARIA, delegatesFocus, slots). |
+| **Skill** | `lit-web-components` | `.agents/skills/lit-web-components/SKILL.md` | Builds, reviews, and refactors Lit 3 web components in TypeScript (LitElement, reactive properties, templates, directives, controllers, context, task, signals, tooling). |
+| **Instruction** | `web-components` | `.agents/instructions/web-components.md` | Workspace conventions and standards for Lit 3 and Web Components. |
+| **Instruction** | `web-components-memory` | `.agents/instructions/web-components-memory.md` | Active project lessons learned for the `web-components` domain (append-only memory). |
 | **Skill** | `i18n-accessibility` | `.agents/skills/i18n-accessibility/SKILL.md` | Right-to-left (RTL) layout, lang attributes, bidi text isolation, and icon mirroring accessibility. |
 
 #### 2.2. Aesthetic Direction & Visual UI Design (Skills)

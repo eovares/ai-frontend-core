@@ -8,6 +8,18 @@ Spec references (paths under `.agents/skills/design-tokens/`):
 - **When anything contradicts, verify it in 2025.10 and use what it says.** The procedure and known cases are in the skill under "Resolving contradictions".
 - **Never modify `.agents/skills/design-tokens/references/`.** Drafts change only through `.agents/skills/design-tokens/scripts/sync_spec.py`, 2025.10 only through `.agents/skills/design-tokens/scripts/import_stable.py`.
 
+## Why this workflow (Fowler, "Should I use design tokens?")
+
+The full pipeline is justified when the conditions below hold. Fowler gives no numeric thresholds; the conditions are qualitative.
+
+- [x] **Several platforms or applications.** The project has several consumers: a tokens repository, a components repository, and applications in React and Angular.
+- [x] **Designers and engineers work on the same decisions.** The Figma export and the pull request flow exist for this.
+- [x] **Existing CI/CD.** This repository has CI, and the tokens repository will have its own.
+- [ ] **Frequent design changes.** Not measured yet. Revisit once the first release cycle has run.
+- [ ] **Team size.** Not defined yet. The article names "many designers and developers" without a number.
+
+The article's drawbacks apply here and are accepted: the initial effort to automate, and designers interacting with Git through pull requests.
+
 ## Source of truth
 
 - For token values, token JSON files (`*.tokens.json`, DTCG format) are the only source.
@@ -33,6 +45,9 @@ Add the component tier only when a semantic token cannot express the difference 
 - Primitives are private by default. Applications and components consume only published decision (semantic) and component tokens, so the design team can change which blue is "primary" without breaking consumers.
 - Mark visibility in `$extensions`, e.g. `"com.example.visibility": "private"`. Unmarked tokens are published. This key is a local convention, not part of the spec.
 - Publish a token when a downstream team must make a decision with it. Keep it private when it is a raw value downstream only uses indirectly.
+- Enforcement is by filter at build time, not by convention alone. Private tokens are excluded from published outputs (the build procedure is in `design-tokens-workflow`).
+- Figma's `hiddenFromPublishing` is the equivalent in the design tool; it does not replace the repository flag.
+- Changing a private token does not need a major version. Changing a published token does, so a rename of a published token needs the deprecation step below.
 
 ## Themes and brands (multi-brand)
 
@@ -42,6 +57,7 @@ Add the component tier only when a semantic token cannot express the difference 
 - Brand teams do not edit primitives; tenant overrides do not change brand decisions.
 - Dark mode is a modifier, independent of brand. If brand and mode set the same token, the later entry in `resolutionOrder` wins, so order them deliberately.
 - Pick one prefix scheme for generated CSS custom properties and document it in the project. The CSS Architecture article mixes `--brand-*` and `--ds-*` names; do not copy that mix.
+- Collections and modes come from Figma Variables, not from the standard. A collection groups variables, and each variable has one value per mode (for example a `Primitives` collection with a `Value` mode, or a typography collection with `desktop`, `tablet`, and `mobile` modes). The W3C DTCG 2025.10 format defines neither collections nor themes. In this workspace the Resolver's `sets` and `modifiers` play that role; the mapping is our interpretation, not part of the specification. Source: Contentful, "Design token system" (2024), which describes the Figma model.
 
 ## Naming
 
@@ -58,6 +74,7 @@ Add the component tier only when a semantic token cannot express the difference 
 ## Descriptions and deprecation
 
 - Every semantic and component token has `$description`.
+- Documentation is required to complete a new token or component. A change is not ready to merge until its description is written and its usage is documented, following the Figma design-systems guidance. Usage guidelines and examples are part of the documentation, not a later task.
 - Deprecate with `$deprecated` and name the replacement. Remove only after usages are migrated and the user confirms.
 
 ## Usage in components
@@ -88,27 +105,49 @@ Add the component tier only when a semantic token cannot express the difference 
 ## Governance
 
 - Git is the source of truth for tokens. Figma is the authoring tool; a merged pull request is what makes a change official.
-- Pipeline: check (schema and alias validation), build (generate outputs), test (visual and accessibility checks where they exist), publish, notify consumers of changes.
+- The pipeline stages (check, build, test, publish, notify) and their steps are in `design-tokens-workflow`, section "Publish and preview".
+- Chosen variant: pull request with manual approval (not trunk-based publishing). Changes reach the main branch only through an approved pull request.
+- Documentation: the pipeline generates HTML documentation and publishes it to a preview environment. Approval happens after the preview is reviewed.
+- Return to Figma: explicit and manual, started by a person. It is never automatic and never runs on merge.
+- Release notes: every published version has a running list of changes. The tool that writes it is pending with the versioning decision (changesets or semantic-release).
+- Versioning: the scope of each release is communicated with semantic versioning. Pending: the versioning tool that enforces it.
+- Packaging: tokens are distributed as a library. Consumers adopt a new version by updating their dependency, not by copying files. Pending the decision on a separate tokens repository.
 - Changes to high-risk tokens (for example the primary brand color) require a manual approval step.
 - Breaking renames require a deprecation step first.
 - Tokens generated by AI tools (for example Figma's agent) are drafts. Review them against these rules, validate them, and commit them through git like any other change. AI does not fix gaps in the design system itself.
 - Record new token-related skills and instructions in `.agents/registry.json` and `docs/agent-resources-catalog.md`.
 
+## Proposals under review
+
+Not adopted. Each needs a decision before it becomes a rule.
+
+- **Semantic categories** (Contentful, 2024): Role (background, text, icon, border), Interactive (default, hover, active, disabled), Emphasis (bold, subtle, minimal), Variation (inverted), Brand (primary, secondary), Feedback (warning, danger, success). The question is whether this list becomes a closed vocabulary for the `role` segment of semantic names. Contentful's pattern for these is `--[role]-[x-axis]-[y-axis]`; ours is `category.role.variant[.state]`.
+- **Typography modes per breakpoint** (Figma collection with `desktop`, `tablet`, `mobile`): our rules do not cover responsive values. The question is whether they map to a Resolver modifier and how that affects the theme contract.
+
 ## Sources
+
+Company examples. They show how teams apply the tiers, naming, and modes. They are not rules; a rule must come from the specification or from a decision in this file.
+
+- Adobe Spectrum, Design data and tokens (guidance, fully read): https://spectrum.adobe.com/foundations/design-data/design-tokens
+- Atlassian Design System, Tokens (guidance, fully read): https://atlassian.design/foundations/tokens/design-tokens
+- eBay Playbook, Tokens (guidance, fully read): https://playbook.ebay.com/design-system/tokens
+- GitLab Pajamas, Design tokens (guidance, partially read; about half of the page, the rest from a summary): https://design.gitlab.com/product-foundations/design-tokens/
+- Red Hat Design System, Design tokens (reference docs, partially read; about 60% of the page): https://red-hat-design-tokens.netlify.app/
+- Dell Design System, Tokens (partially read; only the introduction loaded): https://www.delldesignsystem.com/getting-started/tokens
+- Material Design 3, Design tokens overview (not read; the page returned only its title): https://m3.material.io/foundations/design-tokens/overview
+- SAP Design System, Design tokens (not read; the server returned HTTP 403): https://www.sap.com/design-system/digital/foundations/tokens/design-tokens
+- Project Wallace, Design tokens (a CSS analysis tool, not guidance): https://www.projectwallace.com/design-tokens
+- design.dev, Design systems guide (a third-party educational guide with promotional content, not a company system): https://design.dev/guides/design-systems/
+
+Other sources:
 
 - W3C DTCG working draft (principal; mirrored in the skill's `.agents/skills/design-tokens/references/drafts/`): https://www.designtokens.org/tr/drafts/
 - W3C DTCG 2025.10 official reports (support, decide contradictions): https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/
 - W3C DTCG 2025.10 support pages: https://www.designtokens.org/tr/2025.10/
 - Fowler, Design token-based UI architecture: https://martinfowler.com/articles/design-token-based-ui-architecture.html
 - Figma, Design token architecture: https://www.figma.com/resource-library/design-token-architecture/
-- Adobe Spectrum, Design tokens: https://spectrum.adobe.com/foundations/design-data/design-tokens
-- Red Hat Design System, Design tokens: https://red-hat-design-tokens.netlify.app/
-- Atlassian Design System, Design tokens: https://atlassian.design/foundations/tokens/design-tokens
-- GitLab Pajamas, Design tokens: https://design.gitlab.com/product-foundations/design-tokens/
-- Project Wallace, Design tokens (a CSS analysis tool page, not guidance): https://www.projectwallace.com/design-tokens
-- Material Design 3, Design tokens overview (not read: the page did not render its content during review): https://m3.material.io/foundations/design-tokens/overview
 - Figma, Design tokens: https://www.figma.com/resource-library/design-tokens/
-- Contentful, Design tokens explained: https://www.contentful.com/blog/design-token-system/
+- Contentful, Design token system (2024; secondary source for structure and examples; the page is promotional and its final sections were not read in full): https://www.contentful.com/blog/design-token-system/
 - UXPin, What are design tokens: https://www.uxpin.com/studio/blog/what-are-design-tokens/
 - The Design System Guide, Design tokens: https://thedesignsystem.guide/design-tokens
 - Figma, AI design token generator (marketing page, not technical documentation): https://www.figma.com/solutions/ai-design-token-generator/

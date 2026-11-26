@@ -57,7 +57,7 @@ color.action.disabled.background  →  color.palette.gray.200  →  "#e6e6e6"
 
 The semantic token is an alias of a primitive, and the primitive holds the raw value. A semantic token never aliases another semantic token. Applications consume the semantic token; the primitive can change without breaking them.
 
-The dotted paths are notation for the JSON nesting (see the naming rules in the project rules file, if it exists). The same chain is written in JSON as nested groups, with `"$value": "{color.palette.gray.200}"` at the semantic level.
+The dotted paths are notation for the JSON nesting (see the naming rules in `.agents/instructions/tokens.md`, if present). The same chain is written in JSON as nested groups, with `"$value": "{color.palette.gray.200}"` at the semantic level.
 
 With a component tier, the chain has four levels. The component token says where a style is used; it never points to a primitive:
 
@@ -117,7 +117,7 @@ DTCG rules:
 - Names cannot contain `{`, `}`, or `.`.
 - Names that differ only by case are discouraged.
 
-Project conventions are in the project rules file, if one exists. The main ones:
+Project conventions live in `.agents/instructions/tokens.md` (if present). The main ones:
 - Semantic tokens follow `category.role.variant[.state]`, e.g. `color.action.primary`.
 - Names describe the role, not the appearance: `color.action.primary`, not `color.blue.button`.
 - Spell words out. Avoid abbreviations.
@@ -182,7 +182,7 @@ Secondary sources (not the specification; use for structure and examples only):
 
 Rules:
 - **Read-only.** Never edit, reformat, add, or delete anything under `references/`. `drafts/` changes only through `scripts/sync_spec.py`; `2025.10/` only through `scripts/import_stable.py`.
-- **They win over everything local.** When this skill, the project rules file, another source, or your memory disagrees about the format, follow the references. Project conventions may be stricter than the spec but must not contradict it.
+- **They win over everything local.** When this skill, `.agents/instructions/tokens.md`, another source, or your memory disagrees about the format, follow the references. Project conventions may be stricter than the spec but must not contradict it.
 - The draft is labelled "preview draft" and says not to reference it as authoritative. This workspace keeps it as principal by the user's decision, backed by 2025.10.
 
 ## Resolving contradictions

@@ -1340,6 +1340,16 @@
       "created_at": "2026-11-26T21:45:47.057875+00:00",
       "updated_at": "2026-11-26T21:45:47.057875+00:00",
       "description": "Workspace conventions and standards for Lit 3 and Web Components."
+    },
+    "atomic-and-subatomic-design": {
+      "name": "atomic-and-subatomic-design",
+      "type": "skill",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/atomic-and-subatomic-design",
+      "created_at": "2026-11-27T05:24:00.000000+00:00",
+      "updated_at": "2026-11-27T05:24:00.000000+00:00",
+      "description": "Hierarchical UI component methodology (Atomic Design Ch. 2), subatomic design tokens, and Chris Cid's Ions property layer."
     }
   }
 }

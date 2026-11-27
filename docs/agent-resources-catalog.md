@@ -9,11 +9,11 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (100 Resources)
+                                  .agents/ ARTIFACT REGISTRY (101 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
- │  27 Skills, 1 Inst, 1 MCP (29 assets)   │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
+ │  28 Skills, 1 Inst, 1 MCP (30 assets)   │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
  │                                                                                                  │
  │  🧪 Web App Testing & Playwright        │  📝 Documentation & Visual Diagramming                 │
  │  6 Skills, 3 Instructions, 2 Agents,    │  9 Skills, 2 Instructions, 1 Agent (12 assets)          │
@@ -56,6 +56,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `figma-code-connect` | `.agents/skills/figma-code-connect/SKILL.md` | Creates and maintains Figma Code Connect templates (`.figma.ts` / `.figma.js`). |
 | **Skill** | `figma-design-to-code` | `.agents/skills/figma-design-to-code/SKILL.md` | Mandatory prerequisite protocol for translating Figma designs into clean production code. |
 | **Skill** | `figma-code-workflows` | `.agents/skills/figma-code-workflows/SKILL.md` | Imports HTML/code to Figma and supports standalone Code Layers and Make environments. |
+| **Skill** | `atomic-and-subatomic-design` | `.agents/skills/atomic-and-subatomic-design/SKILL.md` | Hierarchical UI component methodology (Atomic Design Ch. 2), subatomic design tokens, and Chris Cid's Ions property layer. |
 
 #### 1.3. Screen Layouts, Specs & Diagramming (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -245,7 +246,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Schema** | `registry.schema.json` | `.agents/schemas/registry.schema.json` | JSON Schema validating the structure, metadata, and provenance of `.agents/registry.json`. |
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 100 local and imported resources. |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 101 local and imported resources. |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -359,7 +360,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 2. **Tier 2 — Functional Subcategories**: Specific operational groupings numbered hierarchically (`X.Y`), classifying resources by technical role (e.g., `3.1. E2E Automation Skills`, `3.2. MCP Engines`, `3.3. Test Instructions`, `3.4. Diagnostic Agents`).
 
 ### Active Workspace Categories
-1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (27 Skills, 1 Instruction, 1 MCP)
+1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (28 Skills, 1 Instruction, 1 MCP)
 2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 5 Subcategories (9 Skills, 2 Instructions, 1 Agent)

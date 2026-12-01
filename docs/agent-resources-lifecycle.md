@@ -69,7 +69,7 @@ Every agent resource resides in the canonical `.agents/` folder under its design
 
 ## 3. Provenance Schema (`.agents/registry.json`)
 
-All resources are tracked in `.agents/registry.json`, validated by the local schema [`.agents/schemas/registry.schema.json`](file:///Users/eovares/code/ai-frontend-starter/.agents/schemas/registry.schema.json).
+All resources are tracked in `.agents/registry.json`, validated by the local schema [`.agents/schemas/registry.schema.json`](../.agents/schemas/registry.schema.json).
 
 ### Schema Structure Example
 
@@ -288,9 +288,9 @@ python3 .agents/scripts/agents-manager.py doctor
 
 To ensure that no broken or out-of-sync agent resources are committed:
 
-1. **Pre-commit Hook ([`.husky/pre-commit`](file:///Users/eovares/code/ai-frontend-starter/.husky/pre-commit)):**
+1. **Pre-commit Hook ([`.husky/pre-commit`](../.husky/pre-commit)):**
    Automatically runs `python3 .agents/scripts/agents-manager.py verify` before every `git commit`.
-2. **GitHub Actions ([`.github/workflows/validate-agents.yml`](file:///Users/eovares/code/ai-frontend-starter/.github/workflows/validate-agents.yml)):**
+2. **GitHub Actions ([`.github/workflows/validate-agents.yml`](../.github/workflows/validate-agents.yml)):**
    Runs `verify` and `doctor` on every push and pull request.
-3. **VS Code Tasks ([`.vscode/tasks.json`](file:///Users/eovares/code/ai-frontend-starter/.vscode/tasks.json)):**
+3. **VS Code Tasks ([`.vscode/tasks.json`](../.vscode/tasks.json)):**
    Run `verify`, `doctor`, `analyze`, `sync`, and `mcp sync` directly from `Cmd+Shift+P` → *Tasks: Run Task*.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/eovares/ai-frontend-starter/main/.agents/schemas/mcp.schema.json",
+  "$id": "https://raw.githubusercontent.com/eovares/ai-frontend-core/main/.agents/schemas/mcp.schema.json",
   "title": "Model Context Protocol (MCP) Configuration Schema",
   "description": "JSON Schema validating canonical .agents/mcp.json server definitions.",
   "type": "object",

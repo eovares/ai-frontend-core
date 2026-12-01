@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/eovares/ai-frontend-starter/main/.agents/schemas/registry.schema.json",
+  "$id": "https://raw.githubusercontent.com/eovares/ai-frontend-core/main/.agents/schemas/registry.schema.json",
   "title": "Agent Resource Registry Schema",
   "description": "JSON Schema validating .agents/registry.json resource tracking and provenance.",
   "type": "object",

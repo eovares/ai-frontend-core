@@ -87,7 +87,7 @@ Instead of maintaining fragmented vendor rules (`.cursor/`, `.claude/`, `.gemini
 | **Gemini CLI** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
 
 ### 2. Autonomous MCP Tool Synchronization
-Model Context Protocol (MCP) servers are configured once in [`.agents/mcp.json`](file:///Users/eovares/code/ai-frontend-starter/.agents/mcp.json). Running the syncer mirrors this configuration in lockstep to all client-specific adapters:
+Model Context Protocol (MCP) servers are configured once in [`.agents/mcp.json`](./.agents/mcp.json). Running the syncer mirrors this configuration in lockstep to all client-specific adapters:
 * **VS Code & GitHub Copilot**: Synchronized into `.vscode/mcp.json`.
 * **Claude Code & Cursor**: Synchronized into `.mcp.json`.
 
@@ -97,7 +97,7 @@ python3 .agents/scripts/agents-manager.py mcp sync
 
 ### 3. Unified AI Context Exclusions (`aiignore`)
 Security credentials, build outputs, and large data dumps are excluded across all tools simultaneously:
-* **Canonical SSOT**: [`.agents/aiignore`](file:///Users/eovares/code/ai-frontend-starter/.agents/aiignore)
+* **Canonical SSOT**: [`.agents/aiignore`](./.agents/aiignore)
 * **Client Adapters**: Auto-synced to `.cursorignore` and `.claudeignore` via:
 ```bash
 python3 .agents/scripts/agents-manager.py ignore sync

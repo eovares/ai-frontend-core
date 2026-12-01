@@ -13,10 +13,12 @@ always prompting the user for approval before making adjustments.
 
 import argparse
 import datetime
+import difflib
 import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -2312,11 +2314,887 @@ def cmd_init(args: argparse.Namespace) -> None:
     cmd_doctor(args)
 
 
+# =====================================================================================
+# AI FRONTEND CORE — HUB DISTRIBUTION, MULTI-MACHINE SYNC & IP PROTECTION
+# =====================================================================================
+
+CORE_CONFIG_DIR = Path.home() / ".config" / "ai-core"
+CORE_CONFIG_FILE = CORE_CONFIG_DIR / "config.json"
+CORE_STATE_REL = ".agents/.core-state.json"
+
+EXCLUDE_START = "# >>> ai-frontend-core managed exclusions (DO NOT REMOVE) >>>"
+EXCLUDE_END = "# <<< ai-frontend-core managed exclusions <<<"
+HOOK_START = "# >>> ai-frontend-core ip-guard (DO NOT REMOVE) >>>"
+HOOK_END = "# <<< ai-frontend-core ip-guard <<<"
+
+SHARED_AGENT_SUBDIRS = [
+    "skills",
+    "agents",
+    "hooks",
+    "plugins",
+    "prompts",
+    "schemas",
+    "scripts",
+]
+SHARED_AGENT_FILES = ["mcp.json", "aiignore", "registry.json"]
+ROOT_ADAPTER_FILES = [
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".cursorrules",
+    ".windsurfrules",
+    ".github/copilot-instructions.md",
+]
+PROTECTED_IP_PREFIXES = (
+    ".agents/",
+    ".agents",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".cursorrules",
+    ".windsurfrules",
+    ".cursorignore",
+    ".claudeignore",
+    ".mcp.json",
+    ".vscode/mcp.json",
+    ".github/copilot-instructions.md",
+)
+
+
+def _utc_now_iso() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _run_git(repo: Path, git_args: List[str]) -> Tuple[int, str, str]:
+    proc = subprocess.run(
+        ["git", "-C", str(repo)] + git_args,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=False,
+    )
+    return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
+
+
+def _resolve_git_dir(target: Path) -> Optional[Path]:
+    rc, out, _ = _run_git(target, ["rev-parse", "--git-dir"])
+    if rc != 0 or not out:
+        return None
+    git_dir = Path(out)
+    if not git_dir.is_absolute():
+        git_dir = (target / git_dir).resolve()
+    return git_dir
+
+
+def _is_git_tracked(target: Path, rel_path: str) -> bool:
+    rc, _, _ = _run_git(target, ["ls-files", "--error-unmatch", rel_path])
+    return rc == 0
+
+
+def _get_hub_commit() -> Optional[str]:
+    rc, out, _ = _run_git(WORKSPACE_ROOT, ["rev-parse", "HEAD"])
+    return out if rc == 0 and out else None
+
+
+def _get_hub_remote() -> Optional[str]:
+    rc, out, _ = _run_git(WORKSPACE_ROOT, ["remote", "get-url", "origin"])
+    return out if rc == 0 and out else None
+
+
+def _update_managed_block(
+    file_path: Path, start_marker: str, end_marker: str, body_lines: List[str]
+) -> None:
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    existing = file_path.read_text(encoding="utf-8") if file_path.exists() else ""
+    block = "\n".join([start_marker] + body_lines + [end_marker])
+
+    pattern = re.compile(
+        re.escape(start_marker) + r".*?" + re.escape(end_marker),
+        re.DOTALL,
+    )
+    if pattern.search(existing):
+        updated = pattern.sub(lambda _: block, existing, count=1)
+    else:
+        sep = "\n\n" if existing and not existing.endswith("\n\n") else ("\n" if existing and not existing.endswith("\n") else "")
+        updated = existing + sep + block + "\n"
+
+    if not updated.endswith("\n"):
+        updated += "\n"
+    file_path.write_text(updated, encoding="utf-8")
+
+
+def _remove_managed_block(file_path: Path, start_marker: str, end_marker: str) -> bool:
+    if not file_path.exists():
+        return False
+    existing = file_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        r"\n*" + re.escape(start_marker) + r".*?" + re.escape(end_marker) + r"\n*",
+        re.DOTALL,
+    )
+    if not pattern.search(existing):
+        return False
+    cleaned = pattern.sub("\n", existing).strip()
+    if cleaned:
+        file_path.write_text(cleaned + "\n", encoding="utf-8")
+    else:
+        file_path.write_text("", encoding="utf-8")
+    return True
+
+
+def _safe_remove_path(path: Path) -> None:
+    if path.is_symlink() or path.is_file():
+        path.unlink()
+    elif path.is_dir():
+        shutil.rmtree(path)
+
+
+def _mount_dir(src: Path, dst: Path, mode: str) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.is_symlink() or dst.exists():
+        _safe_remove_path(dst)
+    if mode == "symlink":
+        os.symlink(src.resolve(), dst, target_is_directory=True)
+    else:
+        shutil.copytree(
+            src,
+            dst,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+        )
+
+
+def _mount_file(src: Path, dst: Path, mode: str) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.is_symlink() or dst.exists():
+        _safe_remove_path(dst)
+    if mode == "symlink":
+        os.symlink(src.resolve(), dst)
+    else:
+        shutil.copy2(src, dst)
+
+
+def _build_local_agents_md(project_name: str) -> str:
+    return (
+        f"# AGENTS.md — {project_name} (Local AI Core Overlay)\n\n"
+        "> This project-local file is excluded from Git via `.git/info/exclude` to protect private AI orchestration IP.\n"
+        "> Core governance, universal rules, and `.agents/` standards are inherited from:\n"
+        "> **[.agents/CORE-AGENTS.md](./.agents/CORE-AGENTS.md)**\n\n"
+        "## 1. Project Context\n\n"
+        f"- **Project**: `{project_name}`\n"
+        "- **Stack / Technologies**: *[Fill in project-specific stack]*\n"
+        "- **Goal**: *[Fill in project-specific goal]*\n\n"
+        "## 2. Project-Specific Conventions & Commands\n\n"
+        "- **Dev / Build**: *[Fill in project command]*\n"
+        "- **Test**: *[Fill in test command]*\n"
+        "- **Lint / Format**: *[Fill in lint command]*\n\n"
+        "## 3. Core AI Layer Inheritance\n\n"
+        "- Follow all universal governance rules, skills, agents, and MCP workflows defined in `.agents/CORE-AGENTS.md` and `.agents/`.\n"
+        "- Keep project-specific lessons in `.agents/instructions/<domain>-memory.md` (local to this workspace).\n"
+        "- Never commit any files under `.agents/`, assistant shims, `.mcp.json`, or `.vscode/mcp.json` to this repository.\n"
+    )
+
+
+def _write_target_mcp_and_ignore(
+    target: Path, managed_paths: List[str], force: bool
+) -> None:
+    # Sync MCP adapters into target without touching .vscode/settings.json
+    if MCP_FILE.exists():
+        mcp_cfg = load_mcp_config()
+        payload = {"mcpServers": mcp_cfg.get("mcpServers", {})}
+
+        for rel in [".mcp.json", ".vscode/mcp.json"]:
+            dst = target / rel
+            if _is_git_tracked(target, rel) and not force:
+                print(f"[SKIP] {rel} is tracked in target Git repo (preserving tracked file).")
+                continue
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if dst.is_symlink():
+                dst.unlink()
+            with open(dst, "w", encoding="utf-8") as f:
+                json.dump(payload, f, indent=2)
+                f.write("\n")
+            if rel not in managed_paths:
+                managed_paths.append(rel)
+
+    # Sync AI ignore adapters into target
+    if AIIGNORE_FILE.exists():
+        content = AIIGNORE_FILE.read_text(encoding="utf-8")
+        for rel in [".cursorignore", ".claudeignore"]:
+            dst = target / rel
+            if _is_git_tracked(target, rel) and not force:
+                print(f"[SKIP] {rel} is tracked in target Git repo (preserving tracked file).")
+                continue
+            if dst.is_symlink():
+                dst.unlink()
+            dst.write_text(content, encoding="utf-8")
+            if rel not in managed_paths:
+                managed_paths.append(rel)
+
+
+def _install_ip_guard_hook(target: Path, git_dir: Optional[Path]) -> Tuple[bool, str]:
+    if git_dir is None:
+        return False, "Target is not a Git repository; pre-commit IP guard skipped."
+
+    rc, hooks_path, _ = _run_git(target, ["config", "--get", "core.hooksPath"])
+    if rc == 0 and hooks_path:
+        return (
+            False,
+            f"Target uses custom core.hooksPath ('{hooks_path}'). Skipped modifying tracked hooks; "
+            ".git/info/exclude still protects unstaged IP, and you can invoke .agents/hooks/prevent-ai-ip-leak manually.",
+        )
+
+    pre_commit = git_dir / "hooks" / "pre-commit"
+    hook_lines = [
+        'AI_CORE_GUARD="$(git rev-parse --show-toplevel)/.agents/hooks/prevent-ai-ip-leak"',
+        'if [ -x "$AI_CORE_GUARD" ]; then',
+        '  "$AI_CORE_GUARD" || exit 1',
+        "fi",
+    ]
+
+    if not pre_commit.exists():
+        pre_commit.parent.mkdir(parents=True, exist_ok=True)
+        pre_commit.write_text("#!/bin/sh\n", encoding="utf-8")
+
+    _update_managed_block(pre_commit, HOOK_START, HOOK_END, hook_lines)
+    os.chmod(pre_commit, os.stat(pre_commit).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    return True, f"Installed anti-leak pre-commit guard in {pre_commit}"
+
+
+def _remove_ip_guard_hook(git_dir: Optional[Path]) -> bool:
+    if git_dir is None:
+        return False
+    pre_commit = git_dir / "hooks" / "pre-commit"
+    if not pre_commit.exists():
+        return False
+    removed = _remove_managed_block(pre_commit, HOOK_START, HOOK_END)
+    if removed:
+        remaining = pre_commit.read_text(encoding="utf-8").strip()
+        if remaining in ("", "#!/bin/sh", "#!/usr/bin/env sh", "#!/bin/bash"):
+            pre_commit.unlink()
+    return removed
+
+
+def _load_target_state(target: Path) -> Optional[Dict[str, Any]]:
+    state_file = target / CORE_STATE_REL
+    if not state_file.exists():
+        return None
+    try:
+        return json.loads(state_file.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _save_target_state(target: Path, state: Dict[str, Any]) -> None:
+    state_file = target / CORE_STATE_REL
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(state_file, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2)
+        f.write("\n")
+
+
+def _check_target_git_leaks(target: Path, state: Optional[Dict[str, Any]]) -> List[str]:
+    rc, out, _ = _run_git(target, ["status", "--porcelain"])
+    if rc != 0 or not out:
+        return []
+    managed_agents_md = bool(state and "AGENTS.md" in state.get("managed_paths", []))
+    leaks: List[str] = []
+    for line in out.splitlines():
+        if len(line) < 4:
+            continue
+        path_str = line[3:].strip()
+        if " -> " in path_str:
+            path_str = path_str.split(" -> ", 1)[1].strip()
+        if any(path_str == p or path_str.startswith(p) for p in PROTECTED_IP_PREFIXES):
+            leaks.append(path_str)
+        elif managed_agents_md and path_str == "AGENTS.md":
+            leaks.append(path_str)
+    return leaks
+
+
+def _infer_core_name(hub_path: Path) -> str:
+    """Infers a clean profile name (e.g., frontend, backend, database) from the hub directory name."""
+    raw = hub_path.name.lower()
+    raw = re.sub(r"^ai[-_]", "", raw)
+    raw = re.sub(r"[-_](core|starter|hub)$", "", raw)
+    return raw or "default"
+
+
+def _load_core_registry_config() -> Dict[str, Any]:
+    if not CORE_CONFIG_FILE.exists():
+        return {"default_core": None, "cores": {}}
+    try:
+        data = json.loads(CORE_CONFIG_FILE.read_text(encoding="utf-8"))
+        data.setdefault("cores", {})
+        return data
+    except Exception:
+        return {"default_core": None, "cores": {}}
+
+
+def cmd_register(args: argparse.Namespace) -> None:
+    """Registers a named core hub profile (e.g., frontend, backend, database) in ~/.config/ai-core/config.json."""
+    hub_path = Path(args.path).expanduser().resolve() if getattr(args, "path", None) else WORKSPACE_ROOT.resolve()
+    if not (hub_path / ".agents" / "scripts" / "agents-manager.py").exists():
+        print(f"❌ Invalid core hub path (missing .agents/scripts/agents-manager.py): {hub_path}")
+        sys.exit(1)
+
+    core_name = getattr(args, "core_name", None) or _infer_core_name(hub_path)
+    set_default = getattr(args, "default", False)
+
+    rc, remote_out, _ = _run_git(hub_path, ["remote", "get-url", "origin"])
+    remote_url = remote_out if rc == 0 and remote_out else None
+
+    CORE_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    cfg = _load_core_registry_config()
+    cfg["cores"][core_name] = {
+        "hub_path": str(hub_path),
+        "remote": remote_url,
+        "updated_at": _utc_now_iso(),
+    }
+    if set_default or not cfg.get("default_core") or len(cfg["cores"]) == 1:
+        cfg["default_core"] = core_name
+        cfg["hub_path"] = str(hub_path)  # Backward-compatible top-level pointer
+
+    with open(CORE_CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
+        f.write("\n")
+
+    is_def = " (default)" if cfg.get("default_core") == core_name else ""
+    print(f"✅ Registered core profile '{core_name}'{is_def} -> {hub_path}")
+    print(f"   Config saved to: {CORE_CONFIG_FILE}")
+    print(f"   Usage: ai-core --core {core_name} attach  (or omit --core for default)")
+
+
+def cmd_cores(args: argparse.Namespace) -> None:
+    """Lists all registered AI core profiles (e.g., frontend, backend, database)."""
+    cfg = _load_core_registry_config()
+    cores = cfg.get("cores", {})
+    default_core = cfg.get("default_core")
+
+    print("\n======================= 🌐 Registered AI Core Profiles =======================")
+    if not cores:
+        print("  (No cores registered yet. Run `register --core-name frontend` inside a core repo.)")
+    else:
+        for name, meta in sorted(cores.items()):
+            hpath = meta.get("hub_path", "")
+            ok = Path(hpath).exists() and (Path(hpath) / ".agents" / "scripts" / "agents-manager.py").exists()
+            badge = "⭐ [DEFAULT]" if name == default_core else "   "
+            health = "🟢" if ok else "❌ (missing)"
+            print(f"  {health} {name:<14} {badge:<12} -> {hpath}")
+            if meta.get("remote"):
+                print(f"     remote: {meta['remote']}")
+    print("==============================================================================\n")
+
+
+def cmd_install_cli(args: argparse.Namespace) -> None:
+    """Installs the global ai-core CLI launcher into PATH and registers this hub."""
+    cmd_register(
+        argparse.Namespace(
+            path=str(WORKSPACE_ROOT),
+            core_name=getattr(args, "core_name", None),
+            default=True,
+        )
+    )
+
+    bin_dir = Path(args.bin_dir).expanduser().resolve()
+    cli_name = args.name
+    bin_dir.mkdir(parents=True, exist_ok=True)
+
+    launcher_src = AGENTS_DIR / "scripts" / "ai-core"
+    if not launcher_src.exists():
+        print(f"❌ Missing CLI launcher script: {launcher_src}")
+        sys.exit(1)
+
+    os.chmod(launcher_src, os.stat(launcher_src).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    dest = bin_dir / cli_name
+    if dest.is_symlink() or dest.exists():
+        dest.unlink()
+    os.symlink(launcher_src.resolve(), dest)
+
+    print(f"✅ Installed global CLI: {dest} -> {launcher_src.resolve()}")
+    path_entries = [Path(p).expanduser().resolve() for p in os.environ.get("PATH", "").split(os.pathsep) if p]
+    if bin_dir not in path_entries:
+        print(f"⚠️  '{bin_dir}' is not currently in your PATH.")
+        print(f'   Add this to your shell profile (~/.zshrc or ~/.bashrc):')
+        print(f'   export PATH="{bin_dir}:$PATH"')
+    else:
+        print(f"🚀 Ready! You can now run '{cli_name} attach' from any repository.")
+
+
+def cmd_attach(args: argparse.Namespace) -> None:
+    """Injects the private ai-frontend-core layer into a target repository with IP leak protection."""
+    target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
+    mode = args.mode
+    force = getattr(args, "force", False)
+    allow_non_git = getattr(args, "allow_non_git", False)
+    no_hook = getattr(args, "no_hook", False)
+
+    if not target.exists() or not target.is_dir():
+        print(f"❌ Target directory does not exist: {target}")
+        sys.exit(1)
+
+    if target == WORKSPACE_ROOT.resolve():
+        print("❌ Refusing to attach ai-frontend-core onto itself.")
+        sys.exit(1)
+
+    git_dir = _resolve_git_dir(target)
+    if git_dir is None and not allow_non_git:
+        print(f"❌ Target is not a Git repository: {target}")
+        print("   Initialize Git first (`git init`) so .git/info/exclude IP protection can be configured,")
+        print("   or re-run with `--allow-non-git` if you intentionally want to attach outside Git.")
+        sys.exit(1)
+
+    existing_state = _load_target_state(target)
+    managed_paths: List[str] = list(existing_state.get("managed_paths", [])) if existing_state else []
+
+    def track_managed(rel: str) -> None:
+        if rel not in managed_paths:
+            managed_paths.append(rel)
+
+    print(f"\n🔗 Attaching ai-frontend-core ({mode} mode) to: {target}")
+    print(f"   Hub source: {WORKSPACE_ROOT}")
+
+    # 1. Mount shared .agents subdirectories
+    target_agents = target / ".agents"
+    target_agents.mkdir(parents=True, exist_ok=True)
+    for sub in SHARED_AGENT_SUBDIRS:
+        src = AGENTS_DIR / sub
+        if not src.exists():
+            continue
+        rel = f".agents/{sub}"
+        _mount_dir(src, target / rel, mode)
+        track_managed(rel)
+
+    # 2. Mount .agents/instructions per-file (excluding *-memory.md so project memory stays local)
+    hub_inst_dir = AGENTS_DIR / "instructions"
+    target_inst_dir = target_agents / "instructions"
+    if target_inst_dir.is_symlink():
+        target_inst_dir.unlink()
+    target_inst_dir.mkdir(parents=True, exist_ok=True)
+    if hub_inst_dir.exists():
+        for item in sorted(hub_inst_dir.iterdir()):
+            if not item.is_file() or item.name.startswith("."):
+                continue
+            if item.name.endswith("-memory.md"):
+                continue
+            rel = f".agents/instructions/{item.name}"
+            _mount_file(item, target / rel, mode)
+            track_managed(rel)
+
+    # 3. Mount shared .agents root files + CORE-AGENTS.md
+    for fname in SHARED_AGENT_FILES:
+        src = AGENTS_DIR / fname
+        if not src.exists():
+            continue
+        rel = f".agents/{fname}"
+        _mount_file(src, target / rel, mode)
+        track_managed(rel)
+
+    hub_agents_md = WORKSPACE_ROOT / "AGENTS.md"
+    if hub_agents_md.exists():
+        rel = ".agents/CORE-AGENTS.md"
+        _mount_file(hub_agents_md, target / rel, mode)
+        track_managed(rel)
+
+    # 4. Mount root assistant adapters (never clobbering tracked repo files unless --force)
+    for rel in ROOT_ADAPTER_FILES:
+        src = WORKSPACE_ROOT / rel
+        if not src.exists():
+            continue
+        dst = target / rel
+        if _is_git_tracked(target, rel) and not force:
+            print(f"[SKIP] {rel} is tracked in target Git repo (preserving tracked file).")
+            continue
+        _mount_file(src, dst, mode)
+        track_managed(rel)
+
+    # 5. Handle project-local AGENTS.md cleanly
+    target_agents_md = target / "AGENTS.md"
+    if _is_git_tracked(target, "AGENTS.md") and not force:
+        print("[INFO] Preserving existing tracked AGENTS.md in target repo. Core rules are at .agents/CORE-AGENTS.md.")
+    elif not target_agents_md.exists() or ("AGENTS.md" in managed_paths and force):
+        if target_agents_md.is_symlink():
+            target_agents_md.unlink()
+        target_agents_md.write_text(_build_local_agents_md(target.name), encoding="utf-8")
+        track_managed("AGENTS.md")
+        print("[*] Created project-local AGENTS.md overlay (excluded from Git).")
+    elif "AGENTS.md" not in managed_paths:
+        print("[INFO] Existing untracked AGENTS.md preserved (not overwritten). Core rules are at .agents/CORE-AGENTS.md.")
+
+    # 6. Sync MCP (.mcp.json, .vscode/mcp.json) and AI Ignore (.cursorignore, .claudeignore)
+    _write_target_mcp_and_ignore(target, managed_paths, force=force)
+
+    # 7. Write local state manifest
+    track_managed(CORE_STATE_REL)
+    state = {
+        "version": "1.0.0",
+        "hub_path": str(WORKSPACE_ROOT.resolve()),
+        "hub_remote": _get_hub_remote(),
+        "hub_commit": _get_hub_commit(),
+        "mode": mode,
+        "attached_at": existing_state.get("attached_at", _utc_now_iso()) if existing_state else _utc_now_iso(),
+        "updated_at": _utc_now_iso(),
+        "managed_paths": sorted(set(managed_paths)),
+    }
+    _save_target_state(target, state)
+
+    # 8. IP Protection Layer 1: .git/info/exclude (invisible to public Git)
+    if git_dir is not None:
+        exclude_file = git_dir / "info" / "exclude"
+        exclude_lines = [".agents/"]
+        for rel in ROOT_ADAPTER_FILES + [".cursorignore", ".claudeignore", ".mcp.json", ".vscode/mcp.json", "AGENTS.md"]:
+            if rel in state["managed_paths"] and not _is_git_tracked(target, rel):
+                exclude_lines.append(rel)
+        _update_managed_block(exclude_file, EXCLUDE_START, EXCLUDE_END, exclude_lines)
+        print(f"🛡️  Updated invisible Git exclusions: {exclude_file}")
+
+    # 9. IP Protection Layer 2: Pre-commit anti-leak hook
+    if not no_hook:
+        hook_ok, hook_msg = _install_ip_guard_hook(target, git_dir)
+        print(f"{'🛡️ ' if hook_ok else '⚠️ '} {hook_msg}")
+
+    # 10. Post-attach leak verification
+    if git_dir is not None:
+        leaks = _check_target_git_leaks(target, state)
+        if leaks:
+            print("⚠️  [LEAK WARNING] Git still sees private AI paths:")
+            for item in leaks:
+                print(f"    - {item}")
+        else:
+            print("🎉 [IP SAFE] Verified via `git status`: ZERO private AI files visible to Git.")
+    print("")
+
+
+def cmd_detach(args: argparse.Namespace) -> None:
+    """Cleanly removes the attached ai-frontend-core layer, exclusions, and hook from a target repo."""
+    target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
+    purge = getattr(args, "purge", False)
+
+    if target == WORKSPACE_ROOT.resolve():
+        print("❌ Refusing to detach ai-frontend-core from itself.")
+        sys.exit(1)
+
+    state = _load_target_state(target)
+    if not state:
+        print(f"⚠️  No ai-frontend-core attachment found in: {target}")
+        return
+
+    print(f"\n🧹 Detaching ai-frontend-core from: {target}")
+    managed = state.get("managed_paths", [])
+    removed_count = 0
+
+    for rel in sorted(managed, key=len, reverse=True):
+        if rel == CORE_STATE_REL:
+            continue
+        p = target / rel
+        if p.is_symlink() or p.exists():
+            _safe_remove_path(p)
+            removed_count += 1
+
+    # Remove state file
+    state_file = target / CORE_STATE_REL
+    if state_file.exists():
+        state_file.unlink()
+
+    # Clean up .agents/ directory (preserving local memory files unless --purge)
+    target_agents = target / ".agents"
+    if target_agents.exists():
+        if purge:
+            shutil.rmtree(target_agents)
+            print("[*] Purged .agents/ directory including local memory files.")
+        else:
+            # Remove empty subdirectories first
+            for sub in [target_agents / "instructions", target_agents]:
+                if sub.exists() and sub.is_dir():
+                    try:
+                        sub.rmdir()
+                    except OSError:
+                        pass
+            if target_agents.exists():
+                print("[INFO] Preserved non-managed local files under .agents/ (e.g., project memory). Use --purge to delete all.")
+
+    # Clean empty .vscode or .github only if empty
+    for maybe_empty in [target / ".vscode", target / ".github"]:
+        if maybe_empty.exists() and maybe_empty.is_dir():
+            try:
+                maybe_empty.rmdir()
+            except OSError:
+                pass
+
+    # Remove managed exclusions & pre-commit hook block
+    git_dir = _resolve_git_dir(target)
+    if git_dir is not None:
+        if _remove_managed_block(git_dir / "info" / "exclude", EXCLUDE_START, EXCLUDE_END):
+            print("[*] Removed managed block from .git/info/exclude.")
+        if _remove_ip_guard_hook(git_dir):
+            print("[*] Removed anti-leak guard from .git/hooks/pre-commit.")
+
+    print(f"✅ Detached cleanly ({removed_count} managed path(s) removed).\n")
+
+
+def cmd_pull(args: argparse.Namespace) -> None:
+    """Downstream sync: updates an attached target repo from ai-frontend-core (and repairs symlinks)."""
+    target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
+    state = _load_target_state(target)
+    if not state:
+        print(f"❌ Target is not attached to ai-frontend-core: {target}")
+        print("   Run `ai-core attach` first.")
+        sys.exit(1)
+
+    if getattr(args, "git_pull", False):
+        print(f"[*] Pulling latest commits in hub: {WORKSPACE_ROOT}")
+        rc, out, err = _run_git(WORKSPACE_ROOT, ["pull", "--ff-only"])
+        if rc != 0:
+            print(f"❌ Hub `git pull --ff-only` failed:\n{err or out}")
+            sys.exit(1)
+        if out:
+            print(f"    {out}")
+
+    mode = getattr(args, "mode", None) or state.get("mode", "symlink")
+    print(f"[*] Syncing downstream ({mode} mode) from hub {WORKSPACE_ROOT} -> {target}")
+    attach_args = argparse.Namespace(
+        target=str(target),
+        mode=mode,
+        force=False,
+        allow_non_git=(_resolve_git_dir(target) is None),
+        no_hook=False,
+    )
+    cmd_attach(attach_args)
+
+
+def _locate_target_resource(
+    target: Path, name: str, explicit_type: Optional[str]
+) -> Tuple[str, Path, bool]:
+    candidates: List[Tuple[str, Path, bool]] = []
+    types_to_check = [normalize_type(explicit_type)] if explicit_type else [
+        "skill", "agent", "instruction", "plugin", "prompt", "script", "hook", "schema"
+    ]
+    for rtype in types_to_check:
+        if rtype not in RESOURCE_TYPES or rtype == "mcp":
+            continue
+        meta = RESOURCE_TYPES[rtype]
+        rel_sub = meta["dir"].relative_to(WORKSPACE_ROOT)
+        base = target / rel_sub
+        if not base.exists():
+            continue
+        if meta["is_dir"]:
+            cand = base / name
+            if cand.exists() or cand.is_symlink():
+                candidates.append((rtype, cand, True))
+        else:
+            ext = meta.get("extension", "")
+            cand = base / (name if (not ext or name.endswith(ext)) else f"{name}{ext}")
+            if cand.exists() or cand.is_symlink():
+                candidates.append((rtype, cand, False))
+
+    if not candidates:
+        print(f"❌ Could not find resource '{name}' in {target / '.agents'}")
+        sys.exit(1)
+    if len(candidates) > 1:
+        found = ", ".join(f"{t} ({p.relative_to(target)})" for t, p, _ in candidates)
+        print(f"❌ Ambiguous resource name '{name}': {found}. Specify --type <type>.")
+        sys.exit(1)
+    return candidates[0]
+
+
+def _print_resource_diff(src: Path, dst: Path, is_dir: bool) -> None:
+    if not dst.exists():
+        print(f"🆕 New resource to add to hub: {dst.relative_to(WORKSPACE_ROOT)}")
+        if is_dir:
+            for p in sorted(src.rglob("*")):
+                if p.is_file() and ".DS_Store" not in p.name and "__pycache__" not in p.parts:
+                    print(f"   + {p.relative_to(src)}")
+        return
+
+    if not is_dir:
+        old_lines = dst.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+        new_lines = src.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+        diff = list(difflib.unified_diff(old_lines, new_lines, fromfile=f"hub/{dst.name}", tofile=f"target/{src.name}", n=2))
+        if not diff:
+            print("ℹ️  No content differences detected between target and hub.")
+        else:
+            print("".join(diff[:120]))
+            if len(diff) > 120:
+                print(f"... ({len(diff) - 120} more diff lines truncated)")
+    else:
+        changed = 0
+        for p in sorted(src.rglob("*")):
+            if not p.is_file() or p.name == ".DS_Store" or "__pycache__" in p.parts:
+                continue
+            rel = p.relative_to(src)
+            hub_file = dst / rel
+            if not hub_file.exists():
+                print(f"   + [NEW] {rel}")
+                changed += 1
+            elif p.read_bytes() != hub_file.read_bytes():
+                print(f"   ~ [MOD] {rel}")
+                changed += 1
+        for p in sorted(dst.rglob("*")):
+            if not p.is_file() or p.name == ".DS_Store" or "__pycache__" in p.parts:
+                continue
+            rel = p.relative_to(dst)
+            if not (src / rel).exists():
+                print(f"   - [DEL] {rel}")
+                changed += 1
+        if changed == 0:
+            print("ℹ️  No file differences detected between target and hub.")
+
+
+def cmd_promote(args: argparse.Namespace) -> None:
+    """Upstream sync: promotes a new or modified resource from a target project into ai-frontend-core."""
+    target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
+    if target == WORKSPACE_ROOT.resolve():
+        print("❌ Already inside ai-frontend-core. Run `promote` from an attached target repository.")
+        sys.exit(1)
+
+    rtype, src_path, is_dir = _locate_target_resource(target, args.name, getattr(args, "type", None))
+
+    # If symlink points straight into the hub, changes are already live in the hub
+    try:
+        resolved_src = src_path.resolve()
+        resolved_src.relative_to(WORKSPACE_ROOT.resolve())
+        print(f"ℹ️  Resource '{args.name}' ({rtype}) is symlinked directly to ai-frontend-core.")
+        print("   Your edits are already live in the hub! Commit them inside:")
+        print(f"   {WORKSPACE_ROOT}")
+        return
+    except ValueError:
+        pass
+
+    meta = RESOURCE_TYPES[rtype]
+    dst_path = meta["dir"] / src_path.name
+
+    print(f"\n⬆️  Promoting {rtype} '{args.name}' upstream:")
+    print(f"   From: {src_path}")
+    print(f"   To  : {dst_path}\n")
+    _print_resource_diff(src_path, dst_path, is_dir)
+
+    if not getattr(args, "yes", False):
+        ans = input("\nApply upstream promotion to ai-frontend-core? [y/N]: ").strip().lower()
+        if ans not in ("y", "yes"):
+            print("Cancelled.")
+            return
+
+    if is_dir:
+        if dst_path.exists():
+            shutil.rmtree(dst_path)
+        shutil.copytree(
+            src_path,
+            dst_path,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+        )
+    else:
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_path, dst_path)
+
+    if rtype in ("script", "hook"):
+        os.chmod(dst_path, os.stat(dst_path).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+    print(f"\n✅ Promoted '{args.name}' into ai-frontend-core.")
+    print("[*] Syncing registry.json and running verification in hub...")
+    cmd_sync(argparse.Namespace(author=None))
+    cmd_verify(argparse.Namespace(fix=False))
+    print("📝 Reminder (Rule 6): If this is a brand-new resource, update docs/agent-resources-catalog.md in ai-frontend-core.")
+
+
+def cmd_status(args: argparse.Namespace) -> None:
+    """Reports attachment mode, hub parity, broken symlinks, and Git IP leak check for a target repo."""
+    target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
+    print("\n======================= 🔗 AI Frontend Core Status =======================")
+    print(f"Target workspace : {target}")
+    print(f"Active Core hub  : {WORKSPACE_ROOT}")
+
+    if target == WORKSPACE_ROOT.resolve():
+        print("Role             : 🏠 Core Hub Repository (SSOT)")
+        print(f"Hub HEAD commit  : {(_get_hub_commit() or 'unknown')[:12]}")
+        print(f"Global config    : {CORE_CONFIG_FILE} ({'registered' if CORE_CONFIG_FILE.exists() else 'not registered'})")
+        print("==========================================================================\n")
+        return
+
+    state = _load_target_state(target)
+    if not state:
+        print("Attachment       : ⚪ Not attached (run `ai-core attach` to inject core layer)")
+        print("==========================================================================\n")
+        return
+
+    mode = state.get("mode", "unknown")
+    attached_commit = state.get("hub_commit") or "unknown"
+    current_commit = _get_hub_commit() or "unknown"
+    commit_status = "🟢 Up to date" if attached_commit == current_commit else f"⚠️  Drift (attached: {attached_commit[:8]} vs hub: {current_commit[:8]}; run `ai-core pull`)"
+
+    # Check broken symlinks
+    broken: List[str] = []
+    for rel in state.get("managed_paths", []):
+        p = target / rel
+        if p.is_symlink() and not p.exists():
+            broken.append(rel)
+
+    git_dir = _resolve_git_dir(target)
+    exclude_ok = False
+    hook_ok = False
+    if git_dir is not None:
+        excl = git_dir / "info" / "exclude"
+        exclude_ok = excl.exists() and EXCLUDE_START in excl.read_text(encoding="utf-8", errors="ignore")
+        hook = git_dir / "hooks" / "pre-commit"
+        hook_ok = hook.exists() and HOOK_START in hook.read_text(encoding="utf-8", errors="ignore")
+
+    leaks = _check_target_git_leaks(target, state) if git_dir is not None else []
+
+    print(f"Attachment       : 🟢 Attached ({mode} mode)")
+    print(f"Hub parity       : {commit_status}")
+    print(f"Broken symlinks  : {'🟢 None' if not broken else '❌ ' + ', '.join(broken)}")
+    print(f".git/info/exclude: {'🟢 Protected' if exclude_ok else '⚠️  Missing managed block'}")
+    print(f"Pre-commit guard : {'🟢 Installed' if hook_ok else '⚠️  Not installed (or custom core.hooksPath)'}")
+    print(f"Git leak check   : {'🟢 Clean (0 private files visible)' if not leaks else '❌ EXPOSED: ' + ', '.join(leaks)}")
+    print("==========================================================================\n")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Universal Agent Resource Manager for .agents/ folder.",
+        description="Universal Agent Resource Manager & AI Frontend Core Hub CLI.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    # CORE HUB DISTRIBUTION & IP-PROTECTED INJECTION COMMANDS
+    reg_p = subparsers.add_parser("register", help="Register a named AI core hub profile (e.g., frontend, backend, database).")
+    reg_p.add_argument("--core-name", help="Profile name (defaults to inferred repo name, e.g., frontend)")
+    reg_p.add_argument("--path", help="Optional explicit hub directory path (defaults to current core repo)")
+    reg_p.add_argument("--default", action="store_true", help="Set this core profile as the default for `ai-core`")
+    reg_p.set_defaults(func=cmd_register)
+
+    cores_p = subparsers.add_parser("cores", help="List all registered AI core profiles (frontend, backend, database, etc.).")
+    cores_p.set_defaults(func=cmd_cores)
+
+    icli_p = subparsers.add_parser("install-cli", help="Install the global 'ai-core' CLI launcher into PATH and register this core.")
+    icli_p.add_argument("--core-name", help="Profile name to register (defaults to inferred repo name, e.g., frontend)")
+    icli_p.add_argument("--bin-dir", default="~/.local/bin", help="Target directory in PATH (default: ~/.local/bin)")
+    icli_p.add_argument("--name", default="ai-core", help="Executable name (default: ai-core)")
+    icli_p.set_defaults(func=cmd_install_cli)
+
+    att_p = subparsers.add_parser("attach", help="Inject private ai-frontend-core layer into a target repo with IP protection.")
+    att_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    att_p.add_argument("--mode", choices=["symlink", "copy"], default="symlink", help="Injection mode: symlink (local live sync) or copy (remote/container isolation)")
+    att_p.add_argument("--force", action="store_true", help="Overwrite existing tracked adapters if present")
+    att_p.add_argument("--allow-non-git", action="store_true", help="Allow attaching to a directory without Git")
+    att_p.add_argument("--no-hook", action="store_true", help="Skip installing the anti-leak pre-commit Git hook")
+    att_p.set_defaults(func=cmd_attach)
+
+    det_p = subparsers.add_parser("detach", help="Cleanly unmount ai-frontend-core files, exclusions, and hook from a target repo.")
+    det_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    det_p.add_argument("--purge", action="store_true", help="Also delete project-local files under .agents/ (e.g., local memory)")
+    det_p.set_defaults(func=cmd_detach)
+
+    pull_p = subparsers.add_parser("pull", help="Downstream sync: refresh an attached target repo from ai-frontend-core.")
+    pull_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    pull_p.add_argument("--mode", choices=["symlink", "copy"], help="Optionally switch injection mode during pull")
+    pull_p.add_argument("--git-pull", action="store_true", help="Run `git pull --ff-only` inside ai-frontend-core first")
+    pull_p.set_defaults(func=cmd_pull)
+
+    prom_p = subparsers.add_parser("promote", help="Upstream sync: promote a new/updated resource from a target repo into ai-frontend-core.")
+    prom_p.add_argument("name", help="Name of the resource to promote (e.g., skill or instruction name)")
+    prom_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    prom_p.add_argument("--type", help="Optional resource type (skill, agent, instruction, prompt, hook, plugin, script, schema)")
+    prom_p.add_argument("-y", "--yes", action="store_true", help="Apply promotion without interactive confirmation")
+    prom_p.set_defaults(func=cmd_promote)
+
+    stat_p = subparsers.add_parser("status", help="Inspect attachment state, hub parity, and Git IP leak safety for a target repo.")
+    stat_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    stat_p.set_defaults(func=cmd_status)
 
     # DISCOVER & SUGGEST
     disc_p = subparsers.add_parser("discover", help="Scan a remote repo and suggest best resources to import.")

@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""
+ai-core - Global multi-core CLI launcher for ai-*-core hubs (frontend, backend, database, etc.).
+
+Usage:
+  ai-core [--core <profile>] <command> [args...]
+
+Resolves the target private core hub in order:
+  1. AI_CORE_HOME environment variable (explicit path override)
+  2. --core <profile> flag or AI_CORE_PROFILE env var via ~/.config/ai-core/config.json ("cores")
+  3. default_core or legacy hub_path in ~/.config/ai-core/config.json
+  4. Parent repository containing this launcher script
+
+Preserves the caller's current working directory so commands like
+`ai-core attach`, `ai-core --core backend attach`, `ai-core pull`,
+`ai-core promote`, `ai-core status`, and `ai-core detach` work from any repo.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+from typing import List, Optional, Tuple
+
+
+def parse_core_flag(argv: List[str]) -> Tuple[Optional[str], List[str]]:
+    """Extracts leading or anywhere `--core <name>` / `--core=<name>` before forwarding args."""
+    core_name: Optional[str] = None
+    remaining: List[str] = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == "--core" and i + 1 < len(argv):
+            core_name = argv[i + 1]
+            i += 2
+        elif arg.startswith("--core="):
+            core_name = arg.split("=", 1)[1]
+            i += 1
+        else:
+            remaining.append(arg)
+            i += 1
+    return core_name, remaining
+
+
+def _valid_hub(path_str: str) -> Optional[Path]:
+    candidate = Path(path_str).expanduser().resolve()
+    if (candidate / ".agents" / "scripts" / "agents-manager.py").exists():
+        return candidate
+    return None
+
+
+def resolve_hub_path(requested_core: Optional[str]) -> Path:
+    # 1. Explicit environment path override
+    env_hub = os.environ.get("AI_CORE_HOME")
+    if env_hub and not requested_core:
+        valid = _valid_hub(env_hub)
+        if valid:
+            return valid
+        print(
+            f"[WARN] AI_CORE_HOME points to invalid hub (missing agents-manager.py): {env_hub}",
+            file=sys.stderr,
+        )
+
+    # 2. Multi-core & legacy local machine registry (~/.config/ai-core/config.json)
+    cfg_file = Path.home() / ".config" / "ai-core" / "config.json"
+    if cfg_file.exists():
+        try:
+            data = json.loads(cfg_file.read_text(encoding="utf-8"))
+            cores = data.get("cores", {})
+            profile = requested_core or os.environ.get("AI_CORE_PROFILE") or data.get("default_core")
+
+            if profile:
+                if profile in cores:
+                    hub_val = cores[profile].get("hub_path", "")
+                    valid = _valid_hub(hub_val)
+                    if valid:
+                        return valid
+                    print(
+                        f"❌ Registered core '{profile}' points to missing hub: {hub_val}",
+                        file=sys.stderr,
+                    )
+                    sys.exit(1)
+                elif requested_core:
+                    avail = ", ".join(sorted(cores.keys())) if cores else "(none)"
+                    print(
+                        f"❌ Unknown core profile '{requested_core}'. Registered cores: {avail}\n"
+                        f"   Register one with: ai-core register --core-name {requested_core} --path /path/to/repo",
+                        file=sys.stderr,
+                    )
+                    sys.exit(1)
+
+            legacy_hub = data.get("hub_path")
+            if legacy_hub:
+                valid = _valid_hub(legacy_hub)
+                if valid:
+                    return valid
+        except SystemExit:
+            raise
+        except Exception:
+            pass
+    elif requested_core:
+        print(
+            f"❌ Core profile '{requested_core}' requested, but {cfg_file} does not exist yet.\n"
+            f"   Run `register --core-name {requested_core}` inside your core repository first.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    # 3. Fallback: repository hosting this script
+    return Path(__file__).resolve().parent.parent.parent
+
+
+def main() -> None:
+    requested_core, forwarded_args = parse_core_flag(sys.argv[1:])
+    hub = resolve_hub_path(requested_core)
+    manager = hub / ".agents" / "scripts" / "agents-manager.py"
+    if not manager.exists():
+        print(
+            f"❌ Could not locate agents-manager.py inside hub: {hub}\n"
+            "   Set AI_CORE_HOME=/path/to/ai-frontend-core or run `register` inside your core repo.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    os.execv(sys.executable, [sys.executable, str(manager), *forwarded_args])
+
+
+if __name__ == "__main__":
+    main()

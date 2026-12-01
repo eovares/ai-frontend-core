@@ -1,6 +1,9 @@
-# AI-Assisted Project Starter
+# AI Frontend Core (`ai-frontend-core`)
 
-A lightweight, stack-agnostic starter workspace architected for universal AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, and **Gemini CLI**) using **multi-configuration patterns** and a canonical **Single Source of Truth (SSOT)**.
+A private, canonical **AI Orchestration Hub & Multi-Project Injection Core** for universal AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, and **Gemini CLI**), engineered for Frontend, Design Tokens (W3C DTCG), Web Components (Lit 3), Figma MCP, and Playwright QA workflows.
+
+> 🔒 **Zero-Leak IP Protection**: Inject your private `.agents/` skills, agents, instructions, hooks, and MCP configs into any public or private repository via the global **`ai-core`** CLI — invisible to Git via `.git/info/exclude` and guarded by an automated `pre-commit` IP-leak blocker.
+> 📖 See **[AI Frontend Core Guide](./docs/ai-frontend-core-guide.md)** for full multi-machine (`symlink` / `copy`) and bidirectional sync (`pull` / `promote`) workflows.
 
 ---
 
@@ -108,14 +111,43 @@ Prevent extension bloat and CPU/RAM overhead by isolating project-specific exten
 
 ## Quick Start
 
-1. **Define Your Stack & Context**:
-   Open [`AGENTS.md`](./AGENTS.md) and fill in:
-   - `## 1. Project Context`: Project name, tech stack, and goals.
-   - `## 2. Standards and Coding Conventions`: Architecture, conventions, and style rules for your chosen technologies.
-   - `## 3. Development Workflow and Tooling`: Build, lint, format, and test commands.
+### 1. Install the Global `ai-core` CLI (One-Time per Machine)
 
-2. **Work with Any Assistant**:
-   All adapters (`CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `copilot-instructions.md`) automatically reference [`AGENTS.md`](./AGENTS.md). You only ever need to edit `AGENTS.md` to update instructions for all assistants.
+```bash
+python3 .agents/scripts/agents-manager.py install-cli
+```
+
+Ensure `~/.local/bin` is in your `PATH`. This registers your private `ai-frontend-core` clone in `~/.config/ai-core/config.json` (overridable via `AI_CORE_HOME`).
+
+### 2. Inject Into Any Public or Private Repository
+
+```bash
+cd /path/to/your-frontend-repo
+
+# Local workstation (live symlinks + invisible .git/info/exclude + pre-commit IP guard)
+ai-core attach
+
+# Remote agent machine / strict sandbox (self-contained copy mode)
+ai-core attach --mode copy
+
+# Verify zero Git exposure and sync parity
+ai-core status
+```
+
+### 3. Bidirectional Sync & Cleanup
+
+```bash
+# Downstream: pull latest core skills, adapters, and MCP configs into target repo
+ai-core pull --git-pull
+
+# Upstream: promote a new/improved skill or instruction from target repo back into ai-frontend-core
+ai-core promote <resource-name>
+
+# Cleanly remove all managed AI files, .git/info/exclude rules, and IP guard hook
+ai-core detach
+```
+
+> All adapters (`CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) automatically reference [`AGENTS.md`](./AGENTS.md). Edit only `AGENTS.md` to update global governance rules.
 
 ---
 

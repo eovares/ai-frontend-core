@@ -1,0 +1,52 @@
+#!/bin/sh
+# prevent-ai-ip-leak - Git pre-commit guardrail installed by ai-frontend-core.
+# Blocks any commit attempting to stage private AI orchestration files in a target repo.
+set -e
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+STATE_FILE=".agents/.core-state.json"
+MANAGED_AGENTS_MD=0
+if [ -f "$STATE_FILE" ] && grep -q '"AGENTS.md"' "$STATE_FILE" 2>/dev/null; then
+  MANAGED_AGENTS_MD=1
+fi
+
+BLOCKED=""
+OLD_IFS="$IFS"
+IFS='
+'
+for file in $STAGED_FILES; do
+  case "$file" in
+    .agents/*|.agents|CLAUDE.md|GEMINI.md|.cursorrules|.windsurfrules|.cursorignore|.claudeignore|.mcp.json|.vscode/mcp.json|.github/copilot-instructions.md)
+      BLOCKED="${BLOCKED}  - ${file}
+"
+      ;;
+    AGENTS.md)
+      if [ "$MANAGED_AGENTS_MD" -eq 1 ]; then
+        BLOCKED="${BLOCKED}  - ${file}
+"
+      fi
+      ;;
+  esac
+done
+IFS="$OLD_IFS"
+
+if [ -n "$BLOCKED" ]; then
+  echo ""
+  echo "❌ [AI-CORE IP GUARD] Commit blocked! Private AI orchestration files are staged:"
+  printf "%s" "$BLOCKED"
+  echo ""
+  echo "These files belong to your private ai-frontend-core layer and must NOT be committed to this repository."
+  echo "Unstage them with:"
+  echo "  git reset HEAD -- .agents CLAUDE.md GEMINI.md .cursorrules .windsurfrules .cursorignore .claudeignore .mcp.json .vscode/mcp.json .github/copilot-instructions.md"
+  if [ "$MANAGED_AGENTS_MD" -eq 1 ]; then
+    echo "  git reset HEAD -- AGENTS.md"
+  fi
+  echo ""
+  exit 1
+fi
+
+exit 0

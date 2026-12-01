@@ -7,7 +7,7 @@
 
 ## 1. Architecture & Multi-Core Model
 
-`ai-frontend-core` is a **private AI orchestration hub** (never a Git submodule, never a `package.json` dependency). It connects to all 7 AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, and **Gemini CLI**) by mounting canonical workspace files via a global CLI (`ai-core`) and hiding them locally inside `<target>/.git/info/exclude`.
+`ai-frontend-core` is a **private AI orchestration hub** (never a Git submodule, never a `package.json` dependency). It connects to universal AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok via host adapters**) by mounting canonical workspace files via a global CLI (`ai-core`) and hiding them locally inside `<target>/.git/info/exclude`.
 
 ```mermaid
 flowchart TB
@@ -34,7 +34,7 @@ flowchart TB
 
 | Layer | Paths | Behavior |
 | :--- | :--- | :--- |
-| **Shared Core (from Hub)** | `.agents/{skills,agents,hooks,plugins,prompts,schemas,scripts}`, `.agents/instructions/*.md` (excluding `*-memory.md`), `.agents/{mcp.json,aiignore,registry.json,CORE-AGENTS.md}`, root shims (`CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`), generated `.mcp.json`, `.vscode/mcp.json`, `.cursorignore`, `.claudeignore` | Mounted in `symlink` or `copy` mode. Excluded in `<target>/.git/info/exclude`. Only the private hub versions and validates them. |
+| **Shared Core (from Hub)** | `.agents/{skills,agents,hooks,plugins,prompts,schemas,scripts}`, `.agents/instructions/*.md` (excluding `*-memory.md`), `.agents/{mcp.json,aiignore,registry.json,CORE-AGENTS.md}`, root shims (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`), generated `.mcp.json`, `.vscode/mcp.json`, `opencode.json`, `.qwen/settings.json`, `.cursorignore`, `.claudeignore`, `.qwenignore` | Mounted in `symlink` or `copy` mode. Excluded in `<target>/.git/info/exclude`. Only the private hub versions and validates them. |
 | **Project-Local (Isolated)** | Project `AGENTS.md` (created locally if absent; **never** overwrites an existing Git-tracked `AGENTS.md`) and `.agents/instructions/<domain>-memory.md` | Stays strictly inside each target repo so project-specific lessons and stack details never pollute your hub or leak across projects. |
 
 ---
@@ -207,10 +207,13 @@ Run these **inside** `ai-frontend-core` (or via `ai-core <cmd>`):
 # Register any manually created local files into .agents/registry.json
 ai-core sync
 
-# Sync .agents/mcp.json -> .vscode/mcp.json and .mcp.json
+# Sync .agents/mcp.json -> .vscode/mcp.json, .mcp.json, opencode.json, and .qwen/settings.json
 ai-core mcp sync
 
-# Sync .agents/aiignore -> .cursorignore and .claudeignore
+# Export MCP servers for global-only assistants (e.g., ~/.hermes/config.yaml)
+ai-core mcp export --format hermes
+
+# Sync .agents/aiignore -> .cursorignore, .claudeignore, and .qwenignore
 ai-core ignore sync
 
 # Pull latest upstream versions for remote GitHub skills tracked in registry.json
@@ -262,8 +265,8 @@ export AI_CORE_HOME="$HOME/.ai-frontend-core"
 | `doctor` | Check Python, Git, adapters, schemas, MCP, ignore sync, and secret leaks | `ai-core doctor` |
 | `sync` | Register untracked local `.agents/` files into `.agents/registry.json` | `ai-core sync [--author "<name>"]` |
 | `update` | Update remote GitHub-sourced resources tracked in `.agents/registry.json` | `ai-core update [name]` |
-| `mcp` | Manage & synchronize MCP servers across VS Code, Cursor, Claude Code | `ai-core mcp list \| templates \| add-template <preset> \| add \| remove \| sync` |
-| `ignore` | Synchronize `.agents/aiignore` to `.cursorignore` and `.claudeignore` | `ai-core ignore sync \| check` |
+| `mcp` | Manage, sync, and export MCP servers across VS Code, Cursor, Claude Code, OpenCode, Qwen Code, and Hermes Agent | `ai-core mcp list \| templates \| add-template <preset> \| add \| remove \| sync \| export --format hermes` |
+| `ignore` | Synchronize `.agents/aiignore` to `.cursorignore`, `.claudeignore`, and `.qwenignore` | `ai-core ignore sync \| check` |
 | `discover` | Scan a remote GitHub repo and recommend skills/agents to import | `ai-core discover <github-url> [--import-recommended]` |
 | `create` / `add` | Scaffold a new user resource or import one from GitHub | `ai-core create skill my-skill` / `ai-core add skill my-skill --url <url>` |
 | `analyze` | Inspect token footprint, line count, and cross-agent compatibility | `ai-core analyze [name]` |

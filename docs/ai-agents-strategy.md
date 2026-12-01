@@ -1,6 +1,6 @@
 # AI Assistants Configuration Strategy (SSOT)
 
-This document details the configuration strategy adopted for this repository to coordinate multiple AI coding assistants (**Claude Code**, **Antigravity**, **GitHub Copilot**, and **Cursor**) without duplicating information or introducing inconsistencies.
+This document details the configuration strategy adopted for this repository to coordinate multiple AI coding assistants (**Claude Code**, **Antigravity**, **GitHub Copilot**, **Cursor**, **Windsurf**, **Codex**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok via host adapters**) without duplicating information or introducing inconsistencies.
 
 > [!TIP]
 > To replicate this setup in other projects, refer to the reusable blueprint: **[universal-ai-blueprint.md](./universal-ai-blueprint.md)**.
@@ -13,10 +13,15 @@ Modern AI coding assistants look for specific configuration files in different l
 
 - **Claude Code**: Looks for `CLAUDE.md` in the project root.
 - **Antigravity / Gemini CLI**: Hierarchically loads `GEMINI.md` and `AGENTS.md` into its context.
+- **Qwen Code**: Looks for `QWEN.md` (with `AGENTS.md` fallback), `.qwen/settings.json` (`httpUrl` for HTTP MCP), and `.qwenignore`.
 - **GitHub Copilot**: Reads `.github/copilot-instructions.md` and settings defined in `.vscode/settings.json`.
 - **Cursor**: Reads `.cursorrules` in the project root.
 - **Windsurf (Cascade)**: Reads `.windsurfrules` in the project root.
 - **Codex / OpenAI**: Consumes `AGENTS.md` natively in the project root.
+- **OpenCode**: Consumes `AGENTS.md` and `.agents/skills/` natively, plus `opencode.json` for MCP configuration.
+- **Kimi Code CLI**: Consumes `AGENTS.md` and `.agents/skills/` natively (MCP configured via interactive `/mcp-config`).
+- **Hermes Agent**: Consumes `AGENTS.md` natively (global MCP configured in `~/.hermes/config.yaml` via `mcp export --format hermes`).
+- **Grok (xAI)**: No official standalone CLI instruction/MCP filename exists; use Grok models inside `AGENTS.md`- and MCP-compatible hosts (e.g., OpenCode, Cursor, Windsurf).
 
 Copying and pasting identical project guidelines (architecture, coding conventions, styling rules, workflows, etc.) across each file creates:
 
@@ -37,19 +42,23 @@ flowchart TD
         AGENTS["AGENTS.md<br/>(Rules, Standards, Architecture & Lifecycle)"]
     end
 
-    subgraph Adapters["Tool-Specific Adapters"]
+    subgraph Adapters["Tool-Specific Adapters & Native Consumers"]
         CLAUDE["CLAUDE.md<br/>(Claude Code)"]
         GEMINI["GEMINI.md<br/>(Antigravity / Gemini CLI)"]
+        QWEN["QWEN.md<br/>(Qwen Code)"]
         COPILOT[".github/copilot-instructions.md<br/>(GitHub Copilot)"]
         CURSOR[".cursorrules<br/>(Cursor)"]
         WINDSURF[".windsurfrules<br/>(Windsurf)"]
+        NATIVE["Native AGENTS.md<br/>(Codex · OpenCode · Kimi · Hermes · Grok Hosts)"]
     end
 
     CLAUDE -->|Reads / References| AGENTS
     GEMINI -->|Reads / References| AGENTS
+    QWEN -->|Reads / References| AGENTS
     COPILOT -->|Reads / References| AGENTS
     CURSOR -->|Reads / References| AGENTS
     WINDSURF -->|Reads / References| AGENTS
+    NATIVE -->|Consumes Directly| AGENTS
 ```
 
 ---
@@ -89,6 +98,18 @@ flowchart TD
 
 - **Location:** Project root.
 - **Role:** Direct relative pointer to `./AGENTS.md` ensuring Windsurf Cascade loads the single source of truth.
+
+### 7. `QWEN.md` _(Adapter for Qwen Code)_
+
+- **Location:** Project root.
+- **Role:** Direct relative pointer to `./AGENTS.md`, paired with `.qwen/settings.json` (MCP) and `.qwenignore` (synced from `.agents/aiignore`).
+
+### 8. Native `AGENTS.md` & Host-Adapter Consumers
+
+- **OpenCode**: Reads `AGENTS.md` and `.agents/skills/` natively; receives translated MCP configuration via `opencode.json`.
+- **Kimi Code CLI**: Reads `AGENTS.md` and `.agents/skills/` natively; configure MCP servers interactively via `/mcp-config`.
+- **Hermes Agent**: Reads `AGENTS.md` natively; export global `~/.hermes/config.yaml` MCP entries via `python3 .agents/scripts/agents-manager.py mcp export --format hermes`.
+- **Grok (xAI)**: Supported through host tools (such as OpenCode, Cursor, or Windsurf) that consume `AGENTS.md` and workspace MCP configurations.
 
 ---
 

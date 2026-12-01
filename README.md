@@ -1,6 +1,6 @@
 # AI Frontend Core (`ai-frontend-core`)
 
-A private, canonical **AI Orchestration Hub & Multi-Project Injection Core** for universal AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, and **Gemini CLI**), engineered for Frontend, Design Tokens (W3C DTCG), Web Components (Lit 3), Figma MCP, and Playwright QA workflows.
+A private, canonical **AI Orchestration Hub & Multi-Project Injection Core** for universal AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok via host adapters**), engineered for Frontend, Design Tokens (W3C DTCG), Web Components (Lit 3), Figma MCP, and Playwright QA workflows.
 
 > 🔒 **Zero-Leak IP Protection**: Inject your private `.agents/` skills, agents, instructions, hooks, and MCP configs into any public or private repository via the global **`ai-core`** CLI — invisible to Git via `.git/info/exclude` and guarded by an automated `pre-commit` IP-leak blocker.
 > 📖 See **[AI Frontend Core Guide](./docs/ai-frontend-core-guide.md)** for full multi-machine (`symlink` / `copy`) and bidirectional sync (`pull` / `promote`) workflows.
@@ -16,10 +16,15 @@ This template implements a **Single Source of Truth (SSOT)** model to coordinate
 ├── AGENTS.md                  # Canonical rules and architecture (SSOT)
 ├── CLAUDE.md                  # Claude Code adapter -> AGENTS.md
 ├── GEMINI.md                  # Antigravity & Gemini CLI adapter -> AGENTS.md
+├── QWEN.md                    # Qwen Code adapter -> AGENTS.md
 ├── .cursorrules               # Cursor adapter -> AGENTS.md
 ├── .windsurfrules             # Windsurf (Cascade) adapter -> AGENTS.md
 ├── .cursorignore              # Cursor ignore adapter -> .agents/aiignore
 ├── .claudeignore              # Claude Code ignore adapter -> .agents/aiignore
+├── .qwenignore                # Qwen Code ignore adapter -> .agents/aiignore
+├── opencode.json              # OpenCode MCP adapter -> .agents/mcp.json
+├── .qwen/
+│   └── settings.json          # Qwen Code MCP adapter -> .agents/mcp.json
 ├── .editorconfig              # Cross-editor formatting standards (SSOT)
 ├── .github/
 │   ├── copilot-instructions.md# GitHub Copilot adapter -> AGENTS.md
@@ -76,20 +81,28 @@ This workspace orchestrates multiple AI assistants, toolsets, and environments t
 ### 1. Cross-Assistant Adapter Matrix (SSOT)
 Instead of maintaining fragmented vendor rules (`.cursor/`, `.claude/`, `.gemini/`), all assistants share a single source of truth:
 
-| AI Coding Assistant | Configuration Entrypoint | Pattern | Action Required |
+| AI Coding Assistant | Configuration Entrypoint | Pattern | MCP & Exclusions |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
-| **Claude Code** | [`CLAUDE.md`](./CLAUDE.md) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
-| **Cursor** | [`.cursorrules`](./.cursorrules) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
-| **GitHub Copilot** | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
-| **Windsurf** (Cascade) | [`.windsurfrules`](./.windsurfrules) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
+| **Antigravity** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Reads `.agents/` & workspace MCP |
+| **Claude Code** | [`CLAUDE.md`](./CLAUDE.md) | Lightweight Shim | `.mcp.json` & `.claudeignore` |
+| **Cursor** | [`.cursorrules`](./.cursorrules) | Lightweight Shim | `.mcp.json` & `.cursorignore` |
+| **GitHub Copilot** | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Lightweight Shim | `.vscode/mcp.json` |
+| **Windsurf** (Cascade) | [`.windsurfrules`](./.windsurfrules) | Lightweight Shim | Standard workspace MCP |
 | **Codex / OpenAI** | [`AGENTS.md`](./AGENTS.md) | Native Standard | Direct consumption |
-| **Gemini CLI** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Auto-loads [`AGENTS.md`](./AGENTS.md) |
+| **Gemini CLI** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Reads `AGENTS.md` & `.agents/` |
+| **OpenCode** | [`AGENTS.md`](./AGENTS.md) + [`opencode.json`](./opencode.json) | Native + MCP Adapter | `opencode.json` (`mcp` schema) & `.agents/skills/` |
+| **Qwen Code** | [`QWEN.md`](./QWEN.md) | Lightweight Shim | [`.qwen/settings.json`](./.qwen/settings.json) (`httpUrl`) & [`.qwenignore`](./.qwenignore) |
+| **Kimi Code CLI** | [`AGENTS.md`](./AGENTS.md) | Native Standard | `.agents/skills/` natively; configure MCP via `/mcp-config` |
+| **Hermes Agent** | [`AGENTS.md`](./AGENTS.md) | Native Standard | Export global `~/.hermes/config.yaml` via `mcp export --format hermes` |
+| **Grok (xAI)** | [`AGENTS.md`](./AGENTS.md) (via host) | Host-Adapter | No official standalone CLI config; route Grok models via OpenCode, Cursor, or Windsurf |
 
 ### 2. Autonomous MCP Tool Synchronization
 Model Context Protocol (MCP) servers are configured once in [`.agents/mcp.json`](./.agents/mcp.json). Running the syncer mirrors this configuration in lockstep to all client-specific adapters:
 * **VS Code & GitHub Copilot**: Synchronized into `.vscode/mcp.json`.
 * **Claude Code & Cursor**: Synchronized into `.mcp.json`.
+* **OpenCode**: Translated into `opencode.json` (`local`/`remote` schema).
+* **Qwen Code**: Translated into `.qwen/settings.json` (`httpUrl` for remote HTTP servers).
+* **Hermes Agent**: Export YAML block for `~/.hermes/config.yaml` via `python3 .agents/scripts/agents-manager.py mcp export --format hermes`.
 
 ```bash
 python3 .agents/scripts/agents-manager.py mcp sync
@@ -98,7 +111,7 @@ python3 .agents/scripts/agents-manager.py mcp sync
 ### 3. Unified AI Context Exclusions (`aiignore`)
 Security credentials, build outputs, and large data dumps are excluded across all tools simultaneously:
 * **Canonical SSOT**: [`.agents/aiignore`](./.agents/aiignore)
-* **Client Adapters**: Auto-synced to `.cursorignore` and `.claudeignore` via:
+* **Client Adapters**: Auto-synced to `.cursorignore`, `.claudeignore`, and `.qwenignore` via:
 ```bash
 python3 .agents/scripts/agents-manager.py ignore sync
 ```
@@ -147,7 +160,7 @@ ai-core promote <resource-name>
 ai-core detach
 ```
 
-> All adapters (`CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) automatically reference [`AGENTS.md`](./AGENTS.md). Edit only `AGENTS.md` to update global governance rules.
+> All adapters (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) automatically reference [`AGENTS.md`](./AGENTS.md). Edit only `AGENTS.md` to update global governance rules.
 
 ---
 

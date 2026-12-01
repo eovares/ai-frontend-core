@@ -29,6 +29,15 @@ Use this skill when you need to:
 All operations are executed via the bundled Python utility:
 
 ```bash
+# 🚀 CORE HUB DISTRIBUTION & IP-SAFE INJECTION (from hub or via global `ai-core` CLI)
+python3 .agents/scripts/agents-manager.py install-cli [--bin-dir ~/.local/bin]
+ai-core register [--path <hub_dir>]
+ai-core attach [target_dir] [--mode symlink|copy]
+ai-core status [target_dir]
+ai-core pull [target_dir] [--git-pull] [--mode symlink|copy]
+ai-core promote <resource_name> [target_dir] [--type <type>] [-y]
+ai-core detach [target_dir] [--purge]
+
 # 🧭 DISCOVER & SUGGEST (Scan remote repository and get best import recommendations)
 python3 .agents/scripts/agents-manager.py discover <github_url> [--import-recommended]
 

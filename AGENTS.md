@@ -4,9 +4,9 @@
 
 ## 1. Project Context
 
-- **Project**: `<project-name>` (Generic AI-Assisted Workspace)
-- **Stack / Technologies**: *[To be defined based on project requirements]*
-- **Goal**: Provide a clean, scalable workspace architecture configured with universal AI agent tooling, ready to integrate any technology stack.
+- **Project**: `ai-frontend-core` (Private AI Orchestration Hub & Multi-Project Injection Core)
+- **Domain Focus**: Frontend engineering, design systems, W3C design tokens, Lit / Web Components, Playwright E2E QA, accessibility (WCAG), and Figma integration.
+- **Goal**: Serve as the private Single Source of Truth (SSOT) for AI skills, agents, instructions, prompts, hooks, scripts, schemas, and MCP definitions—injectable into any public or private repository via the `ai-core` CLI without leaking intellectual property into target Git histories.
 
 ---
 
@@ -30,12 +30,10 @@
 
 ## 3. Development Workflow and Tooling
 
-> *Note: Populate with specific build, test, lint, and formatting tools as dependencies are added.*
-
-- **Dev / Build Command**: *[To be defined]*
-- **Linter**: *[To be defined]*
-- **Formatter**: *[To be defined]*
-- **Testing**: *[To be defined]*
+- **Core CLI / Manager**: `python3 .agents/scripts/agents-manager.py` (globally installed via `ai-core`)
+- **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify` and `python3 .agents/scripts/agents-manager.py doctor`
+- **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core attach [target] --mode symlink|copy`, `ai-core status`, `ai-core pull`, `ai-core promote <resource>`, `ai-core detach`
+- **Design Token Spec Validation**: `python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify` and `python3 .agents/skills/design-tokens/scripts/validate_tokens.py`
 
 ---
 
@@ -71,7 +69,8 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 6. **Mandatory Documentation & Taxonomy Synchronization (`docs/agent-resources-catalog.md`)**: Whenever any agent resource (agent, hook, instruction, plugin, prompt, schema, script, skill, MCP server, or other workspace AI asset) is created, imported, modified, recategorized, or deleted, assistants must immediately update [docs/agent-resources-catalog.md](./docs/agent-resources-catalog.md) in lockstep. Resources must be categorized under their specialized domain (e.g., *Design Systems & Figma Integration*, *Front End Development*, *Documentation & Technical Writing*, *AgentOps & Governance*, etc.). Assistants and users are explicitly empowered to add or expand domain categories as the project evolves.
 7. **Provenance Tracking: User-Created Resources (`origin: "user"`)**: All user-created agent resources must be recorded in `.agents/registry.json` tracking author, creation date, canonical target path, and description.
 8. **Provenance Tracking: External / GitHub Resources (`origin: "remote"`)**: All remote imported resources must be recorded in `.agents/registry.json` tracking upstream Git URL, subpath, branch/ref, pinned commit hash, installation path, and timestamps for seamless future updates.
-9. **Canonical Automation Tooling & Specialized Agent**: Use the specialized agent (`.agents/agents/agents-manager.md`) and automation tool (`python3 .agents/scripts/agents-manager.py`) to discover external repository resources, manage MCP servers, create, verify, update, analyze, import, export, and maintain workspace resources.
+9. **Canonical Automation Tooling & Specialized Agent**: Use the specialized agent (`.agents/agents/agents-manager.md`) and automation tool (`python3 .agents/scripts/agents-manager.py` / `ai-core`) to discover external repository resources, manage MCP servers, create, verify, update, analyze, import, export, attach, sync, and maintain workspace resources.
+10. **Private Core Distribution & IP Leak Protection**: When injecting `ai-frontend-core` into target repositories (public or private), never commit private AI resources to the target repository and never rely on public `.gitignore` edits. Always mount via `ai-core attach` (`symlink` on local developer machines, `copy` on remote/agent runners), isolate exclusions locally inside `<git-dir>/info/exclude`, enforce the `.agents/hooks/prevent-ai-ip-leak` pre-commit guardrail, keep project-local memory (`*-memory.md`) isolated per repository, and promote reusable improvements upstream via `ai-core promote`.
 
 ---
 
@@ -82,3 +81,31 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 - **Read Rule**: Before working on a domain, read its consolidated file (`<domain>.md`) and memory file (`<domain>-memory.md`) if they exist (`applyTo` is optional metadata not honored by all assistants).
 - **Consolidation**: Consolidate with `memory-merger` when a `-memory.md` file exceeds ~10 entries or on request.
 - **Privacy & Security**: Never store secrets, credentials, or personal data in memory files; lessons are reviewed before merging.
+
+---
+
+## 6. Core Hub Distribution & IP Protection (`ai-core`)
+
+This repository operates as a **private hub** injected into target projects via the global CLI (`ai-core` -> `.agents/scripts/agents-manager.py`):
+
+- **Multi-Machine Registration**: Register the local clone with `ai-core register` (stored in `~/.config/ai-core/config.json`) or override via `AI_CORE_HOME`. Install globally into `PATH` with `python3 .agents/scripts/agents-manager.py install-cli`.
+- **Two Injection Modes**:
+  - `--mode symlink` (default on local workstations): symlinks shared `.agents/` directories and shims to the hub for instant cross-project updates while keeping `AGENTS.md` and `*-memory.md` project-local.
+  - `--mode copy` (recommended for remote agent hosts, containers, or strict sandboxes): copies core assets into the target workspace with zero external path dependencies.
+- **Zero-Trace IP Protection**:
+  - **Layer 1 (`.git/info/exclude`)**: `ai-core attach` writes all managed AI paths into the target repo's local `.git/info/exclude`, keeping them 100% invisible to public `.gitignore` and `git status`.
+  - **Layer 2 (`prevent-ai-ip-leak` hook)**: Installs `.agents/hooks/prevent-ai-ip-leak` into the target's local `.git/hooks/pre-commit` to block commits even after accidental `git add -f`.
+- **Bidirectional Sync**: Use `ai-core pull [--git-pull]` to sync downstream updates into a target repo, `ai-core promote <resource>` to push new/improved skills upstream into this private hub with diff preview and verification, `ai-core status` to verify zero Git exposure, and `ai-core detach` for clean removal.
+- **Full Guide**: See [docs/ai-frontend-core-guide.md](./docs/ai-frontend-core-guide.md).
+
+---
+
+## 6. AI Frontend Core Distribution & IP Protection
+
+When attaching this private core to external public or private repositories:
+
+- **Invisible Git Exclusions (Layer 1)**: Target repositories must NEVER add private AI paths to a public `.gitignore` or commit them. `ai-core attach` writes a managed exclusion block to `<target>/.git/info/exclude` (100% local and invisible to remotes).
+- **Pre-Commit Anti-Leak Guardrail (Layer 2)**: `ai-core attach` installs `.agents/hooks/prevent-ai-ip-leak` into `<target>/.git/hooks/pre-commit` to hard-block commits if private AI files are ever staged (including via `git add -f`).
+- **Two-Layer Separation**: Shared resources (`skills/`, `agents/`, `instructions/` excluding `*-memory.md`, `hooks/`, `plugins/`, `prompts/`, `schemas/`, `scripts/`, `mcp.json`, `aiignore`, shims) are mounted from this hub; project-local `AGENTS.md` and `*-memory.md` remain isolated per repository.
+- **Hybrid Multi-Machine Modes**: Use `--mode symlink` (default) on local workstations for live hub updates, and `--mode copy` on remote/agent-only machines or strict sandboxes with `ai-core pull` (downstream) and `ai-core promote <name>` (upstream).
+- **Single Versioning Authority**: Only this private `ai-frontend-core` repository versions, validates (`verify`), and tracks provenance (`registry.json`) for private AI resources. See [docs/ai-frontend-core-guide.md](./docs/ai-frontend-core-guide.md).

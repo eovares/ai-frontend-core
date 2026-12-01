@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ],
+      "env": {},
+      "description": "Secure local workspace file read and edit tools"
+    },
+    "figma": {
+      "httpUrl": "https://mcp.figma.com/mcp",
+      "description": "Official Figma remote MCP server for design context, canvas automation, and Code Connect"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {},
+      "description": "Official Playwright MCP server for browser automation, web testing, and accessibility-based interaction"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "env": {},
+      "description": "Official Chrome DevTools MCP server for live Chrome browser inspection, debugging, console/network analysis, and performance profiling via CDP"
+    },
+    "typescript-lsp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-language-server",
+        "--workspace",
+        ".",
+        "--lsp",
+        "typescript-language-server --stdio"
+      ],
+      "env": {},
+      "description": "Universal TypeScript and JavaScript Language Server (LSP) bridge for semantic code intelligence, definitions, references, and diagnostics"
+    }
+  }
+}

@@ -33,6 +33,9 @@ MCP_FILE = AGENTS_DIR / "mcp.json"
 AIIGNORE_FILE = AGENTS_DIR / "aiignore"
 CURSORIGNORE_FILE = WORKSPACE_ROOT / ".cursorignore"
 CLAUDEIGNORE_FILE = WORKSPACE_ROOT / ".claudeignore"
+QWENIGNORE_FILE = WORKSPACE_ROOT / ".qwenignore"
+OPENCODE_MCP_FILE = WORKSPACE_ROOT / "opencode.json"
+QWEN_SETTINGS_FILE = WORKSPACE_ROOT / ".qwen" / "settings.json"
 SCHEMAS_DIR = AGENTS_DIR / "schemas"
 
 RESOURCE_TYPES = {
@@ -1271,7 +1274,7 @@ def cmd_verify(args: argparse.Namespace) -> None:
         if candidate.exists() and candidate.is_dir():
             issues.append(("WARN", f"Non-canonical vendor folder detected: {vendor_dir}/ (move agent resources to .agents/)"))
 
-    # 8. Check MCP synchronization parity (.vscode/mcp.json and .mcp.json vs .agents/mcp.json)
+    # 8. Check MCP synchronization parity (.vscode/mcp.json, .mcp.json, opencode.json, .qwen/settings.json vs .agents/mcp.json)
     if MCP_FILE.exists():
         try:
             mcp_cfg = load_mcp_config()
@@ -1279,7 +1282,7 @@ def cmd_verify(args: argparse.Namespace) -> None:
             if not mcp_ok:
                 if fix:
                     cmd_mcp_sync(mcp_cfg)
-                    print("[FIX] Synchronized MCP configurations to .vscode/mcp.json and .mcp.json")
+                    print("[FIX] Synchronized MCP configurations to .vscode/mcp.json, .mcp.json, opencode.json, and .qwen/settings.json")
                     passed += 1
                 else:
                     for diff in mcp_diffs:
@@ -1289,13 +1292,13 @@ def cmd_verify(args: argparse.Namespace) -> None:
         except Exception as e:
             issues.append(("ERROR", f"Failed reading .agents/mcp.json: {e}"))
 
-    # 9. Check AI ignore synchronization parity (.cursorignore, .claudeignore vs .agents/aiignore)
+    # 9. Check AI ignore synchronization parity (.cursorignore, .claudeignore, .qwenignore vs .agents/aiignore)
     if AIIGNORE_FILE.exists():
         ign_ok, ign_diffs = check_aiignore_sync()
         if not ign_ok:
             if fix:
                 sync_aiignore()
-                print("[FIX] Synchronized .agents/aiignore to .cursorignore and .claudeignore")
+                print("[FIX] Synchronized .agents/aiignore to .cursorignore, .claudeignore, and .qwenignore")
                 passed += 1
             else:
                 for diff in ign_diffs:
@@ -1603,8 +1606,75 @@ def save_mcp_config(data: Dict[str, Any]) -> None:
         f.write("\n")
 
 
+def _build_opencode_mcp_payload(servers: Dict[str, Any]) -> Dict[str, Any]:
+    """Translates canonical .agents/mcp.json servers into OpenCode's opencode.json format."""
+    opencode_mcp: Dict[str, Any] = {}
+    for name, cfg in servers.items():
+        srv_type = cfg.get("type")
+        if cfg.get("url") or srv_type in ("http", "sse", "remote"):
+            entry: Dict[str, Any] = {
+                "type": "remote",
+                "url": cfg.get("url", ""),
+                "enabled": True,
+            }
+            if cfg.get("headers"):
+                entry["headers"] = cfg["headers"]
+            opencode_mcp[name] = entry
+        else:
+            cmd = cfg.get("command", "")
+            args = list(cfg.get("args", []))
+            entry = {
+                "type": "local",
+                "command": ([cmd] + args) if cmd else args,
+                "enabled": True,
+            }
+            if cfg.get("env"):
+                entry["environment"] = cfg["env"]
+            opencode_mcp[name] = entry
+    return {
+        "$schema": "https://opencode.ai/config.json",
+        "mcp": opencode_mcp,
+    }
+
+
+def _build_qwen_mcp_servers(servers: Dict[str, Any]) -> Dict[str, Any]:
+    """Translates canonical .agents/mcp.json servers into Qwen Code's .qwen/settings.json format."""
+    qwen_servers: Dict[str, Any] = {}
+    for name, cfg in servers.items():
+        if cfg.get("type") == "http" and cfg.get("url"):
+            entry: Dict[str, Any] = {"httpUrl": cfg["url"]}
+            if cfg.get("headers"):
+                entry["headers"] = cfg["headers"]
+            if cfg.get("description"):
+                entry["description"] = cfg["description"]
+            qwen_servers[name] = entry
+        else:
+            qwen_servers[name] = dict(cfg)
+    return qwen_servers
+
+
+def _format_hermes_mcp_yaml(servers: Dict[str, Any]) -> str:
+    """Formats canonical .agents/mcp.json servers as a YAML mcp_servers block for Hermes Agent."""
+    lines = ["mcp_servers:"]
+    for name, cfg in servers.items():
+        lines.append(f"  {name}:")
+        if cfg.get("url"):
+            lines.append(f"    url: {json.dumps(cfg['url'])}")
+        if cfg.get("command"):
+            lines.append(f"    command: {json.dumps(cfg['command'])}")
+        if cfg.get("args"):
+            lines.append("    args:")
+            for arg in cfg["args"]:
+                lines.append(f"      - {json.dumps(arg)}")
+        if cfg.get("env"):
+            lines.append("    env:")
+            for ek, ev in cfg["env"].items():
+                lines.append(f"      {ek}: {json.dumps(ev)}")
+    return "\n".join(lines) + "\n"
+
+
 def cmd_mcp_sync(config: Dict[str, Any]) -> None:
-    """Syncs .agents/mcp.json to .vscode/mcp.json and root .mcp.json for cross-agent compatibility."""
+    """Syncs .agents/mcp.json to .vscode/mcp.json, .mcp.json, opencode.json, and .qwen/settings.json."""
     servers = config.get("mcpServers", {})
     payload = {"mcpServers": servers}
 
@@ -1615,18 +1685,50 @@ def cmd_mcp_sync(config: Dict[str, Any]) -> None:
         with open(vscode_mcp, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
             f.write("\n")
-        print(f"[*] Synced MCP configuration to .vscode/mcp.json")
+        print("[*] Synced MCP configuration to .vscode/mcp.json")
 
     # 2. Root .mcp.json (Cursor & Claude Code compatible)
     root_mcp = WORKSPACE_ROOT / ".mcp.json"
     with open(root_mcp, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
         f.write("\n")
-    print(f"[*] Synced MCP configuration to .mcp.json (Cursor & Claude Code compatible)")
+    print("[*] Synced MCP configuration to .mcp.json (Cursor & Claude Code compatible)")
+
+    # 3. OpenCode: opencode.json (preserving any non-mcp keys if present)
+    opencode_payload = _build_opencode_mcp_payload(servers)
+    if OPENCODE_MCP_FILE.exists():
+        try:
+            existing_oc = json.loads(OPENCODE_MCP_FILE.read_text(encoding="utf-8"))
+            if isinstance(existing_oc, dict):
+                existing_oc["$schema"] = opencode_payload["$schema"]
+                existing_oc["mcp"] = opencode_payload["mcp"]
+                opencode_payload = existing_oc
+        except Exception:
+            pass
+    with open(OPENCODE_MCP_FILE, "w", encoding="utf-8") as f:
+        json.dump(opencode_payload, f, indent=2)
+        f.write("\n")
+    print("[*] Synced MCP configuration to opencode.json (OpenCode compatible)")
+
+    # 4. Qwen Code: .qwen/settings.json (preserving any non-mcpServers keys if present)
+    QWEN_SETTINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    qwen_payload: Dict[str, Any] = {"mcpServers": _build_qwen_mcp_servers(servers)}
+    if QWEN_SETTINGS_FILE.exists():
+        try:
+            existing_qw = json.loads(QWEN_SETTINGS_FILE.read_text(encoding="utf-8"))
+            if isinstance(existing_qw, dict):
+                existing_qw["mcpServers"] = qwen_payload["mcpServers"]
+                qwen_payload = existing_qw
+        except Exception:
+            pass
+    with open(QWEN_SETTINGS_FILE, "w", encoding="utf-8") as f:
+        json.dump(qwen_payload, f, indent=2)
+        f.write("\n")
+    print("[*] Synced MCP configuration to .qwen/settings.json (Qwen Code compatible)")
 
 
 def check_mcp_sync(config: Dict[str, Any]) -> Tuple[bool, List[str]]:
-    """Checks whether .vscode/mcp.json and .mcp.json match .agents/mcp.json."""
+    """Checks whether .vscode/mcp.json, .mcp.json, opencode.json, and .qwen/settings.json match .agents/mcp.json."""
     servers = config.get("mcpServers", {})
     mismatches = []
 
@@ -1652,26 +1754,49 @@ def check_mcp_sync(config: Dict[str, Any]) -> Tuple[bool, List[str]]:
         except Exception as e:
             mismatches.append(f".mcp.json invalid JSON: {e}")
 
+    expected_opencode = _build_opencode_mcp_payload(servers)
+    if not OPENCODE_MCP_FILE.exists():
+        mismatches.append("opencode.json is missing")
+    else:
+        try:
+            odata = json.loads(OPENCODE_MCP_FILE.read_text(encoding="utf-8"))
+            if odata.get("mcp") != expected_opencode["mcp"]:
+                mismatches.append("opencode.json out of sync with .agents/mcp.json")
+        except Exception as e:
+            mismatches.append(f"opencode.json invalid JSON: {e}")
+
+    expected_qwen = _build_qwen_mcp_servers(servers)
+    if not QWEN_SETTINGS_FILE.exists():
+        mismatches.append(".qwen/settings.json is missing")
+    else:
+        try:
+            qdata = json.loads(QWEN_SETTINGS_FILE.read_text(encoding="utf-8"))
+            if qdata.get("mcpServers") != expected_qwen:
+                mismatches.append(".qwen/settings.json out of sync with .agents/mcp.json")
+        except Exception as e:
+            mismatches.append(f".qwen/settings.json invalid JSON: {e}")
+
     return (len(mismatches) == 0, mismatches)
 
 
 def sync_aiignore() -> Tuple[bool, str]:
-    """Synchronizes .agents/aiignore SSOT to .cursorignore and .claudeignore."""
+    """Synchronizes .agents/aiignore SSOT to .cursorignore, .claudeignore, and .qwenignore."""
     if not AIIGNORE_FILE.exists():
         return False, f"Source ignore file missing: {AIIGNORE_FILE.relative_to(WORKSPACE_ROOT)}"
     content = AIIGNORE_FILE.read_text(encoding="utf-8")
     CURSORIGNORE_FILE.write_text(content, encoding="utf-8")
     CLAUDEIGNORE_FILE.write_text(content, encoding="utf-8")
-    return True, "Synced .agents/aiignore to .cursorignore and .claudeignore"
+    QWENIGNORE_FILE.write_text(content, encoding="utf-8")
+    return True, "Synced .agents/aiignore to .cursorignore, .claudeignore, and .qwenignore"
 
 
 def check_aiignore_sync() -> Tuple[bool, List[str]]:
-    """Checks whether .cursorignore and .claudeignore match .agents/aiignore."""
+    """Checks whether .cursorignore, .claudeignore, and .qwenignore match .agents/aiignore."""
     mismatches = []
     if not AIIGNORE_FILE.exists():
         return False, [".agents/aiignore does not exist"]
     content = AIIGNORE_FILE.read_text(encoding="utf-8")
-    for fpath in [CURSORIGNORE_FILE, CLAUDEIGNORE_FILE]:
+    for fpath in [CURSORIGNORE_FILE, CLAUDEIGNORE_FILE, QWENIGNORE_FILE]:
         if not fpath.exists():
             mismatches.append(f"{fpath.name} is missing")
         else:
@@ -1691,7 +1816,7 @@ def cmd_ignore(args: argparse.Namespace) -> None:
     elif action == "check":
         ok, diffs = check_aiignore_sync()
         if ok:
-            print("✅ All AI ignore files (.cursorignore, .claudeignore) are in sync with .agents/aiignore.")
+            print("✅ All AI ignore files (.cursorignore, .claudeignore, .qwenignore) are in sync with .agents/aiignore.")
         else:
             for diff in diffs:
                 print(f"⚠️  {diff}")
@@ -1814,6 +1939,16 @@ def cmd_mcp(args: argparse.Namespace) -> None:
 
     elif action == "sync":
         cmd_mcp_sync(config)
+
+    elif action == "export":
+        fmt = getattr(args, "format", "hermes")
+        if fmt == "hermes":
+            print("# Paste into ~/.hermes/config.yaml (Hermes Agent uses global mcp_servers configuration):")
+            print(_format_hermes_mcp_yaml(servers), end="")
+        elif fmt == "opencode":
+            print(json.dumps(_build_opencode_mcp_payload(servers), indent=2))
+        elif fmt == "qwen":
+            print(json.dumps({"mcpServers": _build_qwen_mcp_servers(servers)}, indent=2))
 
 
 # =====================================================================
@@ -2131,6 +2266,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     adapters = [
         ("Claude Code", WORKSPACE_ROOT / "CLAUDE.md", "AGENTS.md"),
         ("Antigravity", WORKSPACE_ROOT / "GEMINI.md", "AGENTS.md"),
+        ("Qwen Code", WORKSPACE_ROOT / "QWEN.md", "AGENTS.md"),
         ("Cursor", WORKSPACE_ROOT / ".cursorrules", "AGENTS.md"),
         ("Windsurf", WORKSPACE_ROOT / ".windsurfrules", "AGENTS.md"),
         ("GitHub Copilot", WORKSPACE_ROOT / ".github" / "copilot-instructions.md", "AGENTS.md"),
@@ -2154,7 +2290,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         checks.append(("PASS", "AI Ignore", ".agents/aiignore SSOT exists"))
         ign_ok, ign_errs = check_aiignore_sync()
         if ign_ok:
-            checks.append(("PASS", "AI Ignore", ".cursorignore and .claudeignore are fully in sync"))
+            checks.append(("PASS", "AI Ignore", ".cursorignore, .claudeignore, and .qwenignore are fully in sync"))
         else:
             for err in ign_errs:
                 checks.append(("WARN", "AI Ignore", err))
@@ -2170,7 +2306,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
             checks.append(("PASS", "MCP", f"{srv_count} MCP server(s) configured in .agents/mcp.json"))
             mcp_ok, mcp_errs = check_mcp_sync(mcp_cfg)
             if mcp_ok:
-                checks.append(("PASS", "MCP", "Adapters (.vscode/mcp.json, .mcp.json) in sync"))
+                checks.append(("PASS", "MCP", "Adapters (.vscode/mcp.json, .mcp.json, opencode.json, .qwen/settings.json) in sync"))
             else:
                 for err in mcp_errs:
                     checks.append(("FAIL", "MCP", err))
@@ -2340,6 +2476,7 @@ SHARED_AGENT_FILES = ["mcp.json", "aiignore", "registry.json"]
 ROOT_ADAPTER_FILES = [
     "CLAUDE.md",
     "GEMINI.md",
+    "QWEN.md",
     ".cursorrules",
     ".windsurfrules",
     ".github/copilot-instructions.md",
@@ -2349,12 +2486,17 @@ PROTECTED_IP_PREFIXES = (
     ".agents",
     "CLAUDE.md",
     "GEMINI.md",
+    "QWEN.md",
     ".cursorrules",
     ".windsurfrules",
     ".cursorignore",
     ".claudeignore",
+    ".qwenignore",
     ".mcp.json",
     ".vscode/mcp.json",
+    "opencode.json",
+    ".qwen/settings.json",
+    ".qwen/",
     ".github/copilot-instructions.md",
 )
 
@@ -2497,9 +2639,15 @@ def _write_target_mcp_and_ignore(
     # Sync MCP adapters into target without touching .vscode/settings.json
     if MCP_FILE.exists():
         mcp_cfg = load_mcp_config()
-        payload = {"mcpServers": mcp_cfg.get("mcpServers", {})}
+        servers = mcp_cfg.get("mcpServers", {})
+        mcp_targets: List[Tuple[str, Dict[str, Any]]] = [
+            (".mcp.json", {"mcpServers": servers}),
+            (".vscode/mcp.json", {"mcpServers": servers}),
+            ("opencode.json", _build_opencode_mcp_payload(servers)),
+            (".qwen/settings.json", {"mcpServers": _build_qwen_mcp_servers(servers)}),
+        ]
 
-        for rel in [".mcp.json", ".vscode/mcp.json"]:
+        for rel, payload in mcp_targets:
             dst = target / rel
             if _is_git_tracked(target, rel) and not force:
                 print(f"[SKIP] {rel} is tracked in target Git repo (preserving tracked file).")
@@ -2516,7 +2664,7 @@ def _write_target_mcp_and_ignore(
     # Sync AI ignore adapters into target
     if AIIGNORE_FILE.exists():
         content = AIIGNORE_FILE.read_text(encoding="utf-8")
-        for rel in [".cursorignore", ".claudeignore"]:
+        for rel in [".cursorignore", ".claudeignore", ".qwenignore"]:
             dst = target / rel
             if _is_git_tracked(target, rel) and not force:
                 print(f"[SKIP] {rel} is tracked in target Git repo (preserving tracked file).")
@@ -2838,7 +2986,16 @@ def cmd_attach(args: argparse.Namespace) -> None:
     if git_dir is not None:
         exclude_file = git_dir / "info" / "exclude"
         exclude_lines = [".agents/"]
-        for rel in ROOT_ADAPTER_FILES + [".cursorignore", ".claudeignore", ".mcp.json", ".vscode/mcp.json", "AGENTS.md"]:
+        for rel in ROOT_ADAPTER_FILES + [
+            ".cursorignore",
+            ".claudeignore",
+            ".qwenignore",
+            ".mcp.json",
+            ".vscode/mcp.json",
+            "opencode.json",
+            ".qwen/settings.json",
+            "AGENTS.md",
+        ]:
             if rel in state["managed_paths"] and not _is_git_tracked(target, rel):
                 exclude_lines.append(rel)
         _update_managed_block(exclude_file, EXCLUDE_START, EXCLUDE_END, exclude_lines)
@@ -2909,8 +3066,8 @@ def cmd_detach(args: argparse.Namespace) -> None:
             if target_agents.exists():
                 print("[INFO] Preserved non-managed local files under .agents/ (e.g., project memory). Use --purge to delete all.")
 
-    # Clean empty .vscode or .github only if empty
-    for maybe_empty in [target / ".vscode", target / ".github"]:
+    # Clean empty .vscode, .github, or .qwen only if empty
+    for maybe_empty in [target / ".vscode", target / ".github", target / ".qwen"]:
         if maybe_empty.exists() and maybe_empty.is_dir():
             try:
                 maybe_empty.rmdir()
@@ -3231,8 +3388,12 @@ def main() -> None:
     mcp_rm_p.add_argument("name", help="Identifier of the MCP server to remove")
     mcp_rm_p.set_defaults(func=cmd_mcp, mcp_action="remove")
 
-    mcp_sync_p = mcp_sub.add_parser("sync", help="Synchronize .agents/mcp.json to .vscode/mcp.json and .mcp.json.")
+    mcp_sync_p = mcp_sub.add_parser("sync", help="Synchronize .agents/mcp.json to .vscode/mcp.json, .mcp.json, opencode.json, and .qwen/settings.json.")
     mcp_sync_p.set_defaults(func=cmd_mcp, mcp_action="sync")
+
+    mcp_exp_p = mcp_sub.add_parser("export", help="Export .agents/mcp.json in a tool-specific format (hermes, opencode, qwen).")
+    mcp_exp_p.add_argument("--format", choices=["hermes", "opencode", "qwen"], default="hermes", help="Target tool format (default: hermes)")
+    mcp_exp_p.set_defaults(func=cmd_mcp, mcp_action="export")
 
     mcp_p.set_defaults(func=cmd_mcp, mcp_action="list")
 

@@ -20,7 +20,7 @@ IFS='
 '
 for file in $STAGED_FILES; do
   case "$file" in
-    .agents/*|.agents|CLAUDE.md|GEMINI.md|.cursorrules|.windsurfrules|.cursorignore|.claudeignore|.mcp.json|.vscode/mcp.json|.github/copilot-instructions.md)
+    .agents/*|.agents|CLAUDE.md|GEMINI.md|QWEN.md|.cursorrules|.windsurfrules|.cursorignore|.claudeignore|.qwenignore|.mcp.json|.vscode/mcp.json|.github/copilot-instructions.md|opencode.json|.qwen/settings.json|.qwen/*)
       BLOCKED="${BLOCKED}  - ${file}
 "
       ;;
@@ -41,7 +41,7 @@ if [ -n "$BLOCKED" ]; then
   echo ""
   echo "These files belong to your private ai-frontend-core layer and must NOT be committed to this repository."
   echo "Unstage them with:"
-  echo "  git reset HEAD -- .agents CLAUDE.md GEMINI.md .cursorrules .windsurfrules .cursorignore .claudeignore .mcp.json .vscode/mcp.json .github/copilot-instructions.md"
+  echo "  git reset HEAD -- .agents CLAUDE.md GEMINI.md QWEN.md .cursorrules .windsurfrules .cursorignore .claudeignore .qwenignore .mcp.json .vscode/mcp.json .github/copilot-instructions.md opencode.json .qwen/settings.json"
   if [ "$MANAGED_AGENTS_MD" -eq 1 ]; then
     echo "  git reset HEAD -- AGENTS.md"
   fi

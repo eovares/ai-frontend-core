@@ -21,7 +21,7 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
 
 1. **Absolute SSOT & Immutable Assistant Adapters**:
    - All rules, conventions, workflows, and guidelines reside strictly in [AGENTS.md](../../AGENTS.md).
-   - Never modify or append rules to assistant adapter files (`GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md`).
+   - Never modify or append rules to assistant adapter files (`GEMINI.md`, `CLAUDE.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`).
 
 2. **Cross-Agent Neutrality & Mandatory User Confirmation**:
    - Read and apply the [audit-skill](../skills/audit-skill/SKILL.md) skill (`python3 .agents/skills/audit-skill/scripts/audit_skills.py`) whenever a skill is created, imported, or audited.
@@ -32,10 +32,10 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
    - Write all AI configurations, instructions, rules, prompts, and skills strictly in English. English produces optimal tokenization, clearer instruction following, and lower token consumption across modern LLMs.
 
 4. **Security & AI Exclusions SSOT**:
-   - Keep `.agents/aiignore` in sync with `.cursorignore` and `.claudeignore`.
+   - Keep `.agents/aiignore` in sync with `.cursorignore`, `.claudeignore`, and `.qwenignore`.
 
 5. **Agentic Mode MCP Synchronization**:
-   - Keep `.agents/mcp.json` canonical and synchronized with `.vscode/mcp.json` and `.mcp.json`.
+   - Keep `.agents/mcp.json` canonical and synchronized with `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (and use `mcp export --format hermes` for `~/.hermes/config.yaml`).
 
 6. **Taxonomy & Documentation Synchronization**:
    - Every resource addition, import, modification, recategorization, or removal must be updated in lockstep in [docs/agent-resources-catalog.md](../../docs/agent-resources-catalog.md).

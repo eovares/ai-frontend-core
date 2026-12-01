@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> **Single Source of Truth (SSOT)** for all AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, **Gemini CLI**).
+> **Single Source of Truth (SSOT)** for all AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok via host adapters**).
 
 ## 1. Project Context
 
@@ -50,9 +50,9 @@ When creating, reading, or maintaining agent resources, assistants must strictly
 | **Prompts**      | `.agents/prompts/<prompt-name>.md`     | Reusable prompt templates, query structures, and tasks.        |
 | **Scripts**      | `.agents/scripts/<script-name>`        | Project automation and helper scripts executed by agents.      |
 | **Hooks**        | `.agents/hooks/`                       | Lifecycle triggers (e.g., pre-tool/post-tool execution hooks). |
-| **MCP Servers**  | `.agents/mcp.json`                     | Model Context Protocol (MCP) server definitions synced to all AI tools. |
+| **MCP Servers**  | `.agents/mcp.json`                     | Model Context Protocol (MCP) server definitions synced to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes`). |
 | **Registry**     | `.agents/registry.json`                | Source registry tracking user-created items & upstream GitHub repositories. |
-| **AI Exclusions**| `.agents/aiignore`                     | Universal AI assistant exclusion rules synced to `.cursorignore` & `.claudeignore`. |
+| **AI Exclusions**| `.agents/aiignore`                     | Universal AI assistant exclusion rules synced to `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
 | **Schemas**      | `.agents/schemas/`                     | Local JSON Schemas providing validation & autocomplete for registry & MCP. |
 
 Assistants must never create vendor-specific folders (e.g., `.claude/skills/`, `.gemini/agents/`) in this workspace. All AI resources reside under `.agents/`.
@@ -61,11 +61,11 @@ Assistants must never create vendor-specific folders (e.g., `.claude/skills/`, `
 
 All AI assistants and workspace tooling must strictly adhere to the following governance rules, ordered by precedence:
 
-1. **Absolute SSOT & Immutable Assistant Adapters**: All architectural guidelines, conventions, rules, and workflows must reside exclusively within `AGENTS.md` (or modular `.agents/instructions/` referenced by it). Assistant-specific entry points (such as `GEMINI.md`, `.cursorrules`, and `.github/copilot-instructions.md`) are strictly immutable, read-only forwarders. AI assistants are strictly forbidden from modifying, expanding, or duplicating rules in these adapter files. Any modification, addition, or retirement of workspace rules must be performed solely within `AGENTS.md`.
-2. **Cross-Agent Neutrality & Mandatory User Confirmation**: Imported skills and resources must retain functionality while neutralizing hardcoded LLM model locks (`model: ...`) or vendor-specific directories (`.claude/`, `.gemini/`) to run agnostically on **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex**, and **Gemini CLI**. Assistants and scripts must always prompt the user with a preview of changes to accept or decline before applying neutralization.
+1. **Absolute SSOT & Immutable Assistant Adapters**: All architectural guidelines, conventions, rules, and workflows must reside exclusively within `AGENTS.md` (or modular `.agents/instructions/` referenced by it). Assistant-specific entry points (such as `GEMINI.md`, `CLAUDE.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, and `.github/copilot-instructions.md`) are strictly immutable, read-only forwarders. AI assistants are strictly forbidden from modifying, expanding, or duplicating rules in these adapter files. Any modification, addition, or retirement of workspace rules must be performed solely within `AGENTS.md`.
+2. **Cross-Agent Neutrality & Mandatory User Confirmation**: Imported skills and resources must retain functionality while neutralizing hardcoded LLM model locks (`model: ...`) or vendor-specific directories (`.claude/`, `.gemini/`) to run agnostically on **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok (via host adapters)**. Assistants and scripts must always prompt the user with a preview of changes to accept or decline before applying neutralization.
 3. **English for All AI Artifacts**: Write all AI configurations, instructions, rules, prompts, and skills strictly in English. English produces optimal tokenization, clearer instruction following, and lower token consumption across modern LLMs.
-4. **AI Exclusions & Security SSOT**: Assistants must respect `.agents/aiignore` to prevent indexing secrets, credentials, or massive lockfiles, and keep adapter ignore files (`.cursorignore`, `.claudeignore`) in sync.
-5. **Agentic Mode MCP Synchronization**: When configuring or updating MCP tools in agentic mode, assistants must strictly treat `.agents/mcp.json` as the canonical SSOT (via `python3 .agents/scripts/agents-manager.py mcp ...`) and ensure adapters (`.vscode/mcp.json` and `.mcp.json`) are automatically kept synchronized in lockstep, preserving all cross-agent neutrality and English language standards.
+4. **AI Exclusions & Security SSOT**: Assistants must respect `.agents/aiignore` to prevent indexing secrets, credentials, or massive lockfiles, and keep adapter ignore files (`.cursorignore`, `.claudeignore`, `.qwenignore`) in sync.
+5. **Agentic Mode MCP Synchronization**: When configuring or updating MCP tools in agentic mode, assistants must strictly treat `.agents/mcp.json` as the canonical SSOT (via `python3 .agents/scripts/agents-manager.py mcp ...`) and ensure adapters (`.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json`) are automatically kept synchronized in lockstep (using `mcp export --format hermes` for global Hermes Agent config), preserving all cross-agent neutrality and English language standards.
 6. **Mandatory Documentation & Taxonomy Synchronization (`docs/agent-resources-catalog.md`)**: Whenever any agent resource (agent, hook, instruction, plugin, prompt, schema, script, skill, MCP server, or other workspace AI asset) is created, imported, modified, recategorized, or deleted, assistants must immediately update [docs/agent-resources-catalog.md](./docs/agent-resources-catalog.md) in lockstep. Resources must be categorized under their specialized domain (e.g., *Design Systems & Figma Integration*, *Front End Development*, *Documentation & Technical Writing*, *AgentOps & Governance*, etc.). Assistants and users are explicitly empowered to add or expand domain categories as the project evolves.
 7. **Provenance Tracking: User-Created Resources (`origin: "user"`)**: All user-created agent resources must be recorded in `.agents/registry.json` tracking author, creation date, canonical target path, and description.
 8. **Provenance Tracking: External / GitHub Resources (`origin: "remote"`)**: All remote imported resources must be recorded in `.agents/registry.json` tracking upstream Git URL, subpath, branch/ref, pinned commit hash, installation path, and timestamps for seamless future updates.
@@ -92,20 +92,9 @@ This repository operates as a **private hub** injected into target projects via 
 - **Two Injection Modes**:
   - `--mode symlink` (default on local workstations): symlinks shared `.agents/` directories and shims to the hub for instant cross-project updates while keeping `AGENTS.md` and `*-memory.md` project-local.
   - `--mode copy` (recommended for remote agent hosts, containers, or strict sandboxes): copies core assets into the target workspace with zero external path dependencies.
+- **Two-Layer Separation**: Shared resources (`skills/`, `agents/`, `instructions/` excluding `*-memory.md`, `hooks/`, `plugins/`, `prompts/`, `schemas/`, `scripts/`, `mcp.json`, `aiignore`, shims, and generated MCP/ignore adapters) are mounted from this hub; project-local `AGENTS.md` and `*-memory.md` remain isolated per repository.
 - **Zero-Trace IP Protection**:
   - **Layer 1 (`.git/info/exclude`)**: `ai-core attach` writes all managed AI paths into the target repo's local `.git/info/exclude`, keeping them 100% invisible to public `.gitignore` and `git status`.
   - **Layer 2 (`prevent-ai-ip-leak` hook)**: Installs `.agents/hooks/prevent-ai-ip-leak` into the target's local `.git/hooks/pre-commit` to block commits even after accidental `git add -f`.
-- **Bidirectional Sync**: Use `ai-core pull [--git-pull]` to sync downstream updates into a target repo, `ai-core promote <resource>` to push new/improved skills upstream into this private hub with diff preview and verification, `ai-core status` to verify zero Git exposure, and `ai-core detach` for clean removal.
+- **Single Versioning Authority & Bidirectional Sync**: Only this private `ai-frontend-core` repository versions, validates (`verify`), and tracks provenance (`registry.json`) for private AI resources. Use `ai-core pull [--git-pull]` to sync downstream updates into a target repo, `ai-core promote <resource>` to push new/improved skills upstream with diff preview and verification, `ai-core status` to verify zero Git exposure, and `ai-core detach` for clean removal.
 - **Full Guide**: See [docs/ai-frontend-core-guide.md](./docs/ai-frontend-core-guide.md).
-
----
-
-## 6. AI Frontend Core Distribution & IP Protection
-
-When attaching this private core to external public or private repositories:
-
-- **Invisible Git Exclusions (Layer 1)**: Target repositories must NEVER add private AI paths to a public `.gitignore` or commit them. `ai-core attach` writes a managed exclusion block to `<target>/.git/info/exclude` (100% local and invisible to remotes).
-- **Pre-Commit Anti-Leak Guardrail (Layer 2)**: `ai-core attach` installs `.agents/hooks/prevent-ai-ip-leak` into `<target>/.git/hooks/pre-commit` to hard-block commits if private AI files are ever staged (including via `git add -f`).
-- **Two-Layer Separation**: Shared resources (`skills/`, `agents/`, `instructions/` excluding `*-memory.md`, `hooks/`, `plugins/`, `prompts/`, `schemas/`, `scripts/`, `mcp.json`, `aiignore`, shims) are mounted from this hub; project-local `AGENTS.md` and `*-memory.md` remain isolated per repository.
-- **Hybrid Multi-Machine Modes**: Use `--mode symlink` (default) on local workstations for live hub updates, and `--mode copy` on remote/agent-only machines or strict sandboxes with `ai-core pull` (downstream) and `ai-core promote <name>` (upstream).
-- **Single Versioning Authority**: Only this private `ai-frontend-core` repository versions, validates (`verify`), and tracks provenance (`registry.json`) for private AI resources. See [docs/ai-frontend-core-guide.md](./docs/ai-frontend-core-guide.md).

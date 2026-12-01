@@ -4,7 +4,8 @@ description: >-
   Universal toolkit to discover, create, verify, update, analyze, import, export,
   manage agent resources and configure MCP servers inside .agents/ (skills, agents,
   instructions, plugins, prompts, scripts, hooks, mcp). Supports cross-agent compatibility
-  (Claude Code, Antigravity, Copilot, Cursor).
+  (Claude Code, Antigravity, Copilot, Cursor, Windsurf, Codex, Gemini CLI, OpenCode,
+  Qwen Code, Kimi Code CLI, Hermes Agent, and Grok via host adapters).
 ---
 
 # Manage Agent Resources Skill
@@ -135,10 +136,15 @@ python3 .agents/scripts/agents-manager.py mcp add my-api --cmd npx --args -y my-
 
 # Synchronize across all assistants:
 python3 .agents/scripts/agents-manager.py mcp sync
+
+# Export YAML/JSON snippet for global-only assistants (Hermes Agent):
+python3 .agents/scripts/agents-manager.py mcp export --format hermes
 ```
 `mcp sync` mirrors `.agents/mcp.json` into:
 - `.vscode/mcp.json` (for VS Code and GitHub Copilot)
 - `.mcp.json` in root (for Cursor and Claude Code)
+- `opencode.json` in root (for OpenCode)
+- `.qwen/settings.json` (for Qwen Code, mapping `http` servers to `httpUrl`)
 
 ### C. Creator / Scaffolder Tool
 Bootstrap a new resource with standardized boilerplate:

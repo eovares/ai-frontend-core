@@ -1350,6 +1350,36 @@
       "created_at": "2026-11-27T05:24:00.000000+00:00",
       "updated_at": "2026-11-27T05:24:00.000000+00:00",
       "description": "Hierarchical UI component methodology (Atomic Design Ch. 2), subatomic design tokens, and Chris Cid's Ions property layer."
+    },
+    "bootstrap-core": {
+      "name": "bootstrap-core",
+      "type": "script",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/scripts/bootstrap-core.sh",
+      "created_at": "2026-12-01T06:08:13.128143+00:00",
+      "updated_at": "2026-12-01T06:08:13.128143+00:00",
+      "description": "Multi-machine and remote-agent bootstrapper that clones/updates ai-frontend-core, installs the global ai-core CLI, and optionally attaches to a target repository."
+    },
+    "ai-core": {
+      "name": "ai-core",
+      "type": "script",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/scripts/ai-core",
+      "created_at": "2026-12-01T06:08:13.128143+00:00",
+      "updated_at": "2026-12-01T06:08:13.128143+00:00",
+      "description": "Global CLI launcher resolving AI_CORE_HOME or ~/.config/ai-core/config.json to invoke agents-manager.py seamlessly from any target repository."
+    },
+    "prevent-ai-ip-leak": {
+      "name": "prevent-ai-ip-leak",
+      "type": "hook",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/hooks/prevent-ai-ip-leak",
+      "created_at": "2026-12-01T06:08:13.128143+00:00",
+      "updated_at": "2026-12-01T06:08:13.128143+00:00",
+      "description": "Git pre-commit guardrail installed into attached target repositories to block staging or committing private AI orchestration files."
     }
   }
 }

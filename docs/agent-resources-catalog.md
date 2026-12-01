@@ -9,7 +9,7 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (101 Resources)
+                                  .agents/ ARTIFACT REGISTRY (104 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
@@ -21,10 +21,10 @@ This directory serves as the centralized, human-readable catalog and domain taxo
  │                                                                                                  │
  │  ⚙️ AgentOps, Governance & Workflows    │  ☁️ CI/CD, GitHub Actions & Releases                   │
  │  15 Skills, 2 Instructions, 1 Agent,    │  7 Skills (7 assets)                                   │
- │  1 Script, 2 Schemas, 1 MCP (22 assets) │                                                        │
+ │  3 Scripts, 2 Schemas, 1 MCP (24 assets)│                                                        │
  │                                                                                                  │
  │  🛡️ Security, SAST & Vulnerabilities    │  🔌 Extensibility Points                               │
- │  4 Skills (4 assets)                    │  Hooks (.gitkeep), Plugins, Prompts                    │
+ │  4 Skills (4 assets)                    │  1 Hook, Plugins (.gitkeep), Prompts (.gitkeep)        │
  │                                                                                                  │
  └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -239,14 +239,16 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 5.2. Workspace Automation & Operational Tooling (Scripts)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **Script** | `agents-manager.py` | `.agents/scripts/agents-manager.py` | Universal CLI automation harness for registry provenance, MCP sync, and health audits. |
+| **Script** | `agents-manager.py` | `.agents/scripts/agents-manager.py` | Universal CLI automation harness for registry provenance, MCP sync, health audits, and multi-project core distribution (`attach`, `detach`, `pull`, `promote`, `status`). |
+| **Script** | `ai-core` | `.agents/scripts/ai-core` | Global `PATH` CLI launcher for `ai-frontend-core` resolving `AI_CORE_HOME` or `~/.config/ai-core/config.json` while preserving target repository `cwd`. |
+| **Script** | `bootstrap-core.sh` | `.agents/scripts/bootstrap-core.sh` | Multi-machine and remote-agent bootstrapper that clones/updates the private core hub, installs `ai-core`, and optionally attaches to a target repository. |
 
 #### 5.3. Provenance Schemas & Resource Registry (Schemas & Registry)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Schema** | `registry.schema.json` | `.agents/schemas/registry.schema.json` | JSON Schema validating the structure, metadata, and provenance of `.agents/registry.json`. |
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 101 local and imported resources. |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 110 local and imported resources. |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -337,9 +339,9 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 *Reserved canonical directories for expanding workspace functionality:*
 
 #### 8.1. Tool Execution & Lifecycle Interceptors (Hooks)
-| Type | Location | Purpose & Extension Protocol |
-| :--- | :--- | :--- |
-| **Hooks** | `.agents/hooks/` | Lifecycle triggers (e.g. pre-tool linting, post-tool formatting, git commit verification). |
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Hook** | `prevent-ai-ip-leak` | `.agents/hooks/prevent-ai-ip-leak` | Git `pre-commit` guardrail installed into attached target repositories to block staging or committing private AI orchestration files. |
 
 #### 8.2. Namespaced Multi-Resource Bundles (Plugins)
 | Type | Location | Purpose & Extension Protocol |
@@ -364,10 +366,10 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 5 Subcategories (9 Skills, 2 Instructions, 1 Agent)
-5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 1 Script, 2 Schemas, 1 MCP, Registry & Policies)
+5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 3 Scripts, 2 Schemas, 1 MCP, Registry & Policies)
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
-8. **🔌 8. Extensibility Points** — 3 Subcategories (Hooks, Plugins, Prompts)
+8. **🔌 8. Extensibility Points** — 3 Subcategories (1 Hook, Plugins, Prompts)
 
 ---
 

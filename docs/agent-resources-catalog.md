@@ -260,9 +260,16 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 5.5. Core Governance, Safety Guardrails & Prompt Tuning (Governance, Instructions & Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **Governance** | `AGENTS.md` | `AGENTS.md` | Universal Single Source of Truth (SSOT) defining conventions for all AI coding assistants. |
-| **Governance** | `GEMINI.md` | `GEMINI.md` | Antigravity-specific entry point routing instructions to `AGENTS.md`. |
-| **Exclusions** | `aiignore` | `.agents/aiignore` | Universal context exclusion rules kept synchronized with `.cursorignore` and `.claudeignore`. |
+| **Governance** | `AGENTS.md` | `AGENTS.md` | Universal Single Source of Truth (SSOT) defining conventions for all 12 AI coding assistants. |
+| **Governance** | `GEMINI.md` | `GEMINI.md` | Antigravity & Gemini CLI entry point routing instructions to `AGENTS.md`. |
+| **Governance** | `CLAUDE.md` | `CLAUDE.md` | Claude Code entry point routing instructions to `AGENTS.md`. |
+| **Governance** | `QWEN.md` | `QWEN.md` | Qwen Code entry point routing instructions to `AGENTS.md`. |
+| **Governance** | `.cursorrules` | `.cursorrules` | Cursor entry point routing instructions to `AGENTS.md`. |
+| **Governance** | `.windsurfrules` | `.windsurfrules` | Windsurf (Cascade) entry point routing instructions to `AGENTS.md`. |
+| **Governance** | `copilot-instructions.md` | `.github/copilot-instructions.md` | GitHub Copilot entry point routing instructions to `AGENTS.md`. |
+| **MCP Adapter** | `opencode.json` | `opencode.json` | OpenCode MCP adapter automatically synced from `.agents/mcp.json`. |
+| **MCP Adapter** | `.qwen/settings.json` | `.qwen/settings.json` | Qwen Code MCP adapter automatically synced from `.agents/mcp.json` (`httpUrl` mapping). |
+| **Exclusions** | `aiignore` | `.agents/aiignore` | Universal context exclusion rules kept synchronized with `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
 | **Instruction** | `taming.md` | `.agents/instructions/taming.md` | Core directives to prevent AI coding assistants from wreaking havoc, enforcing user scope and factual verification. |
 | **Skill** | `doublecheck` | `.agents/skills/doublecheck/SKILL.md` | Three-layer verification pipeline extracting verifiable claims and checking for hallucination patterns. |
 | **Skill** | `prompt-optimizer` | `.agents/skills/prompt-optimizer/SKILL.md` | Turns rough prompts into polished, ready-to-send prompts optimized for chat interfaces across any LLM model. |
@@ -437,18 +444,19 @@ Per **Rule 6 in [AGENTS.md](../AGENTS.md)**:
 > **Mandatory Catalog Update**: Whenever an agent resource (`agent`, `hook`, `instruction`, `plugin`, `prompt`, `schema`, `script`, `skill`, `mcp`, or other AI asset) is created, imported, recategorized, or deleted, this document MUST be updated in lockstep.
 
 Furthermore, per **Rule 1 in [AGENTS.md](../AGENTS.md)**:
-> **Absolute SSOT & Immutable Assistant Adapters**: All architectural guidelines, conventions, rules, and workflows must reside exclusively within `AGENTS.md`. Assistant-specific entry points (`GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md`) are strictly immutable, read-only forwarders and must NEVER be modified directly by AI assistants.
+> **Absolute SSOT & Immutable Assistant Adapters**: All architectural guidelines, conventions, rules, and workflows must reside exclusively within `AGENTS.md`. Assistant-specific entry points (`GEMINI.md`, `CLAUDE.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) are strictly immutable, read-only forwarders and must NEVER be modified directly by AI assistants.
 
 ### Full Governance Hierarchy Reference
 
 | # | Rule | Scope / Domain | Key Invariant |
 | :-: | :--- | :--- | :--- |
-| **1** | **Absolute SSOT & Immutable Assistant Adapters** | 🏛️ Governance | All guidelines live in `AGENTS.md`; assistant adapters are read-only. |
+| **1** | **Absolute SSOT & Immutable Assistant Adapters** | 🏛️ Governance | All guidelines live in `AGENTS.md`; assistant adapters (`GEMINI.md`, `CLAUDE.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) are read-only. |
 | **2** | **Cross-Agent Neutrality & Mandatory User Confirmation** | 🌐 Neutrality | Zero model locks; user approval required before neutralizing. |
 | **3** | **English for All AI Artifacts** | 🔤 Standard | All configurations, prompts, and skills written in English. |
-| **4** | **AI Exclusions & Security SSOT** | 🔒 Security | `.agents/aiignore` is SSOT synced to `.cursorignore` and `.claudeignore`. |
-| **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling | `.agents/mcp.json` canonical SSOT synced to adapters. |
+| **4** | **AI Exclusions & Security SSOT** | 🔒 Security | `.agents/aiignore` is SSOT synced to `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
+| **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling | `.agents/mcp.json` canonical SSOT synced to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes`). |
 | **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Docs | Immediate lockstep updates to `docs/agent-resources-catalog.md`. |
 | **7** | **Provenance Tracking: User Resources (`origin: "user"`)** | 🏷️ Provenance | Author, timestamp, and target path recorded in `registry.json`. |
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Provenance | Upstream Git URL, commit SHA, and subpath recorded in `registry.json`. |
-| **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling | Lifecycle operations executed via `agents-manager.py` / `agents-manager.md`. |
+| **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling | Lifecycle operations executed via `agents-manager.py` (`ai-core`) and `agents-manager.md`. |
+| **10** | **Private Core Distribution & IP Leak Protection** | 🛡️ Multi-Project IP | Mount private cores via `ai-core attach --profile <name>`, isolate in `.git/info/exclude`, and enforce `.agents/hooks/prevent-ai-ip-leak`. |

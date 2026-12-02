@@ -1,6 +1,6 @@
 # Agent Resources Lifecycle & Provenance Guide
 
-A comprehensive guide to managing, tracking, and updating the 9 universal agent resource types in the `.agents/` ecosystem across multiple AI assistants (**Claude Code**, **Antigravity**, **GitHub Copilot**, and **Cursor**).
+A comprehensive guide to managing, tracking, and updating the 9 universal agent resource types in the `.agents/` ecosystem across multiple AI assistants (**Claude Code**, **Antigravity**, **GitHub Copilot**, **Cursor**, **Windsurf**, **Codex**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok via host adapters**).
 
 ---
 
@@ -12,19 +12,20 @@ When scaling AI agent capabilities in software repositories, teams face two majo
 
 ### Core Governance Rules & SSOT Hierarchy (Ordered by Precedence)
 
-All AI assistants and contributors must strictly adhere to the 9 canonical governance rules defined in [AGENTS.md](../AGENTS.md), ordered by precedence:
+All AI assistants and contributors must strictly adhere to the 10 canonical governance rules defined in [AGENTS.md](../AGENTS.md), ordered by precedence:
 
 | # | Rule | Scope / Domain | Key Description & Invariant |
 | :-: | :--- | :--- | :--- |
-| **1** | **Absolute SSOT & Immutable Assistant Adapters** | 🏛️ Architecture & Governance | All architectural guidelines, conventions, rules, and workflows must reside exclusively within `AGENTS.md`. Assistant adapter files (`GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md`) are strictly read-only and immutable forwarders. |
+| **1** | **Absolute SSOT & Immutable Assistant Adapters** | 🏛️ Architecture & Governance | All architectural guidelines, conventions, rules, and workflows must reside exclusively within `AGENTS.md`. Assistant adapter files (`GEMINI.md`, `CLAUDE.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) are strictly read-only and immutable forwarders. |
 | **2** | **Cross-Agent Neutrality & Mandatory User Confirmation** | 🌐 Agent Neutrality | Zero hardcoded model locks (`model: ...`) or vendor-specific directories (`.claude/`, `.gemini/`). User approval is strictly required before applying model neutralization. |
 | **3** | **English for All AI Artifacts** | 🔤 Language Standard | All AI configurations, instructions, rules, prompts, and skills must be written strictly in English for optimal tokenization and instruction following across modern LLMs. |
-| **4** | **AI Exclusions & Security SSOT** | 🔒 Security & Privacy | `.agents/aiignore` is the canonical exclusion source, synchronized in lockstep with `.cursorignore` and `.claudeignore` to prevent leaking credentials or indexing lockfiles. |
-| **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling & Protocol | `.agents/mcp.json` is the canonical MCP SSOT, automatically synchronized to `.vscode/mcp.json` and `.mcp.json` without diverging tool configurations. |
+| **4** | **AI Exclusions & Security SSOT** | 🔒 Security & Privacy | `.agents/aiignore` is the canonical exclusion source, synchronized in lockstep with `.cursorignore`, `.claudeignore`, and `.qwenignore` to prevent leaking credentials or indexing lockfiles. |
+| **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling & Protocol | `.agents/mcp.json` is the canonical MCP SSOT, automatically synchronized to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes` for Hermes Agent) without diverging tool configurations. |
 | **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Documentation | Whenever any agent resource is created, imported, modified, recategorized, or deleted, [docs/agent-resources-catalog.md](./agent-resources-catalog.md) must be updated immediately in lockstep. |
 | **7** | **Provenance Tracking: User-Created Resources (`origin: "user"`)** | 🏷️ Local Provenance | All user-authored resources must be recorded in `.agents/registry.json` tracking author, creation timestamp, target path, and description. |
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Remote Provenance | All external Git resources must be recorded in `.agents/registry.json` tracking upstream repository URL, subpath, pinned commit SHA, and installation path. |
-| **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling & Operations | All resource discovery, MCP configuration, scaffolding, verification, and updates must be executed via `.agents/agents/agents-manager.md` and `.agents/scripts/agents-manager.py`. |
+| **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling & Operations | All resource discovery, MCP configuration, scaffolding, verification, and updates must be executed via `.agents/agents/agents-manager.md` and `.agents/scripts/agents-manager.py` (or `ai-core`). |
+| **10** | **Private Core Distribution & IP Leak Protection** | 🛡️ Multi-Project IP | Mount private cores via `ai-core attach --profile <name>` (`symlink` or `copy`), isolate exclusions in `.git/info/exclude`, and enforce `.agents/hooks/prevent-ai-ip-leak`. |
 
 To solve this, this repository implements a canonical **Provenance & Registry System** centered around **`.agents/registry.json`** and driven by the CLI utility **`.agents/scripts/agents-manager.py`**.
 
@@ -278,9 +279,9 @@ python3 .agents/scripts/agents-manager.py doctor
 6. **Execution Permissions:** All scripts in `scripts/` and `hooks/` have executable bits set (`chmod +x`).
 7. **No Leaked Home Paths:** No hardcoded `/Users/<username>/` or `/home/<username>/` paths.
 8. **No Rogue Vendor Folders:** No `.claude/` or `.gemini/` directories outside canonical `.agents/`.
-9. **MCP Sync Parity:** `.vscode/mcp.json` and `.mcp.json` match `.agents/mcp.json`.
-10. **AI Ignore Parity:** `.cursorignore` and `.claudeignore` match `.agents/aiignore`.
-11. **JSON Schemas:** Canonical schemas exist in `.agents/schemas/`.
+9. **MCP Sync Parity:** `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` match `.agents/mcp.json`.
+10. **AI Ignore Parity:** `.cursorignore`, `.claudeignore`, and `.qwenignore` match `.agents/aiignore`.
+11. **JSON Schemas & Profiles:** Canonical schemas (`registry`, `mcp`, `profiles`) validate `.agents/registry.json`, `.agents/mcp.json`, and `.agents/profiles.json`.
 
 ---
 
@@ -289,8 +290,8 @@ python3 .agents/scripts/agents-manager.py doctor
 To ensure that no broken or out-of-sync agent resources are committed:
 
 1. **Pre-commit Hook ([`.husky/pre-commit`](../.husky/pre-commit)):**
-   Automatically runs `python3 .agents/scripts/agents-manager.py verify` before every `git commit`.
+   Automatically runs `agents-manager.py verify`, `audit_skills.py`, `unittest` (`tests/test_*.py`), and design-token spec/file checks before every `git commit`.
 2. **GitHub Actions ([`.github/workflows/validate-agents.yml`](../.github/workflows/validate-agents.yml)):**
-   Runs `verify` and `doctor` on every push and pull request.
+   Runs `verify`, `audit_skills.py`, `tests/test_agents_manager.py`, design-token validations, and `doctor` on every push and pull request.
 3. **VS Code Tasks ([`.vscode/tasks.json`](../.vscode/tasks.json)):**
    Run `verify`, `doctor`, `analyze`, `sync`, and `mcp sync` directly from `Cmd+Shift+P` → *Tasks: Run Task*.

@@ -15,11 +15,13 @@ import importlib
 import importlib.machinery
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANAGER_PATH = REPO_ROOT / ".agents" / "scripts" / "agents-manager.py"
@@ -172,6 +174,96 @@ class TestSchemaAndProfiles(unittest.TestCase):
         }
         self.assertNotEqual(mgr._validate_registry_schema(bad_layer_reg), [])
 
+    def test_no_legacy_keys_in_hub_registry_and_rejected(self) -> None:
+        reg = mgr.load_registry()
+        for rname, entry in reg["resources"].items():
+            self.assertNotIn("repo_url", entry, msg=f"Legacy key 'repo_url' in {rname}")
+            self.assertNotIn("subpath", entry, msg=f"Legacy key 'subpath' in {rname}")
+
+        legacy_reg = {
+            "version": "1.0.0",
+            "resources": {
+                "old": {
+                    "name": "old",
+                    "type": "skill",
+                    "origin": "remote",
+                    "repo_url": "https://example.com/repo.git",
+                    "subpath": "skills/old",
+                    "target_path": ".agents/skills/old",
+                }
+            },
+        }
+        self.assertGreaterEqual(len(mgr._validate_registry_schema(legacy_reg)), 2)
+
+    def test_sdd_profile_and_token_budget_estimation(self) -> None:
+        cfg = mgr.load_profiles()
+        sdd = mgr._resolve_profile("sdd", cfg)
+        self.assertIn("intent-driven-development", sdd["skills"])
+        self.assertIn("blueprint", sdd["skills"])
+        self.assertIn("spec-miner", sdd["agents"])
+
+        minimal_est = mgr._estimate_profile_tokens(mgr._resolve_profile("minimal", cfg))
+        wc_est = mgr._estimate_profile_tokens(mgr._resolve_profile("web-components", cfg))
+        full_est = mgr._estimate_profile_tokens(mgr._resolve_profile("full-frontend", cfg))
+        self.assertGreater(minimal_est["total_tokens"], 0)
+        self.assertLess(minimal_est["total_tokens"], wc_est["total_tokens"])
+        self.assertLess(wc_est["total_tokens"], full_est["total_tokens"])
+
+    def test_auto_profile_detection_matrix(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            root = Path(tmp_str)
+
+            tok_repo = root / "tok"
+            tok_repo.mkdir()
+            (tok_repo / "package.json").write_text(json.dumps({"devDependencies": {"style-dictionary": "^4.0.0"}}))
+            self.assertEqual(mgr._detect_recommended_profile(tok_repo)[0], "design-tokens")
+
+            lit_repo = root / "lit"
+            lit_repo.mkdir()
+            (lit_repo / "package.json").write_text(json.dumps({"dependencies": {"lit": "^3.2.0"}}))
+            self.assertEqual(mgr._detect_recommended_profile(lit_repo)[0], "web-components")
+
+            app_repo = root / "app"
+            app_repo.mkdir()
+            (app_repo / "package.json").write_text(
+                json.dumps({"dependencies": {"react": "^19.0.0"}, "devDependencies": {"@playwright/test": "^1.50.0"}})
+            )
+            self.assertEqual(mgr._detect_recommended_profile(app_repo)[0], "full-frontend")
+
+            sdd_repo = root / "sdd"
+            (sdd_repo / "openspec").mkdir(parents=True)
+            self.assertEqual(mgr._detect_recommended_profile(sdd_repo)[0], "sdd")
+
+            empty_repo = root / "empty"
+            empty_repo.mkdir()
+            self.assertEqual(mgr._detect_recommended_profile(empty_repo)[0], "minimal")
+
+    def test_upstream_dry_run_check_deduplicated(self) -> None:
+        fake_resources = {
+            "s1": {
+                "name": "s1",
+                "type": "skill",
+                "origin": "remote",
+                "source_url": "https://github.com/org/repo.git",
+                "ref": "main",
+                "commit": "aaaa1111",
+            },
+            "s2": {
+                "name": "s2",
+                "type": "skill",
+                "origin": "remote",
+                "source_url": "https://github.com/org/repo.git",
+                "ref": "main",
+                "commit": "bbbb2222",
+            },
+        }
+        with mock.patch("ai_core.registry.run_cmd", return_value=(0, "aaaa1111\trefs/heads/main", "")) as mocked_run:
+            results = mgr._check_upstream_updates(fake_resources)
+        self.assertEqual(mocked_run.call_count, 1)
+        by_name = {r["name"]: r for r in results}
+        self.assertEqual(by_name["s1"]["status"], "up_to_date")
+        self.assertEqual(by_name["s2"]["status"], "outdated")
+
 
 class TestModularPackageParity(unittest.TestCase):
     def test_ai_core_package_parity_and_workspace_root(self) -> None:
@@ -205,93 +297,121 @@ class TestAiCoreCliParser(unittest.TestCase):
 
 class TestHubLifecycleAndIpProtection(unittest.TestCase):
     def test_attach_profile_guard_pull_and_detach(self) -> None:
+        prev_cfg_env = os.environ.get("AI_CORE_CONFIG_FILE")
         with tempfile.TemporaryDirectory() as tmp_str:
-            target = Path(tmp_str)
-            self.assertEqual(_git(target, "init", "-q").returncode, 0)
-            _git(target, "config", "user.name", "Test User")
-            _git(target, "config", "user.email", "test@example.com")
+            base_tmp = Path(tmp_str)
+            os.environ["AI_CORE_CONFIG_FILE"] = str(base_tmp / "ai-core-config.json")
+            target = base_tmp / "repo"
+            target.mkdir()
+            try:
+                self.assertEqual(_git(target, "init", "-q").returncode, 0)
+                _git(target, "config", "user.name", "Test User")
+                _git(target, "config", "user.email", "test@example.com")
 
-            (target / "README.md").write_text("# Public App\n", encoding="utf-8")
-            (target / ".vscode").mkdir()
-            (target / ".vscode" / "settings.json").write_text('{"editor.tabSize": 2}\n', encoding="utf-8")
-            _git(target, "add", ".")
-            self.assertEqual(_git(target, "commit", "-q", "-m", "init").returncode, 0)
+                (target / "README.md").write_text("# Public App\n", encoding="utf-8")
+                (target / ".vscode").mkdir()
+                (target / ".vscode" / "settings.json").write_text('{"editor.tabSize": 2}\n', encoding="utf-8")
+                _git(target, "add", ".")
+                self.assertEqual(_git(target, "commit", "-q", "-m", "init").returncode, 0)
 
-            # 1. Attach with selective profile 'web-components' in symlink mode
-            mgr.cmd_attach(
-                argparse.Namespace(
-                    target=str(target),
-                    mode="symlink",
-                    profile="web-components",
-                    force=False,
-                    allow_non_git=False,
-                    no_hook=False,
+                # Local MCP overlay (.agents/mcp.local.json) must merge without being deleted on detach
+                (target / ".agents").mkdir(exist_ok=True)
+                (target / ".agents" / "mcp.local.json").write_text(
+                    json.dumps({"mcpServers": {"local-db": {"command": "uvx", "args": ["sqlite"]}}}),
+                    encoding="utf-8",
                 )
-            )
-            self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
-            self.assertTrue((target / ".agents" / "skills" / "lit-web-components").is_symlink())
-            self.assertFalse((target / ".agents" / "skills" / "figma-shaders").exists())
-            self.assertFalse((target / ".agents" / "instructions" / "web-components-memory.md").exists())
-            self.assertTrue((target / "QWEN.md").is_symlink())
-            self.assertTrue((target / ".qwenignore").exists())
-            self.assertTrue((target / "opencode.json").exists())
-            self.assertTrue((target / ".qwen" / "settings.json").exists())
 
-            oc_data = json.loads((target / "opencode.json").read_text(encoding="utf-8"))
-            self.assertIn("playwright", oc_data["mcp"])
-            self.assertNotIn("figma", oc_data["mcp"])
-
-            # 2. Pre-commit IP-leak guard blocks forced staging of private adapters
-            _git(target, "add", "-f", "opencode.json")
-            blocked = _git(target, "commit", "-m", "leak test")
-            self.assertNotEqual(blocked.returncode, 0)
-            self.assertIn("AI-CORE IP GUARD", blocked.stdout)
-            _git(target, "reset", "-q", "HEAD", "--", "opencode.json")
-
-            # Normal public commit succeeds
-            (target / "index.js").write_text("export const ok = true;\n", encoding="utf-8")
-            _git(target, "add", "index.js")
-            self.assertEqual(_git(target, "commit", "-q", "-m", "add code").returncode, 0)
-
-            # 3. Pull switching to narrower profile 'minimal' in copy mode prunes stale skills & MCP
-            mgr.cmd_pull(
-                argparse.Namespace(
-                    target=str(target),
-                    mode="copy",
-                    profile="minimal",
-                    git_pull=False,
+                # 1. Attach with selective profile 'web-components' in symlink mode
+                mgr.cmd_attach(
+                    argparse.Namespace(
+                        target=str(target),
+                        mode="symlink",
+                        profile="web-components",
+                        force=False,
+                        allow_non_git=False,
+                        no_hook=False,
+                    )
                 )
-            )
-            self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
-            self.assertFalse((target / ".agents" / "skills" / "lit-web-components").exists())
-            self.assertTrue((target / ".agents" / "skills" / "git-commit").is_dir())
-            self.assertFalse((target / ".agents" / "skills" / "git-commit").is_symlink())
-            oc_min = json.loads((target / "opencode.json").read_text(encoding="utf-8"))
-            self.assertNotIn("playwright", oc_min["mcp"])
-            self.assertIn("filesystem", oc_min["mcp"])
+                self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
+                self.assertTrue((target / ".agents" / "skills" / "lit-web-components").is_symlink())
+                self.assertFalse((target / ".agents" / "skills" / "figma-shaders").exists())
+                self.assertFalse((target / ".agents" / "instructions" / "web-components-memory.md").exists())
+                self.assertTrue((target / "QWEN.md").is_symlink())
+                self.assertTrue((target / ".qwenignore").exists())
+                self.assertTrue((target / "opencode.json").exists())
+                self.assertTrue((target / ".qwen" / "settings.json").exists())
 
-            # 4. Detach preserves project-local memory & .vscode/settings.json; --purge cleans all
-            local_mem = target / ".agents" / "instructions" / "app-memory.md"
-            local_mem.write_text("## Local\nKeep local.\n", encoding="utf-8")
-            mgr.cmd_detach(argparse.Namespace(target=str(target), purge=False))
-            self.assertTrue(local_mem.exists())
-            self.assertTrue((target / ".vscode" / "settings.json").exists())
-            self.assertFalse((target / "opencode.json").exists())
-            self.assertFalse((target / ".qwen" / "settings.json").exists())
+                oc_data = json.loads((target / "opencode.json").read_text(encoding="utf-8"))
+                self.assertIn("playwright", oc_data["mcp"])
+                self.assertIn("local-db", oc_data["mcp"])
+                self.assertNotIn("figma", oc_data["mcp"])
 
-            mgr.cmd_attach(
-                argparse.Namespace(
-                    target=str(target),
-                    mode="symlink",
-                    profile="minimal",
-                    force=False,
-                    allow_non_git=False,
-                    no_hook=False,
+                fleet_cfg = mgr._load_core_registry_config()
+                self.assertIn(str(target.resolve()), fleet_cfg["attached_repos"])
+
+                # 2. Pre-commit IP-leak guard blocks forced staging of private adapters
+                _git(target, "add", "-f", "opencode.json")
+                blocked = _git(target, "commit", "-m", "leak test")
+                self.assertNotEqual(blocked.returncode, 0)
+                self.assertIn("AI-CORE IP GUARD", blocked.stdout)
+                _git(target, "reset", "-q", "HEAD", "--", "opencode.json")
+
+                # Normal public commit succeeds
+                (target / "index.js").write_text("export const ok = true;\n", encoding="utf-8")
+                _git(target, "add", "index.js")
+                self.assertEqual(_git(target, "commit", "-q", "-m", "add code").returncode, 0)
+
+                # 3. Fleet status --all and pull --all + pull switching to narrower profile 'minimal' in copy mode
+                mgr.cmd_status(argparse.Namespace(target=None, all=True))
+                mgr.cmd_pull(argparse.Namespace(target=None, mode=None, profile=None, git_pull=False, all=True))
+                mgr.cmd_pull(
+                    argparse.Namespace(
+                        target=str(target),
+                        mode="copy",
+                        profile="minimal",
+                        git_pull=False,
+                        all=False,
+                    )
                 )
-            )
-            mgr.cmd_detach(argparse.Namespace(target=str(target), purge=True))
-            self.assertFalse((target / ".agents").exists())
-            self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
+                self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
+                self.assertFalse((target / ".agents" / "skills" / "lit-web-components").exists())
+                self.assertTrue((target / ".agents" / "skills" / "git-commit").is_dir())
+                self.assertFalse((target / ".agents" / "skills" / "git-commit").is_symlink())
+                oc_min = json.loads((target / "opencode.json").read_text(encoding="utf-8"))
+                self.assertNotIn("playwright", oc_min["mcp"])
+                self.assertIn("filesystem", oc_min["mcp"])
+                self.assertIn("local-db", oc_min["mcp"])
+
+                # 4. Detach preserves project-local memory, mcp.local.json & .vscode/settings.json; --purge cleans all
+                local_mem = target / ".agents" / "instructions" / "app-memory.md"
+                local_mem.write_text("## Local\nKeep local.\n", encoding="utf-8")
+                mgr.cmd_detach(argparse.Namespace(target=str(target), purge=False))
+                self.assertTrue(local_mem.exists())
+                self.assertTrue((target / ".agents" / "mcp.local.json").exists())
+                self.assertTrue((target / ".vscode" / "settings.json").exists())
+                self.assertFalse((target / "opencode.json").exists())
+                self.assertFalse((target / ".qwen" / "settings.json").exists())
+                self.assertNotIn(str(target.resolve()), mgr._load_core_registry_config()["attached_repos"])
+
+                mgr.cmd_attach(
+                    argparse.Namespace(
+                        target=str(target),
+                        mode="symlink",
+                        profile="auto",
+                        force=False,
+                        allow_non_git=False,
+                        no_hook=False,
+                    )
+                )
+                self.assertEqual(mgr._load_target_state(target)["profile"], "minimal")
+                mgr.cmd_detach(argparse.Namespace(target=str(target), purge=True))
+                self.assertFalse((target / ".agents").exists())
+                self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
+            finally:
+                if prev_cfg_env is None:
+                    os.environ.pop("AI_CORE_CONFIG_FILE", None)
+                else:
+                    os.environ["AI_CORE_CONFIG_FILE"] = prev_cfg_env
 
 
 if __name__ == "__main__":

@@ -43,6 +43,7 @@ This template implements a **Single Source of Truth (SSOT)** model to coordinate
 │   ├── mcp.json               # Canonical MCP server definitions
 │   ├── profiles.json          # Selective injection profiles (minimal, tokens, web-components, etc.)
 │   └── registry.json          # Source provenance & layer taxonomy (base vs domain)
+├── CHANGELOG.md               # Automated Keep a Changelog 1.1.0 release history
 ├── templates/                 # Optional starter boilerplate for target repos
 ├── tests/                     # Automated unit & IP-protection tests (unittest)
 └── docs/                      # Architectural strategy and guides
@@ -237,6 +238,11 @@ python3 .agents/scripts/agents-manager.py update [name] [--check]
 
 # 🗃️ Syncer: Index untracked workspace files into registry.json
 python3 .agents/scripts/agents-manager.py sync
+
+# 📝 Changelog: Record, sync from git, or release Keep a Changelog entries (Rule 11)
+python3 .agents/scripts/agents-manager.py changelog add --type added --scope skills "Added new capability"
+python3 .agents/scripts/agents-manager.py changelog sync
+python3 .agents/scripts/agents-manager.py changelog release 1.1.0 --bump-core
 
 # ℹ️ Inspector: Display detailed metadata card of a resource
 python3 .agents/scripts/agents-manager.py info <name>

@@ -254,6 +254,10 @@ ai-core verify [--fix] [--run-core-hooks]
 
 # Run environment & architecture diagnostics
 ai-core doctor
+
+# Record or sync Keep a Changelog entries under CHANGELOG.md [Unreleased]
+ai-core changelog add --type changed --scope docs "Update guide"
+ai-core changelog sync
 ```
 
 ---
@@ -302,6 +306,7 @@ export AI_CORE_HOME="$HOME/.ai-frontend-core"
 | `create` / `add` | Scaffold a new user resource or import one from GitHub | `ai-core create skill my-skill` / `ai-core add skill my-skill --url <url>` |
 | `analyze` | Inspect token footprint, line count, layer summary (`--summary`), and cross-agent compatibility | `ai-core analyze [name] [--summary]` |
 | `export` | Package one resource or the full `.agents/` library into `.tar.gz` or `.zip` | `ai-core export [name] [--format tar.gz\|zip]` |
+| `changelog` | Manage Keep a Changelog entries in `CHANGELOG.md` and bump `.agents/core.json` on release | `ai-core changelog show \| add --type <sec> [--scope <s\>] "<msg>" \| sync \| release <ver> [--bump-core]` |
 
 ---
 

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to **`ai-frontend-core`** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog` (`ai-core changelog`) and the `.agents/skills/changelog-manager` workflow.
+
+## [Unreleased]
+
+### Added
+- **Multi-Assistant Expansion**: Added first-class support for 12 AI coding assistants including OpenCode (`opencode.json`), Qwen Code (`QWEN.md`, `.qwen/settings.json` with `httpUrl` mapping, `.qwenignore`), Kimi Code CLI, Hermes Agent (`mcp export --format hermes`), and Grok via host adapters.
+- **Selective Injection Profiles**: Added `.agents/profiles.json` and `.agents/schemas/profiles.schema.json` supporting `minimal`, `design-tokens`, `web-components`, `full-frontend`, `sdd`, `all`, plus `--profile auto` project detection.
+- **Reusable Prompts & SDD Integration**: Added 5 prompt templates under `.agents/prompts/` and integrated the 13 Spec-Driven Development resources into the `sdd` and `full-frontend` profiles.
+- **Multi-Core Readiness (Phase 4A)**: Added `.agents/core.json`, `.agents/schemas/core.schema.json`, `verify --run-core-hooks`, and `"layer": "base" | "domain"` classification across all tracked entries in `.agents/registry.json`.
+- **Modular Python Engine**: Refactored `agents-manager.py` into the acyclic stdlib package `.agents/scripts/ai_core/` (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `changelog`, `cli`).
+- **CLI DX Enhancements**: Added fleet management (`status --all`, `pull --all`), token budget reporting (`profiles --tokens`, `analyze --summary`), per-project `.agents/mcp.local.json` overlay merging, and dry-run upstream checking (`update --check` + weekly GitHub Action).
+- **Automated Changelog & Rule 11**: Added `CHANGELOG.md`, `ai-core changelog add|sync|release|show`, the `changelog-manager` skill, and Rule 11 (Hybrid Verified Auto-Commit) in `AGENTS.md`.
+- **Automated Tests**: Added `tests/test_agents_manager.py` unit and integration suite wired into CI and `.husky/pre-commit`.
+
+### Changed
+- **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.
+- **Skill Auditing & Docs**: Updated `audit-skill`, CI workflows (`verify --run-core-hooks`), Mermaid architecture diagrams, and living documentation in lockstep.
+
+## [1.0.0] - 2026-12-01
+
+### Added
+- **Initial Private Hub Architecture**: Evolved repository into `ai-frontend-core` with the global `ai-core` CLI, `register`, `cores`, `install-cli`, `attach`, `detach`, `pull`, `promote`, and `status`.
+- **Zero-Leak IP Protection**: Implemented local `<git-dir>/info/exclude` isolation, the `.agents/hooks/prevent-ai-ip-leak` pre-commit guardrail, and `bootstrap-core.sh` for remote environments.

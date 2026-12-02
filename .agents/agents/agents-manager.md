@@ -87,6 +87,12 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
      # Syncer (Register untracked files into registry)
      python3 .agents/scripts/agents-manager.py sync
 
+     # Changelog (Keep a Changelog 1.1.0 automation)
+     python3 .agents/scripts/agents-manager.py changelog show
+     python3 .agents/scripts/agents-manager.py changelog add --type <added|changed|fixed|removed|deprecated|security> [--scope <scope>] "<entry>"
+     python3 .agents/scripts/agents-manager.py changelog sync
+     python3 .agents/scripts/agents-manager.py changelog release <version> [--bump-core]
+
      # Inspector (Metadata card and files)
      python3 .agents/scripts/agents-manager.py info <name>
 

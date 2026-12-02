@@ -32,6 +32,7 @@
 
 - **Core CLI / Manager**: `python3 .agents/scripts/agents-manager.py` (delegating to `.agents/scripts/ai_core/`, globally installed via `ai-core`)
 - **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify [--run-core-hooks]`, `python3 .agents/scripts/agents-manager.py doctor`, `python3 .agents/skills/audit-skill/scripts/audit_skills.py`, and `python3 -m unittest discover -s tests -p 'test_*.py'`
+- **Changelog & Releases**: `ai-core changelog add --type <added|changed|deprecated|removed|fixed|security> [--scope <scope>] "<entry>"`, `ai-core changelog sync`, `ai-core changelog release <version> --bump-core`, and `ai-core changelog show`
 - **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core profiles [--tokens]`, `ai-core attach [target] --profile <name|auto> --mode symlink|copy`, `ai-core status [--all]`, `ai-core pull [--all] [--profile <name>]`, `ai-core promote <resource>`, `ai-core update --check`, `ai-core detach`
 - **Design Token Spec Validation**: `python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify` and `python3 .agents/skills/design-tokens/scripts/validate_tokens.py`
 
@@ -73,6 +74,12 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 8. **Provenance Tracking: External / GitHub Resources (`origin: "remote"`)**: All remote imported resources must be recorded in `.agents/registry.json` tracking upstream Git URL, subpath, branch/ref, pinned commit hash, installation path, and timestamps for seamless future updates.
 9. **Canonical Automation Tooling & Specialized Agent**: Use the specialized agent (`.agents/agents/agents-manager.md`) and automation tool (`python3 .agents/scripts/agents-manager.py` / `ai-core`) to discover external repository resources, manage MCP servers, create, verify, update, analyze, import, export, attach, sync, and maintain workspace resources.
 10. **Private Core Distribution & IP Leak Protection**: When injecting `ai-frontend-core` into target repositories (public or private), never commit private AI resources to the target repository and never rely on public `.gitignore` edits. Always mount via `ai-core attach` (`symlink` on local developer machines, `copy` on remote/agent runners), isolate exclusions locally inside `<git-dir>/info/exclude`, enforce the `.agents/hooks/prevent-ai-ip-leak` pre-commit guardrail, keep project-local memory (`*-memory.md`) isolated per repository, and promote reusable improvements upstream via `ai-core promote`.
+11. **Hybrid Verified Auto-Commit & Automated Changelog Synchronization**:
+    - **Quality Gate (Mandatory First)**: Before committing any addition, modification, removal, refactor, or fix, verify all checks pass (`verify --run-core-hooks`, `audit_skills.py`, `unittest`, and lockstep `registry.json` / `docs/agent-resources-catalog.md` in the hub; project build/typecheck/lint/tests in target repos).
+    - **Changelog Synchronization**: Whenever a meaningful change completes the Quality Gate, record a concise entry under `## [Unreleased]` in `CHANGELOG.md` (via `python3 .agents/scripts/agents-manager.py changelog add` or `changelog sync`, using the `changelog-manager` workflow).
+    - **Mode 2 — Hybrid Commit Behavior**:
+      - **Inside this private hub (`ai-frontend-core`)**: Automatically create a local Conventional Commit after the Quality Gate passes using **surgical staging** (`git add <exact-task-files>`, **never** `git add .` or `git add -A`). Never run `git push` unless explicitly requested by the user. If unrelated pre-existing dirty changes overlap the task's files, pause and ask the user before committing.
+      - **Inside attached target repositories (`CORE-AGENTS.md`)**: Never auto-commit without explicit user confirmation unless the user's prompt explicitly requested a commit. Present the verified files and proposed Conventional Commit message and wait for confirmation.
 
 ---
 

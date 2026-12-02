@@ -72,6 +72,12 @@ python3 .agents/scripts/agents-manager.py update [name] [--check]
 # 🗃️ SYNC (Register existing untracked files into registry)
 python3 .agents/scripts/agents-manager.py sync
 
+# 📝 CHANGELOG (Update CHANGELOG.md, sync Conventional Commits, or cut SemVer release)
+python3 .agents/scripts/agents-manager.py changelog show
+python3 .agents/scripts/agents-manager.py changelog add --type <added|changed|fixed|removed|deprecated|security> [--scope <scope>] "<entry>"
+python3 .agents/scripts/agents-manager.py changelog sync
+python3 .agents/scripts/agents-manager.py changelog release <version> [--bump-core]
+
 # ℹ️ INFO (Detailed resource metadata card)
 python3 .agents/scripts/agents-manager.py info <name>
 

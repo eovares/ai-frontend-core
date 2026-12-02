@@ -23,7 +23,7 @@ jobs:
 
       - name: Verify Agent Resources Integrity
         run: |
-          python3 .agents/scripts/agents-manager.py verify
+          python3 .agents/scripts/agents-manager.py verify --run-core-hooks
 
       - name: Audit Skills Specification & Neutrality
         run: |

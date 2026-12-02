@@ -1,0 +1,27 @@
+name: Check Upstream Skill Updates
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-upstream-updates:
+    runs-on: ubuntu-latest
+    name: Check Remote Resource Parity
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: ""
+
+      - name: Run Dry-Run Upstream Update Check
+        run: |
+          python3 .agents/scripts/agents-manager.py update --check

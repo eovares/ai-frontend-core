@@ -11,10 +11,12 @@ Covers:
 """
 
 import argparse
+import importlib
 import importlib.machinery
 import importlib.util
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -122,6 +124,68 @@ class TestSchemaAndProfiles(unittest.TestCase):
         }
         with self.assertRaises(ValueError):
             mgr._resolve_profile("a", cyclic)
+
+    def test_core_manifest_valid_and_invalid(self) -> None:
+        core = mgr.load_core_manifest()
+        self.assertEqual(mgr._validate_core_manifest(core), [])
+        self.assertEqual(core["name"], "frontend")
+        self.assertEqual(core["requires"], ["base"])
+
+        bad_core = {
+            "name": "Invalid Name!",
+            "version": "1.0",
+            "engine": "",
+            "requires": ["base", "base"],
+            "priority": True,
+            "description": "",
+            "extra_verify_commands": [{"name": "", "command": []}],
+        }
+        errs = mgr._validate_core_manifest(bad_core)
+        self.assertGreaterEqual(len(errs), 7)
+
+    def test_registry_layer_taxonomy_complete(self) -> None:
+        reg = mgr.load_registry()
+        resources = reg["resources"]
+        self.assertIn("core", resources)
+        self.assertIn("ai_core", resources)
+        self.assertEqual(resources["core"]["layer"], "base")
+        self.assertEqual(resources["ai_core"]["layer"], "base")
+
+        layers = set()
+        for rname, entry in resources.items():
+            layer = entry.get("layer")
+            self.assertIn(layer, {"base", "domain"}, msg=f"Resource '{rname}' missing/invalid layer: {layer}")
+            layers.add(layer)
+        self.assertEqual(layers, {"base", "domain"})
+
+        bad_layer_reg = {
+            "version": "1.0.0",
+            "resources": {
+                "sample": {
+                    "name": "sample",
+                    "type": "skill",
+                    "layer": "other",
+                    "origin": "user",
+                    "target_path": ".agents/skills/sample",
+                }
+            },
+        }
+        self.assertNotEqual(mgr._validate_registry_schema(bad_layer_reg), [])
+
+
+class TestModularPackageParity(unittest.TestCase):
+    def test_ai_core_package_parity_and_workspace_root(self) -> None:
+        self.assertEqual(mgr.WORKSPACE_ROOT, REPO_ROOT)
+        scripts_dir = str(REPO_ROOT / ".agents" / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        ai_core = importlib.import_module("ai_core")
+        self.assertEqual(ai_core.WORKSPACE_ROOT, REPO_ROOT)
+        self.assertTrue(callable(ai_core.main))
+        self.assertTrue(callable(ai_core.load_core_manifest))
+        self.assertTrue(callable(ai_core._validate_core_manifest))
+        self.assertGreater(len(ai_core.MODEL_LOCK_PATTERNS), 0)
+        self.assertGreater(len(ai_core.VENDOR_PATTERNS), 0)
 
 
 class TestAiCoreCliParser(unittest.TestCase):

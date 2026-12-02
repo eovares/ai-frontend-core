@@ -25,6 +25,14 @@ jobs:
         run: |
           python3 .agents/scripts/agents-manager.py verify
 
+      - name: Audit Skills Specification & Neutrality
+        run: |
+          python3 .agents/skills/audit-skill/scripts/audit_skills.py
+
+      - name: Run Agent Core Manager Unit Tests
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+
       - name: Verify Design Token Spec Mirror Is Unmodified
         run: |
           python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify

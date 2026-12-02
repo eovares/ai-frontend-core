@@ -2,5 +2,7 @@
 set -e
 echo "🔍 Validating agent architecture, SSOT parity & integrity..."
 python3 .agents/scripts/agents-manager.py verify
+python3 .agents/skills/audit-skill/scripts/audit_skills.py
+python3 -m unittest discover -s tests -p 'test_*.py'
 python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify
 python3 .agents/skills/design-tokens/scripts/validate_tokens.py

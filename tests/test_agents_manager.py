@@ -435,5 +435,95 @@ class TestHubLifecycleAndIpProtection(unittest.TestCase):
                     os.environ["AI_CORE_CONFIG_FILE"] = prev_cfg_env
 
 
+class TestChangelogAutomation(unittest.TestCase):
+    def test_hub_changelog_and_skill_registered(self) -> None:
+        changelog = REPO_ROOT / "CHANGELOG.md"
+        self.assertTrue(changelog.exists())
+        text = changelog.read_text(encoding="utf-8")
+        self.assertIn("## [Unreleased]", text)
+        self.assertIn("## [1.0.0]", text)
+
+        reg = mgr.load_registry()
+        self.assertIn("changelog-manager", reg["resources"])
+        self.assertEqual(reg["resources"]["changelog-manager"]["layer"], "base")
+
+        minimal = mgr._resolve_profile("minimal", mgr.load_profiles())
+        self.assertIn("changelog-manager", minimal["skills"])
+
+    def test_parse_conventional_commit(self) -> None:
+        feat = mgr.parse_conventional_commit("feat(skills): add changelog-manager")
+        self.assertIsNotNone(feat)
+        assert feat is not None
+        self.assertEqual(feat["section"], "Added")
+        self.assertEqual(feat["scope"], "skills")
+        self.assertFalse(feat["breaking"])
+
+        breaking_fix = mgr.parse_conventional_commit("fix!: drop legacy parser")
+        self.assertIsNotNone(breaking_fix)
+        assert breaking_fix is not None
+        self.assertEqual(breaking_fix["section"], "Fixed")
+        self.assertTrue(breaking_fix["breaking"])
+
+        self.assertIsNone(mgr.parse_conventional_commit("random non-conventional message"))
+
+    def test_add_dedup_sync_and_release_changelog(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            repo = Path(tmp_str)
+            self.assertEqual(_git(repo, "init", "-q").returncode, 0)
+            _git(repo, "config", "user.name", "Test User")
+            _git(repo, "config", "user.email", "test@example.com")
+
+            (repo / "a.txt").write_text("1\n", encoding="utf-8")
+            _git(repo, "add", "a.txt")
+            self.assertEqual(_git(repo, "commit", "-q", "-m", "feat(ui): add card").returncode, 0)
+
+            (repo / "b.txt").write_text("2\n", encoding="utf-8")
+            _git(repo, "add", "b.txt")
+            self.assertEqual(_git(repo, "commit", "-q", "-m", "fix(auth)!: tighten token check").returncode, 0)
+
+            (repo / "c.txt").write_text("3\n", encoding="utf-8")
+            _git(repo, "add", "c.txt")
+            self.assertEqual(_git(repo, "commit", "-q", "-m", "chore(changelog): internal sync").returncode, 0)
+
+            (repo / "d.txt").write_text("4\n", encoding="utf-8")
+            _git(repo, "add", "d.txt")
+            self.assertEqual(_git(repo, "commit", "-q", "-m", "wip non conventional").returncode, 0)
+
+            cl_path = repo / "CHANGELOG.md"
+            added_cnt, _ = mgr.sync_changelog_from_git(cl_path, repo_path=repo)
+            self.assertEqual(added_cnt, 2)
+            # Second sync must deduplicate cleanly
+            self.assertEqual(mgr.sync_changelog_from_git(cl_path, repo_path=repo)[0], 0)
+
+            self.assertTrue(mgr.add_changelog_entry(cl_path, "security", "block staged leaks", scope="hooks"))
+            self.assertFalse(mgr.add_changelog_entry(cl_path, "security", "block staged leaks", scope="hooks"))
+
+            cl_text = cl_path.read_text(encoding="utf-8")
+            self.assertIn("- **ui**: add card", cl_text)
+            self.assertIn("- **auth**: **BREAKING**: tighten token check", cl_text)
+            self.assertIn("- **hooks**: block staged leaks", cl_text)
+            self.assertNotIn("internal sync", cl_text)
+
+            core_path = repo / "core.json"
+            core_path.write_text(json.dumps({"name": "demo", "version": "1.0.0"}), encoding="utf-8")
+            self.assertTrue(
+                mgr.release_changelog(
+                    cl_path,
+                    "1.1.0",
+                    release_date="2026-12-02",
+                    bump_core=True,
+                    core_manifest_path=core_path,
+                )
+            )
+            released_text = cl_path.read_text(encoding="utf-8")
+            self.assertIn("## [1.1.0] - 2026-12-02", released_text)
+            self.assertEqual(json.loads(core_path.read_text(encoding="utf-8"))["version"], "1.1.0")
+
+            with self.assertRaises(ValueError):
+                mgr.release_changelog(cl_path, "1.1.0")
+            with self.assertRaises(ValueError):
+                mgr.release_changelog(cl_path, "1.2.0")
+
+
 if __name__ == "__main__":
     unittest.main()

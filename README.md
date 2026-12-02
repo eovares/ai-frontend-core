@@ -36,12 +36,13 @@ This template implements a **Single Source of Truth (SSOT)** model to coordinate
 │   ├── instructions/          # Extended modular instructions
 │   ├── plugins/               # Namespaced plugin bundles
 │   ├── prompts/               # Reusable prompt templates
-│   ├── schemas/               # JSON Schemas for registry and MCP validation
-│   ├── scripts/               # Automation scripts (agents-manager.py)
+│   ├── schemas/               # JSON Schemas (registry, mcp, profiles, core)
+│   ├── scripts/               # Automation CLI (agents-manager.py -> ai_core/)
 │   ├── skills/                # Reusable procedural skills
+│   ├── core.json              # Formal core manifest (name, version, requires, priority)
 │   ├── mcp.json               # Canonical MCP server definitions
 │   ├── profiles.json          # Selective injection profiles (minimal, tokens, web-components, etc.)
-│   └── registry.json          # Source & provenance registry
+│   └── registry.json          # Source provenance & layer taxonomy (base vs domain)
 ├── templates/                 # Optional starter boilerplate for target repos
 ├── tests/                     # Automated unit & IP-protection tests (unittest)
 └── docs/                      # Architectural strategy and guides
@@ -215,8 +216,8 @@ python3 .agents/scripts/agents-manager.py mcp export --format hermes
 # 🛠️ Creator: Scaffold standardized user resource (skill, agent, hook, instruction, plugin, prompt, schema, script, mcp)
 python3 .agents/scripts/agents-manager.py create <type> <name>
 
-# 🔍 Verifier: Audit integrity, frontmatter, permissions, and structure
-python3 .agents/scripts/agents-manager.py verify [--fix]
+# 🔍 Verifier: Audit integrity, frontmatter, permissions, schemas, core manifest & optional domain hooks
+python3 .agents/scripts/agents-manager.py verify [--fix] [--run-core-hooks]
 
 # 📊 Analyzer: Token consumption and cross-agent compatibility matrix
 python3 .agents/scripts/agents-manager.py analyze [name]

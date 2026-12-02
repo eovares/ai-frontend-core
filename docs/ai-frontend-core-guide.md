@@ -120,6 +120,13 @@ ai-core --core backend pull          # Downstream sync from ai-backend-core
 ai-core --core backend promote <res> # Upstream promote into ai-backend-core
 ```
 
+### Multi-Core Readiness Contract (`.agents/core.json`, `ai_core/`, and `layer` Taxonomy)
+
+To prepare clean horizontal expansion toward `ai-core-base` and domain cores (`ai-backend-core`, `ai-database-core`):
+- **Core Manifest (`.agents/core.json`)**: Declares formal hub identity (`name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain `extra_verify_commands` executed with `verify --run-core-hooks`), validated against `.agents/schemas/core.schema.json`.
+- **Modular Engine (`.agents/scripts/ai_core/`)**: `agents-manager.py` delegates to a stdlib-only package (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `cli`) with strict acyclic dependencies.
+- **Layer Taxonomy (`.agents/registry.json`)**: Every registered resource carries `"layer": "base"` (domain-agnostic AgentOps, Git, docs, CI, security, SDD) or `"layer": "domain"` (Frontend, Design Tokens, Figma, Web Components, Accessibility, Playwright QA).
+
 ---
 
 ## 4. Attaching to a New or Existing Repository
@@ -234,8 +241,8 @@ ai-core ignore sync
 # Pull latest upstream versions for remote GitHub skills tracked in registry.json
 ai-core update [resource-name]
 
-# Audit all workspace invariants (frontmatter, permissions, registry, MCP/ignore parity, path leaks)
-ai-core verify [--fix]
+# Audit all workspace invariants (frontmatter, permissions, registry, schemas, core.json, MCP/ignore parity, path leaks)
+ai-core verify [--fix] [--run-core-hooks]
 
 # Run environment & architecture diagnostics
 ai-core doctor

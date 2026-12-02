@@ -9,7 +9,7 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (129 Resources)
+                                  .agents/ ARTIFACT REGISTRY (131 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
@@ -21,7 +21,7 @@ This directory serves as the centralized, human-readable catalog and domain taxo
  │                                                                                                  │
  │  ⚙️ AgentOps, Governance & Workflows    │  ☁️ CI/CD, GitHub Actions & Releases                   │
  │  15 Skills, 2 Instructions, 1 Agent,    │  7 Skills (7 assets)                                   │
- │  3 Scripts, 3 Schemas, 1 MCP (25 assets)│                                                        │
+ │  4 Scripts, 4 Schemas, 1 MCP (27 assets)│                                                        │
  │                                                                                                  │
  │  🛡️ Security, SAST & Vulnerabilities    │  📐 Spec-Driven Dev & Architecture                     │
  │  4 Skills (4 assets)                    │  12 Skills, 1 Agent (13 assets)                        │
@@ -242,18 +242,21 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 5.2. Workspace Automation & Operational Tooling (Scripts)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **Script** | `agents-manager.py` | `.agents/scripts/agents-manager.py` | Universal CLI automation harness for registry provenance, MCP sync, health audits, and multi-project core distribution (`attach`, `detach`, `pull`, `promote`, `status`). |
+| **Script** | `agents-manager.py` | `.agents/scripts/agents-manager.py` | Backward-compatible CLI entrypoint delegating to `.agents/scripts/ai_core/` for registry provenance, MCP sync, health audits, and multi-project core distribution (`attach`, `detach`, `pull`, `promote`, `status`). |
+| **Script** | `ai_core` | `.agents/scripts/ai_core/` | Modular stdlib Python package (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `cli`) powering the core orchestration engine. |
 | **Script** | `ai-core` | `.agents/scripts/ai-core` | Global `PATH` CLI launcher for `ai-frontend-core` resolving `AI_CORE_HOME` or `~/.config/ai-core/config.json` while preserving target repository `cwd`. |
 | **Script** | `bootstrap-core.sh` | `.agents/scripts/bootstrap-core.sh` | Multi-machine and remote-agent bootstrapper that clones/updates the private core hub, installs `ai-core`, and optionally attaches to a target repository. |
 
 #### 5.3. Provenance Schemas, Injection Profiles & Resource Registry
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **Schema** | `registry.schema.json` | `.agents/schemas/registry.schema.json` | JSON Schema validating the structure, metadata, and provenance of `.agents/registry.json`. |
+| **Schema** | `registry.schema.json` | `.agents/schemas/registry.schema.json` | JSON Schema validating the structure, metadata, `layer` (`base` \| `domain`), and provenance of `.agents/registry.json`. |
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
 | **Schema** | `profiles.schema.json` | `.agents/schemas/profiles.schema.json` | JSON Schema validating `.agents/profiles.json` selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `all`). |
+| **Schema** | `core.schema.json` | `.agents/schemas/core.schema.json` | JSON Schema validating `.agents/core.json` multi-core manifest contracts, precedence (`priority`), dependencies (`requires`), and `extra_verify_commands`. |
+| **Manifest** | `core.json` | `.agents/core.json` | Formal multi-core contract declaring `name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain verify hooks. |
 | **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 129 local and imported resources. |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 131 local and imported resources with `layer` classification (`base` vs. `domain`). |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -416,7 +419,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 5 Subcategories (9 Skills, 2 Instructions, 1 Agent)
-5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 3 Scripts, 3 Schemas, 1 MCP, Registry, Profiles & Policies)
+5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 4 Scripts, 4 Schemas, 1 MCP, Core Manifest, Registry, Profiles & Policies)
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
 8. **📐 8. Spec-Driven Development (SDD), Specifications & Architecture** — 4 Subcategories (12 Skills, 1 Agent)

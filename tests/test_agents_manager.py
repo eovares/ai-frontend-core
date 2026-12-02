@@ -11,9 +11,11 @@ Covers:
 """
 
 import argparse
+import contextlib
 import importlib
 import importlib.machinery
 import importlib.util
+import io
 import json
 import os
 import subprocess
@@ -322,16 +324,19 @@ class TestHubLifecycleAndIpProtection(unittest.TestCase):
                 )
 
                 # 1. Attach with selective profile 'web-components' in symlink mode
-                mgr.cmd_attach(
-                    argparse.Namespace(
-                        target=str(target),
-                        mode="symlink",
-                        profile="web-components",
-                        force=False,
-                        allow_non_git=False,
-                        no_hook=False,
+                attach_buf = io.StringIO()
+                with contextlib.redirect_stdout(attach_buf):
+                    mgr.cmd_attach(
+                        argparse.Namespace(
+                            target=str(target),
+                            mode="symlink",
+                            profile="web-components",
+                            force=False,
+                            allow_non_git=False,
+                            no_hook=False,
+                        )
                     )
-                )
+                self.assertIn("[IP SAFE]", attach_buf.getvalue())
                 self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
                 self.assertTrue((target / ".agents" / "skills" / "lit-web-components").is_symlink())
                 self.assertFalse((target / ".agents" / "skills" / "figma-shaders").exists())
@@ -362,17 +367,26 @@ class TestHubLifecycleAndIpProtection(unittest.TestCase):
                 self.assertEqual(_git(target, "commit", "-q", "-m", "add code").returncode, 0)
 
                 # 3. Fleet status --all and pull --all + pull switching to narrower profile 'minimal' in copy mode
-                mgr.cmd_status(argparse.Namespace(target=None, all=True))
-                mgr.cmd_pull(argparse.Namespace(target=None, mode=None, profile=None, git_pull=False, all=True))
-                mgr.cmd_pull(
-                    argparse.Namespace(
-                        target=str(target),
-                        mode="copy",
-                        profile="minimal",
-                        git_pull=False,
-                        all=False,
+                status_buf = io.StringIO()
+                with contextlib.redirect_stdout(status_buf):
+                    mgr.cmd_status(argparse.Namespace(target=None, all=True))
+                self.assertIn("IP Clean", status_buf.getvalue())
+
+                pull_all_buf = io.StringIO()
+                with contextlib.redirect_stdout(pull_all_buf):
+                    mgr.cmd_pull(argparse.Namespace(target=None, mode=None, profile=None, git_pull=False, all=True))
+                self.assertIn("Fleet pull complete", pull_all_buf.getvalue())
+
+                with contextlib.redirect_stdout(io.StringIO()):
+                    mgr.cmd_pull(
+                        argparse.Namespace(
+                            target=str(target),
+                            mode="copy",
+                            profile="minimal",
+                            git_pull=False,
+                            all=False,
+                        )
                     )
-                )
                 self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
                 self.assertFalse((target / ".agents" / "skills" / "lit-web-components").exists())
                 self.assertTrue((target / ".agents" / "skills" / "git-commit").is_dir())
@@ -385,7 +399,10 @@ class TestHubLifecycleAndIpProtection(unittest.TestCase):
                 # 4. Detach preserves project-local memory, mcp.local.json & .vscode/settings.json; --purge cleans all
                 local_mem = target / ".agents" / "instructions" / "app-memory.md"
                 local_mem.write_text("## Local\nKeep local.\n", encoding="utf-8")
-                mgr.cmd_detach(argparse.Namespace(target=str(target), purge=False))
+                detach_buf = io.StringIO()
+                with contextlib.redirect_stdout(detach_buf):
+                    mgr.cmd_detach(argparse.Namespace(target=str(target), purge=False))
+                self.assertIn("Detached cleanly", detach_buf.getvalue())
                 self.assertTrue(local_mem.exists())
                 self.assertTrue((target / ".agents" / "mcp.local.json").exists())
                 self.assertTrue((target / ".vscode" / "settings.json").exists())
@@ -393,18 +410,22 @@ class TestHubLifecycleAndIpProtection(unittest.TestCase):
                 self.assertFalse((target / ".qwen" / "settings.json").exists())
                 self.assertNotIn(str(target.resolve()), mgr._load_core_registry_config()["attached_repos"])
 
-                mgr.cmd_attach(
-                    argparse.Namespace(
-                        target=str(target),
-                        mode="symlink",
-                        profile="auto",
-                        force=False,
-                        allow_non_git=False,
-                        no_hook=False,
+                auto_buf = io.StringIO()
+                with contextlib.redirect_stdout(auto_buf):
+                    mgr.cmd_attach(
+                        argparse.Namespace(
+                            target=str(target),
+                            mode="symlink",
+                            profile="auto",
+                            force=False,
+                            allow_non_git=False,
+                            no_hook=False,
+                        )
                     )
-                )
+                self.assertIn("Auto-detected profile 'minimal'", auto_buf.getvalue())
                 self.assertEqual(mgr._load_target_state(target)["profile"], "minimal")
-                mgr.cmd_detach(argparse.Namespace(target=str(target), purge=True))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    mgr.cmd_detach(argparse.Namespace(target=str(target), purge=True))
                 self.assertFalse((target / ".agents").exists())
                 self.assertEqual(_git(target, "status", "--porcelain").stdout.strip(), "")
             finally:

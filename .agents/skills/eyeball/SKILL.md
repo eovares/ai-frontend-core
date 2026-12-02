@@ -1,6 +1,6 @@
 ---
 name: eyeball
-description: 'Document analysis with inline source screenshots. When you ask Copilot to analyze a document, Eyeball generates a Word doc where every factual claim includes a highlighted screenshot from the source material so you can verify it with your own eyes.'
+description: 'Document analysis with inline source screenshots. When asked to analyze a document, Eyeball generates a Word doc where every factual claim includes a highlighted screenshot from the source material so you can verify it with your own eyes.'
 ---
 
 # Eyeball
@@ -24,12 +24,12 @@ Then follow the workflow below.
 
 The Eyeball Python utility is located at:
 ```
-<plugin_dir>/skills/eyeball/tools/eyeball.py
+.agents/skills/eyeball/tools/eyeball.py
 ```
 
 To find the actual path, run:
 ```bash
-find ~/.copilot/installed-plugins -name "eyeball.py" -path "*/eyeball/*" 2>/dev/null
+find .agents/skills -name "eyeball.py" -path "*/eyeball/*" 2>/dev/null
 ```
 
 If not found there, check the project directory or the user's home directory for the eyeball repo.

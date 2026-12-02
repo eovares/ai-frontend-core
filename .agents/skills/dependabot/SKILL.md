@@ -7,7 +7,7 @@ description: >-
   multi-ecosystem groups, security update configuration, auto-triage rules, or any GitHub
   Advanced Security (GHAS) supply chain security topic related to Dependabot. For pre-commit
   dependency vulnerability scanning in AI coding agents via the GitHub MCP Server, this skill
-  references the Advanced Security plugin (`advanced-security@copilot-plugins`). Use this skill
+  references GitHub Advanced Security dependency scanning tools (via the GitHub MCP Server). Use this skill
   when an agent needs to scan dependencies for known vulnerabilities before committing.
 ---
 

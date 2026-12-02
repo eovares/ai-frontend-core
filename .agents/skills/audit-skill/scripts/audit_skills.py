@@ -6,7 +6,8 @@ Enforces on ALL skills ('remote' and 'user'):
 1. Mandatory SKILL.md entrypoint + agentskills.io frontmatter bounds.
 2. Executable permissions (chmod +x) on scripts and zero leaked home paths.
 3. Strict Cross-Agent Neutrality in Frontmatter AND Body across Antigravity,
-   Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, and Gemini CLI.
+   Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, Gemini CLI, OpenCode,
+   Qwen Code, Kimi Code CLI, Hermes Agent, and Grok (via host adapters).
 
 Origin-Specific Directory & Authoring Policy:
 - 'remote' (imported skills): Preserves upstream directory structure intact (guides/,
@@ -42,7 +43,7 @@ FM_FORBIDDEN_KEYS = {"model", "vendor", "agent", "provider"}
 MODEL_LOCK_PATTERNS = [
     (
         re.compile(
-            r"\b(claude-(?:3|4|sonnet|opus|haiku)[\w.-]*|gpt-(?:4|5)[\w.-]*|o[134]-(?:mini|preview|pro)[\w.-]*|gemini-(?:1\.5|2\.[05]|3)[\w.-]*)\b",
+            r"\b(claude-(?:3|4|sonnet|opus|haiku)[\w.-]*|gpt-(?:4|5)[\w.-]*|o[134]-(?:mini|preview|pro)[\w.-]*|gemini-(?:1\.5|2\.[05]|3)[\w.-]*|qwen-(?:2|3|coder)[\w.-]*|kimi-[\w.-]+|grok-(?:2|3|4|code)[\w.-]*)\b",
             re.IGNORECASE,
         ),
         "Hardcoded LLM model identifier",
@@ -52,7 +53,7 @@ MODEL_LOCK_PATTERNS = [
 VENDOR_PATH_PATTERNS = [
     (
         re.compile(
-            r"(?:~/|\b)?\.(?:claude|gemini|cursor|copilot|windsurf|codex)/(?:skills|agents|rules|instructions|hooks|prompts|commands|installed-plugins|plugins)\b"
+            r"(?:~/|\b)?\.(?:claude|gemini|cursor|copilot|windsurf|codex|qwen|opencode|kimi-code|hermes)/(?:skills|agents|rules|instructions|hooks|prompts|commands|installed-plugins|plugins)\b"
         ),
         "Vendor-specific directory path (use canonical .agents/)",
     ),
@@ -61,7 +62,7 @@ VENDOR_PATH_PATTERNS = [
         "GitHub Copilot-specific config path (use canonical .agents/ or AGENTS.md)",
     ),
     (
-        re.compile(r"\b(?:CLAUDE\.md|\.cursorrules|\.windsurfrules)\b"),
+        re.compile(r"\b(?:CLAUDE\.md|QWEN\.md|\.cursorrules|\.windsurfrules)\b"),
         "Assistant-specific rule file reference (use canonical AGENTS.md)",
     ),
 ]
@@ -69,21 +70,21 @@ VENDOR_PATH_PATTERNS = [
 ASSISTANT_COUPLING_PATTERNS = [
     (
         re.compile(
-            r"\bYou are (?:Claude(?:\s+Code)?|GitHub\s+Copilot|Copilot|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?|ChatGPT)\b",
+            r"\bYou are (?:Claude(?:\s+Code)?|GitHub\s+Copilot|Copilot|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?|ChatGPT|OpenCode|Qwen\s+Code|Kimi(?:\s+Code)?|Hermes\s+Agent|Grok(?:\s+CLI)?)\b",
             re.IGNORECASE,
         ),
         "Assistant-locked persona ('You are <Assistant>')",
     ),
     (
         re.compile(
-            r"\b(?:ask|tell|prompt|instruct)\s+(?:GitHub\s+Copilot|Copilot|Claude(?:\s+Code)?|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?)\b",
+            r"\b(?:ask|tell|prompt|instruct)\s+(?:GitHub\s+Copilot|Copilot|Claude(?:\s+Code)?|Cursor|Windsurf|Antigravity|Codex|Gemini(?:\s+CLI)?|OpenCode|Qwen\s+Code|Kimi(?:\s+Code)?|Hermes\s+Agent|Grok(?:\s+CLI)?)\b",
             re.IGNORECASE,
         ),
         "Assistant-coupled user instruction ('ask <Assistant>...')",
     ),
     (
         re.compile(
-            r"\b(?:in|using|via|for)\s+(?:Claude\s+Code|Cursor\s+Composer|Cursor\s+Agent|GitHub\s+Copilot|Windsurf(?:\s+Cascade)?|Antigravity|Gemini\s+CLI|Codex\s+CLI)\b",
+            r"\b(?:in|using|via|for)\s+(?:Claude\s+Code|Cursor\s+Composer|Cursor\s+Agent|GitHub\s+Copilot|Windsurf(?:\s+Cascade)?|Antigravity|Gemini\s+CLI|Codex\s+CLI|OpenCode|Qwen\s+Code|Kimi(?:\s+Code)?|Hermes\s+Agent|Grok(?:\s+CLI)?)\b",
             re.IGNORECASE,
         ),
         "Assistant/IDE-coupled workflow instruction",

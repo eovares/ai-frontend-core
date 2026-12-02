@@ -3,7 +3,8 @@ name: audit-skill
 description: >
   Audits existing, newly created, or imported AI Agent Skills against the open Agent Skills
   specification (agentskills.io) and Cross-Agent Neutrality rules across Antigravity, Claude Code,
-  Cursor, GitHub Copilot, Windsurf, Codex, and Gemini CLI. Preserves original upstream folder
+  Cursor, GitHub Copilot, Windsurf, Codex, Gemini CLI, OpenCode, Qwen Code, Kimi Code CLI,
+  Hermes Agent, and Grok (via host adapters). Preserves original upstream folder
   structure and prose on imported remote skills for clean Git updates, while enforcing Standard
   Directory Anatomy on local user-created skills and strict frontmatter/body neutrality on all skills.
   Use when creating, importing, reviewing, or auditing skills in .agents/skills/. Do not use for
@@ -16,7 +17,7 @@ metadata:
 
 # Agent Skill Auditor (`audit-skill`)
 
-> **Vendor-Agnostic Skill Auditor & Dual-Origin Cross-Agent Neutrality Enforcer** for **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex**, and **Gemini CLI**.
+> **Vendor-Agnostic Skill Auditor & Dual-Origin Cross-Agent Neutrality Enforcer** for **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok (via host adapters)**.
 
 ---
 
@@ -58,10 +59,10 @@ Per `agentskills.io/specification` (`... # Any additional files or directories`)
 3. **Executable Permissions (All Skills):** Executable scripts inside `scripts/`, `tools/`, `bin/`, or carrying a `#!` shebang must have executable permissions (`chmod +x`).
 
 ### B. Frontmatter & Body Cross-Agent Neutrality (All Skills)
-Must execute agnostically across **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex**, and **Gemini CLI**:
+Must execute agnostically across **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok (via host adapters)**:
 1. **Zero Frontmatter Locks:** No `model:`, `vendor:`, `agent:`, `provider:`, or single-assistant phrasing inside `description`.
-2. **Zero LLM Model Locks:** No hardcoded model IDs (`claude-3`, `claude-sonnet`, `gpt-4`, `gpt-5`, `o1`, `o3`, `gemini-1.5`, `gemini-2.5`).
-3. **Zero Vendor Paths:** No `.claude/`, `~/.claude/`, `.gemini/`, `.cursor/`, `.cursorrules`, `.copilot/`, `~/.copilot/`, `.windsurf/`, `.codex/`, `.github/prompts/`, or `CLAUDE.md` (must use `.agents/` and `AGENTS.md`).
+2. **Zero LLM Model Locks:** No hardcoded model IDs (`claude-3`, `claude-sonnet`, `gpt-4`, `gpt-5`, `o1`, `o3`, `gemini-1.5`, `gemini-2.5`, `qwen-`, `kimi-`, `grok-`).
+3. **Zero Vendor Paths:** No `.claude/`, `~/.claude/`, `.gemini/`, `.cursor/`, `.copilot/`, `.windsurf/`, `.codex/`, `.qwen/`, `.opencode/`, `.kimi-code/`, `.hermes/`, `.cursorrules`, `.windsurfrules`, `.github/prompts/`, `CLAUDE.md`, or `QWEN.md` (must use `.agents/` and `AGENTS.md`).
 4. **Zero Proprietary Tool / Assistant Coupling:** Flags single-client phrasing (*"ask Copilot"*, *"in Claude Code"*, `@copilot-plugins`), vendor metadata folders (`agents/openai.yaml`), and proprietary tool mandates (`TodoWrite`, `AskUserQuestion`, `NotebookEdit`, `openSimpleBrowser`, `#codebase`, `@workspace`).
 
 ### C. Authoring Optimization Checks (`origin: "user"` Only, or `--strict-all`)

@@ -130,6 +130,10 @@ git init
 # Attach private AI core (symlink mode for local Mac/Linux workstations)
 ai-core attach
 
+# Or mount only the subset needed for a specific repo type
+ai-core profiles
+ai-core attach --profile design-tokens
+
 # Verify 0 private AI files are visible to Git
 ai-core status
 git status
@@ -141,14 +145,21 @@ git status
 cd /path/to/existing-public-repo
 
 # Local workstation (live symlink updates)
-ai-core attach
+ai-core attach --profile web-components
 
 # Strict sandbox, DevContainer, or remote agent-only runner (self-contained copy)
-ai-core attach --mode copy
+ai-core attach --mode copy --profile full-frontend
 
 # Confirm zero Git exposure and active IP guard
 ai-core status
 ```
+
+**Available Injection Profiles (`.agents/profiles.json`):**
+- `minimal`: Governance, Git workflows, PR/code review, refactoring, memory, `security-review`, `filesystem` + `typescript-lsp` MCP.
+- `design-tokens`: Extends `minimal` with W3C DTCG tokens, Figma variables/contrast audits, ADRs, npm OIDC releases, and `figma` MCP.
+- `web-components`: Extends `minimal` with Lit 3, Shadow DOM accessibility (WCAG 2.2), tokens, Vitest, Playwright E2E/a11y, and `playwright`/`chrome-devtools` MCP.
+- `full-frontend`: Extends `web-components` with full Figma design-to-code/Code Connect, DevTools regression diagnostics, CI/CD, and security scanning.
+- `all` (default): Mounts all hub resources without filtering.
 
 **Safety guarantees on existing repositories:**
 - If the repository already has a Git-tracked `AGENTS.md`, `attach` **never overwrites or excludes it**; your private hub rules are mounted at `.agents/CORE-AGENTS.md`.
@@ -256,9 +267,10 @@ export AI_CORE_HOME="$HOME/.ai-frontend-core"
 | `install-cli` | Install global `ai-core` launcher in `PATH` and register hub as default | `python3 .agents/scripts/agents-manager.py install-cli [--core-name frontend] [--bin-dir ~/.local/bin]` |
 | `register` | Register a named core hub in `~/.config/ai-core/config.json` | `ai-core register --core-name backend --path ~/code/ai-backend-core [--default]` |
 | `cores` | List all registered core profiles and check disk health | `ai-core cores` |
-| `attach` | Inject core layer into target repo + configure `.git/info/exclude` + install IP guard hook | `ai-core [--core <name>] attach [target] [--mode symlink\|copy] [--force] [--no-hook] [--allow-non-git]` |
-| `status` | Inspect attachment mode, hub commit drift, broken symlinks, exclude/hook status, and Git leak check | `ai-core status [target]` |
-| `pull` | Downstream sync from hub to attached target repo | `ai-core pull [target] [--git-pull] [--mode symlink\|copy]` |
+| `profiles` | List all selective injection profiles and resolved resource counts | `ai-core profiles` |
+| `attach` | Inject core layer into target repo + configure `.git/info/exclude` + install IP guard hook | `ai-core [--core <name>] attach [target] [--profile <name>] [--mode symlink\|copy] [--force] [--no-hook] [--allow-non-git]` |
+| `status` | Inspect attachment mode, profile, hub commit drift, broken symlinks, exclude/hook status, and Git leak check | `ai-core status [target]` |
+| `pull` | Downstream sync from hub to attached target repo | `ai-core pull [target] [--git-pull] [--profile <name>] [--mode symlink\|copy]` |
 | `promote` | Upstream sync of a resource from target repo back into hub with diff preview & `verify` | `ai-core [--core <name>] promote <name> [target] [--type <type>] [-y]` |
 | `detach` | Cleanly remove managed AI files, `.git/info/exclude` block, and `pre-commit` IP guard | `ai-core detach [target] [--purge]` |
 | `verify` | Audit all hub invariants, permissions, registry, MCP/ignore parity, and path leaks | `ai-core verify [--fix]` |

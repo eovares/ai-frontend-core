@@ -49,10 +49,11 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
      ```bash
      # Core Hub Distribution & Multi-Project Sync (ai-core CLI)
      python3 .agents/scripts/agents-manager.py install-cli [--bin-dir ~/.local/bin]
-     python3 .agents/scripts/agents-manager.py register [--path <hub_dir>]
-     python3 .agents/scripts/agents-manager.py attach [target_dir] [--mode symlink|copy]
+     python3 .agents/scripts/agents-manager.py register [--core-name frontend] [--path <hub_dir>]
+     python3 .agents/scripts/agents-manager.py profiles
+     python3 .agents/scripts/agents-manager.py attach [target_dir] [--profile <name>] [--mode symlink|copy]
      python3 .agents/scripts/agents-manager.py status [target_dir]
-     python3 .agents/scripts/agents-manager.py pull [target_dir] [--git-pull] [--mode symlink|copy]
+     python3 .agents/scripts/agents-manager.py pull [target_dir] [--git-pull] [--profile <name>] [--mode symlink|copy]
      python3 .agents/scripts/agents-manager.py promote <resource_name> [target_dir] [--type <type>]
      python3 .agents/scripts/agents-manager.py detach [target_dir] [--purge]
 

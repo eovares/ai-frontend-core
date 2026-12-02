@@ -9,7 +9,7 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (104 Resources)
+                                  .agents/ ARTIFACT REGISTRY (116 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
@@ -21,10 +21,10 @@ This directory serves as the centralized, human-readable catalog and domain taxo
  │                                                                                                  │
  │  ⚙️ AgentOps, Governance & Workflows    │  ☁️ CI/CD, GitHub Actions & Releases                   │
  │  15 Skills, 2 Instructions, 1 Agent,    │  7 Skills (7 assets)                                   │
- │  3 Scripts, 2 Schemas, 1 MCP (24 assets)│                                                        │
+ │  3 Scripts, 3 Schemas, 1 MCP (25 assets)│                                                        │
  │                                                                                                  │
  │  🛡️ Security, SAST & Vulnerabilities    │  🔌 Extensibility Points                               │
- │  4 Skills (4 assets)                    │  1 Hook, Plugins (.gitkeep), Prompts (.gitkeep)        │
+ │  4 Skills (4 assets)                    │  1 Hook, 5 Prompts, Plugins (.gitkeep)                 │
  │                                                                                                  │
  └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -243,12 +243,14 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Script** | `ai-core` | `.agents/scripts/ai-core` | Global `PATH` CLI launcher for `ai-frontend-core` resolving `AI_CORE_HOME` or `~/.config/ai-core/config.json` while preserving target repository `cwd`. |
 | **Script** | `bootstrap-core.sh` | `.agents/scripts/bootstrap-core.sh` | Multi-machine and remote-agent bootstrapper that clones/updates the private core hub, installs `ai-core`, and optionally attaches to a target repository. |
 
-#### 5.3. Provenance Schemas & Resource Registry (Schemas & Registry)
+#### 5.3. Provenance Schemas, Injection Profiles & Resource Registry
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Schema** | `registry.schema.json` | `.agents/schemas/registry.schema.json` | JSON Schema validating the structure, metadata, and provenance of `.agents/registry.json`. |
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 110 local and imported resources. |
+| **Schema** | `profiles.schema.json` | `.agents/schemas/profiles.schema.json` | JSON Schema validating `.agents/profiles.json` selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `all`). |
+| **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 116 local and imported resources. |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -349,9 +351,13 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Plugins** | `.agents/plugins/` | Reusable, namespaced packages combining skills, agents, rules, and MCP servers into single units. |
 
 #### 8.3. Prompt Engineering & Reusable Templates (Prompts)
-| Type | Location | Purpose & Extension Protocol |
-| :--- | :--- | :--- |
-| **Prompts** | `.agents/prompts/` | Reusable prompt templates, query structures, and domain-specific evaluation prompts. |
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Prompt** | `new-web-component` | `.agents/prompts/new-web-component.md` | Scaffolds an accessible Lit 3 Web Component with semantic design tokens, ARIA/keyboard contracts, and Vitest/Playwright tests. |
+| **Prompt** | `token-audit` | `.agents/prompts/token-audit.md` | Audits W3C DTCG design tokens, tier boundaries, WCAG contrast/focus metrics, and Figma variable drift. |
+| **Prompt** | `frontend-pr-review` | `.agents/prompts/frontend-pr-review.md` | Guides evidence-backed frontend PR reviews across correctness, accessibility, XSS/security, tests, and IP leak safety. |
+| **Prompt** | `a11y-audit-report` | `.agents/prompts/a11y-audit-report.md` | Structures static + Playwright/axe runtime WCAG 2.2 AA accessibility audit reports. |
+| **Prompt** | `release-checklist` | `.agents/prompts/release-checklist.md` | Guides SemVer releases, Keep a Changelog updates, OIDC npm trusted publishing, and docs sync verification. |
 
 ---
 
@@ -366,10 +372,22 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 5 Subcategories (9 Skills, 2 Instructions, 1 Agent)
-5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 3 Scripts, 2 Schemas, 1 MCP, Registry & Policies)
+5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 3 Scripts, 3 Schemas, 1 MCP, Registry, Profiles & Policies)
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
-8. **🔌 8. Extensibility Points** — 3 Subcategories (1 Hook, Plugins, Prompts)
+8. **🔌 8. Extensibility Points** — 3 Subcategories (1 Hook, 5 Prompts, Plugins)
+
+---
+
+### Overlap Disambiguation & Profile Mapping
+
+When multiple skills share adjacent domains, use this disambiguation matrix (enforced automatically by `--profile` in `.agents/profiles.json`):
+
+| Domain | Skills | When to Use Each | Included in Profiles |
+| :--- | :--- | :--- | :--- |
+| **Security** | `security-review` vs. `security-audit` | Use `security-review` for fast PR/branch data-flow & XSS/secret checks; use `security-audit` for deep full-repo/daemon threat-model audits. | `security-review` in `minimal`+; both in `all`. |
+| **GitHub Actions** | `github-actions-expert` vs. `github-actions-hardening` vs. `github-actions-efficiency` | Use `github-actions-expert` as the primary CI authoring/review skill; invoke `hardening` or `efficiency` for deep supply-chain or CI-cost optimization. | `github-actions-expert` in `full-frontend`; all 3 in `all`. |
+| **Design Tokens** | `design-tokens` vs. `design-tokens-workflow` vs. `cc-figma-tokens` vs. `sync-figma-token` | `design-tokens` holds spec & validators; `design-tokens-workflow` defines edit procedures; `cc-figma-tokens` / `sync-figma-token` handle Figma variable sync. | `design-tokens` & `full-frontend`. |
 
 ---
 

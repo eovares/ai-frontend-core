@@ -40,7 +40,10 @@ This template implements a **Single Source of Truth (SSOT)** model to coordinate
 │   ├── scripts/               # Automation scripts (agents-manager.py)
 │   ├── skills/                # Reusable procedural skills
 │   ├── mcp.json               # Canonical MCP server definitions
+│   ├── profiles.json          # Selective injection profiles (minimal, tokens, web-components, etc.)
 │   └── registry.json          # Source & provenance registry
+├── templates/                 # Optional starter boilerplate for target repos
+├── tests/                     # Automated unit & IP-protection tests (unittest)
 └── docs/                      # Architectural strategy and guides
 ```
 
@@ -139,6 +142,10 @@ cd /path/to/your-frontend-repo
 
 # Local workstation (live symlinks + invisible .git/info/exclude + pre-commit IP guard)
 ai-core attach
+
+# Selective injection by project type (reduces token overhead)
+ai-core profiles
+ai-core attach --profile web-components
 
 # Remote agent machine / strict sandbox (self-contained copy mode)
 ai-core attach --mode copy

@@ -31,8 +31,8 @@
 ## 3. Development Workflow and Tooling
 
 - **Core CLI / Manager**: `python3 .agents/scripts/agents-manager.py` (globally installed via `ai-core`)
-- **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify` and `python3 .agents/scripts/agents-manager.py doctor`
-- **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core attach [target] --mode symlink|copy`, `ai-core status`, `ai-core pull`, `ai-core promote <resource>`, `ai-core detach`
+- **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify`, `python3 .agents/scripts/agents-manager.py doctor`, `python3 .agents/skills/audit-skill/scripts/audit_skills.py`, and `python3 -m unittest discover -s tests -p 'test_*.py'`
+- **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core profiles`, `ai-core attach [target] --profile <name> --mode symlink|copy`, `ai-core status`, `ai-core pull [--profile <name>]`, `ai-core promote <resource>`, `ai-core detach`
 - **Design Token Spec Validation**: `python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify` and `python3 .agents/skills/design-tokens/scripts/validate_tokens.py`
 
 ---
@@ -51,6 +51,7 @@ When creating, reading, or maintaining agent resources, assistants must strictly
 | **Scripts**      | `.agents/scripts/<script-name>`        | Project automation and helper scripts executed by agents.      |
 | **Hooks**        | `.agents/hooks/`                       | Lifecycle triggers (e.g., pre-tool/post-tool execution hooks). |
 | **MCP Servers**  | `.agents/mcp.json`                     | Model Context Protocol (MCP) server definitions synced to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes`). |
+| **Profiles**     | `.agents/profiles.json`                | Composable selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `all`) for `ai-core attach --profile`. |
 | **Registry**     | `.agents/registry.json`                | Source registry tracking user-created items & upstream GitHub repositories. |
 | **AI Exclusions**| `.agents/aiignore`                     | Universal AI assistant exclusion rules synced to `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
 | **Schemas**      | `.agents/schemas/`                     | Local JSON Schemas providing validation & autocomplete for registry & MCP. |
@@ -89,9 +90,10 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 This repository operates as a **private hub** injected into target projects via the global CLI (`ai-core` -> `.agents/scripts/agents-manager.py`):
 
 - **Multi-Machine Registration**: Register the local clone with `ai-core register` (stored in `~/.config/ai-core/config.json`) or override via `AI_CORE_HOME`. Install globally into `PATH` with `python3 .agents/scripts/agents-manager.py install-cli`.
-- **Two Injection Modes**:
+- **Two Injection Modes & Selective Profiles**:
   - `--mode symlink` (default on local workstations): symlinks shared `.agents/` directories and shims to the hub for instant cross-project updates while keeping `AGENTS.md` and `*-memory.md` project-local.
   - `--mode copy` (recommended for remote agent hosts, containers, or strict sandboxes): copies core assets into the target workspace with zero external path dependencies.
+  - `--profile <minimal|design-tokens|web-components|full-frontend|all>`: filters mounted skills, agents, instructions, prompts, and MCP servers to match the target repository's scope (list with `ai-core profiles`).
 - **Two-Layer Separation**: Shared resources (`skills/`, `agents/`, `instructions/` excluding `*-memory.md`, `hooks/`, `plugins/`, `prompts/`, `schemas/`, `scripts/`, `mcp.json`, `aiignore`, shims, and generated MCP/ignore adapters) are mounted from this hub; project-local `AGENTS.md` and `*-memory.md` remain isolated per repository.
 - **Zero-Trace IP Protection**:
   - **Layer 1 (`.git/info/exclude`)**: `ai-core attach` writes all managed AI paths into the target repo's local `.git/info/exclude`, keeping them 100% invisible to public `.gitignore` and `git status`.

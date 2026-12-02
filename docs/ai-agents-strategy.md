@@ -61,6 +61,25 @@ flowchart TD
     NATIVE -->|Consumes Directly| AGENTS
 ```
 
+### MCP & AI Ignore Synchronization Fan-Out
+
+```mermaid
+flowchart LR
+    MCP[".agents/mcp.json (SSOT)"]
+    IGN[".agents/aiignore (SSOT)"]
+
+    MCP -->|"mcp sync"| VSCODE[".vscode/mcp.json — VS Code / Copilot"]
+    MCP -->|"mcp sync"| ROOTMCP[".mcp.json — Claude Code / Cursor"]
+    MCP -->|"mcp sync"| OC["opencode.json — OpenCode"]
+    MCP -->|"mcp sync"| QWENMCP[".qwen/settings.json — Qwen Code (httpUrl)"]
+    MCP -->|"mcp export --format hermes"| HERMES["~/.hermes/config.yaml — Hermes Agent"]
+    MCP -->|"interactive /mcp-config"| KIMI["Kimi Code CLI"]
+
+    IGN -->|"ignore sync"| CIGN[".cursorignore"]
+    IGN -->|"ignore sync"| CLIGN[".claudeignore"]
+    IGN -->|"ignore sync"| QIGN[".qwenignore"]
+```
+
 ---
 
 ## 3. Structure and File Roles
@@ -125,10 +144,11 @@ Rather than maintaining separate, proprietary vendor directories for each assist
 ├── instructions/  # Extended modular instruction sets
 ├── plugins/       # Namespaced bundles of skills, rules, and configurations
 ├── prompts/       # Reusable prompt templates and query patterns
-├── schemas/       # JSON Schemas for registry and MCP validation
+├── schemas/       # JSON Schemas for registry, MCP, and profiles validation
 ├── scripts/       # Automation scripts executable by agents
 ├── skills/        # Reusable procedural skills with SKILL.md definitions
 ├── mcp.json       # Canonical Model Context Protocol server definitions
+├── profiles.json  # Composable selective injection profiles
 └── registry.json  # Provenance registry tracking user and remote resources
 ```
 
@@ -146,5 +166,5 @@ Because Git does not track empty directories by default, each subdirectory in `.
 Whenever a project rule needs to be added, updated, or removed (such as adding a new naming convention or modifying linter rules):
 
 1. **Edit exclusively [AGENTS.md](../AGENTS.md).**
-2. **Do not modify** `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md`, as they automatically point to the Single Source of Truth.
-3. If an additional assistant is adopted in the future (e.g., Windsurf, Aider, or Codex), simply create its minimal adapter referencing `AGENTS.md`.
+2. **Do not modify** `CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, or `.github/copilot-instructions.md`, as they automatically point to the Single Source of Truth.
+3. If an additional assistant is adopted in the future, verify whether it reads `AGENTS.md` natively or add a minimal shim referencing `AGENTS.md`.

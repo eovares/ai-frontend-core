@@ -8,23 +8,43 @@ A comprehensive, reusable guide for setting up multi-assistant AI workflows (**C
 
 When multiple AI coding assistants collaborate on the same repository, avoid defining rules in multiple vendor-specific locations. Instead, use the **Single Source of Truth (SSOT)** pattern:
 
-```text
-                              ┌───────────────────────────────────┐
-                              │     Universal SSOT: AGENTS.md     │
-                              │        (.agents/ Architecture)    │
-                              └─────────────────┬─────────────────┘
-                                                │
-         ┌───────────────────────┬──────────────┴──────────────┬────────────────────────┐
-         ▼                       ▼                             ▼                        ▼
-┌──────────────────┐    ┌──────────────────┐         ┌──────────────────┐     ┌──────────────────┐
-│   Antigravity    │    │   Claude Code    │         │      Cursor      │     │  GitHub Copilot  │
-│ (GEMINI.md / AGY)│    │   (CLAUDE.md)    │         │  (.cursorrules)  │     │ (.github/copilot)│
-└──────────────────┘    └──────────────────┘         └──────────────────┘     └──────────────────┘
+```mermaid
+flowchart TD
+    subgraph SSOT["Canonical SSOT"]
+        AGENTS["AGENTS.md and .agents/ Architecture"]
+        MCP[".agents/mcp.json"]
+        IGN[".agents/aiignore"]
+    end
+
+    subgraph SHIMS["Lightweight Shims"]
+        GEMINI["GEMINI.md — Antigravity / Gemini CLI"]
+        CLAUDE["CLAUDE.md — Claude Code"]
+        QWEN["QWEN.md — Qwen Code"]
+        CURSOR[".cursorrules — Cursor"]
+        WINDSURF[".windsurfrules — Windsurf"]
+        COPILOT[".github/copilot-instructions.md — Copilot"]
+    end
+
+    subgraph NATIVE["Native AGENTS.md and Host Consumers"]
+        NAT["Codex · OpenCode · Kimi Code CLI · Hermes Agent · Grok Hosts"]
+    end
+
+    subgraph TARGETS["Synced MCP and Ignore Outputs"]
+        MCPOUT[".vscode/mcp.json · .mcp.json · opencode.json · .qwen/settings.json"]
+        HERMESOUT["mcp export --format hermes -> ~/.hermes/config.yaml"]
+        IGNOUT[".cursorignore · .claudeignore · .qwenignore"]
+    end
+
+    AGENTS --> SHIMS
+    AGENTS --> NATIVE
+    MCP -->|"mcp sync"| MCPOUT
+    MCP -->|"mcp export"| HERMESOUT
+    IGN -->|"ignore sync"| IGNOUT
 ```
 
 ### Core Governance Rules & SSOT Hierarchy (Ordered by Precedence)
 
-All AI assistants and contributors must strictly adhere to the 9 canonical governance rules defined in [AGENTS.md](../AGENTS.md), ordered by precedence:
+All AI assistants and contributors must strictly adhere to the 10 canonical governance rules defined in [AGENTS.md](../AGENTS.md), ordered by precedence:
 
 | # | Rule | Scope / Domain | Key Description & Invariant |
 | :-: | :--- | :--- | :--- |
@@ -36,7 +56,8 @@ All AI assistants and contributors must strictly adhere to the 9 canonical gover
 | **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Documentation | Whenever any agent resource is created, imported, modified, recategorized, or deleted, [docs/agent-resources-catalog.md](./agent-resources-catalog.md) must be updated immediately in lockstep. |
 | **7** | **Provenance Tracking: User-Created Resources (`origin: "user"`)** | 🏷️ Local Provenance | All user-authored resources must be recorded in `.agents/registry.json` tracking author, creation timestamp, target path, and description. |
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Remote Provenance | All external Git resources must be recorded in `.agents/registry.json` tracking upstream repository URL, subpath, pinned commit SHA, and installation path. |
-| **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling & Operations | All resource discovery, MCP configuration, scaffolding, verification, and updates must be executed via `.agents/agents/agents-manager.md` and `.agents/scripts/agents-manager.py`. |
+| **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling & Operations | All resource discovery, MCP configuration, scaffolding, verification, and updates must be executed via `.agents/agents/agents-manager.md` and `.agents/scripts/agents-manager.py` (or `ai-core`). |
+| **10** | **Private Core Distribution & IP Leak Protection** | 🛡️ Multi-Project IP | Attach private cores via `ai-core attach --profile <name>` (`symlink` or `copy`), isolate exclusions in `.git/info/exclude`, and enforce `.agents/hooks/prevent-ai-ip-leak`. |
 
 ---
 
@@ -52,10 +73,11 @@ To prevent creating fragmented proprietary folders (`.claude/`, `.gemini/`, `.cu
 ├── instructions/  # Extended, modular instruction files that complement AGENTS.md
 ├── plugins/       # Bundled capabilities (skills + rules + hooks)
 ├── prompts/       # Reusable prompt templates and query patterns
-├── schemas/       # JSON Schemas for registry and MCP validation
+├── schemas/       # JSON Schemas for registry, MCP, and profiles validation
 ├── scripts/       # Automation helper scripts executed by agents
 ├── skills/        # Reusable procedural skills (<skill-name>/SKILL.md)
 ├── mcp.json       # Canonical Model Context Protocol server definitions
+├── profiles.json  # Composable selective injection profiles
 └── registry.json  # Provenance registry tracking user and remote resources
 ```
 
@@ -205,6 +227,28 @@ All architectural guidelines, project rules, and conventions are centralized in:
 - Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.
 - Store any agent resources (skills, agents, instructions, prompts) inside `.agents/`.
 ```
+
+### E2. Root: `QWEN.md` (Qwen Code Adapter) & Extended Assistant Sync
+
+```markdown
+# QWEN.md
+
+Instructions for Qwen Code in this workspace.
+
+All architectural guidelines, project rules, and conventions are centralized in:
+👉 **[AGENTS.md](./AGENTS.md)**
+
+## Qwen Code-Specific Notes
+
+- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.
+- Store any agent resources (skills, agents, instructions, prompts) inside `.agents/`.
+```
+
+- **OpenCode**: Consumes `AGENTS.md` and `.agents/skills/` natively; `mcp sync` generates `opencode.json` (`"$schema": "https://opencode.ai/config.json"` with `local`/`remote` `mcp` entries).
+- **Qwen Code**: Uses `QWEN.md` (with `AGENTS.md` fallback), `.qwenignore` (synced via `ignore sync`), and `.qwen/settings.json` (generated via `mcp sync`, mapping `type: "http"` servers to `httpUrl`).
+- **Kimi Code CLI**: Consumes `AGENTS.md` and `.agents/skills/` natively; configure MCP via interactive `/mcp-config`.
+- **Hermes Agent**: Consumes `AGENTS.md` natively; export global `~/.hermes/config.yaml` `mcp_servers:` YAML via `python3 .agents/scripts/agents-manager.py mcp export --format hermes`.
+- **Grok (xAI)**: Supported via `AGENTS.md`- and MCP-compatible hosts (such as OpenCode, Cursor, or Windsurf).
 
 ### F. Generic VS Code Configuration (`.vscode/`)
 

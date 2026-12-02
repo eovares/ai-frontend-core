@@ -1760,6 +1760,17 @@
       "created_at": "2026-12-02T07:30:00.000000+00:00",
       "updated_at": "2026-12-02T07:30:00.000000+00:00",
       "description": "Modular stdlib Python package powering agents-manager.py (config, manifest, registry, mcp, ignore, verify, discover, doctor, attach, sync, cli)."
+    },
+    "brand-palette-from-images": {
+      "name": "brand-palette-from-images",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/brand-palette-from-images",
+      "created_at": "2026-12-02T21:41:01.833827+00:00",
+      "updated_at": "2026-12-02T22:21:43.727815+00:00",
+      "description": "Turns reference images into brand/theme color options for any design system: extracts hues, names themes in English, builds gamut-safe 50-950 scales, checks WCAG contrast and status-hue collisions, previews each theme in light and dark side by side with rich components and the full palette, and writes one file per theme (HTML, Markdown, DTCG tokens)."
     }
   }
 }

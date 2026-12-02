@@ -35,6 +35,11 @@
             "enum": ["skill", "agent", "instruction", "plugin", "prompt", "script", "hook", "schema", "mcp"],
             "description": "Type of agent resource"
           },
+          "layer": {
+            "type": "string",
+            "enum": ["base", "domain"],
+            "description": "Multi-core taxonomy layer: 'base' for domain-agnostic engineering/AgentOps assets or 'domain' for frontend-specific assets"
+          },
           "origin": {
             "type": "string",
             "enum": ["user", "remote"],

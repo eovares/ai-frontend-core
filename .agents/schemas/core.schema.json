@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/eovares/ai-frontend-core/main/.agents/schemas/core.schema.json",
+  "title": "AI Core Manifest Schema",
+  "description": "JSON Schema validating .agents/core.json formal multi-core contract and verification hooks.",
+  "type": "object",
+  "required": ["name", "version", "engine", "requires", "priority", "description"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI to the schema definition"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique lowercase core identifier (e.g., base, frontend, backend, database)"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+([-.][a-zA-Z0-9.]+)?$",
+      "description": "Semantic version (SemVer) of this core repository"
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Minimum compatible ai_core engine version constraint (e.g., >=2.0.0)"
+    },
+    "requires": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "description": "Ordered list of prerequisite core identifiers (e.g., ['base'])"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Composition merge precedence (lower priority loads first; higher priority overrides or extends)"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable summary of this core's domain scope and capabilities"
+    },
+    "extra_verify_commands": {
+      "type": "array",
+      "description": "Domain-specific verification commands executed by `verify --run-core-hooks`",
+      "items": {
+        "type": "object",
+        "required": ["name", "command"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique label for the verification hook"
+          },
+          "command": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Argv array executed from WORKSPACE_ROOT"
+          },
+          "optional": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, non-zero exit emits WARN instead of failing verification"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

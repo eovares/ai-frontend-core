@@ -6,6 +6,7 @@
     "chrome-extensions": {
       "name": "chrome-extensions",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "source_subpath": "skills/chrome-extensions",
@@ -19,6 +20,7 @@
     "modern-web-guidance": {
       "name": "modern-web-guidance",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "source_subpath": "skills/modern-web-guidance",
@@ -32,6 +34,7 @@
     "manage-agent-resources": {
       "name": "manage-agent-resources",
       "type": "skill",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/manage-agent-resources",
@@ -42,6 +45,7 @@
     "agents-manager": {
       "name": "agents-manager",
       "type": "agent",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/agents/agents-manager.md",
@@ -52,6 +56,7 @@
     "figma-use": {
       "name": "figma-use",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-use",
@@ -65,6 +70,7 @@
     "figma-generate-design": {
       "name": "figma-generate-design",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-generate-design",
@@ -78,6 +84,7 @@
     "figma-generate-library": {
       "name": "figma-generate-library",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-generate-library",
@@ -91,6 +98,7 @@
     "audit-design-system": {
       "name": "audit-design-system",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/edenspiekermann/Skills",
       "source_subpath": "skills/audit-design-system",
@@ -104,6 +112,7 @@
     "apply-design-system": {
       "name": "apply-design-system",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/edenspiekermann/Skills",
       "source_subpath": "skills/apply-design-system",
@@ -117,6 +126,7 @@
     "fix-design-system-finding": {
       "name": "fix-design-system-finding",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/edenspiekermann/Skills",
       "source_subpath": "skills/fix-design-system-finding",
@@ -130,6 +140,7 @@
     "rad-spacing": {
       "name": "rad-spacing",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/nolanperk/rad-spacing.git",
       "source_subpath": "rad-spacing.md",
@@ -143,6 +154,7 @@
     "sync-figma-token": {
       "name": "sync-figma-token",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/firebenders/sync-figma-token-skill.git",
       "source_subpath": "skills/sync-figma-token",
@@ -156,6 +168,7 @@
     "frontend-design": {
       "name": "frontend-design",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/anthropics/claude-plugins-official.git",
       "source_subpath": "plugins/frontend-design/skills/frontend-design/SKILL.md",
@@ -169,6 +182,7 @@
     "cc-figma-component": {
       "name": "cc-figma-component",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/nvillapiano/component-contracts-figma",
       "source_subpath": "skills/cc-figma-component",
@@ -182,6 +196,7 @@
     "cc-figma-tokens": {
       "name": "cc-figma-tokens",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/nvillapiano/component-contracts-figma",
       "source_subpath": "skills/cc-figma-tokens",
@@ -195,6 +210,7 @@
     "figma-3d-transforms": {
       "name": "figma-3d-transforms",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-3d-transforms",
@@ -208,6 +224,7 @@
     "figma-code-connect": {
       "name": "figma-code-connect",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-code-connect",
@@ -221,6 +238,7 @@
     "figma-code-workflows": {
       "name": "figma-code-workflows",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-code-workflows",
@@ -234,6 +252,7 @@
     "figma-create-new-file": {
       "name": "figma-create-new-file",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-create-new-file",
@@ -247,6 +266,7 @@
     "figma-design-to-code": {
       "name": "figma-design-to-code",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-design-to-code",
@@ -260,6 +280,7 @@
     "figma-generate-diagram": {
       "name": "figma-generate-diagram",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-generate-diagram",
@@ -273,6 +294,7 @@
     "figma-generative-plugins": {
       "name": "figma-generative-plugins",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-generative-plugins",
@@ -286,6 +308,7 @@
     "figma-implement-motion": {
       "name": "figma-implement-motion",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-implement-motion",
@@ -299,6 +322,7 @@
     "figma-shaders": {
       "name": "figma-shaders",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-shaders",
@@ -312,6 +336,7 @@
     "figma-spec": {
       "name": "figma-spec",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-spec",
@@ -325,6 +350,7 @@
     "figma-swiftui": {
       "name": "figma-swiftui",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-swiftui",
@@ -338,6 +364,7 @@
     "figma-use-figjam": {
       "name": "figma-use-figjam",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-use-figjam",
@@ -351,6 +378,7 @@
     "figma-use-motion": {
       "name": "figma-use-motion",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-use-motion",
@@ -364,6 +392,7 @@
     "figma-use-slides": {
       "name": "figma-use-slides",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/figma/mcp-server-guide.git",
       "source_subpath": "skills/figma-use-slides",
@@ -377,6 +406,7 @@
     "agents-manager-script": {
       "name": "agents-manager-script",
       "type": "script",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/scripts/agents-manager.py",
@@ -387,6 +417,7 @@
     "registry": {
       "name": "registry",
       "type": "schema",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/schemas/registry.schema.json",
@@ -397,6 +428,7 @@
     "mcp": {
       "name": "mcp",
       "type": "schema",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/schemas/mcp.schema.json",
@@ -407,6 +439,7 @@
     "filesystem": {
       "name": "filesystem",
       "type": "mcp",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/mcp.json",
@@ -417,6 +450,7 @@
     "markdown-gfm": {
       "name": "markdown-gfm",
       "type": "instruction",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "instructions/markdown-gfm.instructions.md",
@@ -430,6 +464,7 @@
     "markdown-accessibility": {
       "name": "markdown-accessibility",
       "type": "instruction",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "instructions/markdown-accessibility.instructions.md",
@@ -443,6 +478,7 @@
     "markdown-accessibility-assistant": {
       "name": "markdown-accessibility-assistant",
       "type": "agent",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "agents/markdown-accessibility-assistant.agent.md",
@@ -456,6 +492,7 @@
     "documentation-writer": {
       "name": "documentation-writer",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/documentation-writer",
@@ -469,6 +506,7 @@
     "docs-sync-audit": {
       "name": "docs-sync-audit",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/docs-sync-audit",
@@ -482,6 +520,7 @@
     "create-llms": {
       "name": "create-llms",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/create-llms",
@@ -495,6 +534,7 @@
     "update-llms": {
       "name": "update-llms",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/update-llms",
@@ -508,6 +548,7 @@
     "create-readme": {
       "name": "create-readme",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/create-readme",
@@ -521,6 +562,7 @@
     "figma": {
       "name": "figma",
       "type": "mcp",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/mcp.json",
@@ -531,6 +573,7 @@
     "playwright": {
       "name": "playwright",
       "type": "mcp",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/mcp.json",
@@ -541,6 +584,7 @@
     "playwright-cli": {
       "name": "playwright-cli",
       "type": "skill",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/playwright-cli",
@@ -551,6 +595,7 @@
     "playwright-typescript": {
       "name": "playwright-typescript",
       "type": "instruction",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "instructions/playwright-typescript.instructions.md",
@@ -564,6 +609,7 @@
     "playwright-generate-test": {
       "name": "playwright-generate-test",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/playwright-generate-test",
@@ -577,6 +623,7 @@
     "playwright-explore-website": {
       "name": "playwright-explore-website",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/playwright-explore-website",
@@ -590,6 +637,7 @@
     "devtools-regression-investigator": {
       "name": "devtools-regression-investigator",
       "type": "agent",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "agents/devtools-regression-investigator.agent.md",
@@ -603,6 +651,7 @@
     "a11y": {
       "name": "a11y",
       "type": "instruction",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "instructions/a11y.instructions.md",
@@ -616,6 +665,7 @@
     "accessibility-runtime-tester": {
       "name": "accessibility-runtime-tester",
       "type": "agent",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "agents/accessibility-runtime-tester.agent.md",
@@ -629,6 +679,7 @@
     "accessibility": {
       "name": "accessibility",
       "type": "agent",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/agents/accessibility.md",
@@ -639,6 +690,7 @@
     "web-component-specialist": {
       "name": "web-component-specialist",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/web-component-specialist",
@@ -652,6 +704,7 @@
     "design-system-auditor": {
       "name": "design-system-auditor",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/design-system-auditor",
@@ -665,6 +718,7 @@
     "kb-design-system": {
       "name": "kb-design-system",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/kb-design-system",
@@ -678,6 +732,7 @@
     "kb-playwright-testing": {
       "name": "kb-playwright-testing",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/kb-playwright-testing",
@@ -691,6 +746,7 @@
     "i18n-accessibility": {
       "name": "i18n-accessibility",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/i18n-accessibility",
@@ -704,6 +760,7 @@
     "npm-trusted-publishing": {
       "name": "npm-trusted-publishing",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/npm-trusted-publishing",
@@ -717,6 +774,7 @@
     "nodejs-javascript-vitest": {
       "name": "nodejs-javascript-vitest",
       "type": "instruction",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "instructions/nodejs-javascript-vitest.instructions.md",
@@ -730,6 +788,7 @@
     "taming": {
       "name": "taming",
       "type": "instruction",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -743,6 +802,7 @@
     "git-commit": {
       "name": "git-commit",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -756,6 +816,7 @@
     "create-agentsmd": {
       "name": "create-agentsmd",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -769,6 +830,7 @@
     "test-gap-audit": {
       "name": "test-gap-audit",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -782,6 +844,7 @@
     "create-architectural-decision-record": {
       "name": "create-architectural-decision-record",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -795,6 +858,7 @@
     "security-review": {
       "name": "security-review",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -808,6 +872,7 @@
     "refactor-plan": {
       "name": "refactor-plan",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -821,6 +886,7 @@
     "code-review-generic": {
       "name": "code-review-generic",
       "type": "instruction",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -834,6 +900,7 @@
     "qa-engineering-best-practices": {
       "name": "qa-engineering-best-practices",
       "type": "instruction",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -847,6 +914,7 @@
     "pr-address-feedback": {
       "name": "pr-address-feedback",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -860,6 +928,7 @@
     "acquire-codebase-knowledge": {
       "name": "acquire-codebase-knowledge",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -873,6 +942,7 @@
     "create-github-action-workflow-specification": {
       "name": "create-github-action-workflow-specification",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -886,6 +956,7 @@
     "github-release": {
       "name": "github-release",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -899,6 +970,7 @@
     "dependabot": {
       "name": "dependabot",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -912,6 +984,7 @@
     "github-actions-hardening": {
       "name": "github-actions-hardening",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -925,6 +998,7 @@
     "secret-scanning": {
       "name": "secret-scanning",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -938,6 +1012,7 @@
     "github-actions-efficiency": {
       "name": "github-actions-efficiency",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -951,6 +1026,7 @@
     "codeql": {
       "name": "codeql",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -964,6 +1040,7 @@
     "github-actions-expert": {
       "name": "github-actions-expert",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -977,6 +1054,7 @@
     "conventional-branch": {
       "name": "conventional-branch",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -990,6 +1068,7 @@
     "rebase-current-branch": {
       "name": "rebase-current-branch",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1003,6 +1082,7 @@
     "excalidraw-diagram-generator": {
       "name": "excalidraw-diagram-generator",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1016,6 +1096,7 @@
     "doublecheck": {
       "name": "doublecheck",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1029,6 +1110,7 @@
     "editorconfig": {
       "name": "editorconfig",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1042,6 +1124,7 @@
     "eyeball": {
       "name": "eyeball",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1055,6 +1138,7 @@
     "prompt-optimizer": {
       "name": "prompt-optimizer",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1068,6 +1152,7 @@
     "typescript-lsp": {
       "name": "typescript-lsp",
       "type": "mcp",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/mcp.json",
@@ -1078,6 +1163,7 @@
     "caveman": {
       "name": "caveman",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/JuliusBrussee/caveman.git",
       "ref": "main",
@@ -1091,6 +1177,7 @@
     "chrome-devtools": {
       "name": "chrome-devtools",
       "type": "mcp",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/mcp.json",
@@ -1101,6 +1188,7 @@
     "chrome-devtools-skill": {
       "name": "chrome-devtools-skill",
       "type": "skill",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/chrome-devtools",
@@ -1111,6 +1199,7 @@
     "remember": {
       "name": "remember",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1125,6 +1214,7 @@
     "memory-merger": {
       "name": "memory-merger",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "repo_url": "https://github.com/github/awesome-copilot.git",
       "ref": "main",
@@ -1139,6 +1229,7 @@
     "security-audit": {
       "name": "security-audit",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/cloudflare/security-audit-skill.git",
       "source_subpath": "skills/security-audit",
@@ -1152,6 +1243,7 @@
     "modal-specialist": {
       "name": "modal-specialist",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/modal-specialist",
@@ -1166,6 +1258,7 @@
     "keyboard-navigator": {
       "name": "keyboard-navigator",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/keyboard-navigator",
@@ -1180,6 +1273,7 @@
     "aria-specialist": {
       "name": "aria-specialist",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/aria-specialist",
@@ -1194,6 +1288,7 @@
     "forms-specialist": {
       "name": "forms-specialist",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/forms-specialist",
@@ -1208,6 +1303,7 @@
     "tables-data-specialist": {
       "name": "tables-data-specialist",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/tables-data-specialist",
@@ -1222,6 +1318,7 @@
     "data-visualization-accessibility": {
       "name": "data-visualization-accessibility",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/data-visualization-accessibility",
@@ -1236,6 +1333,7 @@
     "ci-accessibility": {
       "name": "ci-accessibility",
       "type": "skill",
+      "layer": "domain",
       "origin": "remote",
       "source_url": "https://github.com/Community-Access/accessibility-agents.git",
       "source_subpath": "skills/ci-accessibility",
@@ -1250,6 +1348,7 @@
     "ub-mode": {
       "name": "ub-mode",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/unclebob/ub-mode.git",
       "source_subpath": null,
@@ -1263,6 +1362,7 @@
     "audit-skill": {
       "name": "audit-skill",
       "type": "skill",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/audit-skill",
@@ -1273,6 +1373,7 @@
     "design-tokens": {
       "name": "design-tokens",
       "type": "skill",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/design-tokens",
@@ -1294,6 +1395,7 @@
     "tokens": {
       "name": "tokens",
       "type": "instruction",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/instructions/tokens.md",
@@ -1304,6 +1406,7 @@
     "design-tokens-workflow": {
       "name": "design-tokens-workflow",
       "type": "skill",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/design-tokens-workflow",
@@ -1314,6 +1417,7 @@
     "lit-web-components": {
       "name": "lit-web-components",
       "type": "skill",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/lit-web-components",
@@ -1324,6 +1428,7 @@
     "web-components-memory": {
       "name": "web-components-memory",
       "type": "instruction",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/instructions/web-components-memory.md",
@@ -1334,6 +1439,7 @@
     "web-components": {
       "name": "web-components",
       "type": "instruction",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/instructions/web-components.md",
@@ -1344,6 +1450,7 @@
     "atomic-and-subatomic-design": {
       "name": "atomic-and-subatomic-design",
       "type": "skill",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/skills/atomic-and-subatomic-design",
@@ -1354,6 +1461,7 @@
     "bootstrap-core": {
       "name": "bootstrap-core",
       "type": "script",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/scripts/bootstrap-core.sh",
@@ -1364,6 +1472,7 @@
     "ai-core": {
       "name": "ai-core",
       "type": "script",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/scripts/ai-core",
@@ -1374,6 +1483,7 @@
     "prevent-ai-ip-leak": {
       "name": "prevent-ai-ip-leak",
       "type": "hook",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/hooks/prevent-ai-ip-leak",
@@ -1384,6 +1494,7 @@
     "profiles": {
       "name": "profiles",
       "type": "schema",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/schemas/profiles.schema.json",
@@ -1394,6 +1505,7 @@
     "new-web-component": {
       "name": "new-web-component",
       "type": "prompt",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/prompts/new-web-component.md",
@@ -1404,6 +1516,7 @@
     "token-audit": {
       "name": "token-audit",
       "type": "prompt",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/prompts/token-audit.md",
@@ -1414,6 +1527,7 @@
     "frontend-pr-review": {
       "name": "frontend-pr-review",
       "type": "prompt",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/prompts/frontend-pr-review.md",
@@ -1424,6 +1538,7 @@
     "a11y-audit-report": {
       "name": "a11y-audit-report",
       "type": "prompt",
+      "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/prompts/a11y-audit-report.md",
@@ -1434,6 +1549,7 @@
     "release-checklist": {
       "name": "release-checklist",
       "type": "prompt",
+      "layer": "base",
       "origin": "user",
       "author": "Edward Ovares",
       "target_path": ".agents/prompts/release-checklist.md",
@@ -1444,6 +1560,7 @@
     "intent-driven-development": {
       "name": "intent-driven-development",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/intent-driven-development",
@@ -1457,6 +1574,7 @@
     "product-capability": {
       "name": "product-capability",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/product-capability",
@@ -1470,6 +1588,7 @@
     "story-lifecycle": {
       "name": "story-lifecycle",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/story-lifecycle",
@@ -1483,6 +1602,7 @@
     "tdd-workflow": {
       "name": "tdd-workflow",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/tdd-workflow",
@@ -1496,6 +1616,7 @@
     "verification-loop": {
       "name": "verification-loop",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/verification-loop",
@@ -1509,6 +1630,7 @@
     "contract-first": {
       "name": "contract-first",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/contract-first",
@@ -1522,6 +1644,7 @@
     "architecture-decision-records": {
       "name": "architecture-decision-records",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/architecture-decision-records",
@@ -1535,6 +1658,7 @@
     "change-impact": {
       "name": "change-impact",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/change-impact",
@@ -1548,6 +1672,7 @@
     "living-docs-governance": {
       "name": "living-docs-governance",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/living-docs-governance",
@@ -1561,6 +1686,7 @@
     "blueprint": {
       "name": "blueprint",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "skills/blueprint",
@@ -1574,6 +1700,7 @@
     "spec-miner": {
       "name": "spec-miner",
       "type": "agent",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/affaan-m/ECC.git",
       "source_subpath": "agents/spec-miner.md",
@@ -1587,6 +1714,7 @@
     "create-specification": {
       "name": "create-specification",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/create-specification",
@@ -1600,6 +1728,7 @@
     "update-specification": {
       "name": "update-specification",
       "type": "skill",
+      "layer": "base",
       "origin": "remote",
       "source_url": "https://github.com/github/awesome-copilot.git",
       "source_subpath": "skills/update-specification",
@@ -1609,6 +1738,28 @@
       "created_at": "2026-12-02T05:16:12.831564+00:00",
       "updated_at": "2026-12-02T05:16:12.831564+00:00",
       "description": "Update an existing specification file for the solution, optimized for Generative AI consumption based on new requirements or updates to any existing code."
+    },
+    "core": {
+      "name": "core",
+      "type": "schema",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/schemas/core.schema.json",
+      "created_at": "2026-12-02T07:30:00.000000+00:00",
+      "updated_at": "2026-12-02T07:30:00.000000+00:00",
+      "description": "JSON Schema validating .agents/core.json multi-core manifest contract."
+    },
+    "ai_core": {
+      "name": "ai_core",
+      "type": "script",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/scripts/ai_core",
+      "created_at": "2026-12-02T07:30:00.000000+00:00",
+      "updated_at": "2026-12-02T07:30:00.000000+00:00",
+      "description": "Modular stdlib Python package powering agents-manager.py (config, manifest, registry, mcp, ignore, verify, discover, doctor, attach, sync, cli)."
     }
   }
 }

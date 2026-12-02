@@ -1,0 +1,21 @@
+{
+  "$schema": "./schemas/core.schema.json",
+  "name": "frontend",
+  "version": "1.0.0",
+  "engine": ">=2.0.0",
+  "requires": [
+    "base"
+  ],
+  "priority": 20,
+  "description": "AI Frontend Core: Design Systems, W3C DTCG Tokens, Figma MCP, Lit 3 Web Components, WCAG 2.2 AA Accessibility, and Playwright/DevTools Browser QA.",
+  "extra_verify_commands": [
+    {
+      "name": "design-tokens-validator-tests",
+      "command": [
+        "python3",
+        ".agents/skills/design-tokens/scripts/test_validate_tokens.py"
+      ],
+      "optional": false
+    }
+  ]
+}

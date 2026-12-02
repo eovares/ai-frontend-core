@@ -1,0 +1,9 @@
+{
+  "project": "Sample design system",
+  "autoshift": true,
+  "themes": [
+    {"name": "Harbor", "seed": "#2E6A9E", "why": "Calm, trustworthy and professional; a safe default."},
+    {"name": "Plum", "seed": "#A23B72", "why": "Creative and distinctive; the expressive option."},
+    {"name": "Fern", "seed": "#5D7B2A", "why": "Natural and fresh; understated."}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Default system families that every brand theme must coexist with. Override with the spec field 'system'.",
+  "neutral": {
+    "50": "#F8F9FA", "100": "#F1F3F5", "200": "#E3E6EA", "300": "#CED3DA",
+    "400": "#A9B0BA", "500": "#858D98", "600": "#6B7280", "700": "#4B5260",
+    "800": "#2F3542", "900": "#1A1E26", "950": "#0E1117"
+  },
+  "white": "#FFFFFF",
+  "black": "#000000",
+  "families": [
+    {"key": "red",    "hue": 27,  "cmax": 0.19, "roles": ["danger"]},
+    {"key": "amber",  "hue": 75,  "cmax": 0.15, "roles": ["warning"], "bold": "dark"},
+    {"key": "green",  "hue": 150, "cmax": 0.15, "roles": ["success"]},
+    {"key": "teal",   "hue": 195, "cmax": 0.11, "roles": ["info", "accent"]},
+    {"key": "purple", "hue": 300, "cmax": 0.16, "roles": ["discovery", "accent"]}
+  ]
+}

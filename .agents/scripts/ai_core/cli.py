@@ -5,6 +5,7 @@ Argparse CLI parser and dispatcher for ai_core / agents-manager.py.
 import argparse
 
 from .attach import cmd_attach, cmd_detach, cmd_status
+from .changelog import cmd_changelog
 from .config import cmd_cores, cmd_install_cli, cmd_register
 from .discover import cmd_discover
 from .doctor import cmd_doctor, cmd_init
@@ -223,6 +224,37 @@ def build_parser() -> argparse.ArgumentParser:
     ignore_check_p = ignore_sub.add_parser("check", help="Check parity between .agents/aiignore and adapter files.")
     ignore_check_p.set_defaults(func=cmd_ignore, ignore_action="check")
     ignore_p.set_defaults(func=cmd_ignore, ignore_action="sync")
+
+    # CHANGELOG (Automated Keep a Changelog 1.1.0)
+    cl_p = subparsers.add_parser("changelog", help="Manage CHANGELOG.md entries (show, add, sync, release).")
+    cl_sub = cl_p.add_subparsers(dest="changelog_action", required=False)
+
+    cl_show_p = cl_sub.add_parser("show", help="Print [Unreleased] entries from CHANGELOG.md.")
+    cl_show_p.set_defaults(func=cmd_changelog, changelog_action="show")
+
+    cl_add_p = cl_sub.add_parser("add", help="Add a categorized entry under ## [Unreleased].")
+    cl_add_p.add_argument("message", help="Changelog entry description")
+    cl_add_p.add_argument(
+        "--type",
+        dest="section_type",
+        default="changed",
+        choices=["added", "add", "feat", "changed", "change", "deprecated", "deprecate", "removed", "remove", "fixed", "fix", "security", "sec"],
+        help="Keep a Changelog category (default: changed)",
+    )
+    cl_add_p.add_argument("--scope", help="Optional bold component/domain prefix (e.g., skills, cli, a11y)")
+    cl_add_p.set_defaults(func=cmd_changelog, changelog_action="add")
+
+    cl_sync_p = cl_sub.add_parser("sync", help="Populate CHANGELOG.md [Unreleased] from Conventional Commits.")
+    cl_sync_p.add_argument("--since", help="Optional Git ref boundary (e.g., v1.0.0; defaults to latest tag or last 30 commits)")
+    cl_sync_p.set_defaults(func=cmd_changelog, changelog_action="sync")
+
+    cl_rel_p = cl_sub.add_parser("release", help="Promote [Unreleased] entries into a SemVer release heading.")
+    cl_rel_p.add_argument("version", help="Release SemVer version (e.g., 1.1.0)")
+    cl_rel_p.add_argument("--date", help="Release date YYYY-MM-DD (defaults to today)")
+    cl_rel_p.add_argument("--bump-core", action="store_true", help="Also update .agents/core.json version field")
+    cl_rel_p.set_defaults(func=cmd_changelog, changelog_action="release")
+
+    cl_p.set_defaults(func=cmd_changelog, changelog_action="show")
 
     return parser
 

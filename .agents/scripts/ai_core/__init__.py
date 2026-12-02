@@ -21,6 +21,17 @@ from .attach import (
     cmd_detach,
     cmd_status,
 )
+from .changelog import (
+    CHANGELOG_FILE,
+    CHANGELOG_SECTIONS,
+    COMMIT_TYPE_TO_SECTION,
+    SECTION_ALIASES,
+    add_changelog_entry,
+    cmd_changelog,
+    parse_conventional_commit,
+    release_changelog,
+    sync_changelog_from_git,
+)
 from .cli import build_parser, main
 from .config import (
     AGENTS_DIR,
@@ -267,6 +278,16 @@ __all__ = [
     "_locate_target_resource",
     "_print_resource_diff",
     "cmd_promote",
+    # changelog
+    "CHANGELOG_FILE",
+    "CHANGELOG_SECTIONS",
+    "COMMIT_TYPE_TO_SECTION",
+    "SECTION_ALIASES",
+    "parse_conventional_commit",
+    "add_changelog_entry",
+    "sync_changelog_from_git",
+    "release_changelog",
+    "cmd_changelog",
     # cli
     "build_parser",
     "main",

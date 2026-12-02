@@ -1771,6 +1771,17 @@
       "created_at": "2026-12-02T21:41:01.833827+00:00",
       "updated_at": "2026-12-02T22:21:43.727815+00:00",
       "description": "Turns reference images into brand/theme color options for any design system: extracts hues, names themes in English, builds gamut-safe 50-950 scales, checks WCAG contrast and status-hue collisions, previews each theme in light and dark side by side with rich components and the full palette, and writes one file per theme (HTML, Markdown, DTCG tokens)."
+    },
+    "changelog-manager": {
+      "name": "changelog-manager",
+      "type": "skill",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/changelog-manager",
+      "created_at": "2026-12-02T16:40:00.000000+00:00",
+      "updated_at": "2026-12-02T16:40:00.000000+00:00",
+      "description": "Maintains CHANGELOG.md in Keep a Changelog 1.1.0 format via the ai-core changelog CLI and Conventional Commit synchronization."
     }
   }
 }

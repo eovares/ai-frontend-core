@@ -9,19 +9,19 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (131 Resources)
+                                  .agents/ ARTIFACT REGISTRY (133 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
- │  28 Skills, 1 Inst, 1 MCP (30 assets)   │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
+ │  29 Skills, 1 Inst, 1 MCP (31 assets)   │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
  │                                                                                                  │
  │  🧪 Web App Testing & Playwright        │  📝 Documentation & Visual Diagramming                 │
  │  6 Skills, 3 Instructions, 2 Agents,    │  9 Skills, 2 Instructions, 1 Agent (12 assets)          │
  │  2 MCPs (13 assets)                     │                                                        │
  │                                                                                                  │
  │  ⚙️ AgentOps, Governance & Workflows    │  ☁️ CI/CD, GitHub Actions & Releases                   │
- │  15 Skills, 2 Instructions, 1 Agent,    │  7 Skills (7 assets)                                   │
- │  4 Scripts, 4 Schemas, 1 MCP (27 assets)│                                                        │
+ │  16 Skills, 2 Instructions, 1 Agent,    │  7 Skills (7 assets)                                   │
+ │  4 Scripts, 4 Schemas, 1 MCP (28 assets)│                                                        │
  │                                                                                                  │
  │  🛡️ Security, SAST & Vulnerabilities    │  📐 Spec-Driven Dev & Architecture                     │
  │  4 Skills (4 assets)                    │  12 Skills, 1 Agent (13 assets)                        │
@@ -257,7 +257,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Schema** | `core.schema.json` | `.agents/schemas/core.schema.json` | JSON Schema validating `.agents/core.json` multi-core manifest contracts, precedence (`priority`), dependencies (`requires`), and `extra_verify_commands`. |
 | **Manifest** | `core.json` | `.agents/core.json` | Formal multi-core contract declaring `name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain verify hooks. |
 | **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 131 local and imported resources with `layer` classification (`base` vs. `domain`). |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 133 local and imported resources with `layer` classification (`base` vs. `domain`). |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -290,10 +290,12 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `refactor-plan` | `.agents/skills/refactor-plan/SKILL.md` | Creates a concrete multi-phase plan before executing multi-file refactoring. |
 | **Skill** | `ub-mode` | `.agents/skills/ub-mode/SKILL.md` | Enforces disciplined engineering principles: First Make it Work, Then Make it Right, Follow Practice (TDD, CRAP, Dryer, Mutator). |
 
-#### 5.7. Git Version Control & Branch Management (Skills)
+#### 5.7. Git Version Control, Changelogs & Branch Management (Skills & Root History)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Skill** | `git-commit` | `.agents/skills/git-commit/SKILL.md` | Examines diff, stages files, writes Conventional Commits message, and commits safely. |
+| **Skill** | `changelog-manager` | `.agents/skills/changelog-manager/SKILL.md` | Maintains `CHANGELOG.md` in Keep a Changelog 1.1.0 format via `ai-core changelog` and Conventional Commit synchronization. |
+| **Changelog** | `CHANGELOG.md` | `CHANGELOG.md` | Canonical Keep a Changelog 1.1.0 release and `[Unreleased]` history maintained under Rule 11. |
 | **Skill** | `conventional-branch` | `.agents/skills/conventional-branch/SKILL.md` | Creates Git branches following the Conventional Branch specification with standard prefixes. |
 | **Skill** | `rebase-current-branch` | `.agents/skills/rebase-current-branch/SKILL.md` | Rebases current feature branch onto latest upstream default branch with safe conflict handling. |
 
@@ -416,11 +418,11 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 2. **Tier 2 — Functional Subcategories**: Specific operational groupings numbered hierarchically (`X.Y`), classifying resources by technical role (e.g., `3.1. E2E Automation Skills`, `3.2. MCP Engines`, `3.3. Test Instructions`, `3.4. Diagnostic Agents`).
 
 ### Active Workspace Categories
-1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (28 Skills, 1 Instruction, 1 MCP)
+1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (29 Skills, 1 Instruction, 1 MCP)
 2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 5 Subcategories (9 Skills, 2 Instructions, 1 Agent)
-5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 4 Scripts, 4 Schemas, 1 MCP, Core Manifest, Registry, Profiles & Policies)
+5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (16 Skills, 2 Instructions, 1 Agent, 4 Scripts, 4 Schemas, 1 MCP, Core Manifest, Registry, Profiles & Policies)
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
 8. **📐 8. Spec-Driven Development (SDD), Specifications & Architecture** — 4 Subcategories (12 Skills, 1 Agent)
@@ -504,3 +506,4 @@ Furthermore, per **Rule 1 in [AGENTS.md](../AGENTS.md)**:
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Provenance | Upstream Git URL, commit SHA, and subpath recorded in `registry.json`. |
 | **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling | Lifecycle operations executed via `agents-manager.py` (`ai-core`) and `agents-manager.md`. |
 | **10** | **Private Core Distribution & IP Leak Protection** | 🛡️ Multi-Project IP | Mount private cores via `ai-core attach --profile <name>`, isolate in `.git/info/exclude`, and enforce `.agents/hooks/prevent-ai-ip-leak`. |
+| **11** | **Hybrid Verified Auto-Commit & Automated Changelog** | 📝 Release & Git | Update `CHANGELOG.md` (`ai-core changelog add\|sync`) after Quality Gate; auto-commit surgically (no push) in hub, propose & confirm in target repos. |

@@ -20,7 +20,8 @@
         "ub-mode",
         "security-review",
         "docs-sync-audit",
-        "documentation-writer"
+        "documentation-writer",
+        "changelog-manager"
       ],
       "agents": [
         "agents-manager"

@@ -248,15 +248,67 @@ def _infer_core_name(hub_path: Path) -> str:
     return raw or "default"
 
 
+def _get_core_config_file() -> Path:
+    """Returns AI_CORE_CONFIG_FILE override if set, else ~/.config/ai-core/config.json."""
+    env_cfg = os.environ.get("AI_CORE_CONFIG_FILE", "").strip()
+    if env_cfg:
+        return Path(env_cfg).expanduser().resolve()
+    return CORE_CONFIG_FILE
+
+
 def _load_core_registry_config() -> Dict[str, Any]:
-    if not CORE_CONFIG_FILE.exists():
-        return {"default_core": None, "cores": {}}
+    cfg_file = _get_core_config_file()
+    if not cfg_file.exists():
+        return {"default_core": None, "cores": {}, "attached_repos": {}}
     try:
-        data = json.loads(CORE_CONFIG_FILE.read_text(encoding="utf-8"))
+        data = json.loads(cfg_file.read_text(encoding="utf-8"))
         data.setdefault("cores", {})
+        data.setdefault("attached_repos", {})
         return data
     except Exception:
-        return {"default_core": None, "cores": {}}
+        return {"default_core": None, "cores": {}, "attached_repos": {}}
+
+
+def _save_core_registry_config(cfg: Dict[str, Any]) -> Path:
+    cfg_file = _get_core_config_file()
+    cfg_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(cfg_file, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
+        f.write("\n")
+    return cfg_file
+
+
+def _record_attached_repo(
+    target: Path, profile: str, mode: str, core_name: Optional[str] = None
+) -> None:
+    """Records an attached target repository in the fleet index of AI core config."""
+    try:
+        cfg = _load_core_registry_config()
+        cfg.setdefault("attached_repos", {})[str(target.resolve())] = {
+            "core": core_name or _infer_core_name(WORKSPACE_ROOT),
+            "hub_path": str(WORKSPACE_ROOT.resolve()),
+            "profile": profile,
+            "mode": mode,
+            "updated_at": _utc_now_iso(),
+        }
+        _save_core_registry_config(cfg)
+    except OSError as exc:
+        print(f"[WARN] Could not update fleet registry ({_get_core_config_file()}): {exc}", file=sys.stderr)
+
+
+def _unrecord_attached_repo(target: Path) -> bool:
+    """Removes a target repository from the fleet index of AI core config."""
+    try:
+        cfg = _load_core_registry_config()
+        attached = cfg.get("attached_repos", {})
+        key = str(target.resolve())
+        if key in attached:
+            del attached[key]
+            _save_core_registry_config(cfg)
+            return True
+    except OSError:
+        pass
+    return False
 
 
 def cmd_register(args: argparse.Namespace) -> None:
@@ -272,7 +324,6 @@ def cmd_register(args: argparse.Namespace) -> None:
     rc, remote_out, _ = _run_git(hub_path, ["remote", "get-url", "origin"])
     remote_url = remote_out if rc == 0 and remote_out else None
 
-    CORE_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     cfg = _load_core_registry_config()
     cfg["cores"][core_name] = {
         "hub_path": str(hub_path),
@@ -283,13 +334,11 @@ def cmd_register(args: argparse.Namespace) -> None:
         cfg["default_core"] = core_name
         cfg["hub_path"] = str(hub_path)  # Backward-compatible top-level pointer
 
-    with open(CORE_CONFIG_FILE, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, indent=2)
-        f.write("\n")
+    cfg_file = _save_core_registry_config(cfg)
 
     is_def = " (default)" if cfg.get("default_core") == core_name else ""
     print(f"✅ Registered core profile '{core_name}'{is_def} -> {hub_path}")
-    print(f"   Config saved to: {CORE_CONFIG_FILE}")
+    print(f"   Config saved to: {cfg_file}")
     print(f"   Usage: ai-core --core {core_name} attach  (or omit --core for default)")
 
 

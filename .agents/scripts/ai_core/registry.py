@@ -726,6 +726,58 @@ def cmd_add(args: argparse.Namespace) -> None:
         print(f"[OK] Created and registered user {res_type} '{args.name}' at {rel_target}")
 
 
+def _check_upstream_updates(
+    resources: Dict[str, Any], target_names: Optional[List[str]] = None
+) -> List[Dict[str, Any]]:
+    """Checks remote Git upstream HEAD commits via deduplicated `git ls-remote` queries (no writes)."""
+    names = target_names if target_names is not None else list(resources.keys())
+    cache: Dict[Tuple[str, str], Tuple[int, str, str]] = {}
+    results: List[Dict[str, Any]] = []
+
+    for name in names:
+        item = resources.get(name)
+        if not item or item.get("origin") != "remote":
+            continue
+        remote_url = item.get("source_url") or item.get("repo_url")
+        if not remote_url:
+            continue
+        ref = item.get("ref") or "main"
+        local_commit = item.get("commit") or "unknown"
+
+        cache_key = (remote_url, ref)
+        if cache_key not in cache:
+            code, out, err = run_cmd(["git", "ls-remote", remote_url, ref])
+            if code == 0 and not out.strip():
+                code, out, err = run_cmd(["git", "ls-remote", remote_url, "HEAD"])
+            cache[cache_key] = (code, out, err)
+        else:
+            code, out, err = cache[cache_key]
+
+        if code != 0 or not out.strip():
+            results.append({
+                "name": name,
+                "source_url": remote_url,
+                "ref": ref,
+                "local_commit": local_commit,
+                "remote_commit": None,
+                "status": "error",
+                "error": (err or "empty git ls-remote output").splitlines()[0],
+            })
+            continue
+
+        remote_commit = out.strip().splitlines()[0].split()[0]
+        status = "up_to_date" if remote_commit == local_commit else "outdated"
+        results.append({
+            "name": name,
+            "source_url": remote_url,
+            "ref": ref,
+            "local_commit": local_commit,
+            "remote_commit": remote_commit,
+            "status": status,
+        })
+    return results
+
+
 def cmd_update(args: argparse.Namespace) -> None:
     registry = load_registry()
     resources = registry.get("resources", {})
@@ -733,6 +785,28 @@ def cmd_update(args: argparse.Namespace) -> None:
     targets = [args.name] if args.name else list(resources.keys())
     if not targets:
         print("[INFO] No external resources registered in registry.json to update.")
+        return
+
+    if getattr(args, "check", False):
+        print("\n======================= 🔍 Upstream Resource Update Check (Dry-Run) =======================")
+        results = _check_upstream_updates(resources, targets)
+        outdated = [r for r in results if r["status"] == "outdated"]
+        up_to_date = [r for r in results if r["status"] == "up_to_date"]
+        errors = [r for r in results if r["status"] == "error"]
+
+        if outdated:
+            print(f"\n🆕 UPDATES AVAILABLE ({len(outdated)}):")
+            for r in outdated:
+                print(f"  • {r['name']} ({r['local_commit'][:7]} -> {r['remote_commit'][:7]} @ {r['ref']})")
+                print(f"    {r['source_url']}")
+        if errors:
+            print(f"\n⚠️  UNREACHABLE ({len(errors)}):")
+            for r in errors:
+                print(f"  • {r['name']}: {r.get('error', 'unknown error')}")
+        print(f"\nSummary: {len(up_to_date)} up to date, {len(outdated)} update(s) available, {len(errors)} error(s).")
+        if outdated:
+            print("👉 Run `python3 .agents/scripts/agents-manager.py update <name>` (or `update` for all) to apply.")
+        print("==========================================================================================\n")
         return
 
     updated_count = 0

@@ -42,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     cores_p.set_defaults(func=cmd_cores)
 
     prof_p = subparsers.add_parser("profiles", help="List available selective injection profiles from .agents/profiles.json.")
+    prof_p.add_argument("--tokens", action="store_true", help="Estimate approximate context token footprint per profile")
     prof_p.set_defaults(func=cmd_profiles)
 
     icli_p = subparsers.add_parser("install-cli", help="Install the global 'ai-core' CLI launcher into PATH and register this core.")
@@ -53,7 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
     att_p = subparsers.add_parser("attach", help="Inject private ai-frontend-core layer into a target repo with IP protection.")
     att_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     att_p.add_argument("--mode", choices=["symlink", "copy"], default="symlink", help="Injection mode: symlink (local live sync) or copy (remote/container isolation)")
-    att_p.add_argument("--profile", help="Selective resource profile from .agents/profiles.json (e.g., minimal, design-tokens, web-components, full-frontend, all)")
+    att_p.add_argument("--profile", help="Selective resource profile (minimal, design-tokens, web-components, full-frontend, sdd, all, or auto)")
     att_p.add_argument("--force", action="store_true", help="Overwrite existing tracked adapters if present")
     att_p.add_argument("--allow-non-git", action="store_true", help="Allow attaching to a directory without Git")
     att_p.add_argument("--no-hook", action="store_true", help="Skip installing the anti-leak pre-commit Git hook")
@@ -67,8 +68,9 @@ def build_parser() -> argparse.ArgumentParser:
     pull_p = subparsers.add_parser("pull", help="Downstream sync: refresh an attached target repo from ai-frontend-core.")
     pull_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     pull_p.add_argument("--mode", choices=["symlink", "copy"], help="Optionally switch injection mode during pull")
-    pull_p.add_argument("--profile", help="Optionally switch selective injection profile during pull")
+    pull_p.add_argument("--profile", help="Optionally switch selective injection profile during pull (or 'auto')")
     pull_p.add_argument("--git-pull", action="store_true", help="Run `git pull --ff-only` inside ai-frontend-core first")
+    pull_p.add_argument("--all", action="store_true", help="Pull updates into every attached repository recorded in fleet config")
     pull_p.set_defaults(func=cmd_pull)
 
     prom_p = subparsers.add_parser("promote", help="Upstream sync: promote a new/updated resource from a target repo into ai-frontend-core.")
@@ -80,6 +82,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     stat_p = subparsers.add_parser("status", help="Inspect attachment state, hub parity, and Git IP leak safety for a target repo.")
     stat_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    stat_p.add_argument("--all", action="store_true", help="Show fleet status across all recorded attached repositories")
     stat_p.set_defaults(func=cmd_status)
 
     # DISCOVER & SUGGEST
@@ -155,6 +158,7 @@ def build_parser() -> argparse.ArgumentParser:
     # UPDATE
     update_p = subparsers.add_parser("update", help="Update tracked remote resource(s) from remote GitHub.")
     update_p.add_argument("name", nargs="?", help="Specific resource name to update (updates all remote if omitted)")
+    update_p.add_argument("--check", action="store_true", help="Dry-run: check if remote resources have newer upstream commits without modifying files")
     update_p.add_argument("--raw", action="store_true", help="Preserve raw upstream content without neutralization check")
     update_p.add_argument("-y", "--yes", action="store_true", help="Automatically accept cross-agent neutralization without prompting")
     update_p.set_defaults(func=cmd_update)
@@ -174,6 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     # ANALYZE / INSPECT
     analyze_p = subparsers.add_parser("analyze", help="Deep inspection of token size, line count, and cross-agent compatibility.")
     analyze_p.add_argument("name", nargs="?", help="Specific resource name to analyze (analyzes all if omitted)")
+    analyze_p.add_argument("--summary", action="store_true", help="Print aggregated token & layer summary with top 10 heaviest resources")
     analyze_p.set_defaults(func=cmd_analyze)
 
     # EXPORT

@@ -27,14 +27,18 @@ from .config import (
     ROOT_ADAPTER_FILES,
     SHARED_AGENT_FILES,
     WORKSPACE_ROOT,
+    _get_core_config_file,
     _get_hub_commit,
     _get_hub_remote,
     _is_git_tracked,
+    _load_core_registry_config,
+    _record_attached_repo,
     _resolve_git_dir,
     _run_git,
+    _unrecord_attached_repo,
     _utc_now_iso,
 )
-from .manifest import _resolve_profile, load_profiles
+from .manifest import _detect_recommended_profile, _resolve_profile, load_profiles
 from .mcp import _build_opencode_mcp_payload, _build_qwen_mcp_servers, load_mcp_config
 
 
@@ -130,30 +134,52 @@ def _build_local_agents_md(project_name: str) -> str:
     )
 
 
+def _load_target_local_mcp_servers(target: Path) -> Dict[str, Any]:
+    """Loads optional project-local MCP servers from <target>/.agents/mcp.local.json."""
+    local_mcp_file = target / ".agents" / "mcp.local.json"
+    if not local_mcp_file.exists():
+        return {}
+    try:
+        data = json.loads(local_mcp_file.read_text(encoding="utf-8"))
+        servers = data.get("mcpServers", {})
+        return dict(servers) if isinstance(servers, dict) else {}
+    except Exception as exc:
+        print(f"⚠️  [WARN] Could not parse {local_mcp_file}: {exc}")
+        return {}
+
+
 def _write_target_mcp_and_ignore(
     target: Path,
     managed_paths: List[str],
     force: bool,
     allowed_mcp: Optional[Any] = None,
 ) -> None:
-    if MCP_FILE.exists():
-        mcp_cfg = load_mcp_config()
+    local_servers = _load_target_local_mcp_servers(target)
+    if MCP_FILE.exists() or local_servers:
+        mcp_cfg = load_mcp_config() if MCP_FILE.exists() else {"version": "1.0.0", "mcpServers": {}}
         all_servers = mcp_cfg.get("mcpServers", {})
         if isinstance(allowed_mcp, list):
             allowed_set = set(allowed_mcp)
             servers = {k: v for k, v in all_servers.items() if k in allowed_set}
         else:
-            servers = all_servers
+            servers = dict(all_servers)
+
+        if local_servers:
+            merged_servers = dict(servers)
+            merged_servers.update(local_servers)
+            print(f"[*] Merged {len(local_servers)} local MCP server(s) from .agents/mcp.local.json")
+        else:
+            merged_servers = servers
 
         mcp_targets: List[Tuple[str, Dict[str, Any]]] = [
-            (".mcp.json", {"mcpServers": servers}),
-            (".vscode/mcp.json", {"mcpServers": servers}),
-            ("opencode.json", _build_opencode_mcp_payload(servers)),
-            (".qwen/settings.json", {"mcpServers": _build_qwen_mcp_servers(servers)}),
+            (".mcp.json", {"mcpServers": merged_servers}),
+            (".vscode/mcp.json", {"mcpServers": merged_servers}),
+            ("opencode.json", _build_opencode_mcp_payload(merged_servers)),
+            (".qwen/settings.json", {"mcpServers": _build_qwen_mcp_servers(merged_servers)}),
         ]
-        if isinstance(allowed_mcp, list):
+        if isinstance(allowed_mcp, list) or local_servers:
             filtered_canonical = dict(mcp_cfg)
-            filtered_canonical["mcpServers"] = servers
+            filtered_canonical["mcpServers"] = merged_servers
             mcp_targets.insert(0, (".agents/mcp.json", filtered_canonical))
 
         for rel, payload in mcp_targets:
@@ -327,6 +353,10 @@ def cmd_attach(args: argparse.Namespace) -> None:
         or profiles_cfg.get("default_profile")
         or "all"
     )
+    if profile_name == "auto":
+        detected_profile, reasons = _detect_recommended_profile(target)
+        print(f"🧭 Auto-detected profile '{detected_profile}' ({'; '.join(reasons)})")
+        profile_name = detected_profile
     try:
         resolved_profile = _resolve_profile(profile_name, profiles_cfg)
     except ValueError as exc:
@@ -513,7 +543,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
         hook_ok, hook_msg = _install_ip_guard_hook(target, git_dir)
         print(f"{'🛡️ ' if hook_ok else '⚠️ '} {hook_msg}")
 
-    # 11. Post-attach leak verification
+    # 11. Post-attach leak verification & fleet registration
     if git_dir is not None:
         leaks = _check_target_git_leaks(target, state)
         if leaks:
@@ -522,6 +552,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
                 print(f"    - {item}")
         else:
             print("🎉 [IP SAFE] Verified via `git status`: ZERO private AI files visible to Git.")
+    _record_attached_repo(target, profile_name, mode)
     print("")
 
 
@@ -590,20 +621,55 @@ def cmd_detach(args: argparse.Namespace) -> None:
         if _remove_ip_guard_hook(git_dir):
             print("[*] Removed anti-leak guard from .git/hooks/pre-commit.")
 
+    _unrecord_attached_repo(target)
     print(f"✅ Detached cleanly ({removed_count} managed path(s) removed).\n")
 
 
 def cmd_status(args: argparse.Namespace) -> None:
     """Reports attachment mode, hub parity, broken symlinks, and Git IP leak check for a target repo."""
+    if getattr(args, "all", False):
+        cfg = _load_core_registry_config()
+        attached = cfg.get("attached_repos", {})
+        current_commit = _get_hub_commit() or "unknown"
+        print("\n======================= 🌐 Attached Repositories Fleet Status =======================")
+        print(f"Active Core hub : {WORKSPACE_ROOT} (HEAD: {current_commit[:8]})")
+        print(f"Fleet config    : {_get_core_config_file()}")
+        if not attached:
+            print("\n  (No attached repositories recorded yet. Run `ai-core attach` inside target repos.)")
+            print("=====================================================================================\n")
+            return
+        print("")
+        for repo_str, meta in sorted(attached.items()):
+            rpath = Path(repo_str)
+            if not rpath.exists():
+                print(f"  ❌ [MISSING] {repo_str} (last profile: {meta.get('profile', '?')})")
+                continue
+            rstate = _load_target_state(rpath)
+            if not rstate:
+                print(f"  ⚪ [DETACHED] {repo_str}")
+                continue
+            rcommit = rstate.get("hub_commit") or "unknown"
+            parity = "🟢 Synced" if rcommit == current_commit else f"⚠️  Drift ({rcommit[:8]})"
+            rgit = _resolve_git_dir(rpath)
+            rleaks = _check_target_git_leaks(rpath, rstate) if rgit is not None else []
+            ip_str = "🟢 IP Clean" if not rleaks else f"❌ EXPOSED ({len(rleaks)})"
+            print(
+                f"  • {repo_str}\n"
+                f"    Mode: {rstate.get('mode', '?')} | Profile: {rstate.get('profile', 'all')} | {parity} | {ip_str}"
+            )
+        print("=====================================================================================\n")
+        return
+
     target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
     print("\n======================= 🔗 AI Frontend Core Status =======================")
     print(f"Target workspace : {target}")
     print(f"Active Core hub  : {WORKSPACE_ROOT}")
 
     if target == WORKSPACE_ROOT.resolve():
+        cfg_path = _get_core_config_file()
         print("Role             : 🏠 Core Hub Repository (SSOT)")
         print(f"Hub HEAD commit  : {(_get_hub_commit() or 'unknown')[:12]}")
-        print(f"Global config    : {CORE_CONFIG_FILE} ({'registered' if CORE_CONFIG_FILE.exists() else 'not registered'})")
+        print(f"Global config    : {cfg_path} ({'registered' if cfg_path.exists() else 'not registered'})")
         print("==========================================================================\n")
         return
 

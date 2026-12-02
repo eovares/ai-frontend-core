@@ -12,13 +12,56 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 from .attach import _load_target_state, cmd_attach
-from .config import RESOURCE_TYPES, WORKSPACE_ROOT, _resolve_git_dir, _run_git, normalize_type
+from .config import (
+    RESOURCE_TYPES,
+    WORKSPACE_ROOT,
+    _load_core_registry_config,
+    _resolve_git_dir,
+    _run_git,
+    normalize_type,
+)
 from .registry import cmd_sync
 from .verify import cmd_verify
 
 
 def cmd_pull(args: argparse.Namespace) -> None:
-    """Downstream sync: updates an attached target repo from ai-frontend-core (and repairs symlinks)."""
+    """Downstream sync: updates an attached target repo (or entire fleet with --all) from ai-frontend-core."""
+    if getattr(args, "all", False):
+        if getattr(args, "git_pull", False):
+            print(f"[*] Pulling latest commits in hub: {WORKSPACE_ROOT}")
+            rc, out, err = _run_git(WORKSPACE_ROOT, ["pull", "--ff-only"])
+            if rc != 0:
+                print(f"❌ Hub `git pull --ff-only` failed:\n{err or out}")
+                sys.exit(1)
+            if out:
+                print(f"    {out}")
+
+        attached = _load_core_registry_config().get("attached_repos", {})
+        if not attached:
+            print("ℹ️  No attached repositories recorded in fleet config.")
+            return
+
+        synced = 0
+        skipped = 0
+        for repo_str in sorted(attached.keys()):
+            rpath = Path(repo_str)
+            if not rpath.exists() or not _load_target_state(rpath):
+                print(f"⚠️  [SKIP] Repository missing or detached: {repo_str}")
+                skipped += 1
+                continue
+            cmd_pull(
+                argparse.Namespace(
+                    target=repo_str,
+                    mode=getattr(args, "mode", None),
+                    profile=getattr(args, "profile", None),
+                    git_pull=False,
+                    all=False,
+                )
+            )
+            synced += 1
+        print(f"✅ Fleet pull complete: {synced} synced, {skipped} skipped.")
+        return
+
     target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
     state = _load_target_state(target)
     if not state:

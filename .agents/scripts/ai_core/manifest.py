@@ -5,6 +5,7 @@ Manifest, JSON schema validators, and selective injection profiles for ai_core.
 import argparse
 import json
 import re
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .config import AGENTS_DIR, CORE_MANIFEST_FILE, MCP_FILE, PROFILES_FILE
@@ -151,6 +152,11 @@ def _validate_registry_schema(registry: Dict[str, Any]) -> List[Tuple[str, str]]
             if layer not in VALID_REGISTRY_LAYERS:
                 errs.append(
                     ("ERROR", f"Registry entry '{key}' has invalid layer '{layer}' (must be 'base' or 'domain')")
+                )
+        for legacy, canonical in (("repo_url", "source_url"), ("subpath", "source_subpath")):
+            if legacy in entry:
+                errs.append(
+                    ("ERROR", f"Registry entry '{key}' uses legacy field '{legacy}'; rename to '{canonical}'")
                 )
     return errs
 
@@ -302,11 +308,153 @@ def _validate_profiles_schema(profiles_cfg: Dict[str, Any]) -> List[Tuple[str, s
     return errs
 
 
+def _estimate_path_metrics(path: Path) -> Tuple[int, int, int]:
+    """Returns (file_count, total_lines, est_tokens) for a file or directory."""
+    if not path.exists():
+        return (0, 0, 0)
+    files_to_scan: List[Path] = []
+    if path.is_dir():
+        for p in path.rglob("*"):
+            if p.is_file() and not p.name.startswith(".") and "__pycache__" not in p.parts:
+                files_to_scan.append(p)
+    else:
+        files_to_scan.append(path)
+
+    file_count = 0
+    total_lines = 0
+    total_chars = 0
+    for fpath in files_to_scan:
+        file_count += 1
+        try:
+            content = fpath.read_text(encoding="utf-8", errors="ignore")
+            total_lines += len(content.splitlines())
+            total_chars += len(content)
+        except Exception:
+            pass
+    return (file_count, total_lines, total_chars // 4)
+
+
+def _estimate_profile_tokens(resolved_profile: Dict[str, Any]) -> Dict[str, Any]:
+    """Computes approximate context token footprint per category for a resolved profile."""
+    by_category: Dict[str, int] = {}
+    items: List[Tuple[str, str, int]] = []
+    category_specs = (
+        ("skills", "skill", True, ""),
+        ("agents", "agent", False, ".md"),
+        ("instructions", "instruction", False, ".md"),
+        ("prompts", "prompt", False, ".md"),
+    )
+
+    for cat, singular, is_dir, ext in category_specs:
+        base_dir = AGENTS_DIR / cat
+        cat_tokens = 0
+        sel = resolved_profile.get(cat, [])
+        candidates: List[Tuple[str, Path]] = []
+
+        if not base_dir.exists():
+            by_category[cat] = 0
+            continue
+
+        if sel == "*":
+            for entry in sorted(base_dir.iterdir(), key=lambda p: p.name):
+                if entry.name.startswith(".") or entry.name == "__pycache__":
+                    continue
+                if is_dir and entry.is_dir():
+                    candidates.append((entry.name, entry))
+                elif not is_dir and entry.is_file() and not entry.name.endswith("-memory.md"):
+                    candidates.append((entry.stem, entry))
+        elif isinstance(sel, list):
+            for name in sel:
+                target = base_dir / (name if is_dir else (name if name.endswith(ext) else f"{name}{ext}"))
+                if target.exists():
+                    candidates.append((name, target))
+
+        for name, target in candidates:
+            _, _, tokens = _estimate_path_metrics(target)
+            cat_tokens += tokens
+            items.append((name, singular, tokens))
+
+        by_category[cat] = cat_tokens
+
+    items.sort(key=lambda row: row[2], reverse=True)
+    return {
+        "total_tokens": sum(by_category.values()),
+        "by_category": by_category,
+        "resource_count": len(items),
+        "top_resources": items[:5],
+    }
+
+
+def _detect_recommended_profile(target: Path) -> Tuple[str, List[str]]:
+    """Inspects package.json and repository markers to recommend the best injection profile."""
+    deps: set = set()
+    scripts_text = ""
+    reasons: List[str] = []
+
+    pkg_file = target / "package.json"
+    if pkg_file.exists():
+        try:
+            pkg = json.loads(pkg_file.read_text(encoding="utf-8"))
+            for section in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
+                sec_val = pkg.get(section)
+                if isinstance(sec_val, dict):
+                    deps.update(str(k).lower() for k in sec_val.keys())
+            scripts_val = pkg.get("scripts")
+            if isinstance(scripts_val, dict):
+                scripts_text = " ".join(f"{k} {v}" for k, v in scripts_val.items()).lower()
+        except Exception:
+            pass
+
+    token_pkgs = {"style-dictionary", "terrazzo", "cobalt-ui", "@tokens-studio/sd-transforms", "@csstools/style-dictionary-utils"}
+    lit_pkgs = {"lit", "lit-element", "lit-html", "@lit/reactive-element", "@lit/context", "@lit/task"}
+    wc_tool_pkgs = {"@open-wc/testing", "@web/test-runner", "@custom-elements-manifest/analyzer"}
+    app_pkgs = {"react", "react-dom", "next", "vue", "nuxt", "@angular/core", "svelte", "@sveltejs/kit", "vite", "webpack", "@playwright/test"}
+    storybook_pkgs = {"storybook", "@storybook/web-components", "@storybook/react", "@storybook/html", "histoire"}
+
+    has_tokens_markers = (
+        bool(deps & token_pkgs)
+        or (target / "tokens").is_dir()
+        or any(target.glob("*.tokens.json"))
+        or "style-dictionary" in scripts_text
+    )
+    has_lit = bool(deps & (lit_pkgs | wc_tool_pkgs))
+    has_app = bool(deps & app_pkgs)
+    has_storybook = bool(deps & storybook_pkgs) or any("storybook" in d for d in deps)
+    has_figma = any("figma" in d for d in deps) or (target / "figma.config.json").exists()
+    has_sdd = (target / "openspec").is_dir() or (target / "docs" / "adr").is_dir() or (target / "specs").is_dir()
+
+    if has_tokens_markers and not has_lit and not has_app and not has_storybook:
+        if deps & token_pkgs:
+            reasons.append(f"token tooling ({', '.join(sorted(deps & token_pkgs))})")
+        else:
+            reasons.append("token files/directory detected without UI framework")
+        return ("design-tokens", reasons)
+
+    if has_lit and not ((deps & app_pkgs) - {"vite", "@playwright/test"}) and not has_storybook and not has_figma:
+        reasons.append(f"Lit / Web Components packages ({', '.join(sorted(deps & (lit_pkgs | wc_tool_pkgs)))})")
+        return ("web-components", reasons)
+
+    if has_app or has_storybook or has_figma or (has_lit and (has_app or has_storybook or has_figma)):
+        matched = sorted(deps & (lit_pkgs | app_pkgs | storybook_pkgs))
+        if matched:
+            reasons.append(f"frontend stack ({', '.join(matched[:5])})")
+        if has_figma:
+            reasons.append("Figma integration markers")
+        return ("full-frontend", reasons or ["full frontend repository markers"])
+
+    if has_sdd:
+        reasons.append("spec-driven directories (openspec / docs/adr / specs)")
+        return ("sdd", reasons)
+
+    return ("minimal", ["no specialized frontend stack detected; defaulting to lean minimal baseline"])
+
+
 def cmd_profiles(args: argparse.Namespace) -> None:
     """Lists available selective injection profiles from .agents/profiles.json."""
     cfg = load_profiles()
     profiles = cfg.get("profiles", {})
     default_prof = cfg.get("default_profile", "all")
+    show_tokens = getattr(args, "tokens", False)
 
     print("\n======================= 🎯 AI Frontend Core Injection Profiles =======================")
     if not profiles:
@@ -314,6 +462,8 @@ def cmd_profiles(args: argparse.Namespace) -> None:
     else:
         for pname, pdef in profiles.items():
             badge = "⭐ [DEFAULT]" if pname == default_prof else ""
+            token_line = ""
+            top_line = ""
             try:
                 res = _resolve_profile(pname, cfg)
                 counts = []
@@ -327,9 +477,24 @@ def cmd_profiles(args: argparse.Namespace) -> None:
                     val = res[cat]
                     counts.append(f"{label}: {'all' if val == '*' else len(val)}")
                 summary = " | ".join(counts)
+                if show_tokens:
+                    est = _estimate_profile_tokens(res)
+                    bc = est["by_category"]
+                    token_line = (
+                        f"    Budget: ~{est['total_tokens']:,} tokens "
+                        f"(skills: ~{bc.get('skills', 0):,}, agents: ~{bc.get('agents', 0):,}, "
+                        f"inst: ~{bc.get('instructions', 0):,}, prompts: ~{bc.get('prompts', 0):,})"
+                    )
+                    if est["top_resources"]:
+                        top_str = ", ".join(f"{n} (~{t:,})" for n, _, t in est["top_resources"][:3])
+                        top_line = f"    Top   : {top_str}"
             except ValueError as exc:
                 summary = f"ERROR: {exc}"
             print(f"  • {pname:<16} {badge}")
             print(f"    {pdef.get('description', '')}")
-            print(f"    Scope: {summary}")
+            print(f"    Scope : {summary}")
+            if token_line:
+                print(token_line)
+            if top_line:
+                print(top_line)
     print("======================================================================================\n")

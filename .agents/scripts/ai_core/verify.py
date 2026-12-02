@@ -322,6 +322,7 @@ def cmd_analyze(args: argparse.Namespace) -> None:
     registry = load_registry()
     tracked = registry.get("resources", {})
     name_filter = getattr(args, "name", None)
+    summary_only = getattr(args, "summary", False)
 
     targets: Dict[str, Dict[str, Any]] = {}
     if name_filter:
@@ -344,12 +345,20 @@ def cmd_analyze(args: argparse.Namespace) -> None:
     else:
         targets = tracked
 
-    print("\n======================= .agents/ Deep Resource Analysis =======================")
+    total_tokens_all = 0
+    total_locks_all = 0
+    by_layer: Dict[str, Tuple[int, int]] = {}
+    by_type: Dict[str, Tuple[int, int]] = {}
+    ranked_resources: List[Tuple[str, str, int]] = []
+
+    if not summary_only:
+        print("\n======================= .agents/ Deep Resource Analysis =======================")
     for res_name, data in targets.items():
         rel_target = data.get("target_path", "")
         full_path = WORKSPACE_ROOT / rel_target
         if not full_path.exists():
-            print(f"\n• [{data.get('type', 'resource').upper()}] {res_name}: Missing on disk ({rel_target})")
+            if not summary_only:
+                print(f"\n• [{data.get('type', 'resource').upper()}] {res_name}: Missing on disk ({rel_target})")
             continue
 
         file_count = 0
@@ -361,7 +370,7 @@ def cmd_analyze(args: argparse.Namespace) -> None:
         files_to_scan: List[Path] = []
         if full_path.is_dir():
             for p in full_path.rglob("*"):
-                if p.is_file() and not p.name.startswith("."):
+                if p.is_file() and not p.name.startswith(".") and "__pycache__" not in p.parts:
                     files_to_scan.append(p)
         else:
             files_to_scan.append(full_path)
@@ -386,6 +395,21 @@ def cmd_analyze(args: argparse.Namespace) -> None:
                 pass
 
         est_tokens = total_chars // 4
+        total_tokens_all += est_tokens
+        total_locks_all += len(model_locks_found) + len(vendor_locks_found)
+
+        rlayer = data.get("layer", "unspecified")
+        lc, lt = by_layer.get(rlayer, (0, 0))
+        by_layer[rlayer] = (lc + 1, lt + est_tokens)
+
+        rtype = data.get("type", "unknown")
+        tc, tt = by_type.get(rtype, (0, 0))
+        by_type[rtype] = (tc + 1, tt + est_tokens)
+        ranked_resources.append((res_name, rtype, est_tokens))
+
+        if summary_only:
+            continue
+
         if est_tokens < 1500:
             tier = "🟢 Lightweight"
         elif est_tokens < 5000:
@@ -400,7 +424,7 @@ def cmd_analyze(args: argparse.Namespace) -> None:
 
         layer_info = f" [layer: {data['layer']}]" if data.get("layer") else ""
         src_disp = data.get("source_url") or data.get("repo_url") or "local"
-        print(f"\n📦 Resource: {res_name} [{data.get('type', 'unknown').upper()}]{layer_info}")
+        print(f"\n📦 Resource: {res_name} [{rtype.upper()}]{layer_info}")
         print(f"   • Origin            : {data.get('origin', 'unknown')} ({src_disp})")
         print(f"   • Size & Complexity : {file_count} file(s), {total_lines:,} lines, {total_chars:,} chars")
         print(f"   • Context Token Tier: {tier} (~{est_tokens:,} tokens)")
@@ -412,5 +436,20 @@ def cmd_analyze(args: argparse.Namespace) -> None:
 
         if model_locks_found or vendor_locks_found:
             print(f"   • Detected Locks    : {len(model_locks_found) + len(vendor_locks_found)} potential locks (run 'neutralize {res_name}')")
+
+    if summary_only:
+        ranked_resources.sort(key=lambda row: row[2], reverse=True)
+        print("\n======================= 📊 .agents/ Token & Layer Summary =======================")
+        print(f"Total Analyzed   : {len(ranked_resources)} resource(s) | ~{total_tokens_all:,} total tokens")
+        print(f"Detected Locks   : {total_locks_all} potential model/vendor lock(s)")
+        print("\nBy Layer:")
+        for lname, (cnt, toks) in sorted(by_layer.items()):
+            print(f"  • {lname:<14}: {cnt:>3} resource(s) | ~{toks:,} tokens")
+        print("\nBy Type:")
+        for tname, (cnt, toks) in sorted(by_type.items(), key=lambda kv: kv[1][1], reverse=True):
+            print(f"  • {tname:<14}: {cnt:>3} resource(s) | ~{toks:,} tokens")
+        print("\nTop 10 Heaviest Resources:")
+        for idx, (rname, rtype, toks) in enumerate(ranked_resources[:10], 1):
+            print(f"  {idx:>2}. {rname:<38} [{rtype:<11}] ~{toks:,} tokens")
 
     print("\n===============================================================================\n")

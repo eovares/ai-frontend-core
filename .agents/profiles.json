@@ -140,7 +140,12 @@
         "npm-trusted-publishing",
         "dependabot",
         "secret-scanning",
-        "codeql"
+        "codeql",
+        "tdd-workflow",
+        "verification-loop",
+        "contract-first",
+        "change-impact",
+        "architecture-decision-records"
       ],
       "agents": [
         "devtools-regression-investigator",
@@ -156,6 +161,33 @@
       "mcp_servers": [
         "figma"
       ]
+    },
+    "sdd": {
+      "extends": "minimal",
+      "description": "Spec-Driven Development (SDD) & architecture: intent-driven specs, capability planning, story loops, TDD, contracts, ADRs, change impact, and spec mining.",
+      "skills": [
+        "intent-driven-development",
+        "product-capability",
+        "story-lifecycle",
+        "tdd-workflow",
+        "verification-loop",
+        "contract-first",
+        "architecture-decision-records",
+        "change-impact",
+        "living-docs-governance",
+        "blueprint",
+        "create-specification",
+        "update-specification"
+      ],
+      "agents": [
+        "spec-miner"
+      ],
+      "instructions": [
+        "qa-engineering-best-practices",
+        "markdown-gfm"
+      ],
+      "prompts": [],
+      "mcp_servers": []
     },
     "all": {
       "description": "Complete ai-frontend-core hub: mounts all skills, agents, instructions, prompts, and MCP servers without filtering.",

@@ -9,7 +9,7 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (116 Resources)
+                                  .agents/ ARTIFACT REGISTRY (129 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
@@ -23,8 +23,11 @@ This directory serves as the centralized, human-readable catalog and domain taxo
  │  15 Skills, 2 Instructions, 1 Agent,    │  7 Skills (7 assets)                                   │
  │  3 Scripts, 3 Schemas, 1 MCP (25 assets)│                                                        │
  │                                                                                                  │
- │  🛡️ Security, SAST & Vulnerabilities    │  🔌 Extensibility Points                               │
- │  4 Skills (4 assets)                    │  1 Hook, 5 Prompts, Plugins (.gitkeep)                 │
+ │  🛡️ Security, SAST & Vulnerabilities    │  📐 Spec-Driven Dev & Architecture                     │
+ │  4 Skills (4 assets)                    │  12 Skills, 1 Agent (13 assets)                        │
+ │                                         │                                                        │
+ │  🔌 Extensibility Points                │                                                        │
+ │  1 Hook, 5 Prompts, Plugins (.gitkeep)  │                                                        │
  │                                                                                                  │
  └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -250,7 +253,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
 | **Schema** | `profiles.schema.json` | `.agents/schemas/profiles.schema.json` | JSON Schema validating `.agents/profiles.json` selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `all`). |
 | **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 116 local and imported resources. |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 129 local and imported resources. |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -344,20 +347,54 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 
 ---
 
-### 8. 🔌 Extensibility Points (Hooks, Plugins & Prompts)
+### 8. 📐 Spec-Driven Development (SDD), Specifications & Architecture
+*Intent clarification, capability planning, AI-optimized specifications, contract-first design, story lifecycle tracking, TDD, verification loops, ADRs, change-impact analysis, living documentation governance, and brownfield spec extraction.*
+
+#### 8.1. Specifications, Intent & Capability Planning (Skills)
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Skill** | `intent-driven-development` | `.agents/skills/intent-driven-development/SKILL.md` | Turns ambiguous or high-impact product and engineering requests into scoped, verifiable acceptance criteria before or alongside implementation. |
+| **Skill** | `product-capability` | `.agents/skills/product-capability/SKILL.md` | Translates PRD intent or roadmap asks into an implementation-ready capability plan exposing constraints, invariants, interfaces, and unresolved decisions. |
+| **Skill** | `create-specification` | `.agents/skills/create-specification/SKILL.md` | Creates a new specification file for the solution, optimized for Generative AI consumption. |
+| **Skill** | `update-specification` | `.agents/skills/update-specification/SKILL.md` | Updates an existing AI-optimized specification file based on new requirements or existing code changes. |
+| **Skill** | `contract-first` | `.agents/skills/contract-first/SKILL.md` | Coordinates service or frontend/backend work through one authoritative machine-checkable contract (OpenAPI, AsyncAPI, Protobuf, or JSON Schema). |
+| **Skill** | `blueprint` | `.agents/skills/blueprint/SKILL.md` | Turns a one-line objective into a multi-PR, multi-session construction plan with self-contained context briefs, dependency graphs, and adversarial review gates. |
+
+#### 8.2. Story Lifecycle, TDD & Verification Loops (Skills)
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Skill** | `story-lifecycle` | `.agents/skills/story-lifecycle/SKILL.md` | Manages a file-based epic → story → sprint development loop with structured delivery tracking and deterministic ledger helper (`scripts/ledger.js`). |
+| **Skill** | `tdd-workflow` | `.agents/skills/tdd-workflow/SKILL.md` | Enforces test-driven development: write a failing test first, implement the minimal change to pass, and refactor with 80%+ coverage across unit, integration, and E2E tests. |
+| **Skill** | `verification-loop` | `.agents/skills/verification-loop/SKILL.md` | Runs a six-phase verification workflow (build, type check, lint, tests with coverage, security grep, and diff review) producing a PASS/FAIL report. |
+
+#### 8.3. Architecture Decisions, Change Impact & Living Docs Governance (Skills)
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Skill** | `architecture-decision-records` | `.agents/skills/architecture-decision-records/SKILL.md` | Captures architectural decisions as numbered ADR markdown files in `docs/adr/` with context, alternatives, consequences, and an index `README`. |
+| **Skill** | `change-impact` | `.agents/skills/change-impact/SKILL.md` | Performs evidence-backed pre-change blast-radius analysis across code, contracts, data, tests, and docs, and compares planned impact with the post-implementation diff. |
+| **Skill** | `living-docs-governance` | `.agents/skills/living-docs-governance/SKILL.md` | Keeps long-lived project documentation synchronized by assigning existing docs clear constitution, map, status, and history roles wired to `AGENTS.md`. |
+
+#### 8.4. Brownfield Specification Extraction (Agents)
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **Agent** | `spec-miner.md` | `.agents/agents/spec-miner.md` | Extracts behavioral specifications (Requirement and Invariant blocks with structured metadata and test anchors) from existing codebases into `openspec/specs/<capability>/spec.md`. |
+
+---
+
+### 9. 🔌 Extensibility Points (Hooks, Plugins & Prompts)
 *Reserved canonical directories for expanding workspace functionality:*
 
-#### 8.1. Tool Execution & Lifecycle Interceptors (Hooks)
+#### 9.1. Tool Execution & Lifecycle Interceptors (Hooks)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Hook** | `prevent-ai-ip-leak` | `.agents/hooks/prevent-ai-ip-leak` | Git `pre-commit` guardrail installed into attached target repositories to block staging or committing private AI orchestration files. |
 
-#### 8.2. Namespaced Multi-Resource Bundles (Plugins)
+#### 9.2. Namespaced Multi-Resource Bundles (Plugins)
 | Type | Location | Purpose & Extension Protocol |
 | :--- | :--- | :--- |
 | **Plugins** | `.agents/plugins/` | Reusable, namespaced packages combining skills, agents, rules, and MCP servers into single units. |
 
-#### 8.3. Prompt Engineering & Reusable Templates (Prompts)
+#### 9.3. Prompt Engineering & Reusable Templates (Prompts)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Prompt** | `new-web-component` | `.agents/prompts/new-web-component.md` | Scaffolds an accessible Lit 3 Web Component with semantic design tokens, ARIA/keyboard contracts, and Vitest/Playwright tests. |
@@ -382,7 +419,8 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (15 Skills, 2 Instructions, 1 Agent, 3 Scripts, 3 Schemas, 1 MCP, Registry, Profiles & Policies)
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
-8. **🔌 8. Extensibility Points** — 3 Subcategories (1 Hook, 5 Prompts, Plugins)
+8. **📐 8. Spec-Driven Development (SDD), Specifications & Architecture** — 4 Subcategories (12 Skills, 1 Agent)
+9. **🔌 9. Extensibility Points** — 3 Subcategories (1 Hook, 5 Prompts, Plugins)
 
 ---
 
@@ -395,6 +433,8 @@ When multiple skills share adjacent domains, use this disambiguation matrix (enf
 | **Security** | `security-review` vs. `security-audit` | Use `security-review` for fast PR/branch data-flow & XSS/secret checks; use `security-audit` for deep full-repo/daemon threat-model audits. | `security-review` in `minimal`+; both in `all`. |
 | **GitHub Actions** | `github-actions-expert` vs. `github-actions-hardening` vs. `github-actions-efficiency` | Use `github-actions-expert` as the primary CI authoring/review skill; invoke `hardening` or `efficiency` for deep supply-chain or CI-cost optimization. | `github-actions-expert` in `full-frontend`; all 3 in `all`. |
 | **Design Tokens** | `design-tokens` vs. `design-tokens-workflow` vs. `cc-figma-tokens` vs. `sync-figma-token` | `design-tokens` holds spec & validators; `design-tokens-workflow` defines edit procedures; `cc-figma-tokens` / `sync-figma-token` handle Figma variable sync. | `design-tokens` & `full-frontend`. |
+| **Architecture Decision Records** | `create-architectural-decision-record` vs. `architecture-decision-records` | Use `create-architectural-decision-record` to generate a single AI-optimized ADR document; use `architecture-decision-records` to manage numbered `docs/adr/` records with an index `README`. | `create-architectural-decision-record` in `design-tokens` & `full-frontend`; both in `all`. |
+| **Documentation Drift & Governance** | `docs-sync-audit` vs. `living-docs-governance` | Use `docs-sync-audit` for a read-only code-vs-docs drift audit; use `living-docs-governance` to establish ongoing 4-role (constitution, map, status, history) documentation governance. | `docs-sync-audit` in `minimal`+; both in `all`. |
 
 ---
 

@@ -30,6 +30,7 @@ WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
 AGENTS_DIR = WORKSPACE_ROOT / ".agents"
 REGISTRY_FILE = AGENTS_DIR / "registry.json"
 MCP_FILE = AGENTS_DIR / "mcp.json"
+PROFILES_FILE = AGENTS_DIR / "profiles.json"
 AIIGNORE_FILE = AGENTS_DIR / "aiignore"
 CURSORIGNORE_FILE = WORKSPACE_ROOT / ".cursorignore"
 CLAUDEIGNORE_FILE = WORKSPACE_ROOT / ".claudeignore"
@@ -1129,6 +1130,177 @@ def cmd_remove(args: argparse.Namespace) -> None:
         print(f"[WARN] No matching file or folder found for '{name}'.")
 
 
+VALID_REGISTRY_TYPES = {"skill", "agent", "instruction", "plugin", "prompt", "script", "hook", "schema", "mcp"}
+VALID_REGISTRY_ORIGINS = {"user", "remote"}
+REGISTRY_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
+PROFILE_CATEGORIES = ("skills", "agents", "instructions", "prompts", "mcp_servers")
+
+
+def _validate_registry_schema(registry: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """Validates registry.json structure against registry.schema.json constraints."""
+    errs: List[Tuple[str, str]] = []
+    if not isinstance(registry, dict):
+        return [("ERROR", "registry.json root must be a JSON object")]
+    if not isinstance(registry.get("version"), str) or not registry.get("version"):
+        errs.append(("ERROR", "registry.json missing required string field 'version'"))
+    resources = registry.get("resources")
+    if not isinstance(resources, dict):
+        errs.append(("ERROR", "registry.json missing required object field 'resources'"))
+        return errs
+
+    for key, entry in resources.items():
+        if not isinstance(entry, dict):
+            errs.append(("ERROR", f"Registry entry '{key}' must be an object"))
+            continue
+        for req in ("name", "type", "origin", "target_path"):
+            if not isinstance(entry.get(req), str) or not entry.get(req):
+                errs.append(("ERROR", f"Registry entry '{key}' missing required string '{req}'"))
+        rname = entry.get("name", "")
+        if isinstance(rname, str) and rname and not REGISTRY_NAME_RE.match(rname):
+            errs.append(("ERROR", f"Registry entry '{key}' has invalid name '{rname}' (must match ^[a-zA-Z0-9_-]+$)"))
+        rtype = entry.get("type")
+        if rtype and rtype not in VALID_REGISTRY_TYPES:
+            errs.append(("ERROR", f"Registry entry '{key}' has invalid type '{rtype}'"))
+        origin = entry.get("origin")
+        if origin and origin not in VALID_REGISTRY_ORIGINS:
+            errs.append(("ERROR", f"Registry entry '{key}' has invalid origin '{origin}'"))
+    return errs
+
+
+def _validate_mcp_schema(mcp_cfg: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """Validates .agents/mcp.json structure against mcp.schema.json constraints."""
+    errs: List[Tuple[str, str]] = []
+    if not isinstance(mcp_cfg, dict):
+        return [("ERROR", ".agents/mcp.json root must be a JSON object")]
+    servers = mcp_cfg.get("mcpServers")
+    if not isinstance(servers, dict):
+        errs.append(("ERROR", ".agents/mcp.json missing required object 'mcpServers'"))
+        return errs
+
+    for sname, cfg in servers.items():
+        if not isinstance(cfg, dict):
+            errs.append(("ERROR", f"MCP server '{sname}' must be an object"))
+            continue
+        if not cfg.get("command") and not cfg.get("url"):
+            errs.append(("ERROR", f"MCP server '{sname}' must define either 'command' or 'url'"))
+        if "args" in cfg:
+            args_val = cfg["args"]
+            if not isinstance(args_val, list) or not all(isinstance(a, str) for a in args_val):
+                errs.append(("ERROR", f"MCP server '{sname}' field 'args' must be an array of strings"))
+        if "env" in cfg:
+            env_val = cfg["env"]
+            if not isinstance(env_val, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in env_val.items()):
+                errs.append(("ERROR", f"MCP server '{sname}' field 'env' must be an object mapping strings to strings"))
+    return errs
+
+
+def load_profiles() -> Dict[str, Any]:
+    """Loads selective injection profiles from .agents/profiles.json."""
+    if not PROFILES_FILE.exists():
+        return {"version": "1.0.0", "default_profile": "all", "profiles": {"all": {"description": "All resources", "skills": "*", "agents": "*", "instructions": "*", "prompts": "*", "mcp_servers": "*"}}}
+    return json.loads(PROFILES_FILE.read_text(encoding="utf-8"))
+
+
+def _resolve_profile(
+    profile_name: str,
+    profiles_cfg: Optional[Dict[str, Any]] = None,
+    _visited: Optional[Tuple[str, ...]] = None,
+) -> Dict[str, Any]:
+    """Resolves a profile with recursive `extends` inheritance and cycle detection."""
+    cfg = profiles_cfg if profiles_cfg is not None else load_profiles()
+    profiles = cfg.get("profiles", {})
+    if profile_name not in profiles:
+        avail = ", ".join(sorted(profiles.keys())) if profiles else "(none)"
+        raise ValueError(f"Unknown profile '{profile_name}'. Available profiles: {avail}")
+
+    visited = _visited or ()
+    if profile_name in visited:
+        cycle = " -> ".join(visited + (profile_name,))
+        raise ValueError(f"Circular profile inheritance detected: {cycle}")
+
+    node = profiles[profile_name]
+    if not isinstance(node, dict):
+        raise ValueError(f"Profile '{profile_name}' must be an object")
+
+    parent_name = node.get("extends")
+    if parent_name:
+        base = _resolve_profile(parent_name, cfg, visited + (profile_name,))
+    else:
+        base = {cat: [] for cat in PROFILE_CATEGORIES}
+
+    resolved: Dict[str, Any] = {
+        "name": profile_name,
+        "description": node.get("description", ""),
+    }
+    for cat in PROFILE_CATEGORIES:
+        parent_val = base.get(cat, [])
+        own_val = node.get(cat)
+        if own_val is None:
+            resolved[cat] = "*" if parent_val == "*" else list(parent_val)
+        elif own_val == "*" or parent_val == "*":
+            resolved[cat] = "*"
+        elif isinstance(own_val, list):
+            merged: List[str] = list(parent_val)
+            for item in own_val:
+                if item not in merged:
+                    merged.append(item)
+            resolved[cat] = merged
+        else:
+            raise ValueError(f"Profile '{profile_name}' field '{cat}' must be '*' or a list")
+    return resolved
+
+
+def _validate_profiles_schema(profiles_cfg: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """Validates .agents/profiles.json structure, inheritance, and referenced resources on disk."""
+    errs: List[Tuple[str, str]] = []
+    if not isinstance(profiles_cfg, dict):
+        return [("ERROR", ".agents/profiles.json root must be a JSON object")]
+    if not isinstance(profiles_cfg.get("version"), str) or not profiles_cfg.get("version"):
+        errs.append(("ERROR", ".agents/profiles.json missing required string 'version'"))
+    profiles = profiles_cfg.get("profiles")
+    if not isinstance(profiles, dict) or not profiles:
+        errs.append(("ERROR", ".agents/profiles.json missing non-empty object 'profiles'"))
+        return errs
+
+    default_prof = profiles_cfg.get("default_profile")
+    if default_prof is not None and default_prof not in profiles:
+        errs.append(("ERROR", f".agents/profiles.json default_profile '{default_prof}' not found in profiles"))
+
+    mcp_servers = load_mcp_config().get("mcpServers", {}) if MCP_FILE.exists() else {}
+
+    for pname, pdef in profiles.items():
+        if not isinstance(pdef, dict) or not isinstance(pdef.get("description"), str) or not pdef.get("description"):
+            errs.append(("ERROR", f"Profile '{pname}' missing required non-empty 'description'"))
+            continue
+        try:
+            resolved = _resolve_profile(pname, profiles_cfg)
+        except ValueError as exc:
+            errs.append(("ERROR", str(exc)))
+            continue
+
+        if resolved["skills"] != "*":
+            for sname in resolved["skills"]:
+                if not (AGENTS_DIR / "skills" / sname / "SKILL.md").exists():
+                    errs.append(("ERROR", f"Profile '{pname}' references missing skill: {sname}"))
+        if resolved["agents"] != "*":
+            for aname in resolved["agents"]:
+                if not (AGENTS_DIR / "agents" / f"{aname}.md").exists():
+                    errs.append(("ERROR", f"Profile '{pname}' references missing agent: {aname}"))
+        if resolved["instructions"] != "*":
+            for iname in resolved["instructions"]:
+                if not (AGENTS_DIR / "instructions" / f"{iname}.md").exists():
+                    errs.append(("ERROR", f"Profile '{pname}' references missing instruction: {iname}"))
+        if resolved["prompts"] != "*":
+            for prname in resolved["prompts"]:
+                if not (AGENTS_DIR / "prompts" / f"{prname}.md").exists():
+                    errs.append(("ERROR", f"Profile '{pname}' references missing prompt: {prname}"))
+        if resolved["mcp_servers"] != "*":
+            for mname in resolved["mcp_servers"]:
+                if mname not in mcp_servers:
+                    errs.append(("ERROR", f"Profile '{pname}' references unknown MCP server: {mname}"))
+    return errs
+
+
 def cmd_verify(args: argparse.Namespace) -> None:
     """Verifies registry health, skill frontmatters, execution permissions, and structure."""
     registry = load_registry()
@@ -1306,18 +1478,40 @@ def cmd_verify(args: argparse.Namespace) -> None:
         else:
             passed += 1
 
-    # 10. Check JSON Schemas existence
+    # 10. Check JSON Schemas existence & validate registry / MCP / profiles payloads
     if SCHEMAS_DIR.exists():
-        reg_schema = SCHEMAS_DIR / "registry.schema.json"
-        mcp_schema = SCHEMAS_DIR / "mcp.schema.json"
-        if not reg_schema.exists():
-            issues.append(("WARN", "Missing .agents/schemas/registry.schema.json"))
-        else:
-            passed += 1
-        if not mcp_schema.exists():
-            issues.append(("WARN", "Missing .agents/schemas/mcp.schema.json"))
-        else:
-            passed += 1
+        for schema_name in ("registry.schema.json", "mcp.schema.json", "profiles.schema.json"):
+            spath = SCHEMAS_DIR / schema_name
+            if not spath.exists():
+                issues.append(("WARN", f"Missing .agents/schemas/{schema_name}"))
+            else:
+                passed += 1
+
+    reg_schema_issues = _validate_registry_schema(registry)
+    if reg_schema_issues:
+        issues.extend(reg_schema_issues)
+    else:
+        passed += 1
+
+    if MCP_FILE.exists():
+        try:
+            mcp_schema_issues = _validate_mcp_schema(load_mcp_config())
+            if mcp_schema_issues:
+                issues.extend(mcp_schema_issues)
+            else:
+                passed += 1
+        except Exception as e:
+            issues.append(("ERROR", f"Failed schema validation for .agents/mcp.json: {e}"))
+
+    if PROFILES_FILE.exists():
+        try:
+            prof_issues = _validate_profiles_schema(load_profiles())
+            if prof_issues:
+                issues.extend(prof_issues)
+            else:
+                passed += 1
+        except Exception as e:
+            issues.append(("ERROR", f"Failed validating .agents/profiles.json: {e}"))
 
     # Print summary report
     print("\n======================= .agents/ Verification & Health Report =======================")
@@ -2634,18 +2828,31 @@ def _build_local_agents_md(project_name: str) -> str:
 
 
 def _write_target_mcp_and_ignore(
-    target: Path, managed_paths: List[str], force: bool
+    target: Path,
+    managed_paths: List[str],
+    force: bool,
+    allowed_mcp: Optional[Any] = None,
 ) -> None:
     # Sync MCP adapters into target without touching .vscode/settings.json
     if MCP_FILE.exists():
         mcp_cfg = load_mcp_config()
-        servers = mcp_cfg.get("mcpServers", {})
+        all_servers = mcp_cfg.get("mcpServers", {})
+        if isinstance(allowed_mcp, list):
+            allowed_set = set(allowed_mcp)
+            servers = {k: v for k, v in all_servers.items() if k in allowed_set}
+        else:
+            servers = all_servers
+
         mcp_targets: List[Tuple[str, Dict[str, Any]]] = [
             (".mcp.json", {"mcpServers": servers}),
             (".vscode/mcp.json", {"mcpServers": servers}),
             ("opencode.json", _build_opencode_mcp_payload(servers)),
             (".qwen/settings.json", {"mcpServers": _build_qwen_mcp_servers(servers)}),
         ]
+        if isinstance(allowed_mcp, list):
+            filtered_canonical = dict(mcp_cfg)
+            filtered_canonical["mcpServers"] = servers
+            mcp_targets.insert(0, (".agents/mcp.json", filtered_canonical))
 
         for rel, payload in mcp_targets:
             dst = target / rel
@@ -2865,6 +3072,68 @@ def cmd_install_cli(args: argparse.Namespace) -> None:
         print(f"🚀 Ready! You can now run '{cli_name} attach' from any repository.")
 
 
+def cmd_profiles(args: argparse.Namespace) -> None:
+    """Lists available selective injection profiles from .agents/profiles.json."""
+    cfg = load_profiles()
+    profiles = cfg.get("profiles", {})
+    default_prof = cfg.get("default_profile", "all")
+
+    print("\n======================= 🎯 AI Frontend Core Injection Profiles =======================")
+    if not profiles:
+        print("  (No profiles defined in .agents/profiles.json)")
+    else:
+        for pname, pdef in profiles.items():
+            badge = "⭐ [DEFAULT]" if pname == default_prof else ""
+            try:
+                res = _resolve_profile(pname, cfg)
+                counts = []
+                for cat, label in (
+                    ("skills", "skills"),
+                    ("agents", "agents"),
+                    ("instructions", "inst"),
+                    ("prompts", "prompts"),
+                    ("mcp_servers", "mcp"),
+                ):
+                    val = res[cat]
+                    counts.append(f"{label}: {'all' if val == '*' else len(val)}")
+                summary = " | ".join(counts)
+            except ValueError as exc:
+                summary = f"ERROR: {exc}"
+            print(f"  • {pname:<16} {badge}")
+            print(f"    {pdef.get('description', '')}")
+            print(f"    Scope: {summary}")
+    print("======================================================================================\n")
+
+
+def _mount_selective_file_group(
+    src_dir: Path,
+    dst_dir: Path,
+    rel_prefix: str,
+    selection: Any,
+    mode: str,
+    track_fn: Any,
+) -> None:
+    """Mounts either an entire directory ('*') or individual '<name>.md' files."""
+    if not src_dir.exists():
+        return
+    if selection == "*":
+        _mount_dir(src_dir, dst_dir, mode)
+        track_fn(rel_prefix)
+        return
+    if dst_dir.is_symlink():
+        dst_dir.unlink()
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for item_name in selection:
+        fname = item_name if item_name.endswith(".md") else f"{item_name}.md"
+        src = src_dir / fname
+        if not src.exists():
+            print(f"  ⚠️  Profile referenced missing file: {rel_prefix}/{fname}")
+            continue
+        rel = f"{rel_prefix}/{fname}"
+        _mount_file(src, dst_dir / fname, mode)
+        track_fn(rel)
+
+
 def cmd_attach(args: argparse.Namespace) -> None:
     """Injects the private ai-frontend-core layer into a target repository with IP leak protection."""
     target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
@@ -2889,19 +3158,35 @@ def cmd_attach(args: argparse.Namespace) -> None:
         sys.exit(1)
 
     existing_state = _load_target_state(target)
-    managed_paths: List[str] = list(existing_state.get("managed_paths", [])) if existing_state else []
+    old_managed = set(existing_state.get("managed_paths", [])) if existing_state else set()
+
+    profiles_cfg = load_profiles()
+    requested_profile = getattr(args, "profile", None)
+    profile_name = (
+        requested_profile
+        or (existing_state.get("profile") if existing_state else None)
+        or profiles_cfg.get("default_profile")
+        or "all"
+    )
+    try:
+        resolved_profile = _resolve_profile(profile_name, profiles_cfg)
+    except ValueError as exc:
+        print(f"❌ {exc}")
+        sys.exit(1)
+
+    managed_paths: List[str] = []
 
     def track_managed(rel: str) -> None:
         if rel not in managed_paths:
             managed_paths.append(rel)
 
-    print(f"\n🔗 Attaching ai-frontend-core ({mode} mode) to: {target}")
+    print(f"\n🔗 Attaching ai-frontend-core ({mode} mode, profile: {profile_name}) to: {target}")
     print(f"   Hub source: {WORKSPACE_ROOT}")
 
-    # 1. Mount shared .agents subdirectories
+    # 1. Mount core infrastructure .agents subdirectories + profile-selected skills/agents/prompts
     target_agents = target / ".agents"
     target_agents.mkdir(parents=True, exist_ok=True)
-    for sub in SHARED_AGENT_SUBDIRS:
+    for sub in ("hooks", "plugins", "schemas", "scripts"):
         src = AGENTS_DIR / sub
         if not src.exists():
             continue
@@ -2909,24 +3194,68 @@ def cmd_attach(args: argparse.Namespace) -> None:
         _mount_dir(src, target / rel, mode)
         track_managed(rel)
 
-    # 2. Mount .agents/instructions per-file (excluding *-memory.md so project memory stays local)
+    skills_sel = resolved_profile["skills"]
+    skills_src_dir = AGENTS_DIR / "skills"
+    skills_dst_dir = target_agents / "skills"
+    if skills_src_dir.exists():
+        if skills_sel == "*":
+            _mount_dir(skills_src_dir, skills_dst_dir, mode)
+            track_managed(".agents/skills")
+        else:
+            if skills_dst_dir.is_symlink():
+                skills_dst_dir.unlink()
+            skills_dst_dir.mkdir(parents=True, exist_ok=True)
+            for sname in skills_sel:
+                src = skills_src_dir / sname
+                if not src.exists():
+                    print(f"  ⚠️  Profile '{profile_name}' referenced missing skill: {sname}")
+                    continue
+                rel = f".agents/skills/{sname}"
+                _mount_dir(src, target / rel, mode)
+                track_managed(rel)
+
+    _mount_selective_file_group(
+        AGENTS_DIR / "agents",
+        target_agents / "agents",
+        ".agents/agents",
+        resolved_profile["agents"],
+        mode,
+        track_managed,
+    )
+    _mount_selective_file_group(
+        AGENTS_DIR / "prompts",
+        target_agents / "prompts",
+        ".agents/prompts",
+        resolved_profile["prompts"],
+        mode,
+        track_managed,
+    )
+
+    # 2. Mount .agents/instructions per-file (always excluding *-memory.md so project memory stays local)
     hub_inst_dir = AGENTS_DIR / "instructions"
     target_inst_dir = target_agents / "instructions"
     if target_inst_dir.is_symlink():
         target_inst_dir.unlink()
     target_inst_dir.mkdir(parents=True, exist_ok=True)
+    inst_sel = resolved_profile["instructions"]
+    allowed_inst = None if inst_sel == "*" else {f"{i}.md" if not i.endswith(".md") else i for i in inst_sel}
     if hub_inst_dir.exists():
         for item in sorted(hub_inst_dir.iterdir()):
             if not item.is_file() or item.name.startswith("."):
                 continue
             if item.name.endswith("-memory.md"):
                 continue
+            if allowed_inst is not None and item.name not in allowed_inst:
+                continue
             rel = f".agents/instructions/{item.name}"
             _mount_file(item, target / rel, mode)
             track_managed(rel)
 
     # 3. Mount shared .agents root files + CORE-AGENTS.md
+    # (When mcp_servers is filtered by a profile, _write_target_mcp_and_ignore writes filtered .agents/mcp.json.)
     for fname in SHARED_AGENT_FILES:
+        if fname == "mcp.json" and resolved_profile["mcp_servers"] != "*":
+            continue
         src = AGENTS_DIR / fname
         if not src.exists():
             continue
@@ -2956,22 +3285,43 @@ def cmd_attach(args: argparse.Namespace) -> None:
     target_agents_md = target / "AGENTS.md"
     if _is_git_tracked(target, "AGENTS.md") and not force:
         print("[INFO] Preserving existing tracked AGENTS.md in target repo. Core rules are at .agents/CORE-AGENTS.md.")
-    elif not target_agents_md.exists() or ("AGENTS.md" in managed_paths and force):
+    elif not target_agents_md.exists() or ("AGENTS.md" in old_managed and force):
         if target_agents_md.is_symlink():
             target_agents_md.unlink()
         target_agents_md.write_text(_build_local_agents_md(target.name), encoding="utf-8")
         track_managed("AGENTS.md")
         print("[*] Created project-local AGENTS.md overlay (excluded from Git).")
-    elif "AGENTS.md" not in managed_paths:
+    elif "AGENTS.md" in old_managed and target_agents_md.exists():
+        track_managed("AGENTS.md")
+    else:
         print("[INFO] Existing untracked AGENTS.md preserved (not overwritten). Core rules are at .agents/CORE-AGENTS.md.")
 
-    # 6. Sync MCP (.mcp.json, .vscode/mcp.json) and AI Ignore (.cursorignore, .claudeignore)
-    _write_target_mcp_and_ignore(target, managed_paths, force=force)
+    # 6. Sync MCP (.mcp.json, .vscode/mcp.json, opencode.json, .qwen/settings.json) and AI Ignore
+    _write_target_mcp_and_ignore(
+        target,
+        managed_paths,
+        force=force,
+        allowed_mcp=resolved_profile["mcp_servers"],
+    )
 
-    # 7. Write local state manifest
+    # 7. Prune stale managed paths when switching to a narrower profile
+    new_set = set(managed_paths)
+    stale_paths = sorted(old_managed - new_set, key=len, reverse=True)
+    for stale in stale_paths:
+        if stale in (CORE_STATE_REL, "AGENTS.md"):
+            continue
+        # Never delete a parent directory if active managed paths now live inside it
+        if any(active.startswith(stale + "/") for active in new_set):
+            continue
+        stale_target = target / stale
+        if stale_target.is_symlink() or stale_target.exists():
+            _safe_remove_path(stale_target)
+
+    # 8. Write local state manifest
     track_managed(CORE_STATE_REL)
     state = {
-        "version": "1.0.0",
+        "version": "1.1.0",
+        "profile": profile_name,
         "hub_path": str(WORKSPACE_ROOT.resolve()),
         "hub_remote": _get_hub_remote(),
         "hub_commit": _get_hub_commit(),
@@ -3057,8 +3407,14 @@ def cmd_detach(args: argparse.Namespace) -> None:
             print("[*] Purged .agents/ directory including local memory files.")
         else:
             # Remove empty subdirectories first
-            for sub in [target_agents / "instructions", target_agents]:
-                if sub.exists() and sub.is_dir():
+            for sub in [
+                target_agents / "skills",
+                target_agents / "agents",
+                target_agents / "prompts",
+                target_agents / "instructions",
+                target_agents,
+            ]:
+                if sub.exists() and sub.is_dir() and not sub.is_symlink():
                     try:
                         sub.rmdir()
                     except OSError:
@@ -3104,10 +3460,12 @@ def cmd_pull(args: argparse.Namespace) -> None:
             print(f"    {out}")
 
     mode = getattr(args, "mode", None) or state.get("mode", "symlink")
-    print(f"[*] Syncing downstream ({mode} mode) from hub {WORKSPACE_ROOT} -> {target}")
+    profile = getattr(args, "profile", None) or state.get("profile", "all")
+    print(f"[*] Syncing downstream ({mode} mode, profile: {profile}) from hub {WORKSPACE_ROOT} -> {target}")
     attach_args = argparse.Namespace(
         target=str(target),
         mode=mode,
+        profile=profile,
         force=False,
         allow_non_git=(_resolve_git_dir(target) is None),
         no_hook=False,
@@ -3293,6 +3651,7 @@ def cmd_status(args: argparse.Namespace) -> None:
     leaks = _check_target_git_leaks(target, state) if git_dir is not None else []
 
     print(f"Attachment       : 🟢 Attached ({mode} mode)")
+    print(f"Profile          : {state.get('profile', 'all')}")
     print(f"Hub parity       : {commit_status}")
     print(f"Broken symlinks  : {'🟢 None' if not broken else '❌ ' + ', '.join(broken)}")
     print(f".git/info/exclude: {'🟢 Protected' if exclude_ok else '⚠️  Missing managed block'}")
@@ -3317,6 +3676,9 @@ def main() -> None:
     cores_p = subparsers.add_parser("cores", help="List all registered AI core profiles (frontend, backend, database, etc.).")
     cores_p.set_defaults(func=cmd_cores)
 
+    prof_p = subparsers.add_parser("profiles", help="List available selective injection profiles from .agents/profiles.json.")
+    prof_p.set_defaults(func=cmd_profiles)
+
     icli_p = subparsers.add_parser("install-cli", help="Install the global 'ai-core' CLI launcher into PATH and register this core.")
     icli_p.add_argument("--core-name", help="Profile name to register (defaults to inferred repo name, e.g., frontend)")
     icli_p.add_argument("--bin-dir", default="~/.local/bin", help="Target directory in PATH (default: ~/.local/bin)")
@@ -3326,6 +3688,7 @@ def main() -> None:
     att_p = subparsers.add_parser("attach", help="Inject private ai-frontend-core layer into a target repo with IP protection.")
     att_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     att_p.add_argument("--mode", choices=["symlink", "copy"], default="symlink", help="Injection mode: symlink (local live sync) or copy (remote/container isolation)")
+    att_p.add_argument("--profile", help="Selective resource profile from .agents/profiles.json (e.g., minimal, design-tokens, web-components, full-frontend, all)")
     att_p.add_argument("--force", action="store_true", help="Overwrite existing tracked adapters if present")
     att_p.add_argument("--allow-non-git", action="store_true", help="Allow attaching to a directory without Git")
     att_p.add_argument("--no-hook", action="store_true", help="Skip installing the anti-leak pre-commit Git hook")
@@ -3339,6 +3702,7 @@ def main() -> None:
     pull_p = subparsers.add_parser("pull", help="Downstream sync: refresh an attached target repo from ai-frontend-core.")
     pull_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     pull_p.add_argument("--mode", choices=["symlink", "copy"], help="Optionally switch injection mode during pull")
+    pull_p.add_argument("--profile", help="Optionally switch selective injection profile during pull")
     pull_p.add_argument("--git-pull", action="store_true", help="Run `git pull --ff-only` inside ai-frontend-core first")
     pull_p.set_defaults(func=cmd_pull)
 

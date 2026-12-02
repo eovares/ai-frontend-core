@@ -1380,6 +1380,66 @@
       "created_at": "2026-12-01T06:08:13.128143+00:00",
       "updated_at": "2026-12-01T06:08:13.128143+00:00",
       "description": "Git pre-commit guardrail installed into attached target repositories to block staging or committing private AI orchestration files."
+    },
+    "profiles": {
+      "name": "profiles",
+      "type": "schema",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/schemas/profiles.schema.json",
+      "created_at": "2026-12-01T07:45:00.000000+00:00",
+      "updated_at": "2026-12-01T07:45:00.000000+00:00",
+      "description": "JSON Schema validating .agents/profiles.json selective injection profiles."
+    },
+    "new-web-component": {
+      "name": "new-web-component",
+      "type": "prompt",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/prompts/new-web-component.md",
+      "created_at": "2026-12-01T07:45:00.000000+00:00",
+      "updated_at": "2026-12-01T07:45:00.000000+00:00",
+      "description": "Prompt template to scaffold an accessible Lit 3 Web Component with design tokens and tests."
+    },
+    "token-audit": {
+      "name": "token-audit",
+      "type": "prompt",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/prompts/token-audit.md",
+      "created_at": "2026-12-01T07:45:00.000000+00:00",
+      "updated_at": "2026-12-01T07:45:00.000000+00:00",
+      "description": "Prompt template to audit W3C DTCG design tokens, contrast ratios, and Figma variable drift."
+    },
+    "frontend-pr-review": {
+      "name": "frontend-pr-review",
+      "type": "prompt",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/prompts/frontend-pr-review.md",
+      "created_at": "2026-12-01T07:45:00.000000+00:00",
+      "updated_at": "2026-12-01T07:45:00.000000+00:00",
+      "description": "Prompt template for evidence-backed frontend PR reviews covering correctness, a11y, security, and tests."
+    },
+    "a11y-audit-report": {
+      "name": "a11y-audit-report",
+      "type": "prompt",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/prompts/a11y-audit-report.md",
+      "created_at": "2026-12-01T07:45:00.000000+00:00",
+      "updated_at": "2026-12-01T07:45:00.000000+00:00",
+      "description": "Prompt template for WCAG 2.2 AA static and Playwright/axe runtime accessibility audit reports."
+    },
+    "release-checklist": {
+      "name": "release-checklist",
+      "type": "prompt",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/prompts/release-checklist.md",
+      "created_at": "2026-12-01T07:45:00.000000+00:00",
+      "updated_at": "2026-12-01T07:45:00.000000+00:00",
+      "description": "Prompt template for SemVer release readiness, changelog updates, and OIDC trusted npm publishing."
     }
   }
 }

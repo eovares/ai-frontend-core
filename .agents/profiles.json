@@ -1,0 +1,169 @@
+{
+  "$schema": "./schemas/profiles.schema.json",
+  "version": "1.0.0",
+  "description": "Composable selective injection profiles for ai-core attach and pull.",
+  "default_profile": "all",
+  "profiles": {
+    "minimal": {
+      "description": "Lean baseline for any repository: core governance, Git workflows, code review, refactoring, memory, and security review.",
+      "skills": [
+        "manage-agent-resources",
+        "audit-skill",
+        "doublecheck",
+        "remember",
+        "memory-merger",
+        "git-commit",
+        "conventional-branch",
+        "rebase-current-branch",
+        "pr-address-feedback",
+        "refactor-plan",
+        "ub-mode",
+        "security-review",
+        "docs-sync-audit",
+        "documentation-writer"
+      ],
+      "agents": [
+        "agents-manager"
+      ],
+      "instructions": [
+        "taming",
+        "code-review-generic"
+      ],
+      "prompts": [
+        "frontend-pr-review",
+        "release-checklist"
+      ],
+      "mcp_servers": [
+        "filesystem",
+        "typescript-lsp"
+      ]
+    },
+    "design-tokens": {
+      "extends": "minimal",
+      "description": "Design token libraries and W3C DTCG pipelines: token validation, Figma variable sync, design system contrast/focus audits, ADRs, and npm releases.",
+      "skills": [
+        "design-tokens",
+        "design-tokens-workflow",
+        "atomic-and-subatomic-design",
+        "cc-figma-tokens",
+        "sync-figma-token",
+        "rad-spacing",
+        "design-system-auditor",
+        "kb-design-system",
+        "create-architectural-decision-record",
+        "github-release",
+        "npm-trusted-publishing"
+      ],
+      "agents": [],
+      "instructions": [
+        "tokens",
+        "markdown-gfm"
+      ],
+      "prompts": [
+        "token-audit"
+      ],
+      "mcp_servers": [
+        "figma"
+      ]
+    },
+    "web-components": {
+      "extends": "minimal",
+      "description": "Lit 3 and Web Components libraries: shadow DOM accessibility (WCAG 2.2), design tokens, modern web APIs, Vitest, and Playwright E2E/a11y testing.",
+      "skills": [
+        "lit-web-components",
+        "web-component-specialist",
+        "modern-web-guidance",
+        "atomic-and-subatomic-design",
+        "design-tokens",
+        "design-tokens-workflow",
+        "aria-specialist",
+        "keyboard-navigator",
+        "modal-specialist",
+        "forms-specialist",
+        "tables-data-specialist",
+        "i18n-accessibility",
+        "ci-accessibility",
+        "playwright-cli",
+        "playwright-generate-test",
+        "kb-playwright-testing",
+        "test-gap-audit",
+        "frontend-design"
+      ],
+      "agents": [
+        "accessibility",
+        "accessibility-runtime-tester"
+      ],
+      "instructions": [
+        "web-components",
+        "tokens",
+        "a11y",
+        "playwright-typescript",
+        "nodejs-javascript-vitest",
+        "qa-engineering-best-practices"
+      ],
+      "prompts": [
+        "new-web-component",
+        "a11y-audit-report"
+      ],
+      "mcp_servers": [
+        "playwright",
+        "chrome-devtools"
+      ]
+    },
+    "full-frontend": {
+      "extends": "web-components",
+      "description": "Full frontend application & design-system workspace: Web Components, complete Figma design-to-code & Code Connect, Chrome DevTools QA, CI/CD, and security scanning.",
+      "skills": [
+        "cc-figma-component",
+        "cc-figma-tokens",
+        "sync-figma-token",
+        "rad-spacing",
+        "figma-generate-library",
+        "figma-code-connect",
+        "figma-design-to-code",
+        "figma-code-workflows",
+        "figma-generate-design",
+        "apply-design-system",
+        "audit-design-system",
+        "fix-design-system-finding",
+        "design-system-auditor",
+        "kb-design-system",
+        "chrome-devtools",
+        "playwright-explore-website",
+        "data-visualization-accessibility",
+        "acquire-codebase-knowledge",
+        "create-readme",
+        "create-architectural-decision-record",
+        "create-agentsmd",
+        "github-actions-expert",
+        "github-release",
+        "npm-trusted-publishing",
+        "dependabot",
+        "secret-scanning",
+        "codeql"
+      ],
+      "agents": [
+        "devtools-regression-investigator",
+        "markdown-accessibility-assistant"
+      ],
+      "instructions": [
+        "markdown-gfm",
+        "markdown-accessibility"
+      ],
+      "prompts": [
+        "token-audit"
+      ],
+      "mcp_servers": [
+        "figma"
+      ]
+    },
+    "all": {
+      "description": "Complete ai-frontend-core hub: mounts all skills, agents, instructions, prompts, and MCP servers without filtering.",
+      "skills": "*",
+      "agents": "*",
+      "instructions": "*",
+      "prompts": "*",
+      "mcp_servers": "*"
+    }
+  }
+}

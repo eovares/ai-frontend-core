@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/eovares/ai-frontend-core/main/.agents/schemas/profiles.schema.json",
+  "title": "AI Core Injection Profiles Schema",
+  "description": "JSON Schema validating .agents/profiles.json selective injection profiles.",
+  "type": "object",
+  "required": ["version", "profiles"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI or relative path to the profiles schema definition"
+    },
+    "version": {
+      "type": "string",
+      "description": "Schema version (semver)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the profiles catalog"
+    },
+    "default_profile": {
+      "type": "string",
+      "description": "Optional default profile name when --profile is omitted"
+    },
+    "profiles": {
+      "type": "object",
+      "description": "Named injection profiles keyed by profile identifier",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description"],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Summary of the target project type and included capabilities"
+          },
+          "extends": {
+            "type": "string",
+            "description": "Optional parent profile name to inherit resources from"
+          },
+          "skills": {
+            "$ref": "#/$defs/selector"
+          },
+          "agents": {
+            "$ref": "#/$defs/selector"
+          },
+          "instructions": {
+            "$ref": "#/$defs/selector"
+          },
+          "prompts": {
+            "$ref": "#/$defs/selector"
+          },
+          "mcp_servers": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "selector": {
+      "oneOf": [
+        {
+          "type": "string",
+          "const": "*"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          "uniqueItems": true
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

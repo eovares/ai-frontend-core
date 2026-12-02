@@ -157,22 +157,25 @@ cd /path/to/your-frontend-repo
 # Local workstation (live symlinks + invisible .git/info/exclude + pre-commit IP guard)
 ai-core attach
 
-# Selective injection by project type (reduces token overhead)
-ai-core profiles
+# Selective injection by project type (or auto-detect from package.json)
+ai-core profiles --tokens
 ai-core attach --profile web-components
+ai-core attach --profile auto
 
 # Remote agent machine / strict sandbox (self-contained copy mode)
 ai-core attach --mode copy
 
-# Verify zero Git exposure and sync parity
+# Verify zero Git exposure and sync parity (or inspect the entire fleet)
 ai-core status
+ai-core status --all
 ```
 
 ### 3. Bidirectional Sync & Cleanup
 
 ```bash
-# Downstream: pull latest core skills, adapters, and MCP configs into target repo
+# Downstream: pull latest core skills, adapters, and MCP configs (or update all attached repos)
 ai-core pull --git-pull
+ai-core pull --all
 
 # Upstream: promote a new/improved skill or instruction from target repo back into ai-frontend-core
 ai-core promote <resource-name>
@@ -181,6 +184,7 @@ ai-core promote <resource-name>
 ai-core detach
 ```
 
+> Project-specific MCP servers placed in `<target>/.agents/mcp.local.json` are automatically merged during `attach` / `pull` and preserved on `detach`.
 > All adapters (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) automatically reference [`AGENTS.md`](./AGENTS.md). Edit only `AGENTS.md` to update global governance rules.
 
 ---
@@ -201,8 +205,8 @@ python3 .agents/scripts/agents-manager.py doctor
 # 🛡️ Ignore: Synchronize .agents/aiignore SSOT to .cursorignore, .claudeignore & .qwenignore
 python3 .agents/scripts/agents-manager.py ignore sync
 
-# 🎯 Profiles: List selective injection profiles (minimal, design-tokens, web-components, full-frontend, all)
-python3 .agents/scripts/agents-manager.py profiles
+# 🎯 Profiles: List selective injection profiles (minimal, design-tokens, web-components, full-frontend, sdd, all)
+python3 .agents/scripts/agents-manager.py profiles [--tokens]
 
 # 🧭 Discover: Scan a remote repo and get intelligent import recommendations
 python3 .agents/scripts/agents-manager.py discover <github-url> [--import-recommended]
@@ -219,8 +223,8 @@ python3 .agents/scripts/agents-manager.py create <type> <name>
 # 🔍 Verifier: Audit integrity, frontmatter, permissions, schemas, core manifest & optional domain hooks
 python3 .agents/scripts/agents-manager.py verify [--fix] [--run-core-hooks]
 
-# 📊 Analyzer: Token consumption and cross-agent compatibility matrix
-python3 .agents/scripts/agents-manager.py analyze [name]
+# 📊 Analyzer: Token consumption, layer breakdown (--summary), and cross-agent compatibility matrix
+python3 .agents/scripts/agents-manager.py analyze [name] [--summary]
 
 # 🌐 Importer: Import external resources from GitHub with provenance tracking & neutralization
 python3 .agents/scripts/agents-manager.py add <type> <name> --url <github-url>
@@ -228,8 +232,8 @@ python3 .agents/scripts/agents-manager.py add <type> <name> --url <github-url>
 # 📦 Exporter: Package resource(s) into portable .tar.gz or .zip bundles
 python3 .agents/scripts/agents-manager.py export [name] [--format tar.gz|zip]
 
-# 🔄 Updater: Update tracked remote resources from GitHub (skills, agents, hooks, mcp, etc.)
-python3 .agents/scripts/agents-manager.py update [name]
+# 🔄 Updater: Check for newer upstream commits (--check) or update remote resources from GitHub
+python3 .agents/scripts/agents-manager.py update [name] [--check]
 
 # 🗃️ Syncer: Index untracked workspace files into registry.json
 python3 .agents/scripts/agents-manager.py sync

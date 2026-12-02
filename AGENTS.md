@@ -32,7 +32,7 @@
 
 - **Core CLI / Manager**: `python3 .agents/scripts/agents-manager.py` (delegating to `.agents/scripts/ai_core/`, globally installed via `ai-core`)
 - **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify [--run-core-hooks]`, `python3 .agents/scripts/agents-manager.py doctor`, `python3 .agents/skills/audit-skill/scripts/audit_skills.py`, and `python3 -m unittest discover -s tests -p 'test_*.py'`
-- **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core profiles`, `ai-core attach [target] --profile <name> --mode symlink|copy`, `ai-core status`, `ai-core pull [--profile <name>]`, `ai-core promote <resource>`, `ai-core detach`
+- **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core profiles [--tokens]`, `ai-core attach [target] --profile <name|auto> --mode symlink|copy`, `ai-core status [--all]`, `ai-core pull [--all] [--profile <name>]`, `ai-core promote <resource>`, `ai-core update --check`, `ai-core detach`
 - **Design Token Spec Validation**: `python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify` and `python3 .agents/skills/design-tokens/scripts/validate_tokens.py`
 
 ---
@@ -52,7 +52,7 @@ When creating, reading, or maintaining agent resources, assistants must strictly
 | **Hooks**        | `.agents/hooks/`                       | Lifecycle triggers (e.g., pre-tool/post-tool execution hooks). |
 | **MCP Servers**  | `.agents/mcp.json`                     | Model Context Protocol (MCP) server definitions synced to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes`). |
 | **Core Manifest**| `.agents/core.json`                    | Formal core identity (`name`, `version`, `engine`, `requires`, `priority`, `extra_verify_commands`) validated against `core.schema.json`. |
-| **Profiles**     | `.agents/profiles.json`                | Composable selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `all`) for `ai-core attach --profile`. |
+| **Profiles**     | `.agents/profiles.json`                | Composable selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `sdd`, `all`) for `ai-core attach --profile`. |
 | **Registry**     | `.agents/registry.json`                | Source registry tracking user/remote provenance & multi-core `layer` (`base` \| `domain`). |
 | **AI Exclusions**| `.agents/aiignore`                     | Universal AI assistant exclusion rules synced to `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
 | **Schemas**      | `.agents/schemas/`                     | Local JSON Schemas (`registry`, `mcp`, `profiles`, `core`) for validation & autocomplete. |
@@ -94,10 +94,10 @@ This repository operates as a **private hub** injected into target projects via 
 - **Two Injection Modes & Selective Profiles**:
   - `--mode symlink` (default on local workstations): symlinks shared `.agents/` directories and shims to the hub for instant cross-project updates while keeping `AGENTS.md` and `*-memory.md` project-local.
   - `--mode copy` (recommended for remote agent hosts, containers, or strict sandboxes): copies core assets into the target workspace with zero external path dependencies.
-  - `--profile <minimal|design-tokens|web-components|full-frontend|all>`: filters mounted skills, agents, instructions, prompts, and MCP servers to match the target repository's scope (list with `ai-core profiles`).
-- **Two-Layer Separation**: Shared resources (`skills/`, `agents/`, `instructions/` excluding `*-memory.md`, `hooks/`, `plugins/`, `prompts/`, `schemas/`, `scripts/`, `mcp.json`, `aiignore`, shims, and generated MCP/ignore adapters) are mounted from this hub; project-local `AGENTS.md` and `*-memory.md` remain isolated per repository.
+  - `--profile <minimal|design-tokens|web-components|full-frontend|sdd|all|auto>`: filters mounted skills, agents, instructions, prompts, and MCP servers to match the target repository's scope (use `--profile auto` to detect from `package.json` and repo markers; list with `ai-core profiles --tokens`).
+- **Two-Layer Separation & Local MCP Overlay**: Shared resources (`skills/`, `agents/`, `instructions/` excluding `*-memory.md`, `hooks/`, `plugins/`, `prompts/`, `schemas/`, `scripts/`, `mcp.json`, `aiignore`, shims, and generated MCP/ignore adapters) are mounted from this hub; project-local `AGENTS.md`, `*-memory.md`, and optional `.agents/mcp.local.json` overrides remain isolated per repository and survive `detach`.
 - **Zero-Trace IP Protection**:
   - **Layer 1 (`.git/info/exclude`)**: `ai-core attach` writes all managed AI paths into the target repo's local `.git/info/exclude`, keeping them 100% invisible to public `.gitignore` and `git status`.
   - **Layer 2 (`prevent-ai-ip-leak` hook)**: Installs `.agents/hooks/prevent-ai-ip-leak` into the target's local `.git/hooks/pre-commit` to block commits even after accidental `git add -f`.
-- **Single Versioning Authority & Bidirectional Sync**: Only this private `ai-frontend-core` repository versions, validates (`verify`), and tracks provenance (`registry.json`) for private AI resources. Use `ai-core pull [--git-pull]` to sync downstream updates into a target repo, `ai-core promote <resource>` to push new/improved skills upstream with diff preview and verification, `ai-core status` to verify zero Git exposure, and `ai-core detach` for clean removal.
+- **Single Versioning Authority & Fleet Sync**: Only this private `ai-frontend-core` repository versions, validates (`verify --run-core-hooks`), and tracks provenance (`registry.json`) for private AI resources. Use `ai-core pull [--git-pull] [--all]` to sync downstream updates, `ai-core promote <resource>` to push new/improved skills upstream with diff preview and verification, `ai-core status [--all]` to inspect IP exposure across attached repos, and `ai-core detach` for clean removal.
 - **Full Guide**: See [docs/ai-frontend-core-guide.md](./docs/ai-frontend-core-guide.md).

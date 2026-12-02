@@ -49,10 +49,10 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
      # Core Hub Distribution & Multi-Project Sync (ai-core CLI)
      python3 .agents/scripts/agents-manager.py install-cli [--bin-dir ~/.local/bin]
      python3 .agents/scripts/agents-manager.py register [--core-name frontend] [--path <hub_dir>]
-     python3 .agents/scripts/agents-manager.py profiles
-     python3 .agents/scripts/agents-manager.py attach [target_dir] [--profile <name>] [--mode symlink|copy]
-     python3 .agents/scripts/agents-manager.py status [target_dir]
-     python3 .agents/scripts/agents-manager.py pull [target_dir] [--git-pull] [--profile <name>] [--mode symlink|copy]
+     python3 .agents/scripts/agents-manager.py profiles [--tokens]
+     python3 .agents/scripts/agents-manager.py attach [target_dir] [--profile <name|auto>] [--mode symlink|copy]
+     python3 .agents/scripts/agents-manager.py status [target_dir] [--all]
+     python3 .agents/scripts/agents-manager.py pull [target_dir] [--all] [--git-pull] [--profile <name|auto>] [--mode symlink|copy]
      python3 .agents/scripts/agents-manager.py promote <resource_name> [target_dir] [--type <type>]
      python3 .agents/scripts/agents-manager.py detach [target_dir] [--purge]
 
@@ -70,10 +70,10 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
      python3 .agents/scripts/agents-manager.py create <type> <name> [--author "<name>"] [--description "..."]
 
      # Verifier (Audit workspace integrity & health)
-     python3 .agents/scripts/agents-manager.py verify [--fix]
+     python3 .agents/scripts/agents-manager.py verify [--fix] [--run-core-hooks]
 
-     # Analyzer (Token usage, lines, cross-agent compatibility matrix)
-     python3 .agents/scripts/agents-manager.py analyze [name]
+     # Analyzer (Token usage, layer summary, cross-agent compatibility matrix)
+     python3 .agents/scripts/agents-manager.py analyze [name] [--summary]
 
      # Importer (Import from GitHub with neutralization)
      python3 .agents/scripts/agents-manager.py add <type> <name> --url <github_url> [--subpath <path>] [--ref <branch>]
@@ -81,8 +81,8 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
      # Exporter (Bundle resource(s) into portable archive)
      python3 .agents/scripts/agents-manager.py export [name] [--output <path>] [--format tar.gz|zip]
 
-     # Updater (Update tracked remote resources from GitHub)
-     python3 .agents/scripts/agents-manager.py update [name]
+     # Updater (Dry-run check or update tracked remote resources from GitHub)
+     python3 .agents/scripts/agents-manager.py update [name] [--check]
 
      # Syncer (Register untracked files into registry)
      python3 .agents/scripts/agents-manager.py sync

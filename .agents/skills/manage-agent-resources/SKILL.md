@@ -33,10 +33,10 @@ All operations are executed via the bundled Python utility:
 # 🚀 CORE HUB DISTRIBUTION & IP-SAFE INJECTION (from hub or via global `ai-core` CLI)
 python3 .agents/scripts/agents-manager.py install-cli [--bin-dir ~/.local/bin]
 ai-core register [--core-name frontend] [--path <hub_dir>]
-ai-core profiles
-ai-core attach [target_dir] [--profile <name>] [--mode symlink|copy]
-ai-core status [target_dir]
-ai-core pull [target_dir] [--git-pull] [--profile <name>] [--mode symlink|copy]
+ai-core profiles [--tokens]
+ai-core attach [target_dir] [--profile <name|auto>] [--mode symlink|copy]
+ai-core status [target_dir] [--all]
+ai-core pull [target_dir] [--all] [--git-pull] [--profile <name|auto>] [--mode symlink|copy]
 ai-core promote <resource_name> [target_dir] [--type <type>] [-y]
 ai-core detach [target_dir] [--purge]
 
@@ -57,8 +57,8 @@ python3 .agents/scripts/agents-manager.py create <type> <name> [--author "<name>
 # 🔍 VERIFY (Audit and verify workspace integrity, schemas, and core manifest)
 python3 .agents/scripts/agents-manager.py verify [--fix] [--run-core-hooks]
 
-# 📊 ANALYZE (Token cost, line count, and cross-agent compatibility matrix)
-python3 .agents/scripts/agents-manager.py analyze [name]
+# 📊 ANALYZE (Token cost, layer summary, line count, and cross-agent compatibility matrix)
+python3 .agents/scripts/agents-manager.py analyze [name] [--summary]
 
 # 🌐 IMPORT (Import from GitHub with neutralization prompt)
 python3 .agents/scripts/agents-manager.py add <type> <name> --url <github_url> [--subpath <path>] [--ref <branch>]
@@ -66,8 +66,8 @@ python3 .agents/scripts/agents-manager.py add <type> <name> --url <github_url> [
 # 📦 EXPORT (Package resource or library to portable bundle)
 python3 .agents/scripts/agents-manager.py export [name] [--output <path>] [--format tar.gz|zip]
 
-# 🔄 UPDATE (Update remote resources from GitHub)
-python3 .agents/scripts/agents-manager.py update [name]
+# 🔄 UPDATE (Check upstream updates or update remote resources from GitHub)
+python3 .agents/scripts/agents-manager.py update [name] [--check]
 
 # 🗃️ SYNC (Register existing untracked files into registry)
 python3 .agents/scripts/agents-manager.py sync

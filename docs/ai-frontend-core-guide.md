@@ -155,24 +155,28 @@ git status
 ```bash
 cd /path/to/existing-public-repo
 
-# Local workstation (live symlink updates)
+# Local workstation (live symlink updates) or automatic stack detection
 ai-core attach --profile web-components
+ai-core attach --profile auto
 
 # Strict sandbox, DevContainer, or remote agent-only runner (self-contained copy)
 ai-core attach --mode copy --profile full-frontend
 
-# Confirm zero Git exposure and active IP guard
+# Confirm zero Git exposure and active IP guard (single repo or full fleet)
 ai-core status
+ai-core status --all
 ```
 
 **Available Injection Profiles (`.agents/profiles.json`):**
 - `minimal`: Governance, Git workflows, PR/code review, refactoring, memory, `security-review`, `filesystem` + `typescript-lsp` MCP.
 - `design-tokens`: Extends `minimal` with W3C DTCG tokens, Figma variables/contrast audits, ADRs, npm OIDC releases, and `figma` MCP.
 - `web-components`: Extends `minimal` with Lit 3, Shadow DOM accessibility (WCAG 2.2), tokens, Vitest, Playwright E2E/a11y, and `playwright`/`chrome-devtools` MCP.
-- `full-frontend`: Extends `web-components` with full Figma design-to-code/Code Connect, DevTools regression diagnostics, CI/CD, and security scanning.
+- `full-frontend`: Extends `web-components` with full Figma design-to-code/Code Connect, DevTools regression diagnostics, CI/CD, security scanning, and core SDD workflows.
+- `sdd`: Extends `minimal` with the complete 13-resource Spec-Driven Development & Architecture suite (`intent-driven-development`, `product-capability`, `story-lifecycle`, `tdd-workflow`, `verification-loop`, `contract-first`, `architecture-decision-records`, `change-impact`, `living-docs-governance`, `blueprint`, `create-specification`, `update-specification`, `spec-miner`).
 - `all` (default): Mounts all hub resources without filtering.
 
-**Safety guarantees on existing repositories:**
+**Local MCP Overlay (`.agents/mcp.local.json`) & Safety Guarantees on Existing Repositories:**
+- Optional `<target>/.agents/mcp.local.json` (`{"mcpServers": {...}}`) is automatically merged into generated target MCP adapters (`.mcp.json`, `.vscode/mcp.json`, `opencode.json`, `.qwen/settings.json`) during `attach` / `pull` without modifying the shared hub and is preserved on `detach`.
 - If the repository already has a Git-tracked `AGENTS.md`, `attach` **never overwrites or excludes it**; your private hub rules are mounted at `.agents/CORE-AGENTS.md`.
 - `.vscode/settings.json`, `.vscode/extensions.json`, and `.vscode/tasks.json` are **never touched**; only `.vscode/mcp.json` is written and locally excluded.
 - If the repository uses `core.hooksPath` (e.g., `.husky/`), `attach` **never edits tracked `.husky/` files** so public diffs stay spotless.
@@ -278,21 +282,21 @@ export AI_CORE_HOME="$HOME/.ai-frontend-core"
 | `install-cli` | Install global `ai-core` launcher in `PATH` and register hub as default | `python3 .agents/scripts/agents-manager.py install-cli [--core-name frontend] [--bin-dir ~/.local/bin]` |
 | `register` | Register a named core hub in `~/.config/ai-core/config.json` | `ai-core register --core-name backend --path ~/code/ai-backend-core [--default]` |
 | `cores` | List all registered core profiles and check disk health | `ai-core cores` |
-| `profiles` | List all selective injection profiles and resolved resource counts | `ai-core profiles` |
-| `attach` | Inject core layer into target repo + configure `.git/info/exclude` + install IP guard hook | `ai-core [--core <name>] attach [target] [--profile <name>] [--mode symlink\|copy] [--force] [--no-hook] [--allow-non-git]` |
-| `status` | Inspect attachment mode, profile, hub commit drift, broken symlinks, exclude/hook status, and Git leak check | `ai-core status [target]` |
-| `pull` | Downstream sync from hub to attached target repo | `ai-core pull [target] [--git-pull] [--profile <name>] [--mode symlink\|copy]` |
+| `profiles` | List selective injection profiles and optional context token budgets | `ai-core profiles [--tokens]` |
+| `attach` | Inject core layer into target repo + `.git/info/exclude` + IP guard hook + local MCP overlay merge | `ai-core [--core <name>] attach [target] [--profile <name\|auto>] [--mode symlink\|copy] [--force] [--no-hook] [--allow-non-git]` |
+| `status` | Inspect single-repo attachment or full fleet drift/leak status (`--all`) | `ai-core status [target] [--all]` |
+| `pull` | Downstream sync from hub to a target repo or entire attached fleet (`--all`) | `ai-core pull [target] [--all] [--git-pull] [--profile <name\|auto>] [--mode symlink\|copy]` |
 | `promote` | Upstream sync of a resource from target repo back into hub with diff preview & `verify` | `ai-core [--core <name>] promote <name> [target] [--type <type>] [-y]` |
 | `detach` | Cleanly remove managed AI files, `.git/info/exclude` block, and `pre-commit` IP guard | `ai-core detach [target] [--purge]` |
-| `verify` | Audit all hub invariants, permissions, registry, MCP/ignore parity, and path leaks | `ai-core verify [--fix]` |
+| `verify` | Audit all hub invariants, permissions, registry, schemas, core.json, MCP/ignore parity, and hooks | `ai-core verify [--fix] [--run-core-hooks]` |
 | `doctor` | Check Python, Git, adapters, schemas, MCP, ignore sync, and secret leaks | `ai-core doctor` |
 | `sync` | Register untracked local `.agents/` files into `.agents/registry.json` | `ai-core sync [--author "<name>"]` |
-| `update` | Update remote GitHub-sourced resources tracked in `.agents/registry.json` | `ai-core update [name]` |
+| `update` | Check upstream commit parity (`--check`) or update remote GitHub-sourced resources | `ai-core update [name] [--check]` |
 | `mcp` | Manage, sync, and export MCP servers across VS Code, Cursor, Claude Code, OpenCode, Qwen Code, and Hermes Agent | `ai-core mcp list \| templates \| add-template <preset> \| add \| remove \| sync \| export --format hermes` |
 | `ignore` | Synchronize `.agents/aiignore` to `.cursorignore`, `.claudeignore`, and `.qwenignore` | `ai-core ignore sync \| check` |
 | `discover` | Scan a remote GitHub repo and recommend skills/agents to import | `ai-core discover <github-url> [--import-recommended]` |
 | `create` / `add` | Scaffold a new user resource or import one from GitHub | `ai-core create skill my-skill` / `ai-core add skill my-skill --url <url>` |
-| `analyze` | Inspect token footprint, line count, and cross-agent compatibility | `ai-core analyze [name]` |
+| `analyze` | Inspect token footprint, line count, layer summary (`--summary`), and cross-agent compatibility | `ai-core analyze [name] [--summary]` |
 | `export` | Package one resource or the full `.agents/` library into `.tar.gz` or `.zip` | `ai-core export [name] [--format tar.gz\|zip]` |
 
 ---

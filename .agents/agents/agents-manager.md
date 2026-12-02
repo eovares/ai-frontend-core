@@ -41,11 +41,10 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
    - Every resource addition, import, modification, recategorization, or removal must be updated in lockstep in [docs/agent-resources-catalog.md](../../docs/agent-resources-catalog.md).
 
 7. **Provenance & Registry Invariants**:
-   - Every resource must be registered in `.agents/registry.json` with correct origin (`user` or `remote`), commit hashes, and metadata.
+   - Every resource must be registered in `.agents/registry.json` with correct origin (`user` or `remote`), `layer` (`base` or `domain`), commit hashes, and metadata, and `.agents/core.json` must remain valid against `.agents/schemas/core.schema.json`.
 
 8. **Automation Tooling**:
-   - Execute lifecycle commands using the project utility `.agents/scripts/agents-manager.py`:
-   - Execute lifecycle commands using the project utility `.agents/scripts/agents-manager.py`:
+   - Execute lifecycle commands using `.agents/scripts/agents-manager.py` (backed by `.agents/scripts/ai_core/`):
      ```bash
      # Core Hub Distribution & Multi-Project Sync (ai-core CLI)
      python3 .agents/scripts/agents-manager.py install-cli [--bin-dir ~/.local/bin]

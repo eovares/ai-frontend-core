@@ -54,8 +54,8 @@ python3 .agents/scripts/agents-manager.py mcp remove <name>
 # 🛠️ CREATE (Scaffold new user resource)
 python3 .agents/scripts/agents-manager.py create <type> <name> [--author "<name>"] [--description "..."]
 
-# 🔍 VERIFY (Audit and verify workspace integrity)
-python3 .agents/scripts/agents-manager.py verify [--fix]
+# 🔍 VERIFY (Audit and verify workspace integrity, schemas, and core manifest)
+python3 .agents/scripts/agents-manager.py verify [--fix] [--run-core-hooks]
 
 # 📊 ANALYZE (Token cost, line count, and cross-agent compatibility matrix)
 python3 .agents/scripts/agents-manager.py analyze [name]
@@ -103,7 +103,8 @@ Every resource must strictly reside in `.agents/`:
 | **Script** | `.agents/scripts/<name>` | Executable helper script (`chmod +x`). |
 | **Hook** | `.agents/hooks/<name>` | Lifecycle trigger executable (`chmod +x`). |
 | **MCP Config** | `.agents/mcp.json` | Model Context Protocol servers synced to `.vscode/mcp.json` & `.mcp.json`. |
-| **Registry** | `.agents/registry.json` | Provenance and source tracking registry. |
+| **Core Manifest** | `.agents/core.json` | Core identity, SemVer, `requires`, `priority`, and domain hooks validated by `.agents/schemas/core.schema.json`. |
+| **Registry** | `.agents/registry.json` | Provenance and source tracking registry tagging each entry with `"layer": "base" \| "domain"`. |
 
 ---
 

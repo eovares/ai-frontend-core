@@ -30,8 +30,8 @@
 
 ## 3. Development Workflow and Tooling
 
-- **Core CLI / Manager**: `python3 .agents/scripts/agents-manager.py` (globally installed via `ai-core`)
-- **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify`, `python3 .agents/scripts/agents-manager.py doctor`, `python3 .agents/skills/audit-skill/scripts/audit_skills.py`, and `python3 -m unittest discover -s tests -p 'test_*.py'`
+- **Core CLI / Manager**: `python3 .agents/scripts/agents-manager.py` (delegating to `.agents/scripts/ai_core/`, globally installed via `ai-core`)
+- **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify [--run-core-hooks]`, `python3 .agents/scripts/agents-manager.py doctor`, `python3 .agents/skills/audit-skill/scripts/audit_skills.py`, and `python3 -m unittest discover -s tests -p 'test_*.py'`
 - **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core profiles`, `ai-core attach [target] --profile <name> --mode symlink|copy`, `ai-core status`, `ai-core pull [--profile <name>]`, `ai-core promote <resource>`, `ai-core detach`
 - **Design Token Spec Validation**: `python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify` and `python3 .agents/skills/design-tokens/scripts/validate_tokens.py`
 
@@ -48,13 +48,14 @@ When creating, reading, or maintaining agent resources, assistants must strictly
 | **Instructions** | `.agents/instructions/<topic>.md`      | Deep or modular guidelines that extend `AGENTS.md`.            |
 | **Plugins**      | `.agents/plugins/<plugin-name>/`       | Namespaced bundles grouping skills, rules, and hooks.          |
 | **Prompts**      | `.agents/prompts/<prompt-name>.md`     | Reusable prompt templates, query structures, and tasks.        |
-| **Scripts**      | `.agents/scripts/<script-name>`        | Project automation and helper scripts executed by agents.      |
+| **Scripts**      | `.agents/scripts/<script-name>`        | Project automation scripts & modular `ai_core/` engine package. |
 | **Hooks**        | `.agents/hooks/`                       | Lifecycle triggers (e.g., pre-tool/post-tool execution hooks). |
 | **MCP Servers**  | `.agents/mcp.json`                     | Model Context Protocol (MCP) server definitions synced to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes`). |
+| **Core Manifest**| `.agents/core.json`                    | Formal core identity (`name`, `version`, `engine`, `requires`, `priority`, `extra_verify_commands`) validated against `core.schema.json`. |
 | **Profiles**     | `.agents/profiles.json`                | Composable selective injection profiles (`minimal`, `design-tokens`, `web-components`, `full-frontend`, `all`) for `ai-core attach --profile`. |
-| **Registry**     | `.agents/registry.json`                | Source registry tracking user-created items & upstream GitHub repositories. |
+| **Registry**     | `.agents/registry.json`                | Source registry tracking user/remote provenance & multi-core `layer` (`base` \| `domain`). |
 | **AI Exclusions**| `.agents/aiignore`                     | Universal AI assistant exclusion rules synced to `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
-| **Schemas**      | `.agents/schemas/`                     | Local JSON Schemas providing validation & autocomplete for registry & MCP. |
+| **Schemas**      | `.agents/schemas/`                     | Local JSON Schemas (`registry`, `mcp`, `profiles`, `core`) for validation & autocomplete. |
 
 Assistants must never create vendor-specific folders (e.g., `.claude/skills/`, `.gemini/agents/`) in this workspace. All AI resources reside under `.agents/`.
 

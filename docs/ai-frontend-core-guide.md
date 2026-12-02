@@ -1,7 +1,7 @@
 # AI Frontend Core — Complete Architecture, Operations & Multi-Core Guide
 
 > **Operational Runbook for `ai-frontend-core` and the Global Multi-Core `ai-core` CLI**
-> Covers repository transition/renaming, one-time machine registration, attaching to new or existing repositories (public or private), **Downstream** (`pull`), **Upstream** (`promote`), **Sync**, **Multi-Core Horizontal Scaling** (`frontend`, `backend`, `database`), remote agent-only bootstrapping, and **IP Leak Protection**.
+> Covers repository transition/renaming, one-time machine registration, attaching to new or existing repositories (public or private), **Downstream** (`pull`), **Upstream** (`promote`), **Sync**, **Multi-Core Horizontal Scaling** (`frontend`, `mobile`, `backend`, `database`), remote agent-only bootstrapping, and **IP Leak Protection**.
 
 ---
 
@@ -13,15 +13,17 @@
 flowchart TB
     subgraph CORES["Private Core Hubs — GitHub Private Repos"]
         FE["ai-frontend-core — profile: frontend"]
+        MOB["ai-mobile-core — profile: mobile, future"]
         BE["ai-backend-core — profile: backend, future"]
         DB["ai-database-core — profile: database, future"]
     end
 
     CLI["Global CLI: ai-core — ~/.local/bin/ai-core + ~/.config/ai-core/config.json"]
-    PROFILES["Selective Profiles — minimal · design-tokens · web-components · full-frontend · all"]
+    PROFILES["Selective Profiles — minimal · design-tokens · web-components · full-frontend · sdd · all"]
     HERMES["Hermes Agent Export — ai-core mcp export --format hermes -> ~/.hermes/config.yaml"]
 
     FE --> CLI
+    MOB -.-> CLI
     BE -.-> CLI
     DB -.-> CLI
     PROFILES --> CLI
@@ -94,12 +96,13 @@ export PATH="$HOME/.local/bin:$PATH"
 3. `default_core` in `~/.config/ai-core/config.json`.
 4. Fallback: parent repository hosting the `ai-core` script.
 
-### Scaling Horizontally to Future Cores (`backend`, `database`, etc.)
+### Scaling Horizontally to Future Cores (`mobile`, `backend`, `database`, etc.)
 
-When you create `ai-backend-core` or `ai-database-core` using the same `.agents/` structure, register each one once:
+When you create `ai-mobile-core`, `ai-backend-core`, or `ai-database-core` using the same `.agents/` structure, register each one once:
 
 ```bash
 # Register additional specialized cores without replacing your default
+ai-core register --core-name mobile   --path ~/code/ai-mobile-core
 ai-core register --core-name backend  --path ~/code/ai-backend-core
 ai-core register --core-name database --path ~/code/ai-database-core
 
@@ -114,6 +117,7 @@ Target any registered core from any project directory:
 
 ```bash
 ai-core attach                       # Uses default core (frontend)
+ai-core --core mobile attach         # Injects ai-mobile-core
 ai-core --core backend attach        # Injects ai-backend-core
 ai-core --core database attach       # Injects ai-database-core
 ai-core --core backend pull          # Downstream sync from ai-backend-core
@@ -122,7 +126,7 @@ ai-core --core backend promote <res> # Upstream promote into ai-backend-core
 
 ### Multi-Core Readiness Contract (`.agents/core.json`, `ai_core/`, and `layer` Taxonomy)
 
-To prepare clean horizontal expansion toward `ai-core-base` and domain cores (`ai-backend-core`, `ai-database-core`):
+To prepare clean horizontal expansion toward `ai-core-base` and domain cores (`ai-mobile-core`, `ai-backend-core`, `ai-database-core`):
 - **Core Manifest (`.agents/core.json`)**: Declares formal hub identity (`name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain `extra_verify_commands` executed with `verify --run-core-hooks`), validated against `.agents/schemas/core.schema.json`.
 - **Modular Engine (`.agents/scripts/ai_core/`)**: `agents-manager.py` delegates to a stdlib-only package (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `cli`) with strict acyclic dependencies.
 - **Layer Taxonomy (`.agents/registry.json`)**: Every registered resource carries `"layer": "base"` (domain-agnostic AgentOps, Git, docs, CI, security, SDD) or `"layer": "domain"` (Frontend, Design Tokens, Figma, Web Components, Accessibility, Playwright QA).

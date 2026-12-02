@@ -13,7 +13,7 @@
     "name": {
       "type": "string",
       "pattern": "^[a-z0-9-]+$",
-      "description": "Unique lowercase core identifier (e.g., base, frontend, backend, database)"
+      "description": "Unique lowercase core identifier (e.g., base, frontend, mobile, backend, database)"
     },
     "version": {
       "type": "string",

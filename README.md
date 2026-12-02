@@ -53,32 +53,45 @@ This template implements a **Single Source of Truth (SSOT)** model to coordinate
 
 This workspace orchestrates multiple AI assistants, toolsets, and environments through standardized **Multi-Configuration Patterns**:
 
-```text
-                               ┌────────────────────────────────────────────────────────┐
-                               │               Universal SSOT: AGENTS.md                │
-                               │               (.agents/ Architecture)                  │
-                               └───────────────────────────┬────────────────────────────┘
-                                                           │
-          ┌─────────────────────┬──────────────────────────┼──────────────────────────┬─────────────────────┐
-          ▼                     ▼                          ▼                          ▼                     ▼
-┌──────────────────┐  ┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐  ┌──────────────────┐
-│   Antigravity /  │  │   Claude Code    │       │      Cursor      │       │     Windsurf     │  │  GitHub Copilot  │
-│    Gemini CLI    │  │   (CLAUDE.md)    │       │  (.cursorrules)  │       │ (.windsurfrules) │  │ (.github/copilot)│
-│   (GEMINI.md)    │  └──────────────────┘       └──────────────────┘       └──────────────────┘  └──────────────────┘
-└──────────────────┘            ▲                          ▲                          ▲
-                                │                          │                          │
-                                └──────────────────────────┴──────────────────────────┘
-                                                           │
-                                ┌──────────────────────────┴──────────────────────────┐
-                                │          Canonical MCP: .agents/mcp.json            │
-                                └──────────────────────────┬──────────────────────────┘
-                                                           │ (python3 agents-manager.py mcp sync)
-                                ┌──────────────────────────┴──────────────────────────┐
-                                ▼                                                     ▼
-                     ┌─────────────────────┐                               ┌─────────────────────┐
-                     │  .vscode/mcp.json   │                               │      .mcp.json      │
-                     │  (VS Code / Copilot)│                               │    (Claude Code)    │
-                     └─────────────────────┘                               └─────────────────────┘
+```mermaid
+flowchart TD
+    subgraph HUB["Canonical SSOT Hub"]
+        AGENTS["AGENTS.md and .agents/ Architecture"]
+        MCP_SSOT[".agents/mcp.json"]
+        IGN_SSOT[".agents/aiignore"]
+        PROF_SSOT[".agents/profiles.json"]
+    end
+
+    subgraph SHIMS["Lightweight Assistant Shims"]
+        GEMINI["GEMINI.md — Antigravity / Gemini CLI"]
+        CLAUDE["CLAUDE.md — Claude Code"]
+        QWEN["QWEN.md — Qwen Code"]
+        CURSOR[".cursorrules — Cursor"]
+        WINDSURF[".windsurfrules — Windsurf"]
+        COPILOT[".github/copilot-instructions.md — Copilot"]
+    end
+
+    subgraph NATIVE["Native AGENTS.md and Host Consumers"]
+        CODEX["Codex / OpenAI"]
+        OPENCODE["OpenCode — Native AGENTS.md + .agents/skills/"]
+        KIMI["Kimi Code CLI — Native AGENTS.md + .agents/skills/"]
+        HERMES["Hermes Agent — Native AGENTS.md"]
+        GROK["Grok xAI — Host-Adapter Models"]
+    end
+
+    subgraph SYNC["Synced Adapters and Selective Injection"]
+        MCP_OUT[".vscode/mcp.json · .mcp.json · opencode.json · .qwen/settings.json"]
+        HERMES_OUT["mcp export --format hermes -> ~/.hermes/config.yaml"]
+        IGN_OUT[".cursorignore · .claudeignore · .qwenignore"]
+        ATTACH["ai-core attach --profile -> .git/info/exclude + prevent-ai-ip-leak"]
+    end
+
+    AGENTS --> SHIMS
+    AGENTS --> NATIVE
+    MCP_SSOT -->|"mcp sync"| MCP_OUT
+    MCP_SSOT -->|"mcp export"| HERMES_OUT
+    IGN_SSOT -->|"ignore sync"| IGN_OUT
+    PROF_SSOT -->|"attach / pull"| ATTACH
 ```
 
 ### 1. Cross-Assistant Adapter Matrix (SSOT)
@@ -184,16 +197,20 @@ python3 .agents/scripts/agents-manager.py init [--name <name>] [--stack <stack>]
 # 🩺 Doctor: Deep diagnostic health check on environment, adapters & security
 python3 .agents/scripts/agents-manager.py doctor
 
-# 🛡️ Ignore: Synchronize .agents/aiignore SSOT to .cursorignore & .claudeignore
+# 🛡️ Ignore: Synchronize .agents/aiignore SSOT to .cursorignore, .claudeignore & .qwenignore
 python3 .agents/scripts/agents-manager.py ignore sync
+
+# 🎯 Profiles: List selective injection profiles (minimal, design-tokens, web-components, full-frontend, all)
+python3 .agents/scripts/agents-manager.py profiles
 
 # 🧭 Discover: Scan a remote repo and get intelligent import recommendations
 python3 .agents/scripts/agents-manager.py discover <github-url> [--import-recommended]
 
-# 🔌 MCP: Configure & sync Model Context Protocol servers across assistants
+# 🔌 MCP: Configure, sync, & export Model Context Protocol servers across assistants
 python3 .agents/scripts/agents-manager.py mcp templates
 python3 .agents/scripts/agents-manager.py mcp add-template filesystem
 python3 .agents/scripts/agents-manager.py mcp sync
+python3 .agents/scripts/agents-manager.py mcp export --format hermes
 
 # 🛠️ Creator: Scaffold standardized user resource (skill, agent, hook, instruction, plugin, prompt, schema, script, mcp)
 python3 .agents/scripts/agents-manager.py create <type> <name>

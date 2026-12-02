@@ -11,23 +11,27 @@
 
 ```mermaid
 flowchart TB
-    subgraph CORES["Private Core Hubs (GitHub Private Repos)"]
-        FE["ai-frontend-core<br/>(profile: frontend)"]
-        BE["ai-backend-core<br/>(profile: backend — future)"]
-        DB["ai-database-core<br/>(profile: database — future)"]
+    subgraph CORES["Private Core Hubs — GitHub Private Repos"]
+        FE["ai-frontend-core — profile: frontend"]
+        BE["ai-backend-core — profile: backend, future"]
+        DB["ai-database-core — profile: database, future"]
     end
 
-    CLI["Global CLI: ai-core<br/>(~/.local/bin/ai-core + ~/.config/ai-core/config.json)"]
+    CLI["Global CLI: ai-core — ~/.local/bin/ai-core + ~/.config/ai-core/config.json"]
+    PROFILES["Selective Profiles — minimal · design-tokens · web-components · full-frontend · all"]
+    HERMES["Hermes Agent Export — ai-core mcp export --format hermes -> ~/.hermes/config.yaml"]
 
     FE --> CLI
     BE -.-> CLI
     DB -.-> CLI
+    PROFILES --> CLI
+    CLI -->|"Global-only MCP"| HERMES
 
-    CLI -->|"Local Workstation<br/>attach --mode symlink"| LOCAL["Target Repo (Local Mac/Linux)"]
-    CLI -->|"Remote / Agent Runner<br/>attach --mode copy"| REMOTE["Target Repo (Remote / Container)"]
+    CLI -->|"Local Workstation: attach --profile ... --mode symlink"| LOCAL["Target Repo — Local Mac/Linux"]
+    CLI -->|"Remote / Agent Runner: attach --profile ... --mode copy"| REMOTE["Target Repo — Remote / Container"]
 
-    LOCAL --> IP1[".git/info/exclude + pre-commit IP Guard<br/>(0 private files visible to Git)"]
-    REMOTE --> IP2[".git/info/exclude + pre-commit IP Guard<br/>(0 private files visible to Git)"]
+    LOCAL --> IP1["Excluded in .git/info/exclude + prevent-ai-ip-leak: shims incl. QWEN.md, opencode.json, .qwen/settings.json, .qwenignore, .mcp.json, .vscode/mcp.json"]
+    REMOTE --> IP2["Excluded in .git/info/exclude + prevent-ai-ip-leak: 0 private files visible to Git"]
 ```
 
 ### Two-Layer Boundary (Shared Core vs. Project-Local)

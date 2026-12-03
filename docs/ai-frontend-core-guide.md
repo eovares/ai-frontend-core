@@ -19,7 +19,7 @@ flowchart TB
     end
 
     CLI["Global CLI: ai-core — ~/.local/bin/ai-core + ~/.config/ai-core/config.json"]
-    PROFILES["Selective Profiles — minimal · design-tokens · web-components · full-frontend · sdd · all"]
+    PROFILES["Selective Profiles — Base · Atomic Domain · Composite (full-frontend, all)"]
     HERMES["Hermes Agent Export — ai-core mcp export --format hermes -> ~/.hermes/config.yaml"]
 
     FE --> CLI
@@ -171,13 +171,36 @@ ai-core status
 ai-core status --all
 ```
 
-**Available Injection Profiles (`.agents/profiles.json`):**
-- `minimal`: Governance, Git workflows, PR/code review, refactoring, memory, `security-review`, `filesystem` + `typescript-lsp` MCP.
-- `design-tokens`: Extends `minimal` with W3C DTCG tokens, Figma variables/contrast audits, ADRs, npm OIDC releases, and `figma` MCP.
-- `web-components`: Extends `minimal` with Lit 3, Shadow DOM accessibility (WCAG 2.2), tokens, Vitest, Playwright E2E/a11y, and `playwright`/`chrome-devtools` MCP.
-- `full-frontend`: Extends `web-components` with full Figma design-to-code/Code Connect, DevTools regression diagnostics, CI/CD, security scanning, and core SDD workflows.
-- `sdd`: Extends `minimal` with the complete 13-resource Spec-Driven Development & Architecture suite (`intent-driven-development`, `product-capability`, `story-lifecycle`, `tdd-workflow`, `verification-loop`, `contract-first`, `architecture-decision-records`, `change-impact`, `living-docs-governance`, `blueprint`, `create-specification`, `update-specification`, `spec-miner`).
-- `all` (default): Mounts all hub resources without filtering.
+**Profile Taxonomy & Composition Model (`.agents/profiles.json` inside the `frontend` Core):**
+
+The `ai-frontend-core` hub registers as the **`frontend` core** (`name: "frontend"` in `.agents/core.json`, `--core frontend`). Within this core, injection profiles are organized into three tiers so repositories can mount either a single focused discipline, a custom combination, or a full-stack bundle:
+
+| Tier | Profiles | Purpose & When to Use |
+| :--- | :--- | :--- |
+| **1. Base Profile** | `minimal` | Domain-agnostic baseline (governance, Git workflows, code review, docs, security, `filesystem` + `typescript-lsp` MCP). Every atomic and composite profile extends `minimal`. |
+| **2. Atomic / Domain Profiles** | `design-tokens`, `accessibility`, `figma`, `web-components`, `sdd` | Single-discipline profiles that can be attached standalone or **composed together** (`--profile design-tokens,figma` or `ai-core profile add\|remove`) without pulling unrelated domains. |
+| **3. Composite / Umbrella Profiles** | `full-frontend`, `all` | Pre-bundled multi-domain profiles for convenience (`full-frontend` extends `web-components` with full Figma, DevTools QA, CI/CD, security, and core SDD; `all` mounts the entire hub). |
+
+- **`minimal`**: Governance, Git workflows, PR/code review, refactoring, memory, `security-review`, `filesystem` + `typescript-lsp` MCP.
+- **`design-tokens`**: Extends `minimal` with W3C DTCG 2025.10 tokens, `figma-use` + `figma-generate-library`, Figma variables (`cc-figma-tokens`, `sync-figma-token`), contrast audits, ADRs, npm OIDC releases, and `figma` MCP.
+- **`accessibility`**: Extends `minimal` with WCAG 2.2 AA/AAA auditing across any framework: `wai-aria-apg` (WAI-ARIA 1.2/1.3 & APG), `aria-specialist`, keyboard/modal/form/table/chart/i18n specialists, token contrast, `accessibility`/`accessibility-runtime-tester` agents, and `playwright`/`chrome-devtools` MCP.
+- **`figma`**: Extends `minimal` with Figma-to-code and code-to-Figma workflows (`figma-use`, `figma-generate-library`, `figma-generate-design`, `figma-design-to-code`, `figma-code-connect`, `cc-figma-*`, `sync-figma-token`, FigJam/Slides/Motion/3D/Shaders/SwiftUI, `design-tokens`, and `figma` MCP).
+- **`web-components`**: Extends `minimal` with Lit 3, Shadow DOM accessibility (WCAG 2.2, `wai-aria-apg`), tokens, Vitest, Playwright E2E/a11y, and `playwright`/`chrome-devtools` MCP.
+- **`sdd`**: Extends `minimal` with the complete 13-resource Spec-Driven Development & Architecture suite (`intent-driven-development`, `product-capability`, `story-lifecycle`, `tdd-workflow`, `verification-loop`, `contract-first`, `architecture-decision-records`, `change-impact`, `living-docs-governance`, `blueprint`, `create-specification`, `update-specification`, `spec-miner`).
+- **`full-frontend`** *(composite)*: Extends `web-components` with full Figma design-to-code/Code Connect (`figma-use`), DevTools regression diagnostics, CI/CD, security scanning, and core SDD workflows.
+- **`all`** *(composite, default)*: Mounts all hub resources without filtering.
+
+**Multi-Profile Composition (`attach`, `profile add|remove|list`):**
+```bash
+# Attach multiple atomic profiles at once (union of resources, shared base deduplicated)
+ai-core attach --profile design-tokens,figma
+
+# Add or remove profiles incrementally on an already-attached repository
+ai-core profile add accessibility
+ai-core profile remove figma          # Automatically prunes figma-only assets while keeping design-tokens
+ai-core profile list                 # Inspect active profiles on the current repository
+```
+*(Removing the last remaining active profile is blocked—use `ai-core detach` to unmount `ai-frontend-core` completely.)*
 
 **Local MCP Overlay (`.agents/mcp.local.json`) & Safety Guarantees on Existing Repositories:**
 - Optional `<target>/.agents/mcp.local.json` (`{"mcpServers": {...}}`) is automatically merged into generated target MCP adapters (`.mcp.json`, `.vscode/mcp.json`, `opencode.json`, `.qwen/settings.json`) during `attach` / `pull` without modifying the shared hub and is preserved on `detach`.
@@ -291,9 +314,10 @@ export AI_CORE_HOME="$HOME/.ai-frontend-core"
 | `register` | Register a named core hub in `~/.config/ai-core/config.json` | `ai-core register --core-name backend --path ~/code/ai-backend-core [--default]` |
 | `cores` | List all registered core profiles and check disk health | `ai-core cores` |
 | `profiles` | List selective injection profiles and optional context token budgets | `ai-core profiles [--tokens]` |
-| `attach` | Inject core layer into target repo + `.git/info/exclude` + IP guard hook + local MCP overlay merge | `ai-core [--core <name>] attach [target] [--profile <name\|auto>] [--mode symlink\|copy] [--force] [--no-hook] [--allow-non-git]` |
+| `attach` | Inject core layer into target repo + `.git/info/exclude` + IP guard hook + local MCP overlay merge | `ai-core [--core <name>] attach [target] [--profile <name[,name2]\|auto>] [--add-profile <p>] [--remove-profile <p>] [--mode symlink\|copy] [--force] [--no-hook] [--allow-non-git]` |
+| `profile` | Add, remove (with automatic pruning), or list active profiles on an attached repo | `ai-core profile <add\|remove\|list> [names] [target] [--mode symlink\|copy]` |
 | `status` | Inspect single-repo attachment or full fleet drift/leak status (`--all`) | `ai-core status [target] [--all]` |
-| `pull` | Downstream sync from hub to a target repo or entire attached fleet (`--all`) | `ai-core pull [target] [--all] [--git-pull] [--profile <name\|auto>] [--mode symlink\|copy]` |
+| `pull` | Downstream sync from hub to a target repo or entire attached fleet (`--all`) | `ai-core pull [target] [--all] [--git-pull] [--profile <name[,name2]\|auto>] [--mode symlink\|copy]` |
 | `promote` | Upstream sync of a resource from target repo back into hub with diff preview & `verify` | `ai-core [--core <name>] promote <name> [target] [--type <type>] [-y]` |
 | `detach` | Cleanly remove managed AI files, `.git/info/exclude` block, and `pre-commit` IP guard | `ai-core detach [target] [--purge]` |
 | `verify` | Audit all hub invariants, permissions, registry, schemas, core.json, MCP/ignore parity, and hooks | `ai-core verify [--fix] [--run-core-hooks]` |

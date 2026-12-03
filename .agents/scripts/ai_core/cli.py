@@ -55,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
     att_p = subparsers.add_parser("attach", help="Inject private ai-frontend-core layer into a target repo with IP protection.")
     att_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     att_p.add_argument("--mode", choices=["symlink", "copy"], default="symlink", help="Injection mode: symlink (local live sync) or copy (remote/container isolation)")
-    att_p.add_argument("--profile", help="Selective resource profile(s), comma-separated (e.g. design-tokens,figma, qa-testing, docs-writing, or auto)")
+    att_p.add_argument("--profile", help="Selective resource profile(s), comma-separated (e.g. design-tokens,figma, qa-testing, docs-writing, cicd-security, or auto)")
     att_p.add_argument("--add-profile", help="Add profile(s) (comma-separated) to existing attached profiles")
     att_p.add_argument("--remove-profile", help="Remove profile(s) (comma-separated) from existing attached profiles")
     att_p.add_argument("--force", action="store_true", help="Overwrite existing tracked adapters if present")

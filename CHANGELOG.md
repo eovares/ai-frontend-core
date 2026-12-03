@@ -25,6 +25,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **profiles**: Added accessibility and figma injection profiles, and included figma-use and figma-generate-library in design-tokens (plus figma-use in full-frontend).
 - **cli**: Added multi-profile composition (--profile a,b, --add-profile, --remove-profile) and ai-core profile add|remove|list commands with automatic pruning.
 - **profiles**: Added atomic profiles qa-testing and docs-writing extending minimal.
+- **profiles**: Added atomic profile cicd-security (extending minimal) and included github-release and npm-trusted-publishing in web-components.
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

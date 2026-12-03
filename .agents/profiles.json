@@ -92,7 +92,9 @@
         "playwright-generate-test",
         "kb-playwright-testing",
         "test-gap-audit",
-        "frontend-design"
+        "frontend-design",
+        "github-release",
+        "npm-trusted-publishing"
       ],
       "agents": [
         "accessibility",
@@ -320,6 +322,26 @@
         "markdown-gfm",
         "markdown-accessibility"
       ],
+      "prompts": [],
+      "mcp_servers": []
+    },
+    "cicd-security": {
+      "extends": "minimal",
+      "description": "GitHub Actions CI/CD, supply-chain hardening, Dependabot, CodeQL, secret scanning, deep security audits, and npm OIDC releases.",
+      "skills": [
+        "github-actions-expert",
+        "github-actions-hardening",
+        "github-actions-efficiency",
+        "create-github-action-workflow-specification",
+        "dependabot",
+        "codeql",
+        "secret-scanning",
+        "security-audit",
+        "github-release",
+        "npm-trusted-publishing"
+      ],
+      "agents": [],
+      "instructions": [],
       "prompts": [],
       "mcp_servers": []
     },

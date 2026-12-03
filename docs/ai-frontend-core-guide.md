@@ -178,7 +178,7 @@ The `ai-frontend-core` hub registers as the **`frontend` core** (`name: "fronten
 | Tier | Profiles | Purpose & When to Use |
 | :--- | :--- | :--- |
 | **1. Base Profile** | `minimal` | Domain-agnostic baseline (governance, Git workflows, code review, docs, security, `filesystem` + `typescript-lsp` MCP). Every atomic and composite profile extends `minimal`. |
-| **2. Atomic / Domain Profiles** | `design-tokens`, `accessibility`, `figma`, `web-components`, `qa-testing`, `docs-writing`, `sdd` | Single-discipline profiles that can be attached standalone or **composed together** (`--profile design-tokens,figma` or `ai-core profile add\|remove`) without pulling unrelated domains. |
+| **2. Atomic / Domain Profiles** | `design-tokens`, `accessibility`, `figma`, `web-components`, `qa-testing`, `docs-writing`, `cicd-security`, `sdd` | Single-discipline profiles that can be attached standalone or **composed together** (`--profile design-tokens,figma` or `ai-core profile add\|remove`) without pulling unrelated domains. |
 | **3. Composite / Umbrella Profiles** | `full-frontend`, `all` | Pre-bundled multi-domain profiles for convenience (`full-frontend` extends `web-components` with full Figma, DevTools QA, CI/CD, security, and core SDD; `all` mounts the entire hub). |
 
 - **`minimal`**: Governance, Git workflows, PR/code review, refactoring, memory, `security-review`, `filesystem` + `typescript-lsp` MCP.
@@ -188,6 +188,7 @@ The `ai-frontend-core` hub registers as the **`frontend` core** (`name: "fronten
 - **`web-components`**: Extends `minimal` with Lit 3, Shadow DOM accessibility (WCAG 2.2, `wai-aria-apg`), tokens, Vitest, Playwright E2E/a11y, and `playwright`/`chrome-devtools` MCP.
 - **`qa-testing`**: Extends `minimal` with Playwright E2E/a11y, Chrome DevTools regression debugging (`devtools-regression-investigator`), Vitest, `test-gap-audit`, and `playwright`/`chrome-devtools` MCP.
 - **`docs-writing`**: Extends `minimal` with prose clarity/AI-pattern auditing (`writing-clearly-and-concisely`, `humanizer`, `avoid-ai-writing`, `communication-coach`), `llms.txt`, codebase onboarding, diagrams, `markdown-accessibility-assistant`, and `markdown-gfm`/`markdown-accessibility`.
+- **`cicd-security`**: Extends `minimal` with GitHub Actions CI/CD, supply-chain hardening, Dependabot, CodeQL, secret scanning, deep `security-audit`, and npm OIDC releases (designed to be added on demand via `ai-core profile add cicd-security`).
 - **`sdd`**: Extends `minimal` with the complete 13-resource Spec-Driven Development & Architecture suite (`intent-driven-development`, `product-capability`, `story-lifecycle`, `tdd-workflow`, `verification-loop`, `contract-first`, `architecture-decision-records`, `change-impact`, `living-docs-governance`, `blueprint`, `create-specification`, `update-specification`, `spec-miner`).
 - **`full-frontend`** *(composite)*: Extends `web-components` with full Figma design-to-code/Code Connect (`figma-use`), DevTools regression diagnostics, CI/CD, security scanning, and core SDD workflows.
 - **`all`** *(composite, default)*: Mounts all hub resources without filtering.

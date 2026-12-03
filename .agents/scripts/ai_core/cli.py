@@ -55,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
     att_p = subparsers.add_parser("attach", help="Inject private ai-frontend-core layer into a target repo with IP protection.")
     att_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     att_p.add_argument("--mode", choices=["symlink", "copy"], default="symlink", help="Injection mode: symlink (local live sync) or copy (remote/container isolation)")
-    att_p.add_argument("--profile", help="Selective resource profile (minimal, design-tokens, web-components, full-frontend, sdd, all, or auto)")
+    att_p.add_argument("--profile", help="Selective resource profile (minimal, design-tokens, accessibility, figma, web-components, full-frontend, sdd, all, or auto)")
     att_p.add_argument("--force", action="store_true", help="Overwrite existing tracked adapters if present")
     att_p.add_argument("--allow-non-git", action="store_true", help="Allow attaching to a directory without Git")
     att_p.add_argument("--no-hook", action="store_true", help="Skip installing the anti-leak pre-commit Git hook")

@@ -2,7 +2,7 @@
   "$schema": "./schemas/profiles.schema.json",
   "version": "1.0.0",
   "description": "Composable selective injection profiles for ai-core attach and pull.",
-  "default_profile": "all",
+  "default_profile": "minimal",
   "profiles": {
     "minimal": {
       "description": "Lean baseline for any repository: core governance, Git workflows, code review, refactoring, memory, and security review.",

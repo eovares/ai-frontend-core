@@ -272,6 +272,57 @@
         "figma"
       ]
     },
+    "qa-testing": {
+      "extends": "minimal",
+      "description": "Browser QA, Playwright E2E/a11y testing, Chrome DevTools regression debugging, Vitest, and test coverage gap analysis without UI/Figma libraries.",
+      "skills": [
+        "playwright-cli",
+        "playwright-generate-test",
+        "playwright-explore-website",
+        "kb-playwright-testing",
+        "chrome-devtools",
+        "test-gap-audit"
+      ],
+      "agents": [
+        "devtools-regression-investigator"
+      ],
+      "instructions": [
+        "playwright-typescript",
+        "nodejs-javascript-vitest",
+        "qa-engineering-best-practices"
+      ],
+      "prompts": [],
+      "mcp_servers": [
+        "playwright",
+        "chrome-devtools"
+      ]
+    },
+    "docs-writing": {
+      "extends": "minimal",
+      "description": "Technical documentation, prose clarity & AI-pattern auditing, llms.txt, codebase onboarding, and visual diagrams.",
+      "skills": [
+        "writing-clearly-and-concisely",
+        "humanizer",
+        "avoid-ai-writing",
+        "communication-coach",
+        "acquire-codebase-knowledge",
+        "create-readme",
+        "create-agentsmd",
+        "create-llms",
+        "update-llms",
+        "excalidraw-diagram-generator",
+        "eyeball"
+      ],
+      "agents": [
+        "markdown-accessibility-assistant"
+      ],
+      "instructions": [
+        "markdown-gfm",
+        "markdown-accessibility"
+      ],
+      "prompts": [],
+      "mcp_servers": []
+    },
     "all": {
       "description": "Complete ai-frontend-core hub: mounts all skills, agents, instructions, prompts, and MCP servers without filtering.",
       "skills": "*",

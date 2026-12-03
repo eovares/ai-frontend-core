@@ -9,14 +9,14 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (136 Resources)
+                                  .agents/ ARTIFACT REGISTRY (137 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
  │  29 Skills, 1 Inst, 1 MCP (31 assets)   │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
  │                                                                                                  │
  │  🧪 Web App Testing & Playwright        │  📝 Documentation & Visual Diagramming                 │
- │  6 Skills, 3 Instructions, 2 Agents,    │  12 Skills, 2 Instructions, 1 Agent (15 assets)         │
+ │  6 Skills, 3 Instructions, 2 Agents,    │  13 Skills, 2 Instructions, 1 Agent (16 assets)         │
  │  2 MCPs (13 assets)                     │                                                        │
  │                                                                                                  │
  │  ⚙️ AgentOps, Governance & Workflows    │  ☁️ CI/CD, GitHub Actions & Releases                   │
@@ -233,6 +233,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `humanizer` | `.agents/skills/humanizer/SKILL.md` | Rewrites AI-sounding prose so it reads like a human writer without altering the underlying meaning. |
 | **Skill** | `writing-clearly-and-concisely` | `.agents/skills/writing-clearly-and-concisely/SKILL.md` | Applies William Strunk Jr.'s *The Elements of Style* rules and AI-tell avoidance when drafting clear, concise prose for human readers. |
 | **Skill** | `avoid-ai-writing` | `.agents/skills/avoid-ai-writing/SKILL.md` | Audits and flags AI writing patterns ("AI-isms") via deterministic JS detectors (`scripts/detect.js`, `scripts/check-style.js`); primarily used here in **detect-only / audit-before-rewriting** mode without automatic rewriting. |
+| **Skill** | `communication-coach` | `.agents/skills/communication-coach/SKILL.md` | Analyzes conversations and drafts natural, tactful messages in the user's voice (defaulting drafts to US English while keeping explanations in the user's language). |
 
 ---
 
@@ -264,7 +265,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Schema** | `core.schema.json` | `.agents/schemas/core.schema.json` | JSON Schema validating `.agents/core.json` multi-core manifest contracts, precedence (`priority`), dependencies (`requires`), and `extra_verify_commands`. |
 | **Manifest** | `core.json` | `.agents/core.json` | Formal multi-core contract declaring `name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain verify hooks. |
 | **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 136 local and imported resources with `layer` classification (`base` vs. `domain`). |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 137 local and imported resources with `layer` classification (`base` vs. `domain`). |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -428,7 +429,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (29 Skills, 1 Instruction, 1 MCP)
 2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
-4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 6 Subcategories (12 Skills, 2 Instructions, 1 Agent)
+4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 6 Subcategories (13 Skills, 2 Instructions, 1 Agent)
 5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (16 Skills, 2 Instructions, 1 Agent, 4 Scripts, 4 Schemas, 1 MCP, Core Manifest, Registry, Profiles & Policies)
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)

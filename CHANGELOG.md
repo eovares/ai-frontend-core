@@ -22,6 +22,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.
 - **Skill Auditing & Docs**: Updated `audit-skill`, CI workflows (`verify --run-core-hooks`), Mermaid architecture diagrams, and living documentation in lockstep.
+- **tokens**: Promoted W3C DTCG 2025.10 Final Report as the default specification and demoted Working Draft to supporting preview reference across tokens.md, design-tokens, and design-tokens-workflow.
 
 ## [1.0.0] - 2026-12-01
 

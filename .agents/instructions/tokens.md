@@ -3,10 +3,10 @@
 Rules for design tokens in this workspace. Concepts live in the `design-tokens` skill; procedures live in `design-tokens-workflow` (both under `.agents/skills/`).
 
 Spec references (paths under `.agents/skills/design-tokens/`):
-- **Principal:** the working draft in `.agents/skills/design-tokens/references/drafts/{format,color,resolver}/` (https://www.designtokens.org/tr/drafts/format/, https://www.designtokens.org/tr/drafts/color/, https://www.designtokens.org/tr/drafts/resolver/).
-- **Support and official:** the 2025.10 Final Community Group Report in `.agents/skills/design-tokens/references/2025.10/{format,color,resolver}/`.
-- **When anything contradicts, verify it in 2025.10 and use what it says.** The procedure and known cases are in the skill under "Resolving contradictions".
-- **Never modify `.agents/skills/design-tokens/references/`.** Drafts change only through `.agents/skills/design-tokens/scripts/sync_spec.py`, 2025.10 only through `.agents/skills/design-tokens/scripts/import_stable.py`.
+- **Principal (default and official):** the 2025.10 Final Community Group Report in `.agents/skills/design-tokens/references/2025.10/{format,color,resolver}/` (`CG-FINAL-*-20251028`).
+- **Support and preview:** the working draft in `.agents/skills/design-tokens/references/drafts/{format,color,resolver}/` (https://www.designtokens.org/tr/drafts/format/, https://www.designtokens.org/tr/drafts/color/, https://www.designtokens.org/tr/drafts/resolver/).
+- **When anything contradicts, verify it in 2025.10 first and use what it says.** If 2025.10 is silent or self-contradictory, check the `designtokens.org/tr/2025.10/` support pages and the working draft. The procedure and known cases are in the skill under "Resolving contradictions".
+- **Never modify `.agents/skills/design-tokens/references/`.** 2025.10 changes only through `.agents/skills/design-tokens/scripts/import_stable.py`, drafts only through `.agents/skills/design-tokens/scripts/sync_spec.py`.
 
 ## Why this workflow (Fowler, "Should I use design tokens?")
 
@@ -92,7 +92,7 @@ Add the component tier only when a semantic token cannot express the difference 
 
 - Set `$type` on the nearest group when all children share it.
 - Never infer a type from a value.
-- Use only types defined in the Format and Color modules. Read `.agents/skills/design-tokens/references/drafts/format/` before using a composite type, and `.agents/skills/design-tokens/references/drafts/color/` before writing a color.
+- Use only types defined in the Format and Color modules. Read `.agents/skills/design-tokens/references/2025.10/format/` before using a composite type, and `.agents/skills/design-tokens/references/2025.10/color/` before writing a color.
 
 ## Anti-patterns
 
@@ -141,8 +141,8 @@ Company examples. They show how teams apply the tiers, naming, and modes. They a
 
 Other sources:
 
-- W3C DTCG working draft (principal; mirrored in the skill's `.agents/skills/design-tokens/references/drafts/`): https://www.designtokens.org/tr/drafts/
-- W3C DTCG 2025.10 official reports (support, decide contradictions): https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/
+- W3C DTCG 2025.10 official reports (principal / default; mirrored in the skill's `.agents/skills/design-tokens/references/2025.10/`): https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/, https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/
+- W3C DTCG working draft (support / preview; mirrored in the skill's `.agents/skills/design-tokens/references/drafts/`): https://www.designtokens.org/tr/drafts/
 - W3C DTCG 2025.10 support pages: https://www.designtokens.org/tr/2025.10/
 - Fowler, Design token-based UI architecture: https://martinfowler.com/articles/design-token-based-ui-architecture.html
 - Figma, Design token architecture: https://www.figma.com/resource-library/design-token-architecture/

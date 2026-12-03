@@ -10,18 +10,18 @@ The procedure for changing token files. Concepts, structure, and the spec refere
 ## Before changing anything
 
 1. Read the project's token standards in `.agents/instructions/tokens.md` (if present).
-2. Read the spec files for the task in the table below, in `<design-tokens>/references/drafts/`. The matching 2025.10 file is in `<design-tokens>/references/2025.10/`.
+2. Read the spec files for the task in the table below, in `<design-tokens>/references/2025.10/`. The matching working draft file is in `<design-tokens>/references/drafts/` as a supporting preview reference.
 3. If the spec contradicts itself or a rule, follow "Resolving contradictions" in `design-tokens`.
 
-| Task | Read first (under `<design-tokens>/references/drafts/`) |
+| Task | Read first (under `<design-tokens>/references/2025.10/`) |
 | :--- | :--- |
 | Add or edit a token | `format/design-token.md`, `format/types.md` |
 | Add a color | `color/color-type.md`, `color/token-naming.md`, `format/design-token.md` |
 | Add typography, border, shadow, gradient, or transition | `format/composite-types.md`, `format/types.md` |
-| Create an alias or reuse a group | `format/aliases.md`, `format/groups.md` |
-| Rename or deprecate a token | `format/design-token.md`, `format/aliases.md`, `format/groups.md` |
-| Add a theme, mode, or brand | `resolver/introduction.md`, `resolver/syntax.md`, `resolver/inputs.md`, `resolver/resolution-logic.md` |
-| Validate token or resolver files | `format/design-token.md`, `format/groups.md`, `format/aliases.md`, `resolver/syntax.md` |
+| Create an alias or reuse a group | `format/aliases-references.md`, `format/groups.md` |
+| Rename or deprecate a token | `format/design-token.md`, `format/aliases-references.md`, `format/groups.md` |
+| Add a theme, mode, or brand | `resolver/overview.md`, `resolver/syntax.md`, `resolver/inputs.md`, `resolver/resolution-logic.md` |
+| Validate token or resolver files | `format/design-token.md`, `format/groups.md`, `format/aliases-references.md`, `resolver/syntax.md` |
 
 ## Add a token
 
@@ -81,7 +81,13 @@ Report the validator's exit status and output in the change summary. Anything it
 
 The copies in `<design-tokens>/references/` are read-only. Only the scripts change them.
 
-Draft (`<design-tokens>/references/drafts/`), pinned to the `main` branch of the Community Group repository:
+2025.10 (`<design-tokens>/references/2025.10/`, principal / default) is a frozen report, converted once (online drift check against W3C; use `sync_spec.py --verify` offline):
+
+```bash
+python3 <design-tokens>/scripts/import_stable.py --check
+```
+
+Draft (`<design-tokens>/references/drafts/`, support / preview), pinned to the `main` branch of the Community Group repository:
 
 ```bash
 python3 <design-tokens>/scripts/sync_spec.py --verify
@@ -95,15 +101,9 @@ python3 <design-tokens>/scripts/sync_spec.py --check
 python3 <design-tokens>/scripts/sync_spec.py
 ```
 
-- `--verify` is offline and covers both `drafts/` and `2025.10/`. CI and the pre-commit hook run it.
+- `--verify` is offline and covers both `2025.10/` and `drafts/`. CI and the pre-commit hook run it.
 - `--check` compares the drafts with upstream, writes nothing, and exits 1 on drift (requires network access).
 - A plain run syncs the drafts, overwriting local edits. Requires `git` and network access.
-
-2025.10 (`<design-tokens>/references/2025.10/`) is a frozen report, converted once (online drift check against W3C; use `sync_spec.py --verify` offline):
-
-```bash
-python3 <design-tokens>/scripts/import_stable.py --check
-```
 
 - If a sync adds or removes a file, update the reference index in `design-tokens`. `--verify` fails until every file is listed.
 - After a sync, review the diff, then update `design-tokens` and `.agents/instructions/tokens.md` if a rule changed.

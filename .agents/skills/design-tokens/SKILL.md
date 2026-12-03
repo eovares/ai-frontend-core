@@ -149,20 +149,10 @@ Two read-only sets of specification files live in this skill. Read the file inst
 
 | Priority | Version | Local copy | Use it for |
 | :--- | :--- | :--- | :--- |
-| 1. Principal | Working draft | `references/drafts/{format,color,resolver}/` | Every question about format, color, and resolver |
-| 2. Support and official | 2025.10 Final Community Group Report, 28 October 2025 | `references/2025.10/{format,color,resolver}/` | Backing up the draft and deciding contradictions |
+| 1. Principal (default) | 2025.10 Final Community Group Report, 28 October 2025 | `references/2025.10/{format,color,resolver}/` | Every question about format, color, and resolver; deciding contradictions |
+| 2. Support and preview | Working draft | `references/drafts/{format,color,resolver}/` | Clarifications, upcoming changes, and preview reference when 2025.10 is silent |
 
-Draft web pages (the published form of the draft files):
-- Format: https://www.designtokens.org/tr/drafts/format/
-- Color: https://www.designtokens.org/tr/drafts/color/
-- Resolver: https://www.designtokens.org/tr/drafts/resolver/
-
-Draft sources on GitHub (`main` branch):
-- format: https://github.com/design-tokens/community-group/tree/main/technical-reports/format
-- color: https://github.com/design-tokens/community-group/tree/main/technical-reports/color
-- resolver: https://github.com/design-tokens/community-group/tree/main/technical-reports/resolver
-
-2025.10 official W3C reports (what the local files are converted from):
+2025.10 official W3C reports (what the local `2025.10/` files are converted from):
 - Format: https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/
 - Color: https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/
 - Resolver: https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/
@@ -171,6 +161,16 @@ Draft sources on GitHub (`main` branch):
 - Format: https://www.designtokens.org/tr/2025.10/format/
 - Color: https://www.designtokens.org/tr/2025.10/color/
 - Resolver: https://www.designtokens.org/tr/2025.10/resolver/
+
+Draft web pages (the published form of the supporting draft files):
+- Format: https://www.designtokens.org/tr/drafts/format/
+- Color: https://www.designtokens.org/tr/drafts/color/
+- Resolver: https://www.designtokens.org/tr/drafts/resolver/
+
+Draft sources on GitHub (`main` branch):
+- format: https://github.com/design-tokens/community-group/tree/main/technical-reports/format
+- color: https://github.com/design-tokens/community-group/tree/main/technical-reports/color
+- resolver: https://github.com/design-tokens/community-group/tree/main/technical-reports/resolver
 
 Other links:
 - Community Group: https://www.w3.org/community/design-tokens/
@@ -181,17 +181,17 @@ Secondary sources (not the specification; use for structure and examples only):
 - Contentful, "Design token system" (2024): https://www.contentful.com/blog/design-token-system/. The page is promotional, and its final sections were not read in full. Its architecture, tiers, and Figma collection model are used as examples, not as rules.
 
 Rules:
-- **Read-only.** Never edit, reformat, add, or delete anything under `references/`. `drafts/` changes only through `scripts/sync_spec.py`; `2025.10/` only through `scripts/import_stable.py`.
+- **Read-only.** Never edit, reformat, add, or delete anything under `references/`. `2025.10/` changes only through `scripts/import_stable.py`; `drafts/` only through `scripts/sync_spec.py`.
 - **They win over everything local.** When this skill, `.agents/instructions/tokens.md`, another source, or your memory disagrees about the format, follow the references. Project conventions may be stricter than the spec but must not contradict it.
-- The draft is labelled "preview draft" and says not to reference it as authoritative. This workspace keeps it as principal by the user's decision, backed by 2025.10.
+- The 2025.10 Final Community Group Report is the default, authoritative specification in this workspace; the working draft (`references/drafts/`, labelled "preview draft" upstream) is kept as a supporting preview reference.
 
 ## Resolving contradictions
 
-When anything about the specification contradicts something else (two draft files, one file with itself, draft against 2025.10, or any local rule), verify it in the 2025.10 official files in `references/2025.10/` and use what they say.
+When anything about the specification contradicts something else (two sections, draft against 2025.10, or any local rule), verify it first in the principal 2025.10 official files in `references/2025.10/` and use what they say.
 
 1. Read the relevant section in `references/2025.10/`.
 2. State the contradiction, the section checked, and the result in your change summary.
-3. If 2025.10 is also contradictory or silent, check the support pages on designtokens.org, say so, and ask before choosing, unless the table below already records a choice.
+3. If 2025.10 is also contradictory or silent, check the support pages on designtokens.org and `references/drafts/`, say so, and ask before choosing, unless the table below already records a choice.
 4. Never edit `references/` to remove a contradiction.
 
 The official W3C pages and the designtokens.org 2025.10 pages are **not identical** (compared 2026-11-25): the support pages use updated `$extends` examples in Format section 6 and write the resolver version as `2025.10` with `$schema`. Color differs only in `http`/`https` links.
@@ -208,9 +208,9 @@ The official W3C pages and the designtokens.org 2025.10 pages are **not identica
 
 ## Reference file index
 
-Task-oriented reading order is in `design-tokens-workflow`. Paths below are relative to this skill. Draft files are under `references/drafts/`; the matching 2025.10 file is under `references/2025.10/`.
+Task-oriented reading order is in `design-tokens-workflow`. Paths below are relative to this skill. Principal 2025.10 files are under `references/2025.10/`; the matching supporting draft file is under `references/drafts/`.
 
-### Format
+### Format (Draft — support / preview)
 
 | File | Covers | Read when |
 | :--- | :--- | :--- |
@@ -222,7 +222,7 @@ Task-oriented reading order is in `design-tokens-workflow`. Paths below are rela
 | [format/types.md](references/drafts/format/types.md) | `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number`; pointer to color | Writing the value of a base type |
 | [format/composite-types.md](references/drafts/format/composite-types.md) | `strokeStyle`, `border`, `transition`, `shadow`, `gradient`, `typography`, array aliasing | Writing the value of a composite type |
 
-### Color
+### Color (Draft — support / preview)
 
 | File | Covers | Read when |
 | :--- | :--- | :--- |
@@ -233,7 +233,7 @@ Task-oriented reading order is in `design-tokens-workflow`. Paths below are rela
 | [color/gamut-mapping.md](references/drafts/color/gamut-mapping.md) | Converting between color spaces of different gamut | Producing sRGB output from wide-gamut colors |
 | [color/interpolation.md](references/drafts/color/interpolation.md) | Blending colors and the effect of the color space | Gradients, mixes, or generated shades |
 
-### Resolver
+### Resolver (Draft — support / preview)
 
 | File | Covers | Read when |
 | :--- | :--- | :--- |
@@ -248,7 +248,7 @@ Task-oriented reading order is in `design-tokens-workflow`. Paths below are rela
 | [resolver/http-headers.md](references/drafts/resolver/http-headers.md) | `Content-Type` when served over HTTP | Serving resolver documents |
 | [resolver/CHANGELOG.md](references/drafts/resolver/CHANGELOG.md) | History of the Resolver draft. Not current rules; older entries mention removed features | Explaining why behavior changed |
 
-### 2025.10 files (support)
+### 2025.10 files (principal / default)
 
 | File | Sections |
 | :--- | :--- |

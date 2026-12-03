@@ -38,7 +38,12 @@ from .config import (
     _unrecord_attached_repo,
     _utc_now_iso,
 )
-from .manifest import _detect_recommended_profile, _resolve_profile, load_profiles
+from .manifest import (
+    _detect_recommended_profile,
+    _parse_profile_list,
+    _resolve_profiles,
+    load_profiles,
+)
 from .mcp import _build_opencode_mcp_payload, _build_qwen_mcp_servers, load_mcp_config
 
 
@@ -319,6 +324,15 @@ def _mount_selective_file_group(
         track_fn(rel)
 
 
+def _get_state_profiles(state: Optional[Dict[str, Any]]) -> List[str]:
+    """Extracts the active profile list from attachment state (supports legacy single-profile state)."""
+    if not state:
+        return []
+    if state.get("profiles"):
+        return _parse_profile_list(state.get("profiles"))
+    return _parse_profile_list(state.get("profile"))
+
+
 def cmd_attach(args: argparse.Namespace) -> None:
     """Injects the private ai-frontend-core layer into a target repository with IP leak protection."""
     target = Path(args.target).expanduser().resolve() if args.target else Path.cwd().resolve()
@@ -347,18 +361,36 @@ def cmd_attach(args: argparse.Namespace) -> None:
 
     profiles_cfg = load_profiles()
     requested_profile = getattr(args, "profile", None)
-    profile_name = (
-        requested_profile
-        or (existing_state.get("profile") if existing_state else None)
-        or profiles_cfg.get("default_profile")
-        or "all"
-    )
-    if profile_name == "auto":
+    add_profiles = _parse_profile_list(getattr(args, "add_profile", None))
+    remove_profiles = _parse_profile_list(getattr(args, "remove_profile", None))
+
+    if requested_profile == "auto":
         detected_profile, reasons = _detect_recommended_profile(target)
         print(f"🧭 Auto-detected profile '{detected_profile}' ({'; '.join(reasons)})")
-        profile_name = detected_profile
+        active_profiles = [detected_profile]
+    elif requested_profile:
+        active_profiles = _parse_profile_list(requested_profile)
+    else:
+        active_profiles = _get_state_profiles(existing_state)
+        if not active_profiles and not add_profiles:
+            active_profiles = _parse_profile_list(profiles_cfg.get("default_profile") or "all")
+
+    for pname in add_profiles:
+        if pname not in active_profiles:
+            active_profiles.append(pname)
+
+    if remove_profiles:
+        missing_rm = [p for p in remove_profiles if p not in active_profiles]
+        if missing_rm:
+            print(f"⚠️  Profile(s) not currently active on target: {', '.join(missing_rm)}")
+        active_profiles = [p for p in active_profiles if p not in remove_profiles]
+        if not active_profiles:
+            print("❌ Cannot remove all active profiles. Use `ai-core detach` to unmount ai-frontend-core completely.")
+            sys.exit(1)
+
+    profile_name = ",".join(active_profiles)
     try:
-        resolved_profile = _resolve_profile(profile_name, profiles_cfg)
+        resolved_profile = _resolve_profiles(active_profiles, profiles_cfg)
     except ValueError as exc:
         print(f"❌ {exc}")
         sys.exit(1)
@@ -509,6 +541,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
     state = {
         "version": "1.1.0",
         "profile": profile_name,
+        "profiles": active_profiles,
         "hub_path": str(WORKSPACE_ROOT.resolve()),
         "hub_remote": _get_hub_remote(),
         "hub_commit": _get_hub_commit(),
@@ -554,6 +587,39 @@ def cmd_attach(args: argparse.Namespace) -> None:
             print("🎉 [IP SAFE] Verified via `git status`: ZERO private AI files visible to Git.")
     _record_attached_repo(target, profile_name, mode)
     print("")
+
+
+def cmd_profile(args: argparse.Namespace) -> None:
+    """Adds, removes, or lists active profiles on an attached target repository."""
+    action = getattr(args, "profile_action", "list")
+    target = Path(args.target).expanduser().resolve() if getattr(args, "target", None) else Path.cwd().resolve()
+    state = _load_target_state(target)
+    if not state:
+        print(f"❌ Target is not attached to ai-frontend-core: {target}")
+        print("   Run `ai-core attach --profile <name[,name2]>` first.")
+        sys.exit(1)
+
+    if action == "list":
+        active = _get_state_profiles(state)
+        print(f"Active profile(s) in {target}: {', '.join(active) if active else '(none)'}")
+        return
+
+    names = getattr(args, "names", None)
+    if not names:
+        print(f"❌ Missing profile name(s) for `profile {action}`.")
+        sys.exit(1)
+
+    attach_args = argparse.Namespace(
+        target=str(target),
+        mode=getattr(args, "mode", None) or state.get("mode", "symlink"),
+        profile=None,
+        add_profile=names if action == "add" else None,
+        remove_profile=names if action == "remove" else None,
+        force=False,
+        allow_non_git=(_resolve_git_dir(target) is None),
+        no_hook=False,
+    )
+    cmd_attach(attach_args)
 
 
 def cmd_detach(args: argparse.Namespace) -> None:

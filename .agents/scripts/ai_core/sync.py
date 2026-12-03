@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from .attach import _load_target_state, cmd_attach
+from .attach import _get_state_profiles, _load_target_state, cmd_attach
 from .config import (
     RESOURCE_TYPES,
     WORKSPACE_ROOT,
@@ -79,7 +79,8 @@ def cmd_pull(args: argparse.Namespace) -> None:
             print(f"    {out}")
 
     mode = getattr(args, "mode", None) or state.get("mode", "symlink")
-    profile = getattr(args, "profile", None) or state.get("profile", "all")
+    active_profiles = _get_state_profiles(state)
+    profile = getattr(args, "profile", None) or (",".join(active_profiles) if active_profiles else "all")
     print(f"[*] Syncing downstream ({mode} mode, profile: {profile}) from hub {WORKSPACE_ROOT} -> {target}")
     attach_args = argparse.Namespace(
         target=str(target),

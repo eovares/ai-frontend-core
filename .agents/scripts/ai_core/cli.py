@@ -4,7 +4,7 @@ Argparse CLI parser and dispatcher for ai_core / agents-manager.py.
 
 import argparse
 
-from .attach import cmd_attach, cmd_detach, cmd_status
+from .attach import cmd_attach, cmd_detach, cmd_profile, cmd_status
 from .changelog import cmd_changelog
 from .config import cmd_cores, cmd_install_cli, cmd_register
 from .discover import cmd_discover
@@ -55,7 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
     att_p = subparsers.add_parser("attach", help="Inject private ai-frontend-core layer into a target repo with IP protection.")
     att_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     att_p.add_argument("--mode", choices=["symlink", "copy"], default="symlink", help="Injection mode: symlink (local live sync) or copy (remote/container isolation)")
-    att_p.add_argument("--profile", help="Selective resource profile (minimal, design-tokens, accessibility, figma, web-components, full-frontend, sdd, all, or auto)")
+    att_p.add_argument("--profile", help="Selective resource profile(s), comma-separated (e.g. design-tokens,figma, or auto)")
+    att_p.add_argument("--add-profile", help="Add profile(s) (comma-separated) to existing attached profiles")
+    att_p.add_argument("--remove-profile", help="Remove profile(s) (comma-separated) from existing attached profiles")
     att_p.add_argument("--force", action="store_true", help="Overwrite existing tracked adapters if present")
     att_p.add_argument("--allow-non-git", action="store_true", help="Allow attaching to a directory without Git")
     att_p.add_argument("--no-hook", action="store_true", help="Skip installing the anti-leak pre-commit Git hook")
@@ -85,6 +87,26 @@ def build_parser() -> argparse.ArgumentParser:
     stat_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     stat_p.add_argument("--all", action="store_true", help="Show fleet status across all recorded attached repositories")
     stat_p.set_defaults(func=cmd_status)
+
+    prof_p = subparsers.add_parser("profile", help="Add, remove, or list active profiles on an attached target repo.")
+    prof_sub = prof_p.add_subparsers(dest="profile_action", required=False)
+
+    prof_add_p = prof_sub.add_parser("add", help="Add one or more profiles (comma-separated) to an attached repo.")
+    prof_add_p.add_argument("names", help="Profile name(s), comma-separated (e.g. figma or figma,sdd)")
+    prof_add_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    prof_add_p.add_argument("--mode", choices=["symlink", "copy"], help="Optionally switch injection mode")
+    prof_add_p.set_defaults(func=cmd_profile, profile_action="add")
+
+    prof_rm_p = prof_sub.add_parser("remove", help="Remove one or more profiles (comma-separated) from an attached repo.")
+    prof_rm_p.add_argument("names", help="Profile name(s), comma-separated (e.g. figma)")
+    prof_rm_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    prof_rm_p.add_argument("--mode", choices=["symlink", "copy"], help="Optionally switch injection mode")
+    prof_rm_p.set_defaults(func=cmd_profile, profile_action="remove")
+
+    prof_ls_p = prof_sub.add_parser("list", help="List active profiles on an attached repo.")
+    prof_ls_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    prof_ls_p.set_defaults(func=cmd_profile, profile_action="list")
+    prof_p.set_defaults(func=cmd_profile, profile_action="list")
 
     # DISCOVER & SUGGEST
     disc_p = subparsers.add_parser("discover", help="Scan a remote repo and suggest best resources to import.")

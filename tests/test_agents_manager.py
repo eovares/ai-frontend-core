@@ -524,6 +524,83 @@ class TestChangelogAutomation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mgr.release_changelog(cl_path, "1.2.0")
 
+    def test_multi_profile_attach_add_remove_and_pull(self) -> None:
+        cfg = mgr.load_profiles()
+        merged = mgr._resolve_profiles(["design-tokens", "accessibility"], cfg)
+        self.assertEqual(merged["names"], ["design-tokens", "accessibility"])
+        self.assertIn("design-tokens", merged["skills"])
+        self.assertIn("wai-aria-apg", merged["skills"])
+        self.assertIn("figma", merged["mcp_servers"])
+        self.assertIn("playwright", merged["mcp_servers"])
+
+        with tempfile.TemporaryDirectory() as tmp_str:
+            repo = Path(tmp_str)
+            self.assertEqual(_git(repo, "init", "-q").returncode, 0)
+            self.assertEqual(_git(repo, "config", "user.email", "test@example.com").returncode, 0)
+            self.assertEqual(_git(repo, "config", "user.name", "Test User").returncode, 0)
+            (repo / "README.md").write_text("# Target\n", encoding="utf-8")
+            self.assertEqual(_git(repo, "add", "README.md").returncode, 0)
+            self.assertEqual(_git(repo, "commit", "-q", "-m", "chore: init").returncode, 0)
+
+            # 1. Attach with initial profile 'design-tokens' in copy mode
+            mgr.cmd_attach(
+                argparse.Namespace(
+                    target=str(repo),
+                    mode="copy",
+                    profile="design-tokens",
+                    add_profile=None,
+                    remove_profile=None,
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=False,
+                )
+            )
+            self.assertTrue((repo / ".agents" / "skills" / "design-tokens" / "SKILL.md").exists())
+            self.assertFalse((repo / ".agents" / "skills" / "wai-aria-apg").exists())
+
+            # 2. Add 'accessibility' profile incrementally via `profile add`
+            mgr.cmd_profile(
+                argparse.Namespace(
+                    profile_action="add",
+                    names="accessibility",
+                    target=str(repo),
+                    mode="copy",
+                )
+            )
+            state = mgr._load_target_state(repo)
+            self.assertEqual(state["profiles"], ["design-tokens", "accessibility"])
+            self.assertEqual(state["profile"], "design-tokens,accessibility")
+            self.assertTrue((repo / ".agents" / "skills" / "wai-aria-apg" / "SKILL.md").exists())
+            self.assertTrue((repo / ".agents" / "skills" / "design-tokens" / "SKILL.md").exists())
+
+            # 3. Pull preserves multi-profile list
+            mgr.cmd_pull(
+                argparse.Namespace(
+                    target=str(repo),
+                    mode="copy",
+                    profile=None,
+                    git_pull=False,
+                    all=False,
+                )
+            )
+            state_after_pull = mgr._load_target_state(repo)
+            self.assertEqual(state_after_pull["profiles"], ["design-tokens", "accessibility"])
+
+            # 4. Remove 'accessibility' profile -> prunes accessibility-only assets while keeping design-tokens
+            mgr.cmd_profile(
+                argparse.Namespace(
+                    profile_action="remove",
+                    names="accessibility",
+                    target=str(repo),
+                    mode="copy",
+                )
+            )
+            state_after_rm = mgr._load_target_state(repo)
+            self.assertEqual(state_after_rm["profiles"], ["design-tokens"])
+            self.assertFalse((repo / ".agents" / "skills" / "wai-aria-apg").exists())
+            self.assertTrue((repo / ".agents" / "skills" / "design-tokens" / "SKILL.md").exists())
+            self.assertEqual(_git(repo, "status", "--porcelain").stdout.strip(), "")
+
 
 if __name__ == "__main__":
     unittest.main()

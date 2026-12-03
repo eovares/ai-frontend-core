@@ -257,6 +257,53 @@ def _resolve_profile(
     return resolved
 
 
+def _parse_profile_list(raw: Any) -> List[str]:
+    """Parses a comma-separated string or sequence of profile names into a deduplicated list."""
+    if raw is None:
+        return []
+    items = raw.split(",") if isinstance(raw, str) else list(raw)
+    result: List[str] = []
+    for item in items:
+        name = str(item).strip()
+        if name and name not in result:
+            result.append(name)
+    return result
+
+
+def _resolve_profiles(
+    profile_names: Any,
+    profiles_cfg: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Resolves and merges one or more profiles (comma-separated or list) into a single union."""
+    names = _parse_profile_list(profile_names)
+    if not names:
+        raise ValueError("At least one profile name must be specified.")
+    cfg = profiles_cfg if profiles_cfg is not None else load_profiles()
+
+    resolved_list = [_resolve_profile(name, cfg) for name in names]
+    if len(resolved_list) == 1:
+        single = dict(resolved_list[0])
+        single["names"] = names
+        return single
+
+    merged: Dict[str, Any] = {
+        "name": ",".join(names),
+        "names": names,
+        "description": " + ".join(r.get("description", r["name"]) for r in resolved_list),
+    }
+    for cat in PROFILE_CATEGORIES:
+        if any(r.get(cat) == "*" for r in resolved_list):
+            merged[cat] = "*"
+            continue
+        combined: List[str] = []
+        for r in resolved_list:
+            for item in r.get(cat, []):
+                if item not in combined:
+                    combined.append(item)
+        merged[cat] = combined
+    return merged
+
+
 def _validate_profiles_schema(profiles_cfg: Dict[str, Any]) -> List[Tuple[str, str]]:
     """Validates .agents/profiles.json structure, inheritance, and referenced resources on disk."""
     errs: List[Tuple[str, str]] = []

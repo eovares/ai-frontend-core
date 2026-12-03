@@ -23,6 +23,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Added communication-coach skill for drafting natural, tactful messages, with registry provenance and catalog sync.
 - **skills**: Added wai-aria-apg skill mirroring WAI-ARIA 1.2 (default), WAI-ARIA 1.3 (draft support), and all 30 APG patterns, 8 practices, and general guides with sync_aria.py --verify.
 - **profiles**: Added accessibility and figma injection profiles, and included figma-use and figma-generate-library in design-tokens (plus figma-use in full-frontend).
+- **cli**: Added multi-profile composition (--profile a,b, --add-profile, --remove-profile) and ai-core profile add|remove|list commands with automatic pruning.
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

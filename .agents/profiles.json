@@ -24,7 +24,8 @@
         "changelog-manager"
       ],
       "agents": [
-        "agents-manager"
+        "agents-manager",
+        "repo-sync-watchdog"
       ],
       "instructions": [
         "taming",

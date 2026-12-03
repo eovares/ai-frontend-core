@@ -191,7 +191,7 @@
       "target_path": ".agents/skills/cc-figma-component",
       "created_at": "2026-11-24T14:32:43.866458+00:00",
       "updated_at": "2026-11-24T14:32:43.866458+00:00",
-      "description": "Generate a Figma component set from a component contract. Use when the user wants to build or update a Figma component from a contract definition \u2014 e.g. 'build the Button Figma component', 'generate Figma component from contract', 'sync the Accordion to Figma', 'create component variants in Figma'. PREREQUISITE: the cc-figma-tokens skill must have been run first \u2014 Primitive and Semantic variable collections must exist in the target Figma file. Requires the figma-use and figma-generate-library skills."
+      "description": "Generate a Figma component set from a component contract. Use when the user wants to build or update a Figma component from a contract definition — e.g. 'build the Button Figma component', 'generate Figma component from contract', 'sync the Accordion to Figma', 'create component variants in Figma'. PREREQUISITE: the cc-figma-tokens skill must have been run first — Primitive and Semantic variable collections must exist in the target Figma file. Requires the figma-use and figma-generate-library skills."
     },
     "cc-figma-tokens": {
       "name": "cc-figma-tokens",
@@ -205,7 +205,7 @@
       "target_path": ".agents/skills/cc-figma-tokens",
       "created_at": "2026-11-24T14:32:44.511874+00:00",
       "updated_at": "2026-11-24T14:32:44.511874+00:00",
-      "description": "Build or update Figma variable collections (Primitives and Semantic) from component-contracts token files. Use when the user wants to sync their design token definitions into Figma as native variables \u2014 e.g. 'build the token library', 'sync tokens to Figma', 'create Figma variables from tokens', 'update the variable collections'. This skill is a PREREQUISITE for cc-figma-component \u2014 tokens must exist in Figma before components can be built. Requires the figma-use and figma-generate-library skills."
+      "description": "Build or update Figma variable collections (Primitives and Semantic) from component-contracts token files. Use when the user wants to sync their design token definitions into Figma as native variables — e.g. 'build the token library', 'sync tokens to Figma', 'create Figma variables from tokens', 'update the variable collections'. This skill is a PREREQUISITE for cc-figma-component — tokens must exist in Figma before components can be built. Requires the figma-use and figma-generate-library skills."
     },
     "figma-3d-transforms": {
       "name": "figma-3d-transforms",
@@ -219,7 +219,7 @@
       "target_path": ".agents/skills/figma-3d-transforms",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "Add or edit 3D transforms \u2014 depth, perspective, z-axis rotation, tilt, isometric, and parallax looks that flat 2D rotation cannot express. Use whenever a request reaches into the third dimension \u2014 \"make it 3D\", \"add depth/perspective\", \"tilt/rotate it back\", \"z-plane\", \"isometric\", \"flip it like a card\", \"parallax\", \"vanishing point\", \"receding into the distance\", \"make it pop out\"."
+      "description": "Add or edit 3D transforms — depth, perspective, z-axis rotation, tilt, isometric, and parallax looks that flat 2D rotation cannot express. Use whenever a request reaches into the third dimension — \"make it 3D\", \"add depth/perspective\", \"tilt/rotate it back\", \"z-plane\", \"isometric\", \"flip it like a card\", \"parallax\", \"vanishing point\", \"receding into the distance\", \"make it pop out\"."
     },
     "figma-code-connect": {
       "name": "figma-code-connect",
@@ -275,7 +275,7 @@
       "target_path": ".agents/skills/figma-design-to-code",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "**MANDATORY prerequisite** \u2014 you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped."
+      "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped."
     },
     "figma-generate-diagram": {
       "name": "figma-generate-diagram",
@@ -289,7 +289,7 @@
       "target_path": ".agents/skills/figma-generate-diagram",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "MANDATORY prerequisite \u2014 load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger whenever the user asks to create, generate, draw, render, sketch, or build a diagram \u2014 flowchart, architecture diagram, sequence diagram, ERD or entity-relationship diagram, state diagram or state machine, gantt chart, or timeline. Also trigger when the user mentions Mermaid syntax or wants a system architecture, decision tree, dependency graph, API call flow, auth handshake, schema, or pipeline visualized in FigJam. Routes to type-specific guidance, sets universal Mermaid constraints, and tells you when to use a different diagram type or skip the tool entirely (mindmaps, pie charts, class diagrams, etc.)."
+      "description": "MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger whenever the user asks to create, generate, draw, render, sketch, or build a diagram — flowchart, architecture diagram, sequence diagram, ERD or entity-relationship diagram, state diagram or state machine, gantt chart, or timeline. Also trigger when the user mentions Mermaid syntax or wants a system architecture, decision tree, dependency graph, API call flow, auth handshake, schema, or pipeline visualized in FigJam. Routes to type-specific guidance, sets universal Mermaid constraints, and tells you when to use a different diagram type or skip the tool entirely (mindmaps, pie charts, class diagrams, etc.)."
     },
     "figma-generative-plugins": {
       "name": "figma-generative-plugins",
@@ -303,7 +303,7 @@
       "target_path": ".agents/skills/figma-generative-plugins",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "**MANDATORY prerequisite** \u2014 load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin."
+      "description": "**MANDATORY prerequisite** — load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin."
     },
     "figma-implement-motion": {
       "name": "figma-implement-motion",
@@ -317,7 +317,7 @@
       "target_path": ".agents/skills/figma-implement-motion",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design \u2014 user mentions \"implement this motion\", \"add animation from Figma\", \"animate this component\", provides a Figma URL whose node is animated, or when `get_design_context` returns motion data or instructs you to call `get_motion_context`."
+      "description": "Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions \"implement this motion\", \"add animation from Figma\", \"animate this component\", provides a Figma URL whose node is animated, or when `get_design_context` returns motion data or instructs you to call `get_motion_context`."
     },
     "figma-shaders": {
       "name": "figma-shaders",
@@ -331,7 +331,7 @@
       "target_path": ".agents/skills/figma-shaders",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "**MANDATORY prerequisite** \u2014 load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a shader effect, shader fill, custom effect, custom fill, or procedural shader in Figma."
+      "description": "**MANDATORY prerequisite** — load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a shader effect, shader fill, custom effect, custom fill, or procedural shader in Figma."
     },
     "figma-spec": {
       "name": "figma-spec",
@@ -359,7 +359,7 @@
       "target_path": ".agents/skills/figma-swiftui",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "SwiftUI \u2194 Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad \u2014 in EITHER direction \u2014 translating a Figma design into SwiftUI (design \u2192 code), or pushing SwiftUI views / screens / tokens back into a Figma file (code \u2192 design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code \u2192 design path."
+      "description": "SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design → code), or pushing SwiftUI views / screens / tokens back into a Figma file (code → design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code → design path."
     },
     "figma-use-figjam": {
       "name": "figma-use-figjam",
@@ -387,7 +387,7 @@
       "target_path": ".agents/skills/figma-use-motion",
       "created_at": "2026-11-24T14:37:15.948283+00:00",
       "updated_at": "2026-11-24T14:37:15.948283+00:00",
-      "description": "Motion / animation context for the `use_figma` MCP tool \u2014 animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside figma-use whenever a task involves adding, editing, or inspecting animation on a node. Also covers working with custom animation styles."
+      "description": "Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside figma-use whenever a task involves adding, editing, or inspecting animation on a node. Also covers working with custom animation styles."
     },
     "figma-use-slides": {
       "name": "figma-use-slides",
@@ -501,7 +501,7 @@
       "target_path": ".agents/skills/documentation-writer",
       "created_at": "2026-11-24T15:47:39.449119+00:00",
       "updated_at": "2026-11-24T15:47:39.449119+00:00",
-      "description": "Di\u00e1taxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Di\u00e1taxis technical documentation authoring framework."
+      "description": "Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework."
     },
     "docs-sync-audit": {
       "name": "docs-sync-audit",
@@ -1597,7 +1597,7 @@
       "target_path": ".agents/skills/story-lifecycle",
       "created_at": "2026-12-02T05:16:12.831564+00:00",
       "updated_at": "2026-12-02T05:16:12.831564+00:00",
-      "description": "Manage a file-based epic \u2192 story \u2192 sprint development loop without requiring an external project management tool. Creates and tracks epics, breaks them into user stories, assigns them to sprints, and drives implementation story by story. Use when starting a new feature initiative or when the team has no Jira/Linear/Taiga but needs structured delivery tracking."
+      "description": "Manage a file-based epic → story → sprint development loop without requiring an external project management tool. Creates and tracks epics, breaks them into user stories, assigns them to sprints, and drives implementation story by story. Use when starting a new feature initiative or when the team has no Jira/Linear/Taiga but needs structured delivery tracking."
     },
     "tdd-workflow": {
       "name": "tdd-workflow",
@@ -1625,7 +1625,7 @@
       "target_path": ".agents/skills/verification-loop",
       "created_at": "2026-12-02T05:16:12.831564+00:00",
       "updated_at": "2026-12-02T05:16:12.831564+00:00",
-      "description": "Run a six-phase verification of an AI coding session's work \u2014 build, type check, lint, tests with coverage, security grep, and diff review \u2014 then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass."
+      "description": "Run a six-phase verification of an AI coding session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass."
     },
     "contract-first": {
       "name": "contract-first",
@@ -1709,7 +1709,7 @@
       "target_path": ".agents/agents/spec-miner.md",
       "created_at": "2026-12-02T05:16:12.831564+00:00",
       "updated_at": "2026-12-02T05:16:12.831564+00:00",
-      "description": "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/<capability>/spec.md. Fully self-bootstrapping \u2014 no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development."
+      "description": "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/<capability>/spec.md. Fully self-bootstrapping — no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development."
     },
     "create-specification": {
       "name": "create-specification",
@@ -1809,7 +1809,7 @@
       "target_path": ".agents/skills/writing-clearly-and-concisely",
       "created_at": "2026-12-03T07:27:41.723381+00:00",
       "updated_at": "2026-12-03T07:27:41.723381+00:00",
-      "description": "Use when writing prose humans will read\u2014documentation, commit messages, error messages, explanations, reports, or UI text. Applies Strunk's timeless rules for clearer, stronger, more professional writing."
+      "description": "Use when writing prose humans will read—documentation, commit messages, error messages, explanations, reports, or UI text. Applies Strunk's timeless rules for clearer, stronger, more professional writing."
     },
     "avoid-ai-writing": {
       "name": "avoid-ai-writing",
@@ -1846,6 +1846,17 @@
       "created_at": "2026-12-03T16:22:28.900499+00:00",
       "updated_at": "2026-12-03T16:22:28.900499+00:00",
       "description": "-"
+    },
+    "create-token-foundations": {
+      "name": "create-token-foundations",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/create-token-foundations",
+      "created_at": "2026-12-03T19:16:36.448914+00:00",
+      "updated_at": "2026-12-03T19:16:36.448914+00:00",
+      "description": "Defines one primitive foundations category of the design token base (Color, Typography, Breakpoints, Sizing, Border, Radius, Shadow, Z-index, Motion, Opacity, Spacing) step by step, one category per chat, in the approved format, then verifies and saves it. Script: verify_foundation.py."
     }
   }
 }

@@ -1,0 +1,12 @@
+<!-- Source: https://www.w3.org/WAI/ARIA/apg/about/ -->
+
+# About
+
+- [Introduction](introduction/introduction.html) To learn about the purpose of the APG, the prerequisite knowledge it assumes, and how it is organized, read the [Introduction](introduction/introduction.html).
+- [ARIA Basics](aria-basics/aria-basics.html) Facilitate success when applying APG guidance by developing a solid understanding of what ARIA is, what accessibility semantics are, and their purpose and limitations with this section about [ARIA Basics](aria-basics/aria-basics.html).
+- [Contributing to the APG](contributing/contributing.html) The APG Task Force relies on broad community representation and participation to continuously improve the usefulness and quality of the APG. [Learn how you can contribute and help promote development of accessible experiences](contributing/contributing.html).
+- [Acknowledgements](acknowledgements/acknowledgements.html) To learn about the people and organizations who contribute to the development of the APG, read the [Acknowledgements](acknowledgements/acknowledgements.html).
+- [Change History](change-history/change-history.html) A history of how the APG has changed, dating back to 2014, including easy access to the detailed commit log is available in the [Change History](change-history/change-history.html).
+- [Related Specifications](related-specifications/related-specifications.html) The APG synthesizes guidance based on information from several specifications. While the guidance contains contextual links to relevant specifications, it can be handy to have a consolidated list of all the [Related Specifications](related-specifications/related-specifications.html).
+- [Assistive Technology Support Tables](at-support-tables/at-support-tables.html) Pages that provide example implementations of APG patterns also, when available, provide a summary of assistive technology support of the ARIA used in those examples. Learn how to interpret and use data in the [Assistive Technology Support Tables](at-support-tables/at-support-tables.html).
+- [Coverage and Quality Report](coverage-and-quality/coverage-and-quality-report.html) Objectives of the APG Task Force include providing guidance or examples for all ARIA attributes and doing so with code that implements practices documented in the APG code guide. As the APG is revised, the build process updates our view of Progress toward these objectives in the [Coverage and Quality Report](coverage-and-quality/coverage-and-quality-report.html).

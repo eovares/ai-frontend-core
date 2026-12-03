@@ -9,11 +9,11 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (137 Resources)
+                                  .agents/ ARTIFACT REGISTRY (138 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
- │  29 Skills, 1 Inst, 1 MCP (31 assets)   │  12 Skills, 1 MCP, 1 Inst, 1 Agent (15 assets)        │
+ │  29 Skills, 1 Inst, 1 MCP (31 assets)   │  13 Skills, 1 MCP, 1 Inst, 1 Agent (16 assets)        │
  │                                                                                                  │
  │  🧪 Web App Testing & Playwright        │  📝 Documentation & Visual Diagramming                 │
  │  6 Skills, 3 Instructions, 2 Agents,    │  13 Skills, 2 Instructions, 1 Agent (16 assets)         │
@@ -147,6 +147,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `modal-specialist` | `.agents/skills/modal-specialist/SKILL.md` | Dialogs, drawers, popovers, and overlays: focus trap, return focus, and dismissal patterns. |
 | **Skill** | `keyboard-navigator` | `.agents/skills/keyboard-navigator/SKILL.md` | Tab order, focus management, keyboard shortcuts, skip links, and focus indicator visibility. |
 | **Skill** | `aria-specialist` | `.agents/skills/aria-specialist/SKILL.md` | ARIA roles, states, and properties for custom widgets, dynamic landmarks, and accessible names. |
+| **Skill** | `wai-aria-apg` | `.agents/skills/wai-aria-apg/SKILL.md` | Authoritative W3C WAI-ARIA 1.2 (default), WAI-ARIA 1.3 (draft support), and APG reference (`references/patterns/*.md`, `references/practices/*.md`, `scripts/sync_aria.py`). |
 | **Skill** | `forms-specialist` | `.agents/skills/forms-specialist/SKILL.md` | Form labels, validation, accessible error announcements, multi-step wizards, and autocomplete. |
 | **Skill** | `tables-data-specialist` | `.agents/skills/tables-data-specialist/SKILL.md` | Data tables and grids: semantic headers, scope, captions, column sorting, and responsive tables. |
 | **Skill** | `data-visualization-accessibility` | `.agents/skills/data-visualization-accessibility/SKILL.md` | Charts, graphs, and dashboards: SVG ARIA, table alternatives, CVD-safe palettes, and keyboard navigation. |
@@ -265,7 +266,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Schema** | `core.schema.json` | `.agents/schemas/core.schema.json` | JSON Schema validating `.agents/core.json` multi-core manifest contracts, precedence (`priority`), dependencies (`requires`), and `extra_verify_commands`. |
 | **Manifest** | `core.json` | `.agents/core.json` | Formal multi-core contract declaring `name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain verify hooks. |
 | **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
-| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 137 local and imported resources with `layer` classification (`base` vs. `domain`). |
+| **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 138 local and imported resources with `layer` classification (`base` vs. `domain`). |
 
 #### 5.4. Workspace Execution Environment Tools (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -427,7 +428,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 
 ### Active Workspace Categories
 1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (29 Skills, 1 Instruction, 1 MCP)
-2. **💻 2. Front End Development** — 6 Subcategories (12 Skills, 1 MCP, 1 Instruction, 1 Agent)
+2. **💻 2. Front End Development** — 6 Subcategories (13 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 6 Subcategories (13 Skills, 2 Instructions, 1 Agent)
 5. **⚙️ 5. AgentOps, Governance & Developer Workflows** — 9 Subcategories (16 Skills, 2 Instructions, 1 Agent, 4 Scripts, 4 Schemas, 1 MCP, Core Manifest, Registry, Profiles & Policies)
@@ -450,6 +451,7 @@ When multiple skills share adjacent domains, use this disambiguation matrix (enf
 | **Architecture Decision Records** | `create-architectural-decision-record` vs. `architecture-decision-records` | Use `create-architectural-decision-record` to generate a single AI-optimized ADR document; use `architecture-decision-records` to manage numbered `docs/adr/` records with an index `README`. | `create-architectural-decision-record` in `design-tokens`; `architecture-decision-records` in `sdd`, `full-frontend` & `all`. |
 | **Documentation Drift & Governance** | `docs-sync-audit` vs. `living-docs-governance` | Use `docs-sync-audit` for a read-only code-vs-docs drift audit; use `living-docs-governance` to establish ongoing 4-role (constitution, map, status, history) documentation governance. | `docs-sync-audit` in `minimal`+; both in `all`. |
 | **Prose Quality & AI-Writing Cleanup** | `writing-clearly-and-concisely` vs. `humanizer` vs. `avoid-ai-writing` | Use `writing-clearly-and-concisely` when drafting clear, concise prose for humans (Strunk's *Elements of Style*); use `humanizer` to rewrite AI-sounding prose into natural human voice; use `avoid-ai-writing` specifically for its **detect-only / audit-before-rewriting** mode (with deterministic JS detectors) to flag AI-isms without rewriting. | All three in `all`. |
+| **WAI-ARIA & APG** | `aria-specialist` vs. `wai-aria-apg` | Use `aria-specialist` for quick PR/component ARIA checklists; use `wai-aria-apg` as the normative WAI-ARIA 1.2/1.3 & APG reference (`references/patterns/*.md`, `references/practices/*.md`) for widget patterns and keyboard contracts. | Both in `web-components`, `full-frontend` & `all`. |
 
 ---
 

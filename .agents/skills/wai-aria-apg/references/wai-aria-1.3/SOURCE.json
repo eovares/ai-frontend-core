@@ -1,0 +1,28 @@
+{
+  "version": "1.3",
+  "role": "support-draft",
+  "status": "W3C Working Draft 04 June 2026",
+  "url": "https://www.w3.org/TR/wai-aria-1.3/",
+  "source_sha256": "1847031ddfcc7fe5dca79dbd55169676330ad6e8bb20c13a328cd274e6a70b17",
+  "files": {
+    "NOTICE.md": "224ca77b7a9636f67de97543be011ff96a8a0346c9aef63a826606637daa40ef",
+    "abstract.md": "0b6157462a2d8f4fa336621ee8452087f9bf538d8869006ec3d323ea3158b616",
+    "accessibility_tree.md": "718e63fc7b70f3f8be75e3d1d4f4d0ea3d66578000be134aef324a8b688e78ca",
+    "acknowledgements.md": "a0fa056e48230fb7d78a251498402187be2deb8a49fde4209ad482d10cabfe11",
+    "changelog.md": "a7e1bf885f3443781ad3c79801ae1146bd475bc31e854136f850d294057b4f32",
+    "conformance.md": "df9990c519fbaaee091a7b67c58f54e68e8ce08b11585d90214d696286382c7f",
+    "document-handling_author-errors.md": "7bfc07e4676cc437b23a8c22530590a73c7d2840a4a15b01d3d80356217d0702",
+    "host_languages.md": "b5eb4845ec3d05c7659ceed349a999d164e250ec8da213818b03e316187e1ac4",
+    "idl-interface.md": "eac89cefc7dea21586bab4cfa41aa8d676c63b31a208a849532a9c352fdf2775",
+    "introduction.md": "457e7c7abdf4bab3fa15747891c14f11b67a46168a730506425ec23fc756304e",
+    "privacy-considerations.md": "82d7212edddac158f2a001c0870b6d7589940e5cf5c93e2f47c2a81117e9a5d4",
+    "references.md": "741c139d2ae82661d58d0aea406f75fd22f5be4045a38ab37db9c06f4cf48b12",
+    "roles.md": "6f0517cdf4fd1da9e120b717853e0bc4a99bcf831daee9c88a704156956d75a7",
+    "security-considerations.md": "b749195400a7a6e274cb2f6ba83211c6a1f503dc45eeddd7785dbad87efd921c",
+    "sotd.md": "b4c722b079ace202ab50cbc5fdd55c18309dff0c3fe1ca4b807e3c80528748dc",
+    "states_and_properties.md": "f7474f0fa1e27611c710df1b19280652da74d48907aa6cd1874e899756ccba21",
+    "terms.md": "fd4c835940f0fe4ab6866a0cd3a5bbb2d381df5383aa6000db1c6453c703336f",
+    "typemapping.md": "e9725ceb0ed921a34cab48a03f7aa59ab364cf125991334b87c1b9df792347ed",
+    "usage.md": "1eaee2ceb0ebe9e6ef56d77a9dd75485a6b540a60b09afeabcb650992401c99a"
+  }
+}

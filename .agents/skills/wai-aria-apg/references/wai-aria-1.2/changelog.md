@@ -1,0 +1,67 @@
+## B. Substantive changes since the [WAI-ARIA 1.1 Recommendation](https://www.w3.org/TR/wai-aria-1.1/)
+
+- 16-Feb-2023: Resolved At-Risk items from CR
+- 16-Feb-2023: Reverted [`spinbutton`](https://www.w3.org/TR/wai-aria-1.2/#spinbutton): Change the default value of [`aria-valuenow`](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow) from `0` to "there is no current value." Also add [`aria-valuetext`](https://www.w3.org/TR/wai-aria-1.2/#aria-valuetext) as a supported property.
+- 17-Sep-2021: Revised IDL and enumerated attribute section to reflect implementations
+- 30-Aug-2021: removed ariaDescription from IDL section as was added erroneously
+- 14-May-2021: Added Privacy and Security Considerations section
+- 05-May-2021: clarify accessible name prohibited definition
+- 10-Feb-2021: clarify including elements in accessibility tree to only require elements when actually focused
+- 08-Sep-2020: remove [`aria-level`](https://www.w3.org/TR/wai-aria-1.2/#aria-level) from [`tablist`](https://www.w3.org/TR/wai-aria-1.2/#tablist)
+- 08-Sep-2020: Remove contents as a supported name source for [`rowgroup`](https://www.w3.org/TR/wai-aria-1.2/#rowgroup).
+- 08-Sep-2020: prohibit [`aria-roledescription`](https://www.w3.org/TR/wai-aria-1.2/#aria-roledescription) on [`generic`](https://www.w3.org/TR/wai-aria-1.2/#generic)
+- 08-Sep-2020: Require user agents to expose a value for [`combobox`](https://www.w3.org/TR/wai-aria-1.2/#combobox) elements
+- 08-Sep-2020: Remove multiple inheritance from [`menuitemcheckbox`](https://www.w3.org/TR/wai-aria-1.2/#menuitemcheckbox) and [`menuitemradio`](https://www.w3.org/TR/wai-aria-1.2/#menuitemradio)
+- 08-Sep-2020: Add missing implicit value for [`progressbar`](https://www.w3.org/TR/wai-aria-1.2/#progressbar)
+- 27-Jul-2020: Update to define owned and container for
+- 10-Jul-2020: Re-add [`aria-haspopup`](https://www.w3.org/TR/wai-aria-1.2/#aria-haspopup) on links
+- 15-May-2020: Remove nullable from IDL [DOMString](https://www.w3.org/TR/wai-aria-1.2/#dfn-domstring)s, add enumerated attributes prose and examples, and remove ariaRelevant IDL until Issue #1267 can be resolved.
+- 07-May-2020: Deprecate [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.2/#aria-disabled), [`aria-errormessage`](https://www.w3.org/TR/wai-aria-1.2/#aria-errormessage), [`aria-haspopup`](https://www.w3.org/TR/wai-aria-1.2/#aria-haspopup) and [`aria-invalid`](https://www.w3.org/TR/wai-aria-1.2/#aria-invalid) as globals rather than removing them.
+- 03-Apr-2020: Clarify default values
+- 03-Apr-2020: Revise [`meter`](https://www.w3.org/TR/wai-aria-1.2/#meter) authoring advice
+- 26-Mar-2020: remove recommendation to use `role="none presentation"`
+- 26-Mar-2020: Add info about layout and bounds to [`generic`](https://www.w3.org/TR/wai-aria-1.2/#generic)
+- 03-Mar-2020: Clean up of Presentational roles conflict resolution section
+- 20-Feb-2020: Update [`combobox`](https://www.w3.org/TR/wai-aria-1.2/#combobox) to remove aria-multiline reference
+- 01-Nov-2019: Modify [`combobox`](https://www.w3.org/TR/wai-aria-1.2/#combobox) to new ARIA 1.2 pattern.
+- 25-Oct-2019: Modify [`caption`](https://www.w3.org/TR/wai-aria-1.2/#caption) authoring advice
+- 25-Oct-2019: Change [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.2/#aria-disabled), [`aria-errormessage`](https://www.w3.org/TR/wai-aria-1.2/#aria-errormessage), [`aria-haspopup`](https://www.w3.org/TR/wai-aria-1.2/#aria-haspopup) and [`aria-invalid`](https://www.w3.org/TR/wai-aria-1.2/#aria-invalid) from global to widget specific.
+- 24-Oct-2019: Prohibits Labeling of [`caption`](https://www.w3.org/TR/wai-aria-1.2/#caption), [`code`](https://www.w3.org/TR/wai-aria-1.2/#code), [`deletion`](https://www.w3.org/TR/wai-aria-1.2/#deletion), [`emphasis`](https://www.w3.org/TR/wai-aria-1.2/#emphasis), [`insertion`](https://www.w3.org/TR/wai-aria-1.2/#insertion), [`paragraph`](https://www.w3.org/TR/wai-aria-1.2/#paragraph), [`presentation`](https://www.w3.org/TR/wai-aria-1.2/#presentation), [`strong`](https://www.w3.org/TR/wai-aria-1.2/#strong), [`subscript`](https://www.w3.org/TR/wai-aria-1.2/#subscript), [`superscript`](https://www.w3.org/TR/wai-aria-1.2/#superscript)
+- 24-Oct-2019: Remove accessible name required from [`log`](https://www.w3.org/TR/wai-aria-1.2/#log) and [`timer`](https://www.w3.org/TR/wai-aria-1.2/#timer)
+- 24-Oct-2019: Allow group as child of [`listbox`](https://www.w3.org/TR/wai-aria-1.2/#listbox)
+- 24-Oct-2019: Add [`code`](https://www.w3.org/TR/wai-aria-1.2/#code) role
+- 24-Oct-2019: Add [`time`](https://www.w3.org/TR/wai-aria-1.2/#time) role
+- 24-Oct-2019: Add [`subscript`](https://www.w3.org/TR/wai-aria-1.2/#subscript) and [`superscript`](https://www.w3.org/TR/wai-aria-1.2/#superscript) roles
+- 24-Oct-2019: Add [`meter`](https://www.w3.org/TR/wai-aria-1.2/#meter) role
+- 23-Oct-2019: Resolve inconsistencies around group ownership of [`menuitem`](https://www.w3.org/TR/wai-aria-1.2/#menuitem), [`menuitemcheckbox`](https://www.w3.org/TR/wai-aria-1.2/#menuitemcheckbox) and [`menuitemradio`](https://www.w3.org/TR/wai-aria-1.2/#menuitemradio).
+- 23-Oct-2019: Add [`generic`](https://www.w3.org/TR/wai-aria-1.2/#generic) role
+- 22-Oct-2019: Clarify use of [`alertdialog`](https://www.w3.org/TR/wai-aria-1.2/#alertdialog) and [`alert`](https://www.w3.org/TR/wai-aria-1.2/#alert) roles
+- 22-Oct-2019: Add [`insertion`](https://www.w3.org/TR/wai-aria-1.2/#insertion) and [`deletion`](https://www.w3.org/TR/wai-aria-1.2/#deletion) roles
+- 18-Oct-2019: Remove references to taxonomy file
+- 18-Oct-2019: Remove implicit value from [`aria-checked`](https://www.w3.org/TR/wai-aria-1.2/#aria-checked) on [`checkbox`](https://www.w3.org/TR/wai-aria-1.2/#checkbox)
+- 17-Oct-2019: Add [`strong`](https://www.w3.org/TR/wai-aria-1.2/#strong) and [`emphasis`](https://www.w3.org/TR/wai-aria-1.2/#emphasis) roles
+- 11-Oct-2019: Deprecate [`directory`](https://www.w3.org/TR/wai-aria-1.2/#directory) role
+- 11-Oct-2019: Make [`form`](https://www.w3.org/TR/wai-aria-1.2/#form) role accessible name required true
+- 11-Oct-2019: Remove allowance of [`group`](https://www.w3.org/TR/wai-aria-1.2/#group) in [`list`](https://www.w3.org/TR/wai-aria-1.2/#list)
+- 04-Sep-2019: Add [`aria-required`](https://www.w3.org/TR/wai-aria-1.2/#aria-required) as a supported property of [`checkbox`](https://www.w3.org/TR/wai-aria-1.2/#checkbox)
+- 04-Sep-2019: Allow [`aria-posinset`](https://www.w3.org/TR/wai-aria-1.2/#aria-posinset) and [`aria-setsize`](https://www.w3.org/TR/wai-aria-1.2/#aria-setsize) on [`row`](https://www.w3.org/TR/wai-aria-1.2/#row) when used in a [`treegrid`](https://www.w3.org/TR/wai-aria-1.2/#treegrid).
+- 04-Sep-2019: Add [`aria-expanded`](https://www.w3.org/TR/wai-aria-1.2/#aria-expanded) support to [`application`](https://www.w3.org/TR/wai-aria-1.2/#application) and [`checkbox`](https://www.w3.org/TR/wai-aria-1.2/#checkbox) roles.
+- 04-Sep-2019: Remove [`aria-expanded`](https://www.w3.org/TR/wai-aria-1.2/#aria-expanded) support from the following roles: [`alert`](https://www.w3.org/TR/wai-aria-1.2/#alert), [`alertdialog`](https://www.w3.org/TR/wai-aria-1.2/#alertdialog), [`article`](https://www.w3.org/TR/wai-aria-1.2/#article), [`banner`](https://www.w3.org/TR/wai-aria-1.2/#banner), [`blockquote`](https://www.w3.org/TR/wai-aria-1.2/#blockquote), [`caption`](https://www.w3.org/TR/wai-aria-1.2/#caption), [`cell`](https://www.w3.org/TR/wai-aria-1.2/#cell), [`complementary`](https://www.w3.org/TR/wai-aria-1.2/#complementary), [`contentinfo`](https://www.w3.org/TR/wai-aria-1.2/#contentinfo), [`definition`](https://www.w3.org/TR/wai-aria-1.2/#definition), [`deletion`](https://www.w3.org/TR/wai-aria-1.2/#deletion), [`dialog`](https://www.w3.org/TR/wai-aria-1.2/#dialog), [`directory`](https://www.w3.org/TR/wai-aria-1.2/#directory), [`feed`](https://www.w3.org/TR/wai-aria-1.2/#feed), [`figure`](https://www.w3.org/TR/wai-aria-1.2/#figure), [`form`](https://www.w3.org/TR/wai-aria-1.2/#form), [`grid`](https://www.w3.org/TR/wai-aria-1.2/#grid), [`group`](https://www.w3.org/TR/wai-aria-1.2/#group), [`heading`](https://www.w3.org/TR/wai-aria-1.2/#heading), [`img`](https://www.w3.org/TR/wai-aria-1.2/#img), [`insertion`](https://www.w3.org/TR/wai-aria-1.2/#insertion), [`landmark`](https://www.w3.org/TR/wai-aria-1.2/#landmark), [`list`](https://www.w3.org/TR/wai-aria-1.2/#list), [`listitem`](https://www.w3.org/TR/wai-aria-1.2/#listitem), [`log`](https://www.w3.org/TR/wai-aria-1.2/#log), [`main`](https://www.w3.org/TR/wai-aria-1.2/#main), [`marquee`](https://www.w3.org/TR/wai-aria-1.2/#marquee), [`math`](https://www.w3.org/TR/wai-aria-1.2/#math), [`menu`](https://www.w3.org/TR/wai-aria-1.2/#menu), [`menubar`](https://www.w3.org/TR/wai-aria-1.2/#menubar), [`navigation`](https://www.w3.org/TR/wai-aria-1.2/#navigation), [`note`](https://www.w3.org/TR/wai-aria-1.2/#note), [`paragraph`](https://www.w3.org/TR/wai-aria-1.2/#paragraph), [`radiogroup`](https://www.w3.org/TR/wai-aria-1.2/#radiogroup), [`region`](https://www.w3.org/TR/wai-aria-1.2/#region), [`search`](https://www.w3.org/TR/wai-aria-1.2/#search), [`select`](https://www.w3.org/TR/wai-aria-1.2/#select), [`status`](https://www.w3.org/TR/wai-aria-1.2/#status), [`subscript`](https://www.w3.org/TR/wai-aria-1.2/#subscript), [`superscript`](https://www.w3.org/TR/wai-aria-1.2/#superscript), [`table`](https://www.w3.org/TR/wai-aria-1.2/#table), [`tabpanel`](https://www.w3.org/TR/wai-aria-1.2/#tabpanel), [`term`](https://www.w3.org/TR/wai-aria-1.2/#term), [`time`](https://www.w3.org/TR/wai-aria-1.2/#time), [`timer`](https://www.w3.org/TR/wai-aria-1.2/#timer), [`toolbar`](https://www.w3.org/TR/wai-aria-1.2/#toolbar), [`tooltip`](https://www.w3.org/TR/wai-aria-1.2/#tooltip), [`tree`](https://www.w3.org/TR/wai-aria-1.2/#tree), [`treegrid`](https://www.w3.org/TR/wai-aria-1.2/#treegrid).
+- 04-Sep-2019: Remove children-presentational=true from [`math`](https://www.w3.org/TR/wai-aria-1.2/#math) role
+- 22-Aug-2019: Remove [`aria-level`](https://www.w3.org/TR/wai-aria-1.2/#aria-level) from [`grid`](https://www.w3.org/TR/wai-aria-1.2/#grid)
+- 23-Jul-2019: Add [`generic`](https://www.w3.org/TR/wai-aria-1.2/#generic) role
+- 11-Jul-2019: Remove advice against changing roles
+- 11-Jul-2019: Set Accessible Name Required to false on [`gridcell`](https://www.w3.org/TR/wai-aria-1.2/#gridcell)
+- 04-Jun-2019: Make [`aria-valuemin`](https://www.w3.org/TR/wai-aria-1.2/#aria-valuemin) and [`aria-valuemax`](https://www.w3.org/TR/wai-aria-1.2/#aria-valuemax) supported, rather than required, properties of focusable [`separator`](https://www.w3.org/TR/wai-aria-1.2/#separator), [`slider`](https://www.w3.org/TR/wai-aria-1.2/#slider), and [`scrollbar`](https://www.w3.org/TR/wai-aria-1.2/#scrollbar). Make [`aria-orientation`](https://www.w3.org/TR/wai-aria-1.2/#aria-orientation) a supported, rather than required, property of [`scrollbar`](https://www.w3.org/TR/wai-aria-1.2/#scrollbar).
+- 27-Mar-2019: Add Translatable States and Properties Section
+- 31-Jan-2019: Change the superclass of [`range`](https://www.w3.org/TR/wai-aria-1.2/#range) from widget to structure.
+- 23-Jan-2019: Removed Default value of [`aria-checked`](https://www.w3.org/TR/wai-aria-1.2/#aria-checked) from [`menuitemcheckbox`](https://www.w3.org/TR/wai-aria-1.2/#menuitemcheckbox) and [`menuitemradio`](https://www.w3.org/TR/wai-aria-1.2/#menuitemradio) roles
+- 09-Jan-2019: Removed Default value of [`aria-checked`](https://www.w3.org/TR/wai-aria-1.2/#aria-checked) from [`switch`](https://www.w3.org/TR/wai-aria-1.2/#switch) and [`checkbox`](https://www.w3.org/TR/wai-aria-1.2/#checkbox) roles
+- 05-Oct-2018: Role [`spinbutton`](https://www.w3.org/TR/wai-aria-1.2/#spinbutton): Change the default value of [`aria-valuenow`](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow) from `0` to "there is no current value." Also add [`aria-valuetext`](https://www.w3.org/TR/wai-aria-1.2/#aria-valuetext) as a supported property.
+- 05-Oct-2018: Role [`spinbutton`](https://www.w3.org/TR/wai-aria-1.2/#spinbutton): allow empty values, no min, no max, and structure with sibling steppers
+- 21-Aug-2018: Correct normative language in [`rowheader`](https://www.w3.org/TR/wai-aria-1.2/#rowheader) to be consistent with required states and properties.
+- 21-Jun-2018: Allow [`group`](https://www.w3.org/TR/wai-aria-1.2/#group) as child of [`listbox`](https://www.w3.org/TR/wai-aria-1.2/#listbox).
+- 31-May-2018: Add [`blockquote`](https://www.w3.org/TR/wai-aria-1.2/#blockquote), [`caption`](https://www.w3.org/TR/wai-aria-1.2/#caption), and [`paragraph`](https://www.w3.org/TR/wai-aria-1.2/#paragraph) roles.
+- 01-Apr-2018: Added ARIA IDL Section (JavaScript interfaces).
+- 06-Dec-2017: Make [`aria-expanded`](https://www.w3.org/TR/wai-aria-1.2/#aria-expanded) a supported state of [`menuitem`](https://www.w3.org/TR/wai-aria-1.2/#menuitem). This change also makes it a supported property of [`menuitemcheckbox`](https://www.w3.org/TR/wai-aria-1.2/#menuitemcheckbox) and [`menuitemradio`](https://www.w3.org/TR/wai-aria-1.2/#menuitemradio) via inheritance.
+- 06-Dec-2017: When aria-errormessage is not pertinent, authors *MUST* either ensure the content is not rendered or remove the aria-errormessage attribute or its value. User agents *MUST NOT* expose `aria-errormessage` for an object with an [`aria-invalid`](https://www.w3.org/TR/wai-aria-1.2/#aria-invalid) value of `false`.

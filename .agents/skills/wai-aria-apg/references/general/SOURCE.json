@@ -1,0 +1,16 @@
+{
+  "source": "W3C WAI-ARIA Overview & APG General",
+  "apg_repository": "https://github.com/w3c/aria-practices.git",
+  "apg_commit": "f14b2490a6728cda85fd7feafbd148b3c3eaf038",
+  "overview_url": "https://www.w3.org/WAI/standards-guidelines/aria/",
+  "files": {
+    "about.md": "4c82a7f2c0d3c9213b366c884f18285284176aebfc71bd1213389f8a914aa52a",
+    "apg-home.md": "7116052ae196574cfd1a58fff5e2f0029509c4a27642f6bf52457cb37d8beb4b",
+    "aria-basics.md": "6948997c7bcc467706992f18d72e0e425976997232ef332d2551a85daaca00ae",
+    "aria-overview.md": "09ebea610ebbe8253159cf04836f55329fc95c750609c546f280700fe0f38208",
+    "example-index.md": "ccc7fe88a5ce59390f7ac3d8b931cf9e2556f18ba53abb4729acbe656c607fbd",
+    "introduction.md": "adac83a396f9f584cd3b661a9fe5280c49b0469e0b980627ea454caa639add47",
+    "patterns-index.md": "9a1b9b2396ee1fd48b99d865e560e4f9e7da573e6d617970331241cfc2f3d121",
+    "practices-index.md": "d909d0f73ee769068f064f6466a44a06ee668086376c134d870fff8ed00cc9a6"
+  }
+}

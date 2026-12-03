@@ -16,6 +16,15 @@
         ".agents/skills/design-tokens/scripts/test_validate_tokens.py"
       ],
       "optional": false
+    },
+    {
+      "name": "wai-aria-apg-spec-verify",
+      "command": [
+        "python3",
+        ".agents/skills/wai-aria-apg/scripts/sync_aria.py",
+        "--verify"
+      ],
+      "optional": false
     }
   ]
 }

@@ -1835,6 +1835,17 @@
       "created_at": "2026-12-03T09:18:17.503945+00:00",
       "updated_at": "2026-12-03T09:18:17.503945+00:00",
       "description": "\"Analyze conversations and draft natural, tactful messages in the user's voice. Use when drafting difficult replies, persuasion, negotiation, feedback, boundaries, misunderstandings, follow-ups, closure, or conversation practice. Default outgoing drafts to US English; keep explanations in the user's language. Do not use for clinical diagnosis, legal/medical/financial advice, or independent verification of technical claims.\""
+    },
+    "wai-aria-apg": {
+      "name": "wai-aria-apg",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/wai-aria-apg",
+      "created_at": "2026-12-03T16:22:28.900499+00:00",
+      "updated_at": "2026-12-03T16:22:28.900499+00:00",
+      "description": "-"
     }
   }
 }

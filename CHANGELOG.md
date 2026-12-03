@@ -17,6 +17,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **CLI DX Enhancements**: Added fleet management (`status --all`, `pull --all`), token budget reporting (`profiles --tokens`, `analyze --summary`), per-project `.agents/mcp.local.json` overlay merging, and dry-run upstream checking (`update --check` + weekly GitHub Action).
 - **Automated Changelog & Rule 11**: Added `CHANGELOG.md`, `ai-core changelog add|sync|release|show`, the `changelog-manager` skill, and Rule 11 (Hybrid Verified Auto-Commit) in `AGENTS.md`.
 - **Automated Tests**: Added `tests/test_agents_manager.py` unit and integration suite wired into CI and `.husky/pre-commit`.
+- **skills**: Added writing clarity and AI-pattern auditing skills (humanizer, writing-clearly-and-concisely, avoid-ai-writing) with provenance and catalog disambiguation.
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

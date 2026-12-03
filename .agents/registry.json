@@ -1782,6 +1782,48 @@
       "created_at": "2026-12-02T16:40:00.000000+00:00",
       "updated_at": "2026-12-02T16:40:00.000000+00:00",
       "description": "Maintains CHANGELOG.md in Keep a Changelog 1.1.0 format via the ai-core changelog CLI and Conventional Commit synchronization."
+    },
+    "humanizer": {
+      "name": "humanizer",
+      "type": "skill",
+      "layer": "base",
+      "origin": "remote",
+      "source_url": "https://github.com/blader/humanizer.git",
+      "source_subpath": "SKILL.md",
+      "ref": "main",
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "target_path": ".agents/skills/humanizer",
+      "created_at": "2026-12-03T07:27:41.723381+00:00",
+      "updated_at": "2026-12-03T07:27:41.723381+00:00",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says."
+    },
+    "writing-clearly-and-concisely": {
+      "name": "writing-clearly-and-concisely",
+      "type": "skill",
+      "layer": "base",
+      "origin": "remote",
+      "source_url": "https://cdn.jsdelivr.net/npm/claude-code-skills@0.5.0/data/skills/writing-clearly-and-concisely/",
+      "source_subpath": "data/skills/writing-clearly-and-concisely",
+      "ref": "0.5.0",
+      "commit": "0.5.0",
+      "target_path": ".agents/skills/writing-clearly-and-concisely",
+      "created_at": "2026-12-03T07:27:41.723381+00:00",
+      "updated_at": "2026-12-03T07:27:41.723381+00:00",
+      "description": "Use when writing prose humans will read\u2014documentation, commit messages, error messages, explanations, reports, or UI text. Applies Strunk's timeless rules for clearer, stronger, more professional writing."
+    },
+    "avoid-ai-writing": {
+      "name": "avoid-ai-writing",
+      "type": "skill",
+      "layer": "base",
+      "origin": "remote",
+      "source_url": "https://github.com/conorbronsdon/avoid-ai-writing.git",
+      "source_subpath": "skills/avoid-ai-writing",
+      "ref": "main",
+      "commit": "2b12691be47ba2270920bd210d08a44fdfe63929",
+      "target_path": ".agents/skills/avoid-ai-writing",
+      "created_at": "2026-12-03T07:27:41.723381+00:00",
+      "updated_at": "2026-12-03T07:27:41.723381+00:00",
+      "description": "Audit and rewrite content to remove AI writing patterns (\"AI-isms\"). Supports detect-only auditing, edit-in-place, structure checks, voice profiles, and iterative passes."
     }
   }
 }

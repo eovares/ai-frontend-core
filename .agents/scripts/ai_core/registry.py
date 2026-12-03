@@ -599,7 +599,7 @@ def install_from_repo(
             if target_path.exists():
                 shutil.rmtree(target_path)
             if source_path.is_dir():
-                shutil.copytree(source_path, target_path)
+                shutil.copytree(source_path, target_path, ignore=shutil.ignore_patterns(".git"))
             else:
                 target_path.mkdir(parents=True, exist_ok=True)
                 entry_file = RESOURCE_TYPES[res_type].get("entry_file", source_path.name)
@@ -634,7 +634,7 @@ def install_from_repo(
                 if default_file:
                     shutil.copy2(default_file, target_path)
                 else:
-                    shutil.copytree(source_path, target_path)
+                    shutil.copytree(source_path, target_path, ignore=shutil.ignore_patterns(".git"))
 
             if res_type in ("script", "hook") and target_path.exists() and target_path.is_file():
                 target_path.chmod(target_path.stat().st_mode | 0o111)

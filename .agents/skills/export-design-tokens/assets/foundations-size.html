@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations - Size</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* semantic roles, mapped to the neutral base for this example */
+    --surface-default: #F8F9FA;
+    --surface-sunken: #F1F3F5;
+    --surface-raised: #FFFFFF;
+    --border-default: #E3E6EA;
+    --text-default: #1A1E26;
+    --text-subtle: #4B5260;
+    --shape: #CED3DA;
+
+    --space-inset-relaxed: 24px;
+    --space-inset-default: 16px;
+    --space-stack-relaxed: 24px;
+    --space-stack-section-default: 64px;
+    --radius-container: 8px;
+    --row-line: 1px solid var(--border-default);
+
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface-sunken);
+    color: var(--text-default);
+    font-family: var(--font-sans);
+  }
+  .frame {
+    width: 1280px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--surface-default);
+  }
+  .column { width: 1040px; max-width: 100%; margin: 0 auto; }
+
+  .band { background: var(--surface-sunken); padding: 64px 0; }
+  .overline {
+    font-size: 12px; line-height: 1.5; letter-spacing: 0.10em;
+    text-transform: uppercase; color: var(--text-subtle); font-weight: 600;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 40px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; margin: 0; }
+
+  .section { padding: 48px 0; }
+  .section + .section { border-top: 1px solid var(--border-default); }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 var(--space-stack-relaxed); }
+  .body { font-size: 16px; line-height: 1.5; color: var(--text-default); margin: 0 0 var(--space-stack-relaxed); }
+  .body:last-child { margin-bottom: 0; }
+
+  .card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-container);
+    padding: var(--space-inset-relaxed);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: var(--row-line);
+  }
+  .spec-row:first-child { border-top: 0; padding-top: 0; }
+  .spec-row:last-child { padding-bottom: 0; }
+  .group-name { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); }
+  .square-wrap { display: flex; align-items: flex-end; gap: 12px; min-height: 128px; }
+  .square {
+    background: var(--shape); border-radius: 2px;
+    flex: 0 0 auto;
+  }
+  .px { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th {
+    text-align: left; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--text-subtle); font-weight: 600; padding: 0 16px 12px 0;
+  }
+  td { padding: var(--space-inset-default) 16px var(--space-inset-default) 0; border-top: var(--row-line); vertical-align: middle; }
+  td.token { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+  td.meaning { color: var(--text-default); }
+  tr.group td {
+    background: var(--surface-sunken); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle);
+    padding: 8px 16px; border-top: 0;
+  }
+  .value-cell { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .note {
+    font-size: 14px; color: var(--text-subtle); margin: 24px 0 0; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+
+  <header class="band">
+    <div class="column">
+      <p class="overline">Foundation</p>
+      <h1>Size</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="column">
+      <p class="overline">Definition</p>
+      <p class="lead">Size holds the fixed dimensions of the system: 13 steps from 4 to 128 px. They cover icons, control heights, touch targets and large surfaces. Each value is a fixed size and has no use on its own.</p>
+      <p class="body">The semantic roles (control and icon sizes, and the touch target) take these values and name their use. Size stays a separate group from space, so a component dimension can change without moving the spacing between elements.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="column">
+      <p class="overline">Specimen</p>
+      <div class="card" id="specimen"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="column">
+      <p class="overline">Tokens</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:220px">Token</th>
+            <th style="width:340px">Value</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody id="tokens"></tbody>
+      </table>
+      <p class="note">Value shows the token applied as a square of its own side, with the raw value in mono below it. Meaning texts were reviewed on 2026-12-04. The Use column is not part of the Figma page.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Base values of the size group. Keys are px values.
+  const SIZE = [
+    { key: 4,   meaning: "Smallest size" },
+    { key: 8,   meaning: "Extra small size" },
+    { key: 12,  meaning: "Small size" },
+    { key: 16,  meaning: "Medium-small size" },
+    { key: 20,  meaning: "Medium size" },
+    { key: 24,  meaning: "Medium-large size" },
+    { key: 32,  meaning: "Large size" },
+    { key: 40,  meaning: "Larger size" },
+    { key: 48,  meaning: "Extra large size" },
+    { key: 64,  meaning: "2x extra large size" },
+    { key: 80,  meaning: "3x extra large size" },
+    { key: 96,  meaning: "4x extra large size" },
+    { key: 128, meaning: "Largest size" }
+  ];
+
+  function square(px) {
+    const el = document.createElement("span");
+    el.className = "square";
+    el.style.width = px + "px";
+    el.style.height = px + "px";
+    return el;
+  }
+
+  // Specimen: one row per step, the square drawn at its own px value.
+  const specimen = document.getElementById("specimen");
+  SIZE.forEach(({ key }) => {
+    const row = document.createElement("div");
+    row.className = "spec-row";
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = "size." + key;
+    const wrap = document.createElement("div");
+    wrap.className = "square-wrap";
+    wrap.appendChild(square(key));
+    const px = document.createElement("span");
+    px.className = "px";
+    px.textContent = key + " px";
+    wrap.appendChild(px);
+    row.append(name, wrap);
+    specimen.appendChild(row);
+  });
+
+  // Tokens: one group row, then one row per step.
+  const tokens = document.getElementById("tokens");
+  const groupRow = document.createElement("tr");
+  groupRow.className = "group";
+  const groupCell = document.createElement("td");
+  groupCell.colSpan = 3;
+  groupCell.textContent = "Size";
+  groupRow.appendChild(groupCell);
+  tokens.appendChild(groupRow);
+
+  SIZE.forEach(({ key, meaning }) => {
+    const tr = document.createElement("tr");
+
+    const t = document.createElement("td");
+    t.className = "token";
+    t.textContent = "size." + key;
+
+    const v = document.createElement("td");
+    const cell = document.createElement("div");
+    cell.className = "value-cell";
+    cell.appendChild(square(key));
+    const raw = document.createElement("span");
+    raw.className = "px";
+    raw.textContent = key + " px";
+    cell.appendChild(raw);
+    v.appendChild(cell);
+
+    const m = document.createElement("td");
+    m.className = "meaning";
+    m.textContent = meaning;
+
+    tr.append(t, v, m);
+    tokens.appendChild(tr);
+  });
+</script>
+</body>
+</html>

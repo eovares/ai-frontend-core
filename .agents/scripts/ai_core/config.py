@@ -122,6 +122,19 @@ ROOT_ADAPTER_FILES = [
     ".windsurfrules",
     ".github/copilot-instructions.md",
 ]
+LLM_VENDOR_EXCLUSIONS = [
+    "CODEX.md",
+    "KIMI.md",
+    ".claude/",
+    ".gemini/",
+    ".cursor/",
+    ".windsurf/",
+    ".codex/",
+    ".opencode/",
+    ".qwen/",
+    ".kimi/",
+    ".hermes/",
+]
 PROTECTED_IP_PREFIXES = (
     ".agents/",
     ".agents",

@@ -22,6 +22,7 @@ from .config import (
     EXCLUDE_START,
     HOOK_END,
     HOOK_START,
+    LLM_VENDOR_EXCLUSIONS,
     MCP_FILE,
     PROTECTED_IP_PREFIXES,
     ROOT_ADAPTER_FILES,
@@ -295,19 +296,54 @@ def _check_target_git_leaks(target: Path, state: Optional[Dict[str, Any]]) -> Li
     return leaks
 
 
-def _check_target_npm_leaks(target: Path, state: Optional[Dict[str, Any]] = None) -> Optional[str]:
-    """Detects if a publishable npm package could bundle .agents/ or AI adapters via `npm pack`."""
+def _is_publishable_npm_without_files(target: Path) -> bool:
+    """Returns True if target has a publishable package.json lacking a `files` allowlist."""
     pkg_path = target / "package.json"
     if not pkg_path.is_file():
-        return None
+        return False
     try:
         pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
     except Exception:
-        return None
+        return False
     if not isinstance(pkg, dict) or pkg.get("private") is True:
-        return None
+        return False
     files_field = pkg.get("files")
-    if isinstance(files_field, list) and len(files_field) > 0:
+    return not (isinstance(files_field, list) and len(files_field) > 0)
+
+
+def _sync_target_npmignore(target: Path, managed_paths: List[str], force: bool = False) -> bool:
+    """Writes/updates a managed AI exclusion block in .npmignore for publishable npm packages."""
+    if not _is_publishable_npm_without_files(target):
+        return False
+    if _is_git_tracked(target, ".npmignore") and not force:
+        return False
+
+    exclude_lines = [".agents/"]
+    if "AGENTS.md" in managed_paths or not _is_git_tracked(target, "AGENTS.md"):
+        exclude_lines.append("AGENTS.md")
+    for rel in (
+        ROOT_ADAPTER_FILES
+        + [
+            ".cursorignore",
+            ".claudeignore",
+            ".qwenignore",
+            ".mcp.json",
+            ".vscode/mcp.json",
+            "opencode.json",
+            ".qwen/settings.json",
+        ]
+        + LLM_VENDOR_EXCLUSIONS
+    ):
+        if rel not in exclude_lines:
+            exclude_lines.append(rel)
+
+    _update_managed_block(target / ".npmignore", EXCLUDE_START, EXCLUDE_END, exclude_lines)
+    return True
+
+
+def _check_target_npm_leaks(target: Path, state: Optional[Dict[str, Any]] = None) -> Optional[str]:
+    """Detects if a publishable npm package could bundle .agents/ or AI adapters via `npm pack`."""
+    if not _is_publishable_npm_without_files(target):
         return None
 
     npmignore = target / ".npmignore"
@@ -327,17 +363,22 @@ def _check_target_npm_leaks(target: Path, state: Optional[Dict[str, Any]] = None
 
         required = [".agents/"]
         managed = set(state.get("managed_paths", [])) if state else set()
-        ai_candidates = ROOT_ADAPTER_FILES + [
-            ".cursorignore",
-            ".claudeignore",
-            ".qwenignore",
-            ".mcp.json",
-            ".vscode/mcp.json",
-            "opencode.json",
-            ".qwen/settings.json",
-        ]
+        ai_candidates = (
+            ROOT_ADAPTER_FILES
+            + [
+                ".cursorignore",
+                ".claudeignore",
+                ".qwenignore",
+                ".mcp.json",
+                ".vscode/mcp.json",
+                "opencode.json",
+                ".qwen/settings.json",
+            ]
+            + LLM_VENDOR_EXCLUSIONS
+        )
         for rel in ai_candidates:
-            if rel in managed or (target / rel).exists():
+            check_path = target / rel.rstrip("/")
+            if rel in managed or check_path.exists():
                 required.append(rel)
         if "AGENTS.md" in managed:
             required.append("AGENTS.md")
@@ -407,6 +448,13 @@ def cmd_attach(args: argparse.Namespace) -> None:
     if target == WORKSPACE_ROOT.resolve():
         print("❌ Refusing to attach ai-frontend-core onto itself.")
         sys.exit(1)
+
+    npmignore_file = target / ".npmignore"
+    if npmignore_file.exists() and not _is_git_tracked(target, ".npmignore"):
+        if _remove_managed_block(npmignore_file, EXCLUDE_START, EXCLUDE_END):
+            if not npmignore_file.read_text(encoding="utf-8").strip():
+                npmignore_file.unlink()
+            print("[*] Removed managed block from .npmignore.")
 
     git_dir = _resolve_git_dir(target)
     if git_dir is None and not allow_non_git:
@@ -611,7 +659,11 @@ def cmd_attach(args: argparse.Namespace) -> None:
     }
     _save_target_state(target, state)
 
-    # 9. IP Protection Layer 1: .git/info/exclude
+    # 9. IP Protection Layer 1: .npmignore (for publishable npm packages) & .git/info/exclude
+    npm_ignore_managed = _sync_target_npmignore(target, state["managed_paths"], force=force)
+    if npm_ignore_managed:
+        print(f"🛡️  Updated npm pack exclusions: {target / '.npmignore'}")
+
     if git_dir is not None:
         exclude_file = git_dir / "info" / "exclude"
         exclude_lines = [".agents/"]
@@ -627,6 +679,8 @@ def cmd_attach(args: argparse.Namespace) -> None:
         ]:
             if rel in state["managed_paths"] and not _is_git_tracked(target, rel):
                 exclude_lines.append(rel)
+        if npm_ignore_managed and not _is_git_tracked(target, ".npmignore"):
+            exclude_lines.append(".npmignore")
         _update_managed_block(exclude_file, EXCLUDE_START, EXCLUDE_END, exclude_lines)
         print(f"🛡️  Updated invisible Git exclusions: {exclude_file}")
 
@@ -743,6 +797,13 @@ def cmd_detach(args: argparse.Namespace) -> None:
             except OSError:
                 pass
 
+    npmignore_file = target / ".npmignore"
+    if npmignore_file.exists() and not _is_git_tracked(target, ".npmignore"):
+        if _remove_managed_block(npmignore_file, EXCLUDE_START, EXCLUDE_END):
+            if not npmignore_file.read_text(encoding="utf-8").strip():
+                npmignore_file.unlink()
+            print("[*] Removed managed block from .npmignore.")
+
     git_dir = _resolve_git_dir(target)
     if git_dir is not None:
         if _remove_managed_block(git_dir / "info" / "exclude", EXCLUDE_START, EXCLUDE_END):
@@ -824,6 +885,13 @@ def cmd_status(args: argparse.Namespace) -> None:
         p = target / rel
         if p.is_symlink() and not p.exists():
             broken.append(rel)
+
+    npmignore_file = target / ".npmignore"
+    if npmignore_file.exists() and not _is_git_tracked(target, ".npmignore"):
+        if _remove_managed_block(npmignore_file, EXCLUDE_START, EXCLUDE_END):
+            if not npmignore_file.read_text(encoding="utf-8").strip():
+                npmignore_file.unlink()
+            print("[*] Removed managed block from .npmignore.")
 
     git_dir = _resolve_git_dir(target)
     exclude_ok = False

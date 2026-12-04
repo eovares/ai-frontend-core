@@ -622,6 +622,56 @@ class TestChangelogAutomation(unittest.TestCase):
             (pkg_dir / ".npmignore").write_text(".agents/\n.mcp.json\n")
             self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
 
+    def test_attach_auto_manages_npmignore_for_npm_package(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            repo = Path(tmp_str) / "npm-target"
+            repo.mkdir(parents=True)
+            _git(repo, "init")
+            _git(repo, "config", "user.email", "test@example.com")
+            _git(repo, "config", "user.name", "Test")
+            (repo / "package.json").write_text(json.dumps({"name": "demo-pkg", "version": "1.0.0"}))
+            _git(repo, "add", "package.json")
+            _git(repo, "commit", "-m", "init")
+
+            mgr.cmd_attach(
+                argparse.Namespace(
+                    target=str(repo),
+                    mode="copy",
+                    profile="minimal",
+                    add_profile=None,
+                    remove_profile=None,
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=True,
+                )
+            )
+            npmignore = repo / ".npmignore"
+            self.assertTrue(npmignore.is_file())
+            content = npmignore.read_text(encoding="utf-8")
+            for expected in [
+                ".agents/",
+                "AGENTS.md",
+                "CLAUDE.md",
+                "GEMINI.md",
+                "QWEN.md",
+                ".cursorrules",
+                ".windsurfrules",
+                ".github/copilot-instructions.md",
+                ".mcp.json",
+                ".vscode/mcp.json",
+                "opencode.json",
+                ".qwen/settings.json",
+                ".claude/",
+                ".gemini/",
+                ".codex/",
+            ]:
+                self.assertIn(expected, content)
+            self.assertIsNone(mgr._check_target_npm_leaks(repo, mgr._load_target_state(repo)))
+            self.assertEqual(_git(repo, "status", "--porcelain").stdout.strip(), "")
+
+            mgr.cmd_detach(argparse.Namespace(target=str(repo), purge=False))
+            self.assertFalse(npmignore.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

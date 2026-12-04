@@ -3,8 +3,11 @@
 
 Modes:
   docs  One Markdown file per category, grouped in one folder per part, with index files.
-        Always exports every part.
+        Always exports every part. Foundations and Components tables have a Use column;
+        Semantics and Themes tables do not.
   html  One self-contained HTML file. Exports Foundations unless --parts asks for more.
+        Each category is one page: header band, Definition, and a Token | Value | Meaning
+        table with a sample of each value and its raw value below it.
 
 Re-running updates only the files whose content changed. Each run records the files it
 generated in <out>/.design-tokens-export.json. Files that are no longer generated are
@@ -30,12 +33,19 @@ PART_TITLES = {
     "components": "Components",
     "themes": "Themes",
 }
+PART_OVERLINE = {
+    "foundations": "Foundation",
+    "semantics": "Semantic",
+    "components": "Component",
+    "themes": "Theme",
+}
 PART_FOLDERS = {
     "foundations": ("base", "foundations"),
     "semantics": ("semantic", "semantics"),
     "components": ("components",),
     "themes": ("themes",),
 }
+USE_PARTS = ("foundations", "components")
 DEFAULT_OUT = {"docs": Path("docs/design-system/design-tokens"), "html": Path("dist")}
 HTML_FILE = "design-tokens.html"
 MANIFEST_NAME = ".design-tokens-export.json"
@@ -173,6 +183,27 @@ def color_hex(index: Index, token: Token) -> Optional[str]:
     return None
 
 
+def dimension_px(value: Any) -> Optional[float]:
+    """Return a DTCG dimension in px (rem = 16 px), or None when it is not a plain dimension."""
+    if isinstance(value, dict) and isinstance(value.get("value"), (int, float)) and not isinstance(value.get("value"), bool):
+        unit = str(value.get("unit", "px"))
+        if unit == "px":
+            return float(value["value"])
+        if unit == "rem":
+            return float(value["value"]) * 16
+    return None
+
+
+def duration_ms(value: Any) -> Optional[float]:
+    if isinstance(value, dict) and isinstance(value.get("value"), (int, float)):
+        unit = str(value.get("unit", "ms"))
+        if unit == "ms":
+            return float(value["value"])
+        if unit == "s":
+            return float(value["value"]) * 1000
+    return None
+
+
 def group_by_category(index: Index, part: str) -> Dict[str, List[Token]]:
     categories: Dict[str, List[Token]] = {}
     for token in sorted((t for t in index.tokens if t.part == part), key=lambda t: t.path):
@@ -191,6 +222,10 @@ def meaning_of(token: Token) -> str:
     return text
 
 
+def split_paragraphs(text: str) -> List[str]:
+    return [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+
+
 def build_docs(index: Index, parts: List[str]) -> Dict[str, str]:
     files: Dict[str, str] = {}
     root = ["# Design tokens", "", "Generated from `tokens/`. Do not edit these files by hand.", ""]
@@ -205,6 +240,7 @@ def build_docs(index: Index, parts: List[str]) -> Dict[str, str]:
             lines.append(f"| {category} | {len(tokens)} | [{category}.md]({category}.md) |")
         files[f"{part}/README.md"] = "\n".join(lines) + "\n"
 
+        use_col = part in USE_PARTS
         for category, tokens in categories.items():
             desc = index.groups.get((part, category), "") or "-"
             lines = [
@@ -218,14 +254,14 @@ def build_docs(index: Index, parts: List[str]) -> Dict[str, str]:
                 "",
                 "## Tokens",
                 "",
-                "| Token | Value | Meaning | Use |",
-                "|---|---|---|---|",
+                "| Token | Value | Meaning | Use |" if use_col else "| Token | Value | Meaning |",
+                "|---|---|---|---|" if use_col else "|---|---|---|",
             ]
             for token in tokens:
-                lines.append(
-                    f"| `{md_cell(token.path)}` | `{md_cell(display_value(token, index))}` "
-                    f"| {md_cell(meaning_of(token))} | {md_cell(token.use or '-')} |"
-                )
+                row = f"| `{md_cell(token.path)}` | `{md_cell(display_value(token, index))}` | {md_cell(meaning_of(token))} |"
+                if use_col:
+                    row += f" {md_cell(token.use or '-')} |"
+                lines.append(row)
             files[f"{part}/{category}.md"] = "\n".join(lines) + "\n"
     return files
 
@@ -235,19 +271,93 @@ def esc(text: str) -> str:
 
 
 HTML_STYLE = (
-    ":root{color-scheme:light dark;--bg:#fff;--fg:#15181d;--muted:#555c66;--line:#dde1e7}"
-    "@media (prefers-color-scheme:dark){:root{--bg:#101217;--fg:#f6f7f9;--muted:#aab0bb;--line:#343942}}"
-    "body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.5}"
-    "main{max-width:1040px;margin:0 auto;padding:48px 24px}"
-    "h1{font-size:40px;margin:0 0 8px}h2{font-size:32px;margin:64px 0 16px}h3{font-size:20px;margin:40px 0 8px}"
-    "p.lead{color:var(--muted);margin:0 0 16px}"
+    ":root{color-scheme:light dark;"
+    "--surface-default:#F8F9FA;--surface-sunken:#F1F3F5;--surface-raised:#FFFFFF;"
+    "--border-default:#E3E6EA;--text-default:#1A1E26;--text-subtle:#4B5260;"
+    "--bg:var(--surface-default);--fg:var(--text-default);--muted:var(--text-subtle);--line:var(--border-default)}"
+    "@media (prefers-color-scheme:dark){:root{"
+    "--surface-default:#101217;--surface-sunken:#161A22;--surface-raised:#1B1F29;"
+    "--border-default:#343942;--text-default:#F6F7F9;--text-subtle:#AAB0BB;"
+    "--bg:var(--surface-default);--fg:var(--text-default);--muted:var(--text-subtle);--line:var(--border-default)}}"
+    "body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}"
+    "main{max-width:1280px;margin:0 auto}"
+    ".content{max-width:1040px;margin:0 auto;padding:0 24px}"
+    "nav{padding:24px;border-bottom:1px solid var(--line)}nav a{margin-right:16px;color:var(--fg)}"
+    ".band{background:var(--surface-sunken);padding:64px 24px;margin:0 -24px}"
+    ".overline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle);margin:0 0 8px}"
+    "h1{font-size:40px;line-height:1.2;margin:48px 24px 8px}"
+    "h2.part{font-size:32px;line-height:1.2;margin:64px 0 0;padding:0 0 0;color:var(--fg)}"
+    "h3{font-size:40px;line-height:1.2;margin:0}"
+    "article.page{padding:0 0 64px}"
+    ".def{padding:48px 0}"
+    "p.lead{font-size:18px;color:var(--fg);margin:0 0 16px}p{margin:0 0 16px}"
+    ".tokens{padding:0 0 32px}"
     "table{width:100%;border-collapse:collapse;font-size:14px}"
-    "th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}"
+    "th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}"
+    "th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle);font-weight:600}"
     "code{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:13px}"
+    ".raw{margin-top:8px;color:var(--text-subtle)}"
     ".swatch{display:inline-block;width:40px;height:24px;border-radius:4px;"
     "border:1px solid rgba(0,0,0,.08);vertical-align:middle;margin-right:8px}"
-    "nav a{margin-right:16px}"
+    ".bar{display:inline-block;height:12px;border-radius:2px;background:var(--text-subtle);vertical-align:middle;margin-right:8px;max-width:100%}"
+    ".tile{display:inline-block;width:48px;height:48px;border-radius:4px;background:var(--surface-raised);"
+    "vertical-align:middle;margin-right:8px}"
+    ".fill{display:inline-block;width:48px;height:24px;border-radius:4px;background:var(--text-default);"
+    "vertical-align:middle;margin-right:8px}"
+    ".sample{display:inline-block;vertical-align:middle;margin-right:8px}"
+    "@media (max-width:900px){"
+    ".band{padding:40px 16px}h3{font-size:28px}h1{font-size:32px;margin-left:16px}h2.part{font-size:26px}"
+    "thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}"
+    "td,th{display:block;border:0;padding:4px 0}}"
 )
+
+
+def sample_html(token: Token, index: Index) -> str:
+    """The sample shown in the Value cell: the token applied to a neutral sample, or empty."""
+    resolved, _ = resolve(token.value, index)
+    raw = display_value(token, index)
+
+    if token.type == "color":
+        hex_value = color_hex(index, token)
+        return f'<span class="swatch" style="background:{esc(hex_value)}"></span>' if hex_value else ""
+
+    if token.type == "shadow" and isinstance(resolved, dict):
+        zero = {"value": 0, "unit": "px"}
+        dims = []
+        for key in ("offsetX", "offsetY", "blur", "spread"):
+            member, _ = resolve(resolved.get(key, zero), index)
+            dims.append(dimension_px(member))
+        if None not in dims:
+            ox, oy, bl, sp = (f"{d:g}px" for d in dims)
+            return f'<span class="tile" style="box-shadow:{ox} {oy} {bl} {sp} rgba(0,0,0,.15)"></span>'
+        return ""
+
+    if token.path.startswith("opacity.") and isinstance(resolved, (int, float)) and not isinstance(resolved, bool):
+        return f'<span class="fill" style="opacity:{float(resolved):g}"></span>'
+
+    if token.type == "fontFamily":
+        family = raw.split(",")[0].strip().strip("\"'")
+        return f'<span class="sample" style="font-family:{esc(family)}">Aa Bb 123</span>'
+
+    px = dimension_px(resolved)
+    if px is not None and token.path.startswith("font.size"):
+        return f'<span class="sample" style="font-size:{px:g}px">Aa Bb 123</span>'
+    if px is not None and token.type == "dimension":
+        return f'<span class="bar" style="width:{min(px, 320):g}px"></span>'
+
+    ms = duration_ms(resolved)
+    if ms is not None and token.type == "duration":
+        return f'<span class="bar" style="width:{min(ms, 600) / 600 * 240:.0f}px"></span>'
+    return ""
+
+
+def definition_html(desc: str) -> str:
+    paragraphs = split_paragraphs(desc)
+    if not paragraphs:
+        return "<p>-</p>"
+    out = [f'<p class="lead">{esc(paragraphs[0])}</p>']
+    out.extend(f"<p>{esc(p)}</p>" for p in paragraphs[1:])
+    return "".join(out)
 
 
 def build_html(index: Index, parts: List[str]) -> Dict[str, str]:
@@ -258,33 +368,28 @@ def build_html(index: Index, parts: List[str]) -> Dict[str, str]:
         "<title>Design tokens</title>",
         f"<style>{HTML_STYLE}</style></head><body><main>",
         "<h1>Design tokens</h1>",
-        '<p class="lead">Generated from tokens/. Do not edit this file by hand.</p>',
         "<nav>" + "".join(f'<a href="#{p}">{PART_TITLES[p]}</a>' for p in parts) + "</nav>",
+        '<div class="content">',
     ]
     for part in parts:
-        out.append(f'<section id="{part}"><h2>{PART_TITLES[part]}</h2>')
+        out.append(f'<section id="{part}"><h2 class="part">{PART_TITLES[part]}</h2>')
         for category, tokens in group_by_category(index, part).items():
+            title = esc(category.replace("-", " ").title())
             desc = index.groups.get((part, category), "")
-            out.append(f"<h3>{esc(category.replace('-', ' ').title())}</h3>")
-            if desc:
-                out.append(f'<p class="lead">{esc(desc)}</p>')
-            out.append(
-                "<table><thead><tr><th>Token</th><th>Value</th><th>Meaning</th><th>Use</th></tr></thead><tbody>"
-            )
+            out.append('<article class="page">')
+            out.append(f'<header class="band"><p class="overline">{PART_OVERLINE[part]}</p><h3>{title}</h3></header>')
+            out.append(f'<div class="def"><p class="overline">Definition</p>{definition_html(desc)}</div>')
+            out.append('<div class="tokens"><p class="overline">Tokens</p>')
+            out.append("<table><thead><tr><th>Token</th><th>Value</th><th>Meaning</th></tr></thead><tbody>")
             for token in tokens:
-                swatch = ""
-                if token.type == "color":
-                    hex_value = color_hex(index, token)
-                    if hex_value:
-                        swatch = f'<span class="swatch" style="background:{esc(hex_value)}"></span>'
                 out.append(
                     f"<tr><td><code>{esc(token.path)}</code></td>"
-                    f"<td>{swatch}<code>{esc(display_value(token, index))}</code></td>"
-                    f"<td>{esc(meaning_of(token))}</td><td>{esc(token.use or '-')}</td></tr>"
+                    f'<td>{sample_html(token, index)}<div class="raw"><code>{esc(display_value(token, index))}</code></div></td>'
+                    f"<td>{esc(meaning_of(token))}</td></tr>"
                 )
-            out.append("</tbody></table>")
+            out.append("</tbody></table></div></article>")
         out.append("</section>")
-    out.append("</main></body></html>")
+    out.append("</div></main></body></html>")
     return {HTML_FILE: "\n".join(out) + "\n"}
 
 

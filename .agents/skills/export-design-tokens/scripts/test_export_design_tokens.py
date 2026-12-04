@@ -61,7 +61,9 @@ class ExportTests(unittest.TestCase):
         category = (out / "semantics" / "text.md").read_text(encoding="utf-8")
         self.assertIn("`text.default`", category)
         self.assertIn("{color.blue.500} -> #1a3380", category)
-        self.assertIn("| Body text |", category)
+        self.assertIn("| Token | Value | Meaning |", category)
+        self.assertNotIn("Use", category)
+        self.assertIn("| Token | Value | Meaning | Use |", (out / "foundations" / "space.md").read_text(encoding="utf-8"))
         self.assertTrue((out / "foundations" / "space.md").exists())
         self.assertTrue((out / "README.md").exists())
         self.assertIn("new: foundations/color.md", text)
@@ -93,6 +95,34 @@ class ExportTests(unittest.TestCase):
         (self.tokens / "base" / "base.json").write_text(json.dumps(changed), encoding="utf-8")
         _, text = self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
         self.assertIn("updated: foundations/space.md", text)
+
+    def test_html_follows_approved_page_structure(self):
+        out = self.tmp / "dist"
+        self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(out))
+        page = (out / edt.HTML_FILE).read_text(encoding="utf-8")
+        self.assertIn('class="band"', page)
+        self.assertIn('class="def"', page)
+        self.assertIn('class="lead"', page)
+        self.assertIn("<th>Token</th><th>Value</th><th>Meaning</th>", page)
+        self.assertNotIn("<th>Use</th>", page)
+        self.assertIn("@media (max-width:900px)", page)
+        self.assertIn("--surface-default:#F8F9FA", page)
+
+    def test_html_samples_follow_token_type(self):
+        out = self.tmp / "dist"
+        self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(out))
+        page = (out / edt.HTML_FILE).read_text(encoding="utf-8")
+        self.assertIn('class="bar" style="width:16px"', page)
+        self.assertIn('class="swatch" style="background:#1a3380"', page)
+
+    def test_html_definition_splits_paragraphs(self):
+        text = {"color": {"$description": "First paragraph.\n\nSecond paragraph.", "$type": "color", "blue": {"500": {"$value": {"colorSpace": "srgb", "components": [0.1, 0.2, 0.5], "hex": "#1a3380"}}}}}
+        (self.tokens / "base" / "base.json").write_text(json.dumps(text), encoding="utf-8")
+        out = self.tmp / "dist"
+        self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(out))
+        page = (out / edt.HTML_FILE).read_text(encoding="utf-8")
+        self.assertIn('<p class="lead">First paragraph.</p>', page)
+        self.assertIn("<p>Second paragraph.</p>", page)
 
     def test_removed_category_is_stale_and_pruned_only_with_flag(self):
         out = self.tmp / "docs"

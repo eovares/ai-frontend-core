@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **skills**: Added `export-design-tokens` skill to export the DTCG tokens in `tokens/` as docs (`docs/design-system/design-tokens/`) or as one HTML file in `dist/`, with update and prune modes, the `export_design_tokens.py` exporter and its unit tests, registry provenance and catalog entry.
 - **skills**: Added `create-token-semantics` to define the semantic token layer one category per chat, with the `verify_semantic_block.py` checker and its unit tests, registry provenance and catalog entry.
 - **skills**: Added `create-token-foundations` skill to define the primitive token categories one at a time (evaluate, analyze, plan, execute, create, verify), with the `verify_foundation.py` format checker and its unit tests.
 - **Multi-Assistant Expansion**: Added first-class support for 12 AI coding assistants including OpenCode (`opencode.json`), Qwen Code (`QWEN.md`, `.qwen/settings.json` with `httpUrl` mapping, `.qwenignore`), Kimi Code CLI, Hermes Agent (`mcp export --format hermes`), and Grok via host adapters.

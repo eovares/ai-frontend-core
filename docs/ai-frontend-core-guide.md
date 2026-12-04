@@ -41,7 +41,7 @@ flowchart TB
 | Layer | Paths | Behavior |
 | :--- | :--- | :--- |
 | **Shared Core (from Hub)** | `.agents/{skills,agents,hooks,plugins,prompts,schemas,scripts}`, `.agents/instructions/*.md` (excluding `*-memory.md`), `.agents/{mcp.json,aiignore,registry.json,CORE-AGENTS.md}`, root shims (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`), generated `.mcp.json`, `.vscode/mcp.json`, `opencode.json`, `.qwen/settings.json`, `.cursorignore`, `.claudeignore`, `.qwenignore` | Mounted in `symlink` or `copy` mode. Excluded in `<target>/.git/info/exclude`. Only the private hub versions and validates them. |
-| **Project-Local (Isolated)** | Project `AGENTS.md` (created locally if absent; **never** overwrites an existing Git-tracked `AGENTS.md`) and `.agents/instructions/<domain>-memory.md` | Stays strictly inside each target repo so project-specific lessons and stack details never pollute your hub or leak across projects. |
+| **Project-Local (Isolated)** | Project `AGENTS.md` (created locally if absent; **never** overwrites an existing Git-tracked `AGENTS.md`), `.agents/instructions/<domain>-memory.md`, and `.agents/context/<topic>.md` | Stays strictly inside each target repo so project-specific lessons and AI operational context never pollute your hub or leak across projects (while team-facing architectural decisions live versioned in `docs/adr/`). |
 
 ---
 
@@ -210,7 +210,7 @@ ai-core profile list                 # Inspect active profiles on the current re
 - If the repository already has a Git-tracked `AGENTS.md`, `attach` **never overwrites or excludes it**; your private hub rules are mounted at `.agents/CORE-AGENTS.md`.
 - `.vscode/settings.json`, `.vscode/extensions.json`, and `.vscode/tasks.json` are **never touched**; only `.vscode/mcp.json` is written and locally excluded.
 - If the repository uses `core.hooksPath` (e.g., `.husky/`), `attach` **never edits tracked `.husky/` files** so public diffs stay spotless.
-- **`npm pack` / `npm publish` protection**: `npm` reads `.gitignore` and `.npmignore` (or `"files"` in `package.json`), **not** `.git/info/exclude`. Always define a `"files"` allowlist (e.g. `"files": ["dist"]`) in publishable `package.json` files so `.agents/` and AI adapters are never bundled. `ai-core attach` and `ai-core status` automatically warn with `[NPM LEAK RISK]` when a publishable `package.json` lacks `"files"` and `.npmignore`.
+- **`npm pack` / `npm publish` protection**: `npm` reads `.gitignore` and `.npmignore` (or `"files"` in `package.json`), **not** `.git/info/exclude`. Always prefer defining a `"files"` allowlist (e.g. `"files": ["dist"]`) in publishable `package.json` files so `.agents/` and AI adapters are never bundled. When a publishable `package.json` lacks `"files"` (and `.npmignore` is not tracked in Git), `ai-core attach` / `ai-core pull` automatically writes/updates a managed exclusion block in `.npmignore` (covering `.agents/`, `AGENTS.md`, root adapters, ignore files, MCP configs, and vendor AI directories) and hides `.npmignore` in `.git/info/exclude`; `ai-core status` also checks for `[NPM LEAK RISK]`.
 
 ---
 

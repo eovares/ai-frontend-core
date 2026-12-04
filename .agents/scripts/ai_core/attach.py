@@ -137,9 +137,10 @@ def _build_local_agents_md(project_name: str) -> str:
         "- Follow all universal governance rules, skills, agents, and MCP workflows defined in `.agents/CORE-AGENTS.md` and `.agents/`.\n"
         "- Keep project-specific lessons in `.agents/instructions/<domain>-memory.md` (local to this workspace).\n"
         "- Never commit any files under `.agents/`, assistant shims, `.mcp.json`, or `.vscode/mcp.json` to this repository.\n\n"
-        "## 4. Project Context Files (`.agents/context/`)\n\n"
-        "Link project-specific context documents under `.agents/context/<topic>.md` with clear when-to-read triggers:\n"
-        "- *[Optional: e.g., Before structural changes, read `.agents/context/architecture.md`.]*\n"
+        "## 4. Architecture Decisions & Project Context\n\n"
+        "- **Versioned Project Decisions (`docs/adr/`)**: Record architectural decisions in `docs/adr/` (Git-tracked SSOT for the team).\n"
+        "- **Local AI Context (`.agents/context/`)**: Link local, non-versioned AI context under `.agents/context/<topic>.md` with clear when-to-read triggers (do not duplicate `docs/adr/`):\n"
+        "  - *[Optional: e.g., Before structural changes, read `docs/adr/README.md` and `.agents/context/architecture.md`.]*\n"
     )
 
 

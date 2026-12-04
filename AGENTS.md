@@ -94,8 +94,10 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 
 ### Project Context Files (`.agents/context/`)
 
-- **Locations**: Project-specific context documents (architecture, build/release pipelines, domain contracts) live in `.agents/context/<topic>.md` inside each target repository and remain local to that workspace (excluded from Git via `.git/info/exclude` and from npm via `.npmignore`).
-- **Read Rule (Progressive Disclosure)**: Do not load `.agents/context/` files blindly on every turn. When working in an attached repository, check links under its local `AGENTS.md` (or `.agents/context/`) and read the relevant `<topic>.md` file before making structural, build, release, or domain changes.
+- **Separation of Concerns (`docs/adr/` vs. `.agents/context/`)**:
+  - **Versioned in Git (`docs/adr/`)**: Project architectural decisions, contracts, and team-facing design records belong in `docs/adr/` (using `architecture-decision-records`) so the repository remains the single source of truth across machines and contributors.
+  - **Local & Private (`.agents/context/`)**: AI-operational context documents (codebase maps, local build/release notes, LLM-oriented summaries) live in `.agents/context/<topic>.md` inside each target repository and remain strictly local (excluded from Git via `.git/info/exclude`, blocked by `prevent-ai-ip-leak`, and excluded from npm via `.npmignore`).
+- **Read Rule (Progressive Disclosure)**: Do not load `.agents/context/` or `docs/adr/` files blindly on every turn. Link both from the target repo's local `AGENTS.md` with clear when-to-read triggers instead of duplicating decisions, and read the relevant file before making structural, build, release, or domain changes.
 
 ---
 

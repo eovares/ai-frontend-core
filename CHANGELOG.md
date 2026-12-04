@@ -40,6 +40,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **profiles**: Changed default_profile in .agents/profiles.json from all to minimal so new ai-core attach runs start lean.
 - **skills**: Added export-design-tokens to design-tokens/web-components/full-frontend profiles, made SKILL.md target repo path agnostic, and wired export-design-tokens-tests into core.json.
 - **docs**: Document interactive npm login and secure user-level token setup for GitHub Packages.
+- **docs**: Document docs/adr/ vs local .agents/context/ boundary and npmignore auto-sync
 
 ### Fixed
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.

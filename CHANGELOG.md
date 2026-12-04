@@ -39,6 +39,9 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Added export-design-tokens to design-tokens/web-components/full-frontend profiles, made SKILL.md target repo path agnostic, and wired export-design-tokens-tests into core.json.
 - **docs**: Document interactive npm login and secure user-level token setup for GitHub Packages.
 
+### Fixed
+- **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added

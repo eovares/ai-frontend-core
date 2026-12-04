@@ -295,8 +295,8 @@ def _check_target_git_leaks(target: Path, state: Optional[Dict[str, Any]]) -> Li
     return leaks
 
 
-def _check_target_npm_leaks(target: Path) -> Optional[str]:
-    """Detects if a publishable npm package could bundle .agents/ and AI adapters via `npm pack`."""
+def _check_target_npm_leaks(target: Path, state: Optional[Dict[str, Any]] = None) -> Optional[str]:
+    """Detects if a publishable npm package could bundle .agents/ or AI adapters via `npm pack`."""
     pkg_path = target / "package.json"
     if not pkg_path.is_file():
         return None
@@ -312,14 +312,41 @@ def _check_target_npm_leaks(target: Path) -> Optional[str]:
 
     npmignore = target / ".npmignore"
     if npmignore.is_file():
-        lines = [
-            ln.strip()
+        lines = {
+            ln.strip().lstrip("/")
             for ln in npmignore.read_text(encoding="utf-8", errors="ignore").splitlines()
             if ln.strip() and not ln.strip().startswith("#")
+        }
+
+        def _is_ignored(rel: str) -> bool:
+            parts = rel.split("/")
+            candidates = {rel, rel.rstrip("/"), f"{rel.rstrip('/')}/"}
+            if len(parts) > 1:
+                candidates.update({parts[0], f"{parts[0]}/"})
+            return any(c in lines for c in candidates)
+
+        required = [".agents/"]
+        managed = set(state.get("managed_paths", [])) if state else set()
+        ai_candidates = ROOT_ADAPTER_FILES + [
+            ".cursorignore",
+            ".claudeignore",
+            ".qwenignore",
+            ".mcp.json",
+            ".vscode/mcp.json",
+            "opencode.json",
+            ".qwen/settings.json",
         ]
-        if any(ln in (".agents", ".agents/", "/.agents", "/.agents/") for ln in lines):
+        for rel in ai_candidates:
+            if rel in managed or (target / rel).exists():
+                required.append(rel)
+        if "AGENTS.md" in managed:
+            required.append("AGENTS.md")
+
+        missing = [r for r in required if not _is_ignored(r)]
+        if not missing:
             return None
-        return 'package.json lacks a "files" allowlist and .npmignore does not exclude .agents/'
+        preview = ", ".join(missing[:5]) + ("..." if len(missing) > 5 else "")
+        return f'package.json lacks a "files" allowlist and .npmignore is missing AI paths: {preview}'
 
     return (
         'package.json is publishable without a "files" allowlist or .npmignore; '
@@ -617,7 +644,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
                 print(f"    - {item}")
         else:
             print("🎉 [IP SAFE] Verified via `git status`: ZERO private AI files visible to Git.")
-    npm_risk = _check_target_npm_leaks(target)
+    npm_risk = _check_target_npm_leaks(target, state)
     if npm_risk:
         print(f"⚠️  [NPM LEAK RISK] {npm_risk}")
         print('    Add a `"files"` allowlist (e.g. `"files": ["dist"]`) to package.json and verify with `npm pack --dry-run`.')
@@ -755,7 +782,7 @@ def cmd_status(args: argparse.Namespace) -> None:
             rgit = _resolve_git_dir(rpath)
             rleaks = _check_target_git_leaks(rpath, rstate) if rgit is not None else []
             ip_str = "🟢 IP Clean" if not rleaks else f"❌ EXPOSED ({len(rleaks)})"
-            rnpm = _check_target_npm_leaks(rpath)
+            rnpm = _check_target_npm_leaks(rpath, rstate)
             npm_str = " | ⚠️ npm-pack" if rnpm else ""
             print(
                 f"  • {repo_str}\n"
@@ -808,7 +835,7 @@ def cmd_status(args: argparse.Namespace) -> None:
         hook_ok = hook.exists() and HOOK_START in hook.read_text(encoding="utf-8", errors="ignore")
 
     leaks = _check_target_git_leaks(target, state) if git_dir is not None else []
-    npm_risk = _check_target_npm_leaks(target)
+    npm_risk = _check_target_npm_leaks(target, state)
 
     print(f"Attachment       : 🟢 Attached ({mode} mode)")
     print(f"Profile          : {state.get('profile', 'all')}")

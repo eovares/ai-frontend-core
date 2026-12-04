@@ -616,7 +616,10 @@ class TestChangelogAutomation(unittest.TestCase):
             self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
 
             (pkg_dir / "package.json").write_text(json.dumps({"name": "demo", "version": "1.0.0"}))
+            (pkg_dir / ".mcp.json").write_text("{}\n")
             (pkg_dir / ".npmignore").write_text(".agents/\n")
+            self.assertIsNotNone(mgr._check_target_npm_leaks(pkg_dir))
+            (pkg_dir / ".npmignore").write_text(".agents/\n.mcp.json\n")
             self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
 
 

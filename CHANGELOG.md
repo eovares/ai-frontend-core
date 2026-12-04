@@ -31,6 +31,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **security**: Added [NPM LEAK RISK] detection to ai-core attach/status and repo-sync-watchdog when a publishable package.json lacks a files allowlist or .npmignore.
 - **security**: Auto-manage .npmignore AI/LLM exclusions on attach for publishable npm packages without files allowlist
 - **governance**: Document generic .agents/context/ convention in AGENTS.md and scaffold it on attach
+- **skills**: Add context-sync skill and context-sync-agent for bidirectional context/ADR sync across AI assistants
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

@@ -1890,6 +1890,28 @@
       "created_at": "2026-12-04T02:55:36.425910+00:00",
       "updated_at": "2026-12-04T02:55:36.425910+00:00",
       "description": "Exports the DTCG design tokens in tokens/ to docs/design-system/design-tokens/ (Markdown tree) or to one HTML file in dist/ (Foundations by default; Semantics, Components and Themes on request), and updates existing exports from the tokens. Script: export_design_tokens.py (with unit tests)."
+    },
+    "context-sync": {
+      "name": "context-sync",
+      "type": "skill",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/context-sync",
+      "created_at": "2026-12-04T19:20:00+00:00",
+      "updated_at": "2026-12-04T19:20:00+00:00",
+      "description": "Bidirectionally synchronizes project architectural decisions (docs/adr/), local AI operational context (.agents/context/), local AGENTS.md links, and assistant-specific context or memory stores across Claude, Codex, Copilot, Cursor, Windsurf, Gemini, Qwen, and OpenCode."
+    },
+    "context-sync-agent": {
+      "name": "context-sync-agent",
+      "type": "agent",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/context-sync-agent.md",
+      "created_at": "2026-12-04T19:20:00+00:00",
+      "updated_at": "2026-12-04T19:20:00+00:00",
+      "description": "Proactive bidirectional context synchronization agent keeping docs/adr/, .agents/context/, local AGENTS.md, and assistant memory/context stores synchronized across all AI tools."
     }
   }
 }

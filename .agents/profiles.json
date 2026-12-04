@@ -21,11 +21,13 @@
         "security-review",
         "docs-sync-audit",
         "documentation-writer",
-        "changelog-manager"
+        "changelog-manager",
+        "context-sync"
       ],
       "agents": [
         "agents-manager",
-        "repo-sync-watchdog"
+        "repo-sync-watchdog",
+        "context-sync-agent"
       ],
       "instructions": [
         "taming",

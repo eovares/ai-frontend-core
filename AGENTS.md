@@ -98,6 +98,7 @@ All AI assistants and workspace tooling must strictly adhere to the following go
   - **Versioned in Git (`docs/adr/`)**: Project architectural decisions, contracts, and team-facing design records belong in `docs/adr/` (using `architecture-decision-records`) so the repository remains the single source of truth across machines and contributors.
   - **Local & Private (`.agents/context/`)**: AI-operational context documents (codebase maps, local build/release notes, LLM-oriented summaries) live in `.agents/context/<topic>.md` inside each target repository and remain strictly local (excluded from Git via `.git/info/exclude`, blocked by `prevent-ai-ip-leak`, and excluded from npm via `.npmignore`).
 - **Read Rule (Progressive Disclosure)**: Do not load `.agents/context/` or `docs/adr/` files blindly on every turn. Link both from the target repo's local `AGENTS.md` with clear when-to-read triggers instead of duplicating decisions, and read the relevant file before making structural, build, release, or domain changes.
+- **Bidirectional Sync**: Whenever architectural decisions (`docs/adr/`), local context (`.agents/context/`), or assistant-specific context/memory files (Claude, Codex, Copilot, Cursor, Windsurf, Gemini, Qwen, OpenCode) change, use `context-sync` (or delegate to `context-sync-agent`) to keep all active layers synchronized without duplicating content or leaking secrets/hub IP.
 
 ---
 

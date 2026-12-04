@@ -249,6 +249,8 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Agent** | `agents-manager.md` | `.agents/agents/agents-manager.md` | Custodian agent for resource lifecycle: discovery, import, neutralization, verification, and MCP management. |
 | **Agent** | `repo-sync-watchdog.md` | `.agents/agents/repo-sync-watchdog.md` | Proactive drift, profile-gap, and IP-safety watchdog operating agentically with confirmation (or manual fallback) for `ai-core pull` and `profile add\|remove`. |
+| **Agent** | `context-sync-agent.md` | `.agents/agents/context-sync-agent.md` | Proactive bidirectional context synchronization agent keeping `docs/adr/`, `.agents/context/`, local `AGENTS.md`, and assistant memory/context stores synchronized across all AI tools. |
+| **Skill** | `context-sync` | `.agents/skills/context-sync/SKILL.md` | Bidirectionally synchronizes project decisions (`docs/adr/`), local AI context (`.agents/context/`), local `AGENTS.md` links, and vendor memory/context files across all AI assistants. |
 | **Skill** | `manage-agent-resources` | `.agents/skills/manage-agent-resources/SKILL.md` | Universal toolkit for discovering, scaffolding, verifying, updating, and exporting `.agents/` assets. |
 | **Skill** | `audit-skill` | `.agents/skills/audit-skill/SKILL.md` | Audits existing and new AI Agent Skills against agentskills.io specification, description quality, and Cross-Agent Neutrality. |
 | **Skill** | `create-agentsmd` | `.agents/skills/create-agentsmd/SKILL.md` | Generates a standardized AGENTS.md file for a repository adhering to the open format standard. |

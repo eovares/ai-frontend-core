@@ -4,7 +4,7 @@ description: Exports the design tokens in tokens/ (W3C DTCG JSON) as documentati
 compatibility: Python 3.9+ (standard library only). Reads a tokens/ folder with the parts base or foundations, semantic or semantics, components and themes.
 metadata:
   author: Edward Ovares
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Export design tokens
@@ -39,6 +39,10 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 - Deprecated tokens (`$deprecated`) keep their row and say so in Meaning.
 - Output is in English, because the docs are English (AGENTS.md rule 3).
 - Do not copy values into the templates. Everything is read from `tokens/`.
+- Markdown tables: Foundations and Components tables have a `Use` column. Semantics and Themes tables do not (the semantic blocks have no Use column in the design-tokens decisions register).
+- HTML tables are `Token | Value | Meaning` in every part. There is no Use column in the HTML.
+- HTML page structure, one page per category, as in the Figma page templates: a header band with the part as overline and the category as title; a Definition, where the first paragraph of `$description` is the lead and paragraphs are split by a blank line; then the tokens table. Each value has a neutral sample, and its raw value sits below it in mono: a colour swatch for colours, a bar for dimensions and durations, a tile for shadows (offset and blur are resolved one by one), a fill for opacity, and a sample text for font families and sizes.
+- The HTML uses the frame roles of the design-system HTML notes (surface, text and border roles, with light values from the Sea theme). It is responsive: below 900 px the table stacks.
 
 ## Files
 
@@ -48,5 +52,8 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 ## Limits
 
 - The exporter reads one token per DTCG object (a node with `$value`). It does not evaluate resolver modifiers. Themes are exported as the token files found in `themes/`.
-- The HTML file uses system fonts as fallbacks. Self-hosted Inter and Geist Mono are not bundled yet.
-- It does not write the Definition sections by hand. Those texts come from the token files, so they must be written there first.
+- The HTML file uses system fonts as fallbacks. Self-hosted Inter and Geist Mono are not bundled yet (A10-aa).
+- The HTML has no Specimen block and no page-specific layouts (matrix, ruler, stack). It uses one generic sample per token type, so a page that needs its own layout must be built by hand.
+- The dark-mode colours of the HTML are approximations. They are not read from `tokens/`.
+- The Definition texts come from the token files, so they must be written there first. A `$description` with no blank line shows as one lead paragraph.
+- Exporting `themes` keeps the first definition of a repeated name and reports the rest as warnings. The brand files (sea, orchid, jungle) repeat the same contract slot names, so those warnings are expected. The exporter cannot load one brand at a time yet. Every run reads all the token folders, so these warnings also appear when only Foundations is exported.

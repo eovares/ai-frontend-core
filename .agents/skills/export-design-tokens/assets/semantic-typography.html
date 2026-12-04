@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic · Typography: page template example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface-default: #F6F7F9;
+    --surface-sunken:  #F1F2F4;
+    --surface-raised:  #FFFFFF;
+    --text-default:    #1C2027;
+    --text-subtle:     #4F5561;
+    --border-default:  #E4E6EA;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  body { margin: 0; background: #E9EBEE; font-family: var(--font-sans); color: var(--text-default); -webkit-font-smoothing: antialiased; }
+  .frame { max-width: 1280px; margin: 0 auto 48px; background: var(--surface-default); overflow: hidden; }
+  .column { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .overline { font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); margin: 0 0 8px; }
+  .small-label { display: inline-block; font-size: 12px; font-weight: 500; color: var(--text-subtle); border: 1px solid var(--border-default); border-radius: 4px; padding: 2px 8px; margin-top: 16px; }
+
+  .band { background: var(--surface-sunken); padding: 64px 0 56px; }
+  h1 { font-size: 40px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .definition { padding: 64px 0 48px; }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
+  .definition p { font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
+  .definition p:last-child { margin-bottom: 0; }
+
+  .categories { padding: 0 0 48px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .card { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; padding: 24px; min-width: 0; }
+  .card h2 { font-size: 20px; line-height: 1.4; font-weight: 600; margin: 0 0 8px; }
+  .card .phrase { font-size: 14px; line-height: 1.5; color: var(--text-subtle); margin: 0; }
+
+  .tables { padding: 0 0 48px; }
+  .block-title { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 48px 0 16px; }
+  .block-title:first-child { margin-top: 0; }
+  .table-wrap { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; overflow-x: auto; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); padding: 12px 16px; border-bottom: 1px solid var(--border-default); background: var(--surface-sunken); }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tr.group td { background: var(--surface-sunken); font-size: 12px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); padding: 8px 16px; }
+  td.token { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+  .sample { font-family: var(--font-sans); color: var(--text-default); white-space: normal; margin-bottom: 12px; }
+  .sample.mono { font-family: var(--font-mono); }
+  .alias { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--text-subtle); }
+  .alias span { display: block; }
+
+  .location { padding: 0 0 64px; }
+  .location-card { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; padding: 8px 24px; }
+  .row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-default); font-size: 16px; line-height: 1.5; }
+  .row:first-child { border-top: 0; }
+  .row dt { color: var(--text-subtle); font-size: 14px; }
+  .row dd { margin: 0; font-family: var(--font-mono); font-size: 14px; }
+
+  .related { border-top: 1px solid var(--border-default); padding: 32px 0 40px; }
+  .related a { font-size: 16px; line-height: 48px; color: var(--text-default); text-decoration: underline; text-underline-offset: 3px; margin-right: 24px; display: inline-block; min-height: 48px; }
+  .related a:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 32px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .band { padding: 48px 0 40px; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="band">
+    <div class="column">
+      <p class="overline">Semantic</p>
+      <h1>Semantic · Typography</h1>
+      <span class="small-label">Template example, pending review</span>
+    </div>
+  </header>
+
+  <section class="definition">
+    <div class="column">
+      <p class="overline">Definition</p>
+      <p class="lead">Text roles combine a family, a size, a line height, a weight, a letter spacing and a paragraph spacing into one use of text.</p>
+      <p>Heading roles are named by size, from xx-small to xx-large, so the rank of a heading can be read from its name. Each role points to base values, and a component uses the role, never the raw numbers.</p>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="column">
+      <p class="overline">Categories</p>
+      <ul class="grid" style="list-style:none;padding:0;margin:0">
+        <li class="card"><h2>body</h2><p class="phrase">Running text, large to caption</p></li>
+        <li class="card"><h2>label</h2><p class="phrase">Buttons, fields and tags, with overline</p></li>
+        <li class="card"><h2>heading</h2><p class="phrase">Seven steps, from xx-large to xx-small</p></li>
+        <li class="card"><h2>code</h2><p class="phrase">Code blocks and inline code</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tables">
+    <div class="column" id="tables"></div>
+  </section>
+
+  <section class="location">
+    <div class="column">
+      <p class="overline">Figma location</p>
+      <div class="location-card">
+        <dl style="margin:0">
+          <div class="row"><dt>Collection</dt><dd>Semantic (modes: Light, Dark, no effect on text)</dd></div>
+          <div class="row"><dt>Text styles</dt><dd>18 styles: body (4), label (5), heading (7), code (2)</dd></div>
+          <div class="row"><dt>Variables</dt><dd>typography/* only if the spike F allows binding; otherwise the styles hold the values</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer class="related">
+    <div class="column">
+      <p class="overline">Related</p>
+      <a href="#docs-file">Docs file (semantic/typography.md)</a>
+      <a href="#semantic-divider">Semantic divider</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Each row: [token, css, alias line, meaning, use]
+  // css: font-size, line-height, font-weight, letter-spacing, family for the preview.
+  // Alias line: the base keys each property points to, in the order size, line height, weight, letter spacing, paragraph spacing.
+  const CATEGORIES = [
+    { name: "body", rows: [
+      ["typography.body.large", "font-size:20px;line-height:1.5;font-weight:400", "size.20 · line-height.150 · weight.400 · letter-spacing.0 · paragraph-spacing.32", "Intro text, large body", "Intro text, large body"],
+      ["typography.body.default", "font-size:16px;line-height:1.5;font-weight:400", "size.16 · line-height.150 · weight.400 · letter-spacing.0 · paragraph-spacing.24", "Paragraphs", "Paragraphs"],
+      ["typography.body.small", "font-size:14px;line-height:1.5;font-weight:400", "size.14 · line-height.150 · weight.400 · letter-spacing.0 · paragraph-spacing.16", "Table cells, short text", "Table cells, short text"],
+      ["typography.body.caption", "font-size:12px;line-height:1.5;font-weight:400", "size.12 · line-height.150 · weight.400 · letter-spacing.0 · paragraph-spacing.8", "Captions and legal notes", "Captions and legal notes"]
+    ]},
+    { name: "label", rows: [
+      ["typography.label.large", "font-size:20px;line-height:1.4;font-weight:500", "size.20 · line-height.140 · weight.500 · letter-spacing.0", "Large buttons and fields", "Large buttons and fields"],
+      ["typography.label.default", "font-size:16px;line-height:1.4;font-weight:500", "size.16 · line-height.140 · weight.500 · letter-spacing.0", "Buttons, field labels, navigation", "Buttons, field labels, navigation"],
+      ["typography.label.small", "font-size:14px;line-height:1.5;font-weight:500;letter-spacing:0.03em", "size.14 · line-height.150 · weight.500 · letter-spacing.3", "Compact buttons, dense labels", "Compact buttons, dense labels"],
+      ["typography.label.caption", "font-size:12px;line-height:1.5;font-weight:500;letter-spacing:0.03em", "size.12 · line-height.150 · weight.500 · letter-spacing.3", "Badges and tags", "Badges and tags"],
+      ["typography.label.overline", "font-size:12px;line-height:1.5;font-weight:600;letter-spacing:0.10em;text-transform:uppercase", "size.12 · line-height.150 · weight.600 · letter-spacing.10", "Eyebrows above titles", "Eyebrows above titles"]
+    ]},
+    { name: "heading", rows: [
+      ["typography.heading.xx-large", "font-size:56px;line-height:1.2;font-weight:600;letter-spacing:-0.02em", "size.56 · line-height.120 · weight.600 · letter-spacing.minus-2", "Cover and landing-page headings (outside the page hierarchy)", "Cover and landing-page headings"],
+      ["typography.heading.x-large", "font-size:40px;line-height:1.2;font-weight:600;letter-spacing:-0.02em", "size.40 · line-height.120 · weight.600 · letter-spacing.minus-2", "Main page heading (h1)", "Main page heading"],
+      ["typography.heading.large", "font-size:32px;line-height:1.2;font-weight:600;letter-spacing:0", "size.32 · line-height.120 · weight.600 · letter-spacing.0", "Section headings (h2)", "Section headings"],
+      ["typography.heading.medium", "font-size:24px;line-height:1.2;font-weight:600;letter-spacing:0", "size.24 · line-height.120 · weight.600 · letter-spacing.0", "Subsection headings (h3)", "Subsection headings"],
+      ["typography.heading.small", "font-size:20px;line-height:1.4;font-weight:600;letter-spacing:0", "size.20 · line-height.140 · weight.600 · letter-spacing.0", "Card and panel titles (h4)", "Card and panel titles"],
+      ["typography.heading.x-small", "font-size:16px;line-height:1.4;font-weight:600;letter-spacing:0", "size.16 · line-height.140 · weight.600 · letter-spacing.0", "Titles inside a card (h5)", "Titles inside a card"],
+      ["typography.heading.xx-small", "font-size:16px;line-height:1.4;font-weight:500;letter-spacing:0", "size.16 · line-height.140 · weight.500 · letter-spacing.0", "Smallest heading, same size as body (h6)", "Smallest heading"]
+    ]},
+    { name: "code", rows: [
+      ["typography.code.default", "font-family:var(--font-mono);font-size:14px;line-height:1.5;font-weight:400", "family.mono · size.14 · line-height.150 · weight.400 · letter-spacing.0", "Code blocks and inline code", "Code blocks and inline code"],
+      ["typography.code.small", "font-family:var(--font-mono);font-size:12px;line-height:1.5;font-weight:400", "family.mono · size.12 · line-height.150 · weight.400 · letter-spacing.0", "Dense code, line numbers", "Dense code, line numbers"]
+    ]}
+  ];
+
+  const SAMPLE = "Aa Bb 123 — The quick brown fox";
+
+  const root = document.getElementById("tables");
+  CATEGORIES.forEach(cat => {
+    const title = document.createElement("h2");
+    title.className = "block-title";
+    title.textContent = cat.name;
+    root.appendChild(title);
+
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    const rowsHtml = cat.rows.map(([token, css, alias, meaning, use]) => {
+      const aliasHtml = alias.split(" · ").map(a => `<span>${a}</span>`).join("");
+      return `<tr>
+        <td class="token">${token}</td>
+        <td class="alias">
+          <div class="sample" style="${css}">${SAMPLE}</div>
+          <div class="alias-data">${aliasHtml}</div>
+        </td>
+        <td>${meaning}</td>
+      </tr>`;
+    }).join("");
+    wrap.innerHTML = `<table>
+      <thead><tr><th>Token</th><th>Alias</th><th>Meaning</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>`;
+    root.appendChild(wrap);
+  });
+</script>
+</body>
+</html>

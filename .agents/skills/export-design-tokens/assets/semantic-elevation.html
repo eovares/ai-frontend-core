@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic · Elevation: page template example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface-default: #F6F7F9;
+    --surface-sunken:  #F1F2F4;
+    --surface-raised:  #FFFFFF;
+    --text-default:    #1C2027;
+    --text-subtle:     #4F5561;
+    --border-default:  #E4E6EA;
+    --border-control:  #888F9B;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  body { margin: 0; background: #E9EBEE; font-family: var(--font-sans); color: var(--text-default); -webkit-font-smoothing: antialiased; }
+  .frame { max-width: 1280px; margin: 0 auto 48px; background: var(--surface-default); overflow: hidden; }
+  .column { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .overline { font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); margin: 0 0 8px; }
+  .small-label { display: inline-block; font-size: 12px; font-weight: 500; color: var(--text-subtle); border: 1px solid var(--border-default); border-radius: 4px; padding: 2px 8px; margin-top: 16px; }
+
+  .band { background: var(--surface-sunken); padding: 64px 0 56px; }
+  h1 { font-size: 40px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .definition { padding: 64px 0 48px; }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
+  .definition p { font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
+  .definition p:last-child { margin-bottom: 0; }
+
+  .categories { padding: 0 0 48px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .card { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; padding: 24px; min-width: 0; }
+  .card h2 { font-size: 20px; line-height: 1.4; font-weight: 600; margin: 0 0 8px; }
+  .card .phrase { font-size: 14px; line-height: 1.5; color: var(--text-subtle); margin: 0; }
+
+  .tables { padding: 0 0 48px; }
+  .block-title { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 48px 0 16px; }
+  .block-title:first-child { margin-top: 0; }
+  .table-wrap { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; overflow-x: auto; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); padding: 12px 16px; border-bottom: 1px solid var(--border-default); background: var(--surface-sunken); }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.token { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+  td.alias { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--text-subtle); }
+  td.alias span { display: block; }
+  .alias-data { margin-top: 12px; }
+
+  /* Visual samples: light and dark swatches for shadow colors, a card for elevation levels */
+  .sample-wrap { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 4px 0; }
+  .sample-swatch { width: 40px; height: 24px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); background: #FFFFFF; }
+  .sample-swatch.on-dark { background: #1A1E26; border-color: rgba(255,255,255,0.12); }
+  .sample-card { width: 112px; height: 56px; background: var(--surface-raised); border-radius: 8px; border: 1px solid var(--border-default); }
+
+  .location { padding: 0 0 64px; }
+  .location-card { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; padding: 8px 24px; }
+  .row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-default); font-size: 16px; line-height: 1.5; }
+  .row:first-child { border-top: 0; }
+  .row dt { color: var(--text-subtle); font-size: 14px; }
+  .row dd { margin: 0; font-family: var(--font-mono); font-size: 14px; }
+
+  .related { border-top: 1px solid var(--border-default); padding: 32px 0 40px; }
+  .related a { font-size: 16px; line-height: 48px; color: var(--text-default); text-decoration: underline; text-underline-offset: 3px; margin-right: 24px; display: inline-block; min-height: 48px; }
+  .related a:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 32px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .band { padding: 48px 0 40px; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="band">
+    <div class="column">
+      <p class="overline">Semantic</p>
+      <h1>Semantic · Elevation</h1>
+      <span class="small-label">Template example, pending review</span>
+    </div>
+  </header>
+
+  <section class="definition">
+    <div class="column">
+      <p class="overline">Definition</p>
+      <p class="lead">How high a surface sits above the page, shown with a shadow.</p>
+      <p>A shadow is never the only signal of a boundary, focus or state. Each level pairs a surface, a shadow geometry and a shadow color, and dark mode changes only the colors.</p>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="column">
+      <p class="overline">Categories</p>
+      <ul class="grid" style="list-style:none;padding:0;margin:0">
+        <li class="card"><h2>raised</h2><p class="phrase">A card at rest, lifted slightly</p></li>
+        <li class="card"><h2>overlay</h2><p class="phrase">A floating surface such as a menu or popover</p></li>
+        <li class="card"><h2>modal</h2><p class="phrase">The highest lift, for modals and drawers</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tables">
+    <div class="column" id="tables"></div>
+  </section>
+
+  <section class="location">
+    <div class="column">
+      <p class="overline">Figma location</p>
+      <div class="location-card">
+        <dl style="margin:0">
+          <div class="row"><dt>Variables</dt><dd>elevation/color/raised, elevation/color/overlay, elevation/color/modal (3 color variables)</dd></div>
+          <div class="row"><dt>Effect styles</dt><dd>elevation/raised, elevation/overlay, elevation/modal (3 effect styles)</dd></div>
+          <div class="row"><dt>Note</dt><dd>Shadow is not a variable type in Figma; the levels are effect styles built from the variables above</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer class="related">
+    <div class="column">
+      <p class="overline">Related</p>
+      <a href="#docs-file">Docs file (semantic/elevation.md)</a>
+      <a href="#semantic-divider">Semantic divider</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Shadow colors: [token, lightAlpha, darkAlpha, alias, meaning]
+  const COLORS = [
+    ["elevation.color.raised", 0.10, 0.40, "Light: color.black.alpha-10 (10% black) · Dark: color.black.alpha-40 (40% black)", "Shadow color for raised"],
+    ["elevation.color.overlay", 0.20, 0.50, "Light: color.black.alpha-20 (20% black) · Dark: color.black.alpha-50 (50% black)", "Shadow color for overlay"],
+    ["elevation.color.modal", 0.20, 0.50, "Light: color.black.alpha-20 (20% black) · Dark: color.black.alpha-50 (50% black)", "Shadow color for modal"]
+  ];
+
+  // Elevation levels: [token, offsetY, blur, alpha, alias, meaning]
+  const LEVELS = [
+    ["elevation.raised", 2, 4, 0.10, "shadow offset.y.2 (2 px) · blur.4 (4 px) · color elevation.color.raised", "Resting lift"],
+    ["elevation.overlay", 4, 8, 0.20, "shadow offset.y.4 (4 px) · blur.8 (8 px) · color elevation.color.overlay", "Floating lift"],
+    ["elevation.modal", 8, 16, 0.20, "shadow offset.y.8 (8 px) · blur.16 (16 px) · color elevation.color.modal", "Highest lift"]
+  ];
+
+  const root = document.getElementById("tables");
+
+  function addTable(title, rowsHtml) {
+    const t = document.createElement("h2");
+    t.className = "block-title";
+    t.textContent = title;
+    root.appendChild(t);
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    wrap.innerHTML = `<table>
+      <thead><tr><th>Token</th><th>Alias</th><th>Meaning</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>`;
+    root.appendChild(wrap);
+  }
+
+  addTable("shadow color",
+    COLORS.map(([token, la, da, alias, meaning]) => `<tr>
+      <td class="token">${token}</td>
+      <td class="alias">
+        <div class="sample-wrap">
+          <div class="sample-swatch" style="background:rgba(0,0,0,${la})" title="Light"></div>
+          <div class="sample-swatch on-dark" style="background:rgba(0,0,0,${da})" title="Dark"></div>
+        </div>
+        <div class="alias-data"><span>${alias}</span></div>
+      </td>
+      <td>${meaning}</td>
+    </tr>`).join(""));
+
+  addTable("elevation levels",
+    LEVELS.map(([token, y, blur, a, alias, meaning]) => `<tr>
+      <td class="token">${token}</td>
+      <td class="alias">
+        <div class="sample-wrap"><div class="sample-card" style="box-shadow:0 ${y}px ${blur}px rgba(0,0,0,${a})"></div></div>
+        <div class="alias-data"><span>${alias}</span></div>
+      </td>
+      <td>${meaning}</td>
+    </tr>`).join(""));
+</script>
+</body>
+</html>

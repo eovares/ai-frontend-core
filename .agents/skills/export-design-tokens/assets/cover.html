@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface-default: #F8F9FA;
+    --surface-sunken:  #F1F3F5;
+    --surface-raised:  #FFFFFF;
+    --neutral-badge:   #F1F3F5;
+    --text-default:    #1A1E26;
+    --text-subtle:     #4B5260;
+    --border-default:  #E3E6EA;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  body { margin: 0; background: #E9EBEE; font-family: var(--font-sans); color: var(--text-default); -webkit-font-smoothing: antialiased; }
+  .frame { max-width: 1280px; margin: 0 auto 48px; background: var(--surface-default); overflow: hidden; }
+  .column { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .overline { font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); margin: 0 0 8px; }
+  .band { background: var(--surface-sunken); padding: 64px 0 56px; }
+  h1 { font-size: 56px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .summary { font-size: 20px; line-height: 1.5; color: var(--text-subtle); margin: 16px 0 0; }
+  .definition { padding: 64px 0 48px; }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 24px; }
+  .definition p { font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
+  .definition p:last-child { margin-bottom: 0; }
+  .status { padding: 0 0 48px; }
+  .status-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface-raised); border: 1px solid var(--border-default); border-radius: 8px; padding: 24px; }
+  .card .label { font-size: 12px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle); margin: 0 0 8px; }
+  .card .value { font-size: 20px; line-height: 1.4; font-weight: 600; margin: 0; }
+  .badge { display: inline-block; font-size: 14px; font-weight: 500; color: var(--text-default); background: var(--neutral-badge); border-radius: 4px; padding: 2px 8px; }
+  .contents { padding: 0 0 64px; }
+  .contents-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .contents-grid a { text-decoration: none; color: inherit; }
+  .contents-grid .card h2 { font-size: 20px; line-height: 1.4; font-weight: 600; margin: 0 0 8px; text-decoration: underline; text-underline-offset: 3px; }
+  .contents-grid .card p { font-size: 14px; line-height: 1.5; color: var(--text-subtle); margin: 0; }
+  .contents-grid a:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+  .related { border-top: 1px solid var(--border-default); padding: 32px 0 40px; }
+  .related a { font-size: 16px; line-height: 48px; color: var(--text-default); text-decoration: underline; text-underline-offset: 3px; margin-right: 24px; display: inline-block; min-height: 48px; }
+  .related a:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+  @media (max-width: 768px) {
+    h1 { font-size: 40px; }
+    .band { padding: 48px 0 40px; }
+    .status-row, .contents-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="band">
+    <div class="column">
+      <p class="overline">Design tokens</p>
+      <h1>Design tokens</h1>
+      <p class="summary">Source of truth for the design system: values, aliases and themes</p>
+    </div>
+  </header>
+
+  <section class="definition">
+    <div class="column">
+      <p class="overline">Definition</p>
+      <p class="lead">Design tokens are the named values that the design system is built from.</p>
+      <p>The repository holds the values in four parts: Foundations (raw values), Semantics (roles that point to them), Components (values for each component) and Themes (overrides for modes and brands).</p>
+      <p>Figma follows the tokens. It never changes them.</p>
+    </div>
+  </section>
+
+  <section class="status">
+    <div class="column">
+      <div class="status-row">
+        <div class="card">
+          <p class="label">Status</p>
+          <p class="value"><span class="badge">Draft</span></p>
+        </div>
+        <div class="card">
+          <p class="label">Version</p>
+          <p class="value">0.0.0</p>
+        </div>
+        <div class="card">
+          <p class="label">Last sync</p>
+          <p class="value">Not synced yet</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contents">
+    <div class="column">
+      <p class="overline">Contents</p>
+      <div class="contents-grid">
+        <a href="#foundations"><div class="card"><h2>Foundations</h2><p>Raw values: color, type, space, size and more.</p></div></a>
+        <a href="#semantic"><div class="card"><h2>Semantic</h2><p>Roles that say when to use each base value.</p></div></a>
+        <a href="#components"><div class="card"><h2>Components</h2><p>Values for each component, by level.</p></div></a>
+        <a href="#themes"><div class="card"><h2>Themes</h2><p>Modes and brands as overrides.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="related">
+    <div class="column">
+      <p class="overline">Related</p>
+      <a href="#docs-overview">Docs overview</a>
+      <a href="#design-system-overview">Design system overview</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

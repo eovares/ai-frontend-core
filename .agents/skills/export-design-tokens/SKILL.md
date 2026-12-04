@@ -25,7 +25,7 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 1. **Ask the output mode first.** Ask the user to choose one of two options: `docs` (Markdown tree in `docs/design-system/design-tokens/`) and `html` (one file in `dist/`). Do not start before the answer, unless the user already named the mode.
 2. **If the mode is `docs`:** export every part. Do not ask for parts.
 3. **If the mode is `html`:** Foundations is always included. Ask one multi-select question for the extra parts: Semantics, Components, Themes. Skip the question if the user already named the parts.
-4. **Find the tokens.** Look for `tokens/` at the root of the design tokens repository (`eovares/design-tokens`). If it is missing or has no JSON tokens, stop and report it. Never invent tokens.
+4. **Find the tokens.** Look for `tokens/` at the root of the target repository. If it is missing or has no JSON tokens, stop and report it. Never invent tokens.
 5. **Run a dry run first:** `python3 <skill>/scripts/export_design_tokens.py --tokens tokens --mode <docs|html> [--parts ...] --dry-run`. Show the list of new, updated, unchanged and stale files to the user.
 6. **Run the export** without `--dry-run`. In `docs` mode, pass `--out docs/design-system/design-tokens` (the default). In `html` mode, pass `--out dist` (the default), which writes `dist/design-tokens.html`.
 7. **Update mode.** Re-running the export rewrites only the files whose content changed, so it is also how exports are updated after token edits. Files that are no longer generated are reported as `stale` and kept. Add `--prune` only after the user confirms that the stale files can be deleted.

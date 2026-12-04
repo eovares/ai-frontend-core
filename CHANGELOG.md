@@ -35,6 +35,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **tokens**: Promoted W3C DTCG 2025.10 Final Report as the default specification and demoted Working Draft to supporting preview reference across tokens.md, design-tokens, and design-tokens-workflow.
 - **docs**: Documented base, atomic domain, and composite profile taxonomy inside the frontend core along with multi-profile CLI composition in ai-frontend-core-guide.md and AGENTS.md.
 - **profiles**: Changed default_profile in .agents/profiles.json from all to minimal so new ai-core attach runs start lean.
+- **skills**: Added export-design-tokens to design-tokens/web-components/full-frontend profiles, made SKILL.md target repo path agnostic, and wired export-design-tokens-tests into core.json.
 
 ## [1.0.0] - 2026-12-01
 

@@ -25,6 +25,20 @@
         "--verify"
       ],
       "optional": false
+    },
+    {
+      "name": "export-design-tokens-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".agents/skills/export-design-tokens/scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "optional": false
     }
   ]
 }

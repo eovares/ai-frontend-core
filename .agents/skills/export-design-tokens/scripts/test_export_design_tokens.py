@@ -1,0 +1,133 @@
+"""Unit tests for export_design_tokens.py. Run: python3 -m unittest discover -s . -p 'test_*.py'"""
+
+import json
+import sys
+import tempfile
+import unittest
+from io import StringIO
+from pathlib import Path
+from contextlib import redirect_stdout
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import export_design_tokens as edt  # noqa: E402
+
+
+BASE = {
+    "color": {
+        "$description": "Color primitives.",
+        "$type": "color",
+        "blue": {
+            "500": {"$value": {"colorSpace": "srgb", "components": [0.1, 0.2, 0.5], "hex": "#1a3380"}, "$description": "Blue 500."},
+        },
+    },
+    "space": {
+        "$type": "dimension",
+        "16": {"$value": {"value": 16, "unit": "px"}, "$description": "Default space."},
+    },
+}
+
+SEMANTIC = {
+    "text": {
+        "$type": "color",
+        "$description": "Text roles.",
+        "default": {
+            "$value": "{color.blue.500}",
+            "$description": "Main text.",
+            "$extensions": {"docs": {"use": "Body text"}},
+        },
+    }
+}
+
+
+class ExportTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.tokens = self.tmp / "tokens"
+        (self.tokens / "base").mkdir(parents=True)
+        (self.tokens / "semantic").mkdir(parents=True)
+        (self.tokens / "base" / "base.json").write_text(json.dumps(BASE), encoding="utf-8")
+        (self.tokens / "semantic" / "text.json").write_text(json.dumps(SEMANTIC), encoding="utf-8")
+
+    def run_main(self, *args):
+        buffer = StringIO()
+        with redirect_stdout(buffer):
+            code = edt.main(list(args))
+        return code, buffer.getvalue()
+
+    def test_docs_mode_exports_all_parts_and_resolves_aliases(self):
+        out = self.tmp / "docs"
+        code, text = self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        self.assertEqual(code, 0)
+        category = (out / "semantics" / "text.md").read_text(encoding="utf-8")
+        self.assertIn("`text.default`", category)
+        self.assertIn("{color.blue.500} -> #1a3380", category)
+        self.assertIn("| Body text |", category)
+        self.assertTrue((out / "foundations" / "space.md").exists())
+        self.assertTrue((out / "README.md").exists())
+        self.assertIn("new: foundations/color.md", text)
+
+    def test_html_default_is_foundations_only(self):
+        out = self.tmp / "dist"
+        code, _ = self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(out))
+        self.assertEqual(code, 0)
+        page = (out / edt.HTML_FILE).read_text(encoding="utf-8")
+        self.assertIn('id="foundations"', page)
+        self.assertNotIn('id="semantics"', page)
+        self.assertIn('class="swatch"', page)
+
+    def test_html_with_parts_adds_semantics(self):
+        out = self.tmp / "dist"
+        code, _ = self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(out), "--parts", "foundations,semantics")
+        self.assertEqual(code, 0)
+        self.assertIn('id="semantics"', (out / edt.HTML_FILE).read_text(encoding="utf-8"))
+
+    def test_second_run_is_unchanged_then_updated_after_token_edit(self):
+        out = self.tmp / "docs"
+        self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        _, text = self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        self.assertNotIn("updated:", text)
+        self.assertIn("unchanged: foundations/space.md", text)
+
+        changed = json.loads(json.dumps(BASE))
+        changed["space"]["16"]["$description"] = "Changed."
+        (self.tokens / "base" / "base.json").write_text(json.dumps(changed), encoding="utf-8")
+        _, text = self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        self.assertIn("updated: foundations/space.md", text)
+
+    def test_removed_category_is_stale_and_pruned_only_with_flag(self):
+        out = self.tmp / "docs"
+        self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        (self.tokens / "semantic" / "text.json").unlink()
+        _, text = self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        self.assertIn("stale: semantics/text.md", text)
+        self.assertTrue((out / "semantics" / "text.md").exists())
+        self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out), "--prune")
+        self.assertFalse((out / "semantics" / "text.md").exists())
+
+    def test_dry_run_writes_nothing(self):
+        out = self.tmp / "dry"
+        self.run_main("--tokens", str(self.tmp / "tokens"), "--mode", "docs", "--out", str(out), "--dry-run")
+        self.assertFalse(out.exists())
+
+    def test_docs_mode_rejects_parts(self):
+        code, _ = self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--parts", "foundations")
+        self.assertEqual(code, 2)
+
+    def test_unknown_part_is_rejected(self):
+        code, _ = self.run_main("--tokens", str(self.tokens), "--mode", "html", "--parts", "nope")
+        self.assertEqual(code, 2)
+
+    def test_missing_tokens_folder_fails(self):
+        code, _ = self.run_main("--tokens", str(self.tmp / "absent"), "--mode", "docs", "--out", str(self.tmp / "x"))
+        self.assertEqual(code, 1)
+
+    def test_unresolved_alias_is_marked(self):
+        broken = {"text": {"$type": "color", "x": {"$value": "{color.missing}"}}}
+        (self.tokens / "semantic" / "text.json").write_text(json.dumps(broken), encoding="utf-8")
+        out = self.tmp / "docs"
+        self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
+        self.assertIn("(unresolved)", (out / "semantics" / "text.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

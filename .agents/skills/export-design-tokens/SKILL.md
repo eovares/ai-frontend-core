@@ -1,0 +1,52 @@
+---
+name: export-design-tokens
+description: Exports the design tokens in tokens/ (W3C DTCG JSON) as documentation, either Markdown files under docs/design-system/design-tokens/ or one self-contained HTML file under dist/, and updates existing exports when the tokens change. Asks first whether to export as docs or HTML; HTML exports Foundations by default and asks whether to add Semantics, Components or Themes. Use when asked to document, export, render, show or update the design tokens as docs or HTML. Do not use to edit token JSON (use design-tokens-workflow), to validate token files (use design-tokens), or to sync Figma variables (use sync-figma-token or cc-figma-tokens).
+compatibility: Python 3.9+ (standard library only). Reads a tokens/ folder with the parts base or foundations, semantic or semantics, components and themes.
+metadata:
+  author: Edward Ovares
+  version: "1.0"
+---
+
+# Export design tokens
+
+Turns the DTCG token files in `tokens/` into readable documentation. The script `scripts/export_design_tokens.py` does the work; this procedure decides the mode, the parts and the output, then checks the result.
+
+The four parts of the design tokens are **Foundations**, **Semantics**, **Components** and **Themes**. They map to folders under `tokens/`:
+
+| Part | Folders under `tokens/` |
+| :--- | :--- |
+| Foundations | `base/` or `foundations/` |
+| Semantics | `semantic/` or `semantics/` |
+| Components | `components/` |
+| Themes | `themes/` |
+
+## Procedure
+
+1. **Ask the output mode first.** Ask the user to choose one of two options: `docs` (Markdown tree in `docs/design-system/design-tokens/`) and `html` (one file in `dist/`). Do not start before the answer, unless the user already named the mode.
+2. **If the mode is `docs`:** export every part. Do not ask for parts.
+3. **If the mode is `html`:** Foundations is always included. Ask one multi-select question for the extra parts: Semantics, Components, Themes. Skip the question if the user already named the parts.
+4. **Find the tokens.** Look for `tokens/` at the root of the design tokens repository (`eovares/design-tokens`). If it is missing or has no JSON tokens, stop and report it. Never invent tokens.
+5. **Run a dry run first:** `python3 <skill>/scripts/export_design_tokens.py --tokens tokens --mode <docs|html> [--parts ...] --dry-run`. Show the list of new, updated, unchanged and stale files to the user.
+6. **Run the export** without `--dry-run`. In `docs` mode, pass `--out docs/design-system/design-tokens` (the default). In `html` mode, pass `--out dist` (the default), which writes `dist/design-tokens.html`.
+7. **Update mode.** Re-running the export rewrites only the files whose content changed, so it is also how exports are updated after token edits. Files that are no longer generated are reported as `stale` and kept. Add `--prune` only after the user confirms that the stale files can be deleted.
+8. **Verify.** Run `python3 -m unittest discover -s <skill>/scripts -p 'test_*.py'`. Open at least one generated file and check that its tokens and aliases look right. Report the summary: counts per part, new, updated, unchanged and stale files, and warnings.
+
+## Output rules
+
+- The exported files are generated. Never edit them by hand; change the source in `tokens/` and export again.
+- Definition text comes from the `$description` of the category group. Meaning comes from the `$description` of each token. Use comes from `$extensions.docs.use` of each token. A missing value is written as `-`, and the summary reports how many tokens have no `$description`.
+- Aliases are shown as the reference followed by the resolved value, for example `{color.blue.500} -> #1a3380`. An alias that cannot be resolved is marked `(unresolved)` and listed as a warning.
+- Deprecated tokens (`$deprecated`) keep their row and say so in Meaning.
+- Output is in English, because the docs are English (AGENTS.md rule 3).
+- Do not copy values into the templates. Everything is read from `tokens/`.
+
+## Files
+
+- `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).
+- `scripts/test_export_design_tokens.py`: unit tests for the exporter.
+
+## Limits
+
+- The exporter reads one token per DTCG object (a node with `$value`). It does not evaluate resolver modifiers. Themes are exported as the token files found in `themes/`.
+- The HTML file uses system fonts as fallbacks. Self-hosted Inter and Geist Mono are not bundled yet.
+- It does not write the Definition sections by hand. Those texts come from the token files, so they must be written there first.

@@ -9,11 +9,11 @@
 This directory serves as the centralized, human-readable catalog and domain taxonomy for all agent capabilities within `.agents/` and workspace configurations.
 
 ```
-                                  .agents/ ARTIFACT REGISTRY (141 Resources)
+                                  .agents/ ARTIFACT REGISTRY (142 Resources)
  ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
  │                                                                                                  │
  │  🎨 Design Systems & Figma Integration  │  💻 Front End Development                              │
- │  29 Skills, 1 Inst, 1 MCP (31 assets)   │  13 Skills, 1 MCP, 1 Inst, 1 Agent (16 assets)        │
+ │  30 Skills, 1 Inst, 1 MCP (32 assets)   │  13 Skills, 1 MCP, 1 Inst, 1 Agent (16 assets)        │
  │                                                                                                  │
  │  🧪 Web App Testing & Playwright        │  📝 Documentation & Visual Diagramming                 │
  │  6 Skills, 3 Instructions, 2 Agents,    │  13 Skills, 2 Instructions, 1 Agent (16 assets)         │
@@ -46,6 +46,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Skill** | `cc-figma-tokens` | `.agents/skills/cc-figma-tokens/SKILL.md` | Builds and updates Figma native variable collections (Primitives & Semantic) from component-contract token definitions. |
 | **Skill** | `sync-figma-token` | `.agents/skills/sync-figma-token/SKILL.md` | Token synchronization workflow between codebases, design tokens, and Figma files. |
+| **Skill** | `figma-token-structure` | `.agents/skills/figma-token-structure/SKILL.md` | Defines and generates a Figma file structure (pages, variable collections, modes, styles and a per-page template) for a DTCG design token system. |
 | **Skill** | `rad-spacing` | `.agents/skills/rad-spacing/SKILL.md` | Hierarchical spacing using Gestalt proximity in 8px/4px library variable increments. |
 | **Skill** | `design-tokens` | `.agents/skills/design-tokens/SKILL.md` | Concepts of design tokens: anatomy, tiers, types, aliases, groups, naming rules, modes and resolvers, and the W3C DTCG spec references (drafts and 2025.10). Holds the synced spec sources (`references/`), `scripts/sync_spec.py`, `scripts/import_stable.py`, and the validator with tests (`scripts/validate_tokens.py`, `scripts/test_validate_tokens.py`). |
 | **Skill** | `design-tokens-workflow` | `.agents/skills/design-tokens-workflow/SKILL.md` | Procedure for adding, renaming, deprecating, and regenerating tokens and themes, maintaining the spec references, and validating token and resolver files. |
@@ -433,7 +434,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 2. **Tier 2 — Functional Subcategories**: Specific operational groupings numbered hierarchically (`X.Y`), classifying resources by technical role (e.g., `3.1. E2E Automation Skills`, `3.2. MCP Engines`, `3.3. Test Instructions`, `3.4. Diagnostic Agents`).
 
 ### Active Workspace Categories
-1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (29 Skills, 1 Instruction, 1 MCP)
+1. **🎨 1. Design Systems & Figma Integration (Design ↔ Code)** — 8 Subcategories (30 Skills, 1 Instruction, 1 MCP)
 2. **💻 2. Front End Development** — 6 Subcategories (13 Skills, 1 MCP, 1 Instruction, 1 Agent)
 3. **🧪 3. Web App Testing, Playwright & Browser QA** — 5 Subcategories (6 Skills, 1 MCP, 3 Instructions, 2 Agents)
 4. **📝 4. Documentation, Technical Writing & Visual Diagramming** — 6 Subcategories (13 Skills, 2 Instructions, 1 Agent)

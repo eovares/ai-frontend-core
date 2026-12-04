@@ -5,6 +5,7 @@ Modular stdlib Python package powering agents-manager.py and multi-core workflow
 from .attach import (
     _build_local_agents_md,
     _check_target_git_leaks,
+    _check_target_npm_leaks,
     _get_state_profiles,
     _install_ip_guard_hook,
     _load_target_local_mcp_servers,
@@ -277,6 +278,7 @@ __all__ = [
     "_get_state_profiles",
     "_save_target_state",
     "_check_target_git_leaks",
+    "_check_target_npm_leaks",
     "_mount_selective_file_group",
     "cmd_attach",
     "cmd_detach",

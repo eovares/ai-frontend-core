@@ -601,6 +601,24 @@ class TestChangelogAutomation(unittest.TestCase):
             self.assertTrue((repo / ".agents" / "skills" / "design-tokens" / "SKILL.md").exists())
             self.assertEqual(_git(repo, "status", "--porcelain").stdout.strip(), "")
 
+    def test_npm_pack_leak_detection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            pkg_dir = Path(tmp_str)
+            self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
+
+            (pkg_dir / "package.json").write_text(json.dumps({"name": "demo", "version": "1.0.0"}))
+            self.assertIsNotNone(mgr._check_target_npm_leaks(pkg_dir))
+
+            (pkg_dir / "package.json").write_text(json.dumps({"name": "demo", "private": True}))
+            self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
+
+            (pkg_dir / "package.json").write_text(json.dumps({"name": "demo", "files": ["dist"]}))
+            self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
+
+            (pkg_dir / "package.json").write_text(json.dumps({"name": "demo", "version": "1.0.0"}))
+            (pkg_dir / ".npmignore").write_text(".agents/\n")
+            self.assertIsNone(mgr._check_target_npm_leaks(pkg_dir))
+
 
 if __name__ == "__main__":
     unittest.main()

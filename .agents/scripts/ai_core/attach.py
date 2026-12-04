@@ -295,6 +295,38 @@ def _check_target_git_leaks(target: Path, state: Optional[Dict[str, Any]]) -> Li
     return leaks
 
 
+def _check_target_npm_leaks(target: Path) -> Optional[str]:
+    """Detects if a publishable npm package could bundle .agents/ and AI adapters via `npm pack`."""
+    pkg_path = target / "package.json"
+    if not pkg_path.is_file():
+        return None
+    try:
+        pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(pkg, dict) or pkg.get("private") is True:
+        return None
+    files_field = pkg.get("files")
+    if isinstance(files_field, list) and len(files_field) > 0:
+        return None
+
+    npmignore = target / ".npmignore"
+    if npmignore.is_file():
+        lines = [
+            ln.strip()
+            for ln in npmignore.read_text(encoding="utf-8", errors="ignore").splitlines()
+            if ln.strip() and not ln.strip().startswith("#")
+        ]
+        if any(ln in (".agents", ".agents/", "/.agents", "/.agents/") for ln in lines):
+            return None
+        return 'package.json lacks a "files" allowlist and .npmignore does not exclude .agents/'
+
+    return (
+        'package.json is publishable without a "files" allowlist or .npmignore; '
+        "npm pack/publish ignores .git/info/exclude and would bundle .agents/ and AI adapters"
+    )
+
+
 def _mount_selective_file_group(
     src_dir: Path,
     dst_dir: Path,
@@ -585,6 +617,10 @@ def cmd_attach(args: argparse.Namespace) -> None:
                 print(f"    - {item}")
         else:
             print("🎉 [IP SAFE] Verified via `git status`: ZERO private AI files visible to Git.")
+    npm_risk = _check_target_npm_leaks(target)
+    if npm_risk:
+        print(f"⚠️  [NPM LEAK RISK] {npm_risk}")
+        print('    Add a `"files"` allowlist (e.g. `"files": ["dist"]`) to package.json and verify with `npm pack --dry-run`.')
     _record_attached_repo(target, profile_name, mode)
     print("")
 
@@ -719,9 +755,11 @@ def cmd_status(args: argparse.Namespace) -> None:
             rgit = _resolve_git_dir(rpath)
             rleaks = _check_target_git_leaks(rpath, rstate) if rgit is not None else []
             ip_str = "🟢 IP Clean" if not rleaks else f"❌ EXPOSED ({len(rleaks)})"
+            rnpm = _check_target_npm_leaks(rpath)
+            npm_str = " | ⚠️ npm-pack" if rnpm else ""
             print(
                 f"  • {repo_str}\n"
-                f"    Mode: {rstate.get('mode', '?')} | Profile: {rstate.get('profile', 'all')} | {parity} | {ip_str}"
+                f"    Mode: {rstate.get('mode', '?')} | Profile: {rstate.get('profile', 'all')} | {parity} | {ip_str}{npm_str}"
             )
         print("=====================================================================================\n")
         return
@@ -770,6 +808,7 @@ def cmd_status(args: argparse.Namespace) -> None:
         hook_ok = hook.exists() and HOOK_START in hook.read_text(encoding="utf-8", errors="ignore")
 
     leaks = _check_target_git_leaks(target, state) if git_dir is not None else []
+    npm_risk = _check_target_npm_leaks(target)
 
     print(f"Attachment       : 🟢 Attached ({mode} mode)")
     print(f"Profile          : {state.get('profile', 'all')}")
@@ -778,4 +817,6 @@ def cmd_status(args: argparse.Namespace) -> None:
     print(f".git/info/exclude: {'🟢 Protected' if exclude_ok else '⚠️  Missing managed block'}")
     print(f"Pre-commit guard : {'🟢 Installed' if hook_ok else '⚠️  Not installed (or custom core.hooksPath)'}")
     print(f"Git leak check   : {'🟢 Clean (0 private files visible)' if not leaks else '❌ EXPOSED: ' + ', '.join(leaks)}")
+    if (target / "package.json").is_file():
+        print(f"npm pack check   : {'🟢 Protected' if not npm_risk else '⚠️  [NPM LEAK RISK] ' + npm_risk}")
     print("==========================================================================\n")

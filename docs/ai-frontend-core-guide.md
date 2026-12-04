@@ -210,6 +210,7 @@ ai-core profile list                 # Inspect active profiles on the current re
 - If the repository already has a Git-tracked `AGENTS.md`, `attach` **never overwrites or excludes it**; your private hub rules are mounted at `.agents/CORE-AGENTS.md`.
 - `.vscode/settings.json`, `.vscode/extensions.json`, and `.vscode/tasks.json` are **never touched**; only `.vscode/mcp.json` is written and locally excluded.
 - If the repository uses `core.hooksPath` (e.g., `.husky/`), `attach` **never edits tracked `.husky/` files** so public diffs stay spotless.
+- **`npm pack` / `npm publish` protection**: `npm` reads `.gitignore` and `.npmignore` (or `"files"` in `package.json`), **not** `.git/info/exclude`. Always define a `"files"` allowlist (e.g. `"files": ["dist"]`) in publishable `package.json` files so `.agents/` and AI adapters are never bundled. `ai-core attach` and `ai-core status` automatically warn with `[NPM LEAK RISK]` when a publishable `package.json` lacks `"files"` and `.npmignore`.
 
 ---
 

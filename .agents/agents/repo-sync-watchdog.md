@@ -45,6 +45,7 @@ Run these read-only checks first:
      - `llms.txt`, `README.md` / `docs/` heavy prose workflows → `docs-writing`
 3. **IP Leak & Exclusion Guardrails**:
    - Verify `.git/info/exclude` contains the managed block, `.git/hooks/pre-commit` has the anti-leak guard (unless `core.hooksPath` overrides it), and `git status --short` shows zero leaked `.agents/` or adapter files.
+   - If `package.json` exists and is publishable (`"private"` is not `true`), verify it defines a `"files"` allowlist (recommended) or `.npmignore` excluding `.agents/`, because `npm pack`/`npm publish` ignores `.git/info/exclude`.
 4. **Hub Health (only when running inside `ai-frontend-core`)**:
    - Run `python3 .agents/scripts/agents-manager.py verify --run-core-hooks` and `python3 .agents/scripts/agents-manager.py update --check`.
 

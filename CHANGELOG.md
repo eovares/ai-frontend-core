@@ -28,6 +28,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **profiles**: Added atomic profiles qa-testing and docs-writing extending minimal.
 - **profiles**: Added atomic profile cicd-security (extending minimal) and included github-release and npm-trusted-publishing in web-components.
 - **agents**: Added repo-sync-watchdog agent (included in minimal) for agentic drift, profile-gap, and IP-safety detection with confirmation and manual fallback.
+- **security**: Added [NPM LEAK RISK] detection to ai-core attach/status and repo-sync-watchdog when a publishable package.json lacks a files allowlist or .npmignore.
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.
@@ -36,6 +37,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: Documented base, atomic domain, and composite profile taxonomy inside the frontend core along with multi-profile CLI composition in ai-frontend-core-guide.md and AGENTS.md.
 - **profiles**: Changed default_profile in .agents/profiles.json from all to minimal so new ai-core attach runs start lean.
 - **skills**: Added export-design-tokens to design-tokens/web-components/full-frontend profiles, made SKILL.md target repo path agnostic, and wired export-design-tokens-tests into core.json.
+- **docs**: Document interactive npm login and secure user-level token setup for GitHub Packages.
 
 ## [1.0.0] - 2026-12-01
 

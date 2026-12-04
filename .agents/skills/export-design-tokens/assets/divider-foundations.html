@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divider - Foundations</title>
+<style>
+:root{--surface-default:#F8F9FA;--surface-sunken:#F1F3F5;--surface-raised:#FFFFFF;--text-default:#1A1E26;--text-subtle:#4B5260;--icon-subtle:#6B7280;--border-default:#E3E6EA;--font-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EBEE;font-family:var(--font-sans);color:var(--text-default)}
+.frame{max-width:1280px;margin:0 auto 48px;background:var(--surface-default);overflow:hidden}
+.column{max-width:1040px;margin:0 auto;padding:0 24px}
+.overline{font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0 0 8px}
+.band{background:var(--surface-sunken);padding:64px 0 56px}
+h1{font-size:40px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+.summary{font-size:20px;line-height:1.5;color:var(--text-subtle);margin:0}
+.definition{padding:64px 0 48px}
+.lead{font-size:20px;line-height:1.5;margin:0 0 24px}
+.definition p{font-size:16px;line-height:1.5;margin:0 0 24px}
+.contents{padding:0 0 64px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+.card{display:block;text-decoration:none;color:inherit;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;padding:24px;height:100%}
+.card:focus-visible{outline:2px solid var(--text-default);outline-offset:2px}
+.card-title{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 8px;text-decoration:underline;text-underline-offset:3px}
+.card-phrase{font-size:14px;line-height:1.5;color:var(--text-subtle);margin:0}
+.related{border-top:1px solid var(--border-default);padding:32px 0 40px}
+.related a{font-size:16px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px;margin-right:24px;display:inline-block;line-height:48px}
+@media (max-width:768px){h1{font-size:32px}.grid{grid-template-columns:1fr}.band{padding:48px 0 40px}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="band"><div class="column">
+    <p class="overline">Foundations</p>
+    <h1>Foundations</h1>
+    <p class="summary">The raw values of the system, with no use on their own</p>
+  </div></header>
+
+  <section class="definition"><div class="column">
+    <p class="overline">Definition</p>
+    <p class="lead">The base says what exists. Semantic says when to use it.</p>
+    <p>Foundations holds the base scales of the system: color, typography, space, size, border, radius, shadow, opacity, motion, breakpoint and z-index. Each value stands alone, so it can be read, compared and changed without touching a component.</p>
+    <p>Start here to see what exists. The Semantic layer gives each value a use.</p>
+  </div></section>
+
+  <section class="contents"><div class="column">
+    <p class="overline">Contents</p>
+    <ul class="grid">
+      <li><a class="card" href="#foundations-color"><p class="card-title">Color</p><p class="card-phrase">Eleven steps for each family, plus white and black</p></a></li>
+      <li><a class="card" href="#foundations-typography"><p class="card-title">Typography</p><p class="card-phrase">Families, sizes, line heights, spacing and weights</p></a></li>
+      <li><a class="card" href="#foundations-space"><p class="card-title">Space</p><p class="card-phrase">Fifteen steps from 0 to 128 px</p></a></li>
+      <li><a class="card" href="#foundations-size"><p class="card-title">Size</p><p class="card-phrase">Thirteen fixed sizes from 4 to 128 px</p></a></li>
+      <li><a class="card" href="#foundations-border"><p class="card-title">Border</p><p class="card-phrase">Six widths from 0 to 8 px</p></a></li>
+      <li><a class="card" href="#foundations-radius"><p class="card-title">Radius</p><p class="card-phrase">Ten corner radii, from square to fully rounded</p></a></li>
+      <li><a class="card" href="#foundations-shadow"><p class="card-title">Shadow</p><p class="card-phrase">Offsets and blurs; the color comes from the theme</p></a></li>
+      <li><a class="card" href="#foundations-opacity"><p class="card-title">Opacity</p><p class="card-phrase">Fifteen steps from transparent to opaque</p></a></li>
+      <li><a class="card" href="#foundations-motion"><p class="card-title">Motion</p><p class="card-phrase">Seven durations and four easing curves</p></a></li>
+      <li><a class="card" href="#foundations-breakpoint"><p class="card-title">Breakpoint</p><p class="card-phrase">Five widths from 640 to 1536 px</p></a></li>
+      <li><a class="card" href="#foundations-z-index"><p class="card-title">Z-index</p><p class="card-phrase">Thirteen layer numbers from -100 to 999</p></a></li>
+    </ul>
+  </div></section>
+
+  <footer class="related"><div class="column">
+    <p class="overline">Related</p>
+    <a href="#docs-overview">Docs overview</a>
+    <a href="#semantic-divider">Semantic divider</a>
+  </div></footer>
+</main>
+</body>
+</html>

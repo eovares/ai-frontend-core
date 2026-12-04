@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations - Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* semantic roles, mapped to the neutral base for this example */
+    --surface-default: #F8F9FA;
+    --surface-sunken: #F1F3F5;
+    --surface-raised: #FFFFFF;
+    --border-default: #E3E6EA;
+    --text-default: #1A1E26;
+    --text-subtle: #4B5260;
+    --bar: #CED3DA;
+
+    --space-inset-relaxed: 24px;
+    --space-inset-default: 16px;
+    --space-stack-relaxed: 24px;
+    --space-stack-section-default: 64px;
+    --radius-container: 8px;
+    --row-line: 1px solid var(--border-default);
+
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface-sunken);
+    color: var(--text-default);
+    font-family: var(--font-sans);
+  }
+  .frame {
+    width: 1280px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--surface-default);
+  }
+  .column { width: 1040px; max-width: 100%; margin: 0 auto; }
+
+  .band { background: var(--surface-sunken); padding: 64px 0; }
+  .overline {
+    font-size: 12px; line-height: 1.5; letter-spacing: 0.10em;
+    text-transform: uppercase; color: var(--text-subtle); font-weight: 600;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 40px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; margin: 0; }
+
+  .section { padding: 48px 0; }
+  .section + .section { border-top: 1px solid var(--border-default); }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 var(--space-stack-relaxed); }
+  .body { font-size: 16px; line-height: 1.5; color: var(--text-default); margin: 0 0 var(--space-stack-relaxed); }
+  .body:last-child { margin-bottom: 0; }
+
+  .card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-container);
+    padding: var(--space-inset-relaxed);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: var(--row-line);
+  }
+  .spec-row:first-child { border-top: 0; padding-top: 0; }
+  .spec-row:last-child { padding-bottom: 0; }
+  .group-name { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); }
+  .bar-wrap { display: flex; align-items: center; gap: 12px; }
+  .bar {
+    height: 16px; background: var(--bar); border-radius: 2px;
+    flex: 0 0 auto;
+  }
+  .px { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th {
+    text-align: left; font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--text-subtle); font-weight: 600; padding: 0 16px 12px 0;
+  }
+  td { padding: var(--space-inset-default) 16px var(--space-inset-default) 0; border-top: var(--row-line); vertical-align: middle; }
+  td.token { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+  td.meaning { color: var(--text-default); }
+  tr.group td {
+    background: var(--surface-sunken); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-subtle);
+    padding: 8px 16px; border-top: 0;
+  }
+  .value-cell { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .note {
+    font-size: 14px; color: var(--text-subtle); margin: 24px 0 0; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+
+  <header class="band">
+    <div class="column">
+      <p class="overline">Foundation</p>
+      <h1>Space</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="column">
+      <p class="overline">Definition</p>
+      <p class="lead">Space holds the spacing scale of the system: 15 steps from 0 to 128 px, built on a 4 px base with a 2 px half step for fine separations. Each value is a distance between elements and has no use on its own.</p>
+      <p class="body">The semantic roles (inset, gap and stack) take these values and give each one a use, such as padding inside a card or the gap between items in a row. The roles are not shown on this page.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="column">
+      <p class="overline">Specimen</p>
+      <div class="card" id="specimen"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="column">
+      <p class="overline">Tokens</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:220px">Token</th>
+            <th style="width:340px">Value</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody id="tokens"></tbody>
+      </table>
+      <p class="note">Value shows the token applied as a bar of its own width, with the raw value in mono below it. Meaning texts were reviewed on 2026-12-04. The Use column is not part of the Figma page.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Base values of the space group. Keys are px values.
+  const SPACE = [
+    { key: 0,   meaning: "No space" },
+    { key: 2,   meaning: "Half a grid unit" },
+    { key: 4,   meaning: "1 grid unit" },
+    { key: 8,   meaning: "2 grid units" },
+    { key: 12,  meaning: "3 grid units" },
+    { key: 16,  meaning: "4 grid units" },
+    { key: 20,  meaning: "5 grid units" },
+    { key: 24,  meaning: "6 grid units" },
+    { key: 32,  meaning: "8 grid units" },
+    { key: 40,  meaning: "10 grid units" },
+    { key: 48,  meaning: "12 grid units" },
+    { key: 64,  meaning: "16 grid units" },
+    { key: 80,  meaning: "20 grid units" },
+    { key: 96,  meaning: "24 grid units" },
+    { key: 128, meaning: "32 grid units" }
+  ];
+
+  function bar(px) {
+    const el = document.createElement("span");
+    el.className = "bar";
+    el.style.width = px + "px";
+    return el;
+  }
+
+  // Specimen: one row per step, the bar drawn at its own px value.
+  const specimen = document.getElementById("specimen");
+  SPACE.forEach(({ key }) => {
+    const row = document.createElement("div");
+    row.className = "spec-row";
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = "space." + key;
+    const wrap = document.createElement("div");
+    wrap.className = "bar-wrap";
+    wrap.appendChild(bar(key));
+    const px = document.createElement("span");
+    px.className = "px";
+    px.textContent = key + " px";
+    wrap.appendChild(px);
+    row.append(name, wrap);
+    specimen.appendChild(row);
+  });
+
+  // Tokens: one group row, then one row per step.
+  const tokens = document.getElementById("tokens");
+  const groupRow = document.createElement("tr");
+  groupRow.className = "group";
+  const groupCell = document.createElement("td");
+  groupCell.colSpan = 3;
+  groupCell.textContent = "Space";
+  groupRow.appendChild(groupCell);
+  tokens.appendChild(groupRow);
+
+  SPACE.forEach(({ key, meaning }) => {
+    const tr = document.createElement("tr");
+
+    const t = document.createElement("td");
+    t.className = "token";
+    t.textContent = "space." + key;
+
+    const v = document.createElement("td");
+    const cell = document.createElement("div");
+    cell.className = "value-cell";
+    cell.appendChild(bar(key));
+    const raw = document.createElement("span");
+    raw.className = "px";
+    raw.textContent = key + " px";
+    cell.appendChild(raw);
+    v.appendChild(cell);
+
+    const m = document.createElement("td");
+    m.className = "meaning";
+    m.textContent = meaning;
+
+    tr.append(t, v, m);
+    tokens.appendChild(tr);
+  });
+</script>
+</body>
+</html>

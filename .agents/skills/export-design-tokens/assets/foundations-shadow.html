@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations - Shadow</title>
+<style>
+:root{--surface-default:#F8F9FA;--surface-sunken:#F1F3F5;--surface-raised:#FFFFFF;--border-default:#E3E6EA;--text-default:#1A1E26;--text-subtle:#4B5260;--font-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EBEE;font-family:var(--font-sans);color:var(--text-default)}
+.page{max-width:1280px;margin:0 auto;background:var(--surface-default)}
+.band{background:var(--surface-sunken);padding:64px 24px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.block{padding:48px 24px}
+.overline{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0 0 8px}
+h1{font-size:40px;line-height:48px;font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:0 0 16px;font-size:16px;line-height:24px}
+.lead{font-size:20px;line-height:30px}
+.card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;padding:20px}
+.spec{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--border-default)}
+.spec:first-child{border-top:0;padding-top:0}
+.lbl{width:180px;flex:none;font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+.tile{width:110px;height:72px;background:#FFFFFF;border-radius:8px}
+.raw{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+table{width:100%;border-collapse:collapse;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border-default);vertical-align:middle}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+.code{font-family:var(--font-mono);font-size:13px}
+.note{font-size:14px;color:var(--text-subtle)}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="band"><div class="wrap"><p class="overline">Foundation</p><h1>Shadow</h1></div></section>
+<section class="block"><div class="wrap">
+  <p class="overline">Definition</p>
+  <p class="lead">Shadow holds the geometry of the system's shadows: six vertical offsets (1 to 16 px) and six blur radii (2 to 32 px). Each value is one dimension of a shadow and has no use on its own.</p>
+  <p>The color of a shadow is not part of this page: each theme defines it. The semantic roles combine an offset and a blur into one elevation, such as a card at rest, a dropdown or a modal. Those roles are not shown here.</p>
+</div></section>
+<section class="block"><div class="wrap">
+  <p class="overline">Specimen</p>
+  <div class="card" id="specimen"></div>
+  <p class="note" style="margin-top:12px">Samples use a neutral 15% black only to show the geometry. The real color comes from the theme.</p>
+</div></section>
+<section class="block"><div class="wrap">
+  <p class="overline">Tokens</p>
+  <table><thead><tr><th style="width:24%">Token</th><th style="width:30%">Value</th><th>Meaning</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+</div>
+<script>
+const OY=[[1,"Smallest vertical offset"],[2,"Small vertical offset"],[4,"Medium vertical offset"],[8,"Large vertical offset"],[12,"Larger vertical offset"],[16,"Largest vertical offset in the scale"]];
+const BL=[[2,"Smallest blur"],[4,"Small blur"],[8,"Medium blur"],[16,"Large blur"],[24,"Larger blur"],[32,"Largest blur in the scale"]];
+const oy=y=>`0 ${y}px 0 0 rgba(0,0,0,.15)`, bl=b=>`0 0 ${b}px 0 rgba(0,0,0,.15)`;
+const sp=document.getElementById("specimen");
+OY.forEach(([k])=>{const d=document.createElement("div");d.className="spec";d.innerHTML=`<span class="lbl">shadow.offset.y.${k}</span><span class="tile" style="box-shadow:${oy(k)}"></span><span class="raw">${k} px</span>`;sp.appendChild(d)});
+BL.forEach(([k])=>{const d=document.createElement("div");d.className="spec";d.innerHTML=`<span class="lbl">shadow.blur.${k}</span><span class="tile" style="box-shadow:${bl(k)}"></span><span class="raw">${k} px</span>`;sp.appendChild(d)});
+const tb=document.getElementById("rows");
+const gr=t=>`<tr><td colspan="3" style="background:#F1F3F5;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4B5260">${t}</td></tr>`;
+const tr=(n,sh,px,m)=>`<tr><td class="code">${n}</td><td><span style="display:inline-block;width:64px;height:40px;background:#fff;border-radius:6px;box-shadow:${sh};vertical-align:middle;margin-right:12px"></span><span class="raw">${px}</span></td><td>${m}</td></tr>`;
+tb.innerHTML=gr("Shadow offset Y")+OY.map(([k,m])=>tr(`shadow.offset.y.${k}`,oy(k),`${k} px`,m)).join("")+gr("Shadow blur")+BL.map(([k,m])=>tr(`shadow.blur.${k}`,bl(k),`${k} px`,m)).join("");
+</script>
+</body>
+</html>

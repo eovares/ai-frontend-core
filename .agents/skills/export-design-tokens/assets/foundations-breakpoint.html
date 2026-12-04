@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations - Breakpoint</title>
+<style>
+:root{--surface-default:#F8F9FA;--surface-sunken:#F1F3F5;--surface-raised:#FFFFFF;--border-default:#E3E6EA;--text-default:#1A1E26;--text-subtle:#4B5260;--font-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EBEE;font-family:var(--font-sans);color:var(--text-default)}
+.page{max-width:1280px;margin:0 auto;background:var(--surface-default)}
+.band{background:var(--surface-sunken);padding:64px 24px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.block{padding:48px 24px}
+.overline{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0 0 8px}
+h1{font-size:40px;line-height:48px;font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:0 0 16px;font-size:16px;line-height:24px}
+.lead{font-size:20px;line-height:30px}
+.card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;padding:28px 24px}
+.ruler{position:relative;height:72px;margin:0 16px}
+.axis{position:absolute;left:0;right:0;top:36px;height:2px;background:#1A1E26}
+.mark{position:absolute;top:24px;width:2px;height:26px;background:#1A1E26;transform:translateX(-1px)}
+.lab{position:absolute;font-family:var(--font-mono);font-size:12px;color:var(--text-default);transform:translateX(-50%)}
+.up{top:0}.down{top:56px}
+table{width:100%;border-collapse:collapse;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border-default);vertical-align:middle}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+.code{font-family:var(--font-mono);font-size:13px}
+.raw{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+.note{font-size:14px;color:var(--text-subtle)}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="band"><div class="wrap"><p class="overline">Foundation</p><h1>Breakpoint</h1></div></section>
+<section class="block"><div class="wrap">
+  <p class="overline">Definition</p>
+  <p class="lead">Breakpoint holds the screen widths where the layout is allowed to change: five values from 640 to 1536 px. Each value is a width and has no use on its own.</p>
+  <p>The values mark points where a layout may change, not a list of devices, and many screens fall between two of them. In code the widths are written in rem, so they follow the user's default font size; Figma keeps them in px. The semantic roles and components decide what changes at each point. The roles are not shown on this page.</p>
+</div></section>
+<section class="block"><div class="wrap">
+  <p class="overline">Specimen</p>
+  <div class="card"><div class="ruler" id="ruler"><div class="axis"></div></div>
+  <p class="note" style="margin:16px 0 0">The marks are evenly spaced and approximate, not drawn to scale.</p></div>
+</div></section>
+<section class="block"><div class="wrap">
+  <p class="overline">Tokens</p>
+  <table><thead><tr><th style="width:22%">Token</th><th style="width:26%">Value</th><th>Meaning</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+</div>
+<script>
+const B=[[640,"40 rem","First width"],[768,"48 rem","Second width"],[1024,"64 rem","Third width"],[1280,"80 rem","Fourth width"],[1536,"96 rem","Fifth width"]];
+const ruler=document.getElementById("ruler");
+B.forEach(([px,rem],i)=>{const x=(i/(B.length-1))*100;const m=document.createElement("span");m.className="mark";m.style.left=`calc(${x}% )`;ruler.appendChild(m);const l=document.createElement("span");l.className="lab "+(i%2?"down":"up");l.style.left=`${x}%`;l.textContent=px+" px";ruler.appendChild(l)});
+document.getElementById("rows").innerHTML=B.map(([px,rem,m],i)=>`<tr><td class="code">breakpoint.${px}</td><td><span class="raw">${px} px</span><br><span class="raw">${rem} in code</span></td><td>${m}</td></tr>`).join("");
+</script>
+</body>
+</html>

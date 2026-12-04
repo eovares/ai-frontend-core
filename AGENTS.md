@@ -47,6 +47,7 @@ When creating, reading, or maintaining agent resources, assistants must strictly
 | **Skills**       | `.agents/skills/<skill-name>/SKILL.md` | Multi-step procedures, runbooks, and domain workflows.         |
 | **Agents**       | `.agents/agents/<agent-name>.md`       | Specialized persona and subagent role definitions.             |
 | **Instructions** | `.agents/instructions/<topic>.md`      | Deep or modular guidelines that extend `AGENTS.md`.            |
+| **Context**      | `.agents/context/<topic>.md`           | Project-local architecture, build, or domain context files (kept per target repo, linked from local `AGENTS.md`). |
 | **Plugins**      | `.agents/plugins/<plugin-name>/`       | Namespaced bundles grouping skills, rules, and hooks.          |
 | **Prompts**      | `.agents/prompts/<prompt-name>.md`     | Reusable prompt templates, query structures, and tasks.        |
 | **Scripts**      | `.agents/scripts/<script-name>`        | Project automation scripts & modular `ai_core/` engine package. |
@@ -90,6 +91,11 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 - **Read Rule**: Before working on a domain, read its consolidated file (`<domain>.md`) and memory file (`<domain>-memory.md`) if they exist (`applyTo` is optional metadata not honored by all assistants).
 - **Consolidation**: Consolidate with `memory-merger` when a `-memory.md` file exceeds ~10 entries or on request.
 - **Privacy & Security**: Never store secrets, credentials, or personal data in memory files; lessons are reviewed before merging.
+
+### Project Context Files (`.agents/context/`)
+
+- **Locations**: Project-specific context documents (architecture, build/release pipelines, domain contracts) live in `.agents/context/<topic>.md` inside each target repository and remain local to that workspace (excluded from Git via `.git/info/exclude` and from npm via `.npmignore`).
+- **Read Rule (Progressive Disclosure)**: Do not load `.agents/context/` files blindly on every turn. When working in an attached repository, check links under its local `AGENTS.md` (or `.agents/context/`) and read the relevant `<topic>.md` file before making structural, build, release, or domain changes.
 
 ---
 

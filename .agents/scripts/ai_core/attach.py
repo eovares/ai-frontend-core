@@ -136,7 +136,10 @@ def _build_local_agents_md(project_name: str) -> str:
         "## 3. Core AI Layer Inheritance\n\n"
         "- Follow all universal governance rules, skills, agents, and MCP workflows defined in `.agents/CORE-AGENTS.md` and `.agents/`.\n"
         "- Keep project-specific lessons in `.agents/instructions/<domain>-memory.md` (local to this workspace).\n"
-        "- Never commit any files under `.agents/`, assistant shims, `.mcp.json`, or `.vscode/mcp.json` to this repository.\n"
+        "- Never commit any files under `.agents/`, assistant shims, `.mcp.json`, or `.vscode/mcp.json` to this repository.\n\n"
+        "## 4. Project Context Files (`.agents/context/`)\n\n"
+        "Link project-specific context documents under `.agents/context/<topic>.md` with clear when-to-read triggers:\n"
+        "- *[Optional: e.g., Before structural changes, read `.agents/context/architecture.md`.]*\n"
     )
 
 
@@ -514,6 +517,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
     # 1. Mount core infrastructure .agents subdirectories + profile-selected skills/agents/prompts
     target_agents = target / ".agents"
     target_agents.mkdir(parents=True, exist_ok=True)
+    (target_agents / "context").mkdir(parents=True, exist_ok=True)
     for sub in ("hooks", "plugins", "schemas", "scripts"):
         src = AGENTS_DIR / sub
         if not src.exists():
@@ -780,6 +784,7 @@ def cmd_detach(args: argparse.Namespace) -> None:
                 target_agents / "agents",
                 target_agents / "prompts",
                 target_agents / "instructions",
+                target_agents / "context",
                 target_agents,
             ]:
                 if sub.exists() and sub.is_dir() and not sub.is_symlink():

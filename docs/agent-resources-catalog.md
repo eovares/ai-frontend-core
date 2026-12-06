@@ -63,6 +63,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `figma-generate-library` | `.agents/skills/figma-generate-library/SKILL.md` | Generates comprehensive Figma component libraries, token bindings, and Light/Dark themes. |
 | **Skill** | `figma-code-connect` | `.agents/skills/figma-code-connect/SKILL.md` | Creates and maintains Figma Code Connect templates (`.figma.ts` / `.figma.js`). |
 | **Skill** | `figma-design-to-code` | `.agents/skills/figma-design-to-code/SKILL.md` | Mandatory prerequisite protocol for translating Figma designs into clean production code. |
+| **Skill** | `figma-create-design-system-rules` | `.agents/skills/figma-create-design-system-rules/SKILL.md` | Generates codebase-specific design system and Figma-to-code rules for the repository. |
 | **Skill** | `figma-code-workflows` | `.agents/skills/figma-code-workflows/SKILL.md` | Imports HTML/code to Figma and supports standalone Code Layers and Make environments. |
 | **Skill** | `atomic-and-subatomic-design` | `.agents/skills/atomic-and-subatomic-design/SKILL.md` | Hierarchical UI component methodology (Atomic Design Ch. 2), subatomic design tokens, and Chris Cid's Ions property layer. |
 
@@ -350,6 +351,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `create-github-action-workflow-specification` | `.agents/skills/create-github-action-workflow-specification/SKILL.md` | Creates formal specifications for GitHub Actions CI/CD workflows optimized for AI consumption. |
 | **Skill** | `github-release` | `.agents/skills/github-release/SKILL.md` | Guides end-to-end releases of GitHub libraries with SemVer versioning and Keep a Changelog. |
 | **Skill** | `npm-trusted-publishing` | `.agents/skills/npm-trusted-publishing/SKILL.md` | Configures and troubleshoots npm trusted publishing (OIDC) in GitHub Actions without long-lived tokens. |
+| **Skill** | `vercel-deploy` | `.agents/skills/vercel-deploy/SKILL.md` | Deploys web applications and preview/production builds to Vercel. |
 
 #### 6.2. Dependency Automation & Supply Chain (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -362,6 +364,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `github-actions-hardening` | `.agents/skills/github-actions-hardening/SKILL.md` | Security hardening reviewer for GitHub Actions workflows: script injection, action pinning, least privilege. |
 | **Skill** | `github-actions-efficiency` | `.agents/skills/github-actions-efficiency/SKILL.md` | Audits GitHub Actions workflow efficiency and recommends fixes to reduce CI minutes and costs. |
 | **Skill** | `github-actions-expert` | `.agents/skills/github-actions-expert/SKILL.md` | GitHub Actions specialist focused on secure CI/CD workflows, action pinning, OIDC, and least privilege. |
+| **Skill** | `gh-fix-ci` | `.agents/skills/gh-fix-ci/SKILL.md` | Inspects failing GitHub Actions PR checks via `gh`, summarizes failure logs, and drafts a fix plan. |
 
 ---
 
@@ -373,6 +376,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Skill** | `security-review` | `.agents/skills/security-review/SKILL.md` | Deep codebase security review tracing data flows, injection flaws, secrets, and auth vulnerabilities. |
 | **Skill** | `security-audit` | `.agents/skills/security-audit/SKILL.md` | Defensive, source-first security guidance and vulnerability review for codebases, APIs, services, and daemons. |
+| **Skill** | `security-threat-model` | `.agents/skills/security-threat-model/SKILL.md` | Repository-grounded threat modeling enumerating trust boundaries, assets, abuse paths, and mitigations. |
 
 #### 7.2. Secret Scanning & Static Analysis (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |

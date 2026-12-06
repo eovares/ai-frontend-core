@@ -163,15 +163,27 @@
         "verification-loop",
         "contract-first",
         "change-impact",
-        "architecture-decision-records"
+        "architecture-decision-records",
+        "react19-source-patterns",
+        "react19-test-patterns",
+        "react-container-presentation-component",
+        "diagnose-ci-gate",
+        "codebase-memory-mcp"
       ],
       "agents": [
         "devtools-regression-investigator",
-        "markdown-accessibility-assistant"
+        "markdown-accessibility-assistant",
+        "expert-react-frontend-engineer",
+        "react19-auditor",
+        "github-actions-node-upgrade"
       ],
       "instructions": [
         "markdown-gfm",
-        "markdown-accessibility"
+        "markdown-accessibility",
+        "tailwind-v4-vite",
+        "html-css-style-color-guide",
+        "a11y",
+        "github-actions-ci-cd-best-practices"
       ],
       "prompts": [
         "token-audit"
@@ -356,14 +368,92 @@
         "npm-trusted-publishing",
         "vercel-deploy"
       ],
-      "agents": [],
-      "instructions": [],
+      "agents": [
+        "github-actions-node-upgrade"
+      ],
+      "instructions": [
+        "github-actions-ci-cd-best-practices"
+      ],
       "prompts": [],
       "mcp_servers": [
         "github",
         "vercel",
         "cloudflare"
       ]
+    },
+    "react": {
+      "extends": "minimal",
+      "description": "React 19 & TypeScript applications: React 19 migration/patterns, Container/Presentation components, Tailwind v4/Vite, shadcn/ui artifacts, and Playwright/Vitest QA.",
+      "skills": [
+        "react19-source-patterns",
+        "react19-test-patterns",
+        "react-container-presentation-component",
+        "frontend-design",
+        "modern-web-guidance",
+        "web-artifacts-builder",
+        "tdd-workflow",
+        "verification-loop"
+      ],
+      "agents": [
+        "expert-react-frontend-engineer",
+        "react19-auditor",
+        "playwright-tester"
+      ],
+      "instructions": [
+        "tailwind-v4-vite",
+        "html-css-style-color-guide",
+        "a11y",
+        "nodejs-javascript-vitest"
+      ],
+      "prompts": [
+        "frontend-pr-review"
+      ],
+      "mcp_servers": [
+        "playwright",
+        "chrome-devtools",
+        "storybook"
+      ]
+    },
+    "ui-css": {
+      "extends": "minimal",
+      "description": "UI styling, CSS architecture, Tailwind CSS v4 + Vite, color/typography palettes, and accessible HTML/CSS craft.",
+      "skills": [
+        "frontend-design",
+        "brand-palette-from-images",
+        "modern-web-guidance",
+        "web-artifacts-builder"
+      ],
+      "agents": [],
+      "instructions": [
+        "tailwind-v4-vite",
+        "html-css-style-color-guide",
+        "a11y"
+      ],
+      "prompts": [],
+      "mcp_servers": [
+        "chrome-devtools"
+      ]
+    },
+    "ai-mcp-engineering": {
+      "extends": "minimal",
+      "description": "Building, auditing, and securing TypeScript/Python MCP servers, LLM prompt engineering safety, and codebase memory mapping.",
+      "skills": [
+        "mcp-builder",
+        "typescript-mcp-server-generator",
+        "mcp-release-qa",
+        "mcp-security-audit",
+        "codebase-memory-mcp",
+        "prompt-optimizer"
+      ],
+      "agents": [],
+      "instructions": [
+        "typescript-mcp-server",
+        "ai-prompt-engineering-safety-best-practices"
+      ],
+      "prompts": [
+        "release-checklist"
+      ],
+      "mcp_servers": []
     },
     "all": {
       "description": "Complete ai-frontend-core hub: mounts all skills, agents, instructions, prompts, and MCP servers without filtering.",

@@ -130,6 +130,13 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Skill** | `frontend-design` | `.agents/skills/frontend-design/SKILL.md` | Guidance for intentional, distinctive visual design, typography, and anti-generic UI aesthetics. |
 | **Skill** | `web-artifacts-builder` | `.agents/skills/web-artifacts-builder/SKILL.md` | Bundled toolkit (`init-artifact.sh`, `bundle-artifact.sh`) for multi-component React, Tailwind CSS, and shadcn/ui HTML artifacts. |
+| **Instruction** | `tailwind-v4-vite` | `.agents/instructions/tailwind-v4-vite.md` | Modern Tailwind CSS v4 + Vite styling and configuration conventions. |
+| **Instruction** | `html-css-style-color-guide` | `.agents/instructions/html-css-style-color-guide.md` | Clean HTML/CSS styling, layout, and color usage guidelines. |
+| **Agent** | `expert-react-frontend-engineer.md` | `.agents/agents/expert-react-frontend-engineer.md` | Expert React 19 frontend engineer persona for modern hooks, Server Components, Actions, TypeScript, and performance. |
+| **Agent** | `react19-auditor.md` | `.agents/agents/react19-auditor.md` | Deep-scan specialist identifying React 19 breaking changes and deprecated patterns across codebases. |
+| **Skill** | `react19-source-patterns` | `.agents/skills/react19-source-patterns/SKILL.md` | React 19 source-file migration patterns (APIs, refs, context updates). |
+| **Skill** | `react19-test-patterns` | `.agents/skills/react19-test-patterns/SKILL.md` | React 19 test migration patterns (`act()` imports, `Simulate` removal, StrictMode). |
+| **Skill** | `react-container-presentation-component` | `.agents/skills/react-container-presentation-component/SKILL.md` | Scaffolds React components using the Container/Presentation pattern with TypeScript, Storybook, and SCSS. |
 
 #### 2.3. Browser Extensions & Manifest V3 Engineering (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -262,6 +269,12 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `audit-skill` | `.agents/skills/audit-skill/SKILL.md` | Audits existing and new AI Agent Skills against agentskills.io specification, description quality, and Cross-Agent Neutrality. |
 | **Skill** | `create-agentsmd` | `.agents/skills/create-agentsmd/SKILL.md` | Generates a standardized AGENTS.md file for a repository adhering to the open format standard. |
 | **Skill** | `mcp-builder` | `.agents/skills/mcp-builder/SKILL.md` | Guide and evaluation scripts for building MCP (Model Context Protocol) servers in TypeScript/Node or Python. |
+| **Skill** | `typescript-mcp-server-generator` | `.agents/skills/typescript-mcp-server-generator/SKILL.md` | Scaffolds TypeScript/Node MCP servers with MCP SDK 2.x, Vitest tests, and client configs. |
+| **Skill** | `mcp-release-qa` | `.agents/skills/mcp-release-qa/SKILL.md` | Pre-release protocol QA for MCP servers exercising real sessions, runtime capabilities, and failure paths. |
+| **Skill** | `mcp-security-audit` | `.agents/skills/mcp-security-audit/SKILL.md` | Security audit workflow for MCP servers, tools, inputs, and transport boundaries. |
+| **Skill** | `codebase-memory-mcp` | `.agents/skills/codebase-memory-mcp/SKILL.md` | Architecture mapping, symbol relationships, caller/callee tracing, and data-flow discovery in large codebases. |
+| **Instruction** | `typescript-mcp-server` | `.agents/instructions/typescript-mcp-server.md` | Best-practice engineering guidelines for building MCP servers in TypeScript. |
+| **Instruction** | `ai-prompt-engineering-safety-best-practices` | `.agents/instructions/ai-prompt-engineering-safety-best-practices.md` | Prompt engineering and AI safety best practices for LLM-powered workflows. |
 
 #### 5.2. Workspace Automation & Operational Tooling (Scripts)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -364,6 +377,9 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `github-actions-hardening` | `.agents/skills/github-actions-hardening/SKILL.md` | Security hardening reviewer for GitHub Actions workflows: script injection, action pinning, least privilege. |
 | **Skill** | `github-actions-efficiency` | `.agents/skills/github-actions-efficiency/SKILL.md` | Audits GitHub Actions workflow efficiency and recommends fixes to reduce CI minutes and costs. |
 | **Skill** | `github-actions-expert` | `.agents/skills/github-actions-expert/SKILL.md` | GitHub Actions specialist focused on secure CI/CD workflows, action pinning, OIDC, and least privilege. |
+| **Skill** | `diagnose-ci-gate` | `.agents/skills/diagnose-ci-gate/SKILL.md` | Diagnoses failing PR CI checks by inspecting real logs and base-branch history to recommend a single concrete action. |
+| **Agent** | `github-actions-node-upgrade.md` | `.agents/agents/github-actions-node-upgrade.md` | Automates upgrading GitHub Actions JavaScript/TypeScript actions to newer Node runtimes with CI validation. |
+| **Instruction** | `github-actions-ci-cd-best-practices` | `.agents/instructions/github-actions-ci-cd-best-practices.md` | Comprehensive CI/CD workflow architecture, caching, matrix, and security best practices for GitHub Actions. |
 | **Skill** | `gh-fix-ci` | `.agents/skills/gh-fix-ci/SKILL.md` | Inspects failing GitHub Actions PR checks via `gh`, summarizes failure logs, and drafts a fix plan. |
 
 ---

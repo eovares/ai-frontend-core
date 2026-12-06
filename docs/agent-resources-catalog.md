@@ -137,6 +137,14 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `react19-source-patterns` | `.agents/skills/react19-source-patterns/SKILL.md` | React 19 source-file migration patterns (APIs, refs, context updates). |
 | **Skill** | `react19-test-patterns` | `.agents/skills/react19-test-patterns/SKILL.md` | React 19 test migration patterns (`act()` imports, `Simulate` removal, StrictMode). |
 | **Skill** | `react-container-presentation-component` | `.agents/skills/react-container-presentation-component/SKILL.md` | Scaffolds React components using the Container/Presentation pattern with TypeScript, Storybook, and SCSS. |
+| **Skill** | `react-audit-grep-patterns` | `.agents/skills/react-audit-grep-patterns/SKILL.md` | Verified grep scan command library for auditing React codebases before React 18/19 upgrades. |
+| **Skill** | `react18-lifecycle-patterns` | `.agents/skills/react18-lifecycle-patterns/SKILL.md` | Migration patterns for unsafe React class component lifecycle methods. |
+| **Skill** | `react18-enzyme-to-rtl` | `.agents/skills/react18-enzyme-to-rtl/SKILL.md` | Behavior-driven Enzyme-to-React Testing Library migration patterns for React 18+. |
+| **Skill** | `react18-legacy-context` | `.agents/skills/react18-legacy-context/SKILL.md` | Migration patterns from React legacy context API (`contextTypes`) to modern `createContext`. |
+| **Agent** | `react19-migrator.md` | `.agents/agents/react19-migrator.md` | Source-code migration agent rewriting deprecated React patterns to React 19 APIs. |
+| **Agent** | `react19-test-guardian.md` | `.agents/agents/react19-test-guardian.md` | Test suite migration and verification agent for React 19 compatibility. |
+| **Agent** | `react19-dep-surgeon.md` | `.agents/agents/react19-dep-surgeon.md` | Dependency upgrade specialist resolving React 19 peer dependency conflicts. |
+| **Agent** | `frontend-performance-investigator.md` | `.agents/agents/frontend-performance-investigator.md` | Runtime web-performance specialist diagnosing Core Web Vitals, layout shifts, and long tasks. |
 
 #### 2.3. Browser Extensions & Manifest V3 Engineering (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -181,6 +189,8 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `playwright-explore-website` | `.agents/skills/playwright-explore-website/SKILL.md` | Explores live websites and interactive workflows to discover edge cases using Playwright MCP. |
 | **Skill** | `playwright-automation-fill-in-form` | `.agents/skills/playwright-automation-fill-in-form/SKILL.md` | Automates web form filling and validation workflows via Playwright MCP. |
 | **Skill** | `webapp-testing` | `.agents/skills/webapp-testing/SKILL.md` | Local web application testing toolkit with `with_server.py` helper and Playwright verification workflows. |
+| **Agent** | `quality-playbook.md` | `.agents/agents/quality-playbook.md` | Multi-phase quality engineering audit orchestrator (explore, generate, review, audit, reconcile, verify). |
+| **Agent** | `qa-subagent.md` | `.agents/agents/qa-subagent.md` | Meticulous QA specialist for test planning, bug hunting, and edge-case verification. |
 | **Skill** | `kb-playwright-testing` | `.agents/skills/kb-playwright-testing/SKILL.md` | Reference data for Playwright accessibility testing with @axe-core/playwright, keyboard scans, and a11y trees. |
 | **Skill** | `test-gap-audit` | `.agents/skills/test-gap-audit/SKILL.md` | Maps source files against tests using import scanning (`scripts/coverage_map.py`) to uncover genuine test coverage gaps. |
 | **Skill** | `chrome-devtools` | `.agents/skills/chrome-devtools/SKILL.md` | Browser automation, visual inspection, console/network debugging, and performance tracing via Chrome DevTools MCP. |
@@ -227,6 +237,9 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Skill** | `excalidraw-diagram-generator` | `.agents/skills/excalidraw-diagram-generator/SKILL.md` | Generates visual Excalidraw diagrams (.excalidraw JSON) from natural language descriptions for flowcharts, mind maps, and DFDs. |
 | **Skill** | `eyeball` | `.agents/skills/eyeball/SKILL.md` | Visual document review skill generating inline screenshots from PDFs, DOCX, PPTX, and HTML (`tools/eyeball.py`). |
+| **Skill** | `plantuml-ascii` | `.agents/skills/plantuml-ascii/SKILL.md` | Generates terminal- and PR-friendly ASCII/Unicode art diagrams using PlantUML text mode. |
+| **Instruction** | `draw-io` | `.agents/instructions/draw-io.md` | Guidelines for authoring Draw.io architecture and system diagrams. |
+| **Instruction** | `update-docs-on-code-change` | `.agents/instructions/update-docs-on-code-change.md` | Rules for keeping project documentation synchronized whenever code or interfaces change. |
 
 #### 4.3. LLM Context Standards: llms.txt (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -275,6 +288,27 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `codebase-memory-mcp` | `.agents/skills/codebase-memory-mcp/SKILL.md` | Architecture mapping, symbol relationships, caller/callee tracing, and data-flow discovery in large codebases. |
 | **Instruction** | `typescript-mcp-server` | `.agents/instructions/typescript-mcp-server.md` | Best-practice engineering guidelines for building MCP servers in TypeScript. |
 | **Instruction** | `ai-prompt-engineering-safety-best-practices` | `.agents/instructions/ai-prompt-engineering-safety-best-practices.md` | Prompt engineering and AI safety best practices for LLM-powered workflows. |
+| **Instruction** | `agents` | `.agents/instructions/agents.md` | Standards and best practices for authoring and structuring specialized AI agents. |
+| **Instruction** | `agent-skills` | `.agents/instructions/agent-skills.md` | Authoring conventions and quality standards for portable Agent Skills. |
+| **Instruction** | `object-calisthenics` | `.agents/instructions/object-calisthenics.md` | Object Calisthenics rules for clean, cohesive, low-complexity code. |
+| **Instruction** | `oop-design-patterns` | `.agents/instructions/oop-design-patterns.md` | Object-oriented design patterns and clean architecture principles. |
+| **Skill** | `refactor-method-complexity-reduce` | `.agents/skills/refactor-method-complexity-reduce/SKILL.md` | Guided method refactoring to reduce cognitive complexity by extracting cohesive helpers. |
+| **Skill** | `agent-owasp-compliance` | `.agents/skills/agent-owasp-compliance/SKILL.md` | Evaluates AI agent codebases against the OWASP Agentic Security Initiative (ASI) Top 10 risks. |
+| **Skill** | `agentic-eval` | `.agents/skills/agentic-eval/SKILL.md` | Evaluation, self-critique, and LLM-as-judge patterns for improving AI agent outputs. |
+| **Skill** | `verify-agent-action` | `.agents/skills/verify-agent-action/SKILL.md` | Reviews proposed consequential AI-agent actions or approval packets before execution. |
+| **Skill** | `mcp-cli` | `.agents/skills/mcp-cli/SKILL.md` | CLI interface workflow for inspecting and calling MCP server tools. |
+| **Skill** | `mcp-implementation-security-review` | `.agents/skills/mcp-implementation-security-review/SKILL.md` | Deep implementation security review for custom MCP server codebases. |
+| **Skill** | `ai-prompt-engineering-safety-review` | `.agents/skills/ai-prompt-engineering-safety-review/SKILL.md` | Analyzes AI prompts for safety, bias, injection vulnerabilities, and clarity. |
+| **Skill** | `boost-prompt` | `.agents/skills/boost-prompt/SKILL.md` | Interactive prompt refinement workflow clarifying scope, deliverables, and constraints. |
+| **Skill** | `sandbox-npm-install` | `.agents/skills/sandbox-npm-install/SKILL.md` | Installs npm packages safely on local ext4 inside virtiofs Docker sandboxes. |
+| **Skill** | `ai-agent-sandboxing` | `.agents/skills/ai-agent-sandboxing/SKILL.md` | Threat model, isolation tiers, egress/secret/filesystem rules, and verification checks for sandboxing AI agents and model-generated code. |
+| **Skill** | `smolvm-coding-agent` | `.agents/skills/smolvm-coding-agent/SKILL.md` | Runs a coding agent inside a persistent smolvm microVM with its API key kept outside the machine (upstream: smol-machines/smolvm, Apache-2.0). |
+| **Skill** | `smolvm-credentials` | `.agents/skills/smolvm-credentials/SKILL.md` | Binds API credentials to named hosts so a sandboxed workload can use but never read them, with containment proof (upstream: smol-machines/smolvm). |
+| **Skill** | `smolvm-throwaway-machine` | `.agents/skills/smolvm-throwaway-machine/SKILL.md` | Disposable microVM for running untrusted code with controlled network access (upstream: smol-machines/smolvm). |
+| **Agent** | `prompt-builder.md` | `.agents/agents/prompt-builder.md` | Specialist agent for structuring, refining, and validating reusable prompts. |
+| **Agent** | `meta-agentic-project-scaffold.md` | `.agents/agents/meta-agentic-project-scaffold.md` | Bootstraps and validates agentic project folder hierarchies, instructions, skills, and prompts. |
+| **Agent** | `janitor.md` | `.agents/agents/janitor.md` | Universal codebase janitor for cleanup, dead-code removal, and tech-debt remediation. |
+| **Agent** | `principal-software-engineer.md` | `.agents/agents/principal-software-engineer.md` | Principal-level engineering guidance focused on architecture, pragmatism, and quality. |
 
 #### 5.2. Workspace Automation & Operational Tooling (Scripts)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -330,6 +364,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Skill** | `git-commit` | `.agents/skills/git-commit/SKILL.md` | Examines diff, stages files, writes Conventional Commits message, and commits safely. |
+| **Skill** | `commit-message-storyteller` | `.agents/skills/commit-message-storyteller/SKILL.md` | Generates narrative Conventional Commit messages explaining *why* changes were made. |
 | **Skill** | `changelog-manager` | `.agents/skills/changelog-manager/SKILL.md` | Maintains `CHANGELOG.md` in Keep a Changelog 1.1.0 format via `ai-core changelog` and Conventional Commit synchronization. |
 | **Changelog** | `CHANGELOG.md` | `CHANGELOG.md` | Canonical Keep a Changelog 1.1.0 release and `[Unreleased]` history maintained under Rule 11. |
 | **Skill** | `conventional-branch` | `.agents/skills/conventional-branch/SKILL.md` | Creates Git branches following the Conventional Branch specification with standard prefixes. |
@@ -380,6 +415,11 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `diagnose-ci-gate` | `.agents/skills/diagnose-ci-gate/SKILL.md` | Diagnoses failing PR CI checks by inspecting real logs and base-branch history to recommend a single concrete action. |
 | **Agent** | `github-actions-node-upgrade.md` | `.agents/agents/github-actions-node-upgrade.md` | Automates upgrading GitHub Actions JavaScript/TypeScript actions to newer Node runtimes with CI validation. |
 | **Instruction** | `github-actions-ci-cd-best-practices` | `.agents/instructions/github-actions-ci-cd-best-practices.md` | Comprehensive CI/CD workflow architecture, caching, matrix, and security best practices for GitHub Actions. |
+| **Skill** | `github-actions-runtime-upgrade-conventions` | `.agents/skills/github-actions-runtime-upgrade-conventions/SKILL.md` | Safe action version selection and validation conventions for GitHub Actions Node runtime upgrades. |
+| **Skill** | `github-issues` | `.agents/skills/github-issues/SKILL.md` | Creates, updates, and triages GitHub Issues via MCP/CLI tools. |
+| **Skill** | `create-github-issues-feature-from-implementation-plan` | `.agents/skills/create-github-issues-feature-from-implementation-plan/SKILL.md` | Generates GitHub feature/chore issues directly from implementation plan phases. |
+| **Skill** | `gh-attach` | `.agents/skills/gh-attach/SKILL.md` | Uploads and embeds local screenshots, PDFs, or videos into GitHub PRs and issues. |
+| **Skill** | `pr-screenshots` | `.agents/skills/pr-screenshots/SKILL.md` | Guidelines and patterns for embedding before/after screenshots in pull request descriptions. |
 | **Skill** | `gh-fix-ci` | `.agents/skills/gh-fix-ci/SKILL.md` | Inspects failing GitHub Actions PR checks via `gh`, summarizes failure logs, and drafts a fix plan. |
 
 ---
@@ -393,6 +433,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `security-review` | `.agents/skills/security-review/SKILL.md` | Deep codebase security review tracing data flows, injection flaws, secrets, and auth vulnerabilities. |
 | **Skill** | `security-audit` | `.agents/skills/security-audit/SKILL.md` | Defensive, source-first security guidance and vulnerability review for codebases, APIs, services, and daemons. |
 | **Skill** | `security-threat-model` | `.agents/skills/security-threat-model/SKILL.md` | Repository-grounded threat modeling enumerating trust boundaries, assets, abuse paths, and mitigations. |
+| **Agent** | `se-security-reviewer.md` | `.agents/agents/se-security-reviewer.md` | Security-focused code review specialist covering OWASP Top 10, Zero Trust, and LLM security. |
 
 #### 7.2. Secret Scanning & Static Analysis (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -414,6 +455,17 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `update-specification` | `.agents/skills/update-specification/SKILL.md` | Updates an existing AI-optimized specification file based on new requirements or existing code changes. |
 | **Skill** | `contract-first` | `.agents/skills/contract-first/SKILL.md` | Coordinates service or frontend/backend work through one authoritative machine-checkable contract (OpenAPI, AsyncAPI, Protobuf, or JSON Schema). |
 | **Skill** | `blueprint` | `.agents/skills/blueprint/SKILL.md` | Turns a one-line objective into a multi-PR, multi-session construction plan with self-contained context briefs, dependency graphs, and adversarial review gates. |
+| **Skill** | `create-implementation-plan` | `.agents/skills/create-implementation-plan/SKILL.md` | Creates structured implementation plan files for features, refactors, upgrades, or infrastructure. |
+| **Skill** | `update-implementation-plan` | `.agents/skills/update-implementation-plan/SKILL.md` | Updates existing implementation plan files with new or revised requirements. |
+| **Skill** | `breakdown-plan` | `.agents/skills/breakdown-plan/SKILL.md` | Breaks down project plans into Epic > Feature > Story/Enabler > Test hierarchies with dependencies. |
+| **Skill** | `architecture-blueprint-generator` | `.agents/skills/architecture-blueprint-generator/SKILL.md` | Analyzes codebases to generate detailed architectural documentation and visual blueprints. |
+| **Skill** | `build-evidence-map` | `.agents/skills/build-evidence-map/SKILL.md` | Builds auditable evidence maps preserving supporting, contradicting, and missing evidence for key decisions. |
+| **Instruction** | `spec-driven-workflow-v1` | `.agents/instructions/spec-driven-workflow-v1.md` | Spec-driven engineering workflow conventions from requirements to verification. |
+| **Instruction** | `task-implementation` | `.agents/instructions/task-implementation.md` | Structured task execution and verification guidelines. |
+| **Agent** | `se-system-architecture-reviewer.md` | `.agents/agents/se-system-architecture-reviewer.md` | System architecture review specialist for design validation and scalability analysis. |
+| **Agent** | `repo-architect.md` | `.agents/agents/repo-architect.md` | Bootstraps and validates agentic repository folder hierarchies, instructions, agents, skills, and prompts. |
+| **Agent** | `prd.md` | `.agents/agents/prd.md` | Generates comprehensive Product Requirements Documents (PRDs) with user stories and acceptance criteria. |
+| **Agent** | `task-researcher.md` | `.agents/agents/task-researcher.md` | Task research specialist for comprehensive project and requirement analysis. |
 
 #### 8.2. Story Lifecycle, TDD & Verification Loops (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |

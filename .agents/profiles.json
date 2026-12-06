@@ -22,12 +22,15 @@
         "docs-sync-audit",
         "documentation-writer",
         "changelog-manager",
-        "context-sync"
+        "context-sync",
+        "commit-message-storyteller"
       ],
       "agents": [
         "agents-manager",
         "repo-sync-watchdog",
-        "context-sync-agent"
+        "context-sync-agent",
+        "janitor",
+        "principal-software-engineer"
       ],
       "instructions": [
         "taming",
@@ -168,14 +171,21 @@
         "react19-test-patterns",
         "react-container-presentation-component",
         "diagnose-ci-gate",
-        "codebase-memory-mcp"
+        "codebase-memory-mcp",
+        "react-audit-grep-patterns",
+        "refactor-method-complexity-reduce",
+        "gh-attach",
+        "pr-screenshots"
       ],
       "agents": [
         "devtools-regression-investigator",
         "markdown-accessibility-assistant",
         "expert-react-frontend-engineer",
         "react19-auditor",
-        "github-actions-node-upgrade"
+        "github-actions-node-upgrade",
+        "frontend-performance-investigator",
+        "quality-playbook",
+        "principal-software-engineer"
       ],
       "instructions": [
         "markdown-gfm",
@@ -183,7 +193,8 @@
         "tailwind-v4-vite",
         "html-css-style-color-guide",
         "a11y",
-        "github-actions-ci-cd-best-practices"
+        "github-actions-ci-cd-best-practices",
+        "object-calisthenics"
       ],
       "prompts": [
         "token-audit"
@@ -207,14 +218,26 @@
         "living-docs-governance",
         "blueprint",
         "create-specification",
-        "update-specification"
+        "update-specification",
+        "create-implementation-plan",
+        "update-implementation-plan",
+        "breakdown-plan",
+        "architecture-blueprint-generator",
+        "build-evidence-map"
       ],
       "agents": [
-        "spec-miner"
+        "spec-miner",
+        "se-system-architecture-reviewer",
+        "repo-architect",
+        "prd",
+        "task-researcher",
+        "se-security-reviewer"
       ],
       "instructions": [
         "qa-engineering-best-practices",
-        "markdown-gfm"
+        "markdown-gfm",
+        "spec-driven-workflow-v1",
+        "task-implementation"
       ],
       "prompts": [],
       "mcp_servers": []
@@ -307,16 +330,22 @@
         "webapp-testing",
         "kb-playwright-testing",
         "chrome-devtools",
-        "test-gap-audit"
+        "test-gap-audit",
+        "refactor-method-complexity-reduce"
       ],
       "agents": [
         "playwright-tester",
-        "devtools-regression-investigator"
+        "devtools-regression-investigator",
+        "quality-playbook",
+        "qa-subagent",
+        "frontend-performance-investigator"
       ],
       "instructions": [
         "playwright-typescript",
         "nodejs-javascript-vitest",
-        "qa-engineering-best-practices"
+        "qa-engineering-best-practices",
+        "object-calisthenics",
+        "oop-design-patterns"
       ],
       "prompts": [],
       "mcp_servers": [
@@ -338,14 +367,17 @@
         "create-llms",
         "update-llms",
         "excalidraw-diagram-generator",
-        "eyeball"
+        "eyeball",
+        "plantuml-ascii"
       ],
       "agents": [
         "markdown-accessibility-assistant"
       ],
       "instructions": [
         "markdown-gfm",
-        "markdown-accessibility"
+        "markdown-accessibility",
+        "update-docs-on-code-change",
+        "draw-io"
       ],
       "prompts": [],
       "mcp_servers": []
@@ -366,10 +398,16 @@
         "security-threat-model",
         "github-release",
         "npm-trusted-publishing",
-        "vercel-deploy"
+        "vercel-deploy",
+        "github-issues",
+        "create-github-issues-feature-from-implementation-plan",
+        "gh-attach",
+        "pr-screenshots",
+        "github-actions-runtime-upgrade-conventions"
       ],
       "agents": [
-        "github-actions-node-upgrade"
+        "github-actions-node-upgrade",
+        "se-security-reviewer"
       ],
       "instructions": [
         "github-actions-ci-cd-best-practices"
@@ -392,18 +430,29 @@
         "modern-web-guidance",
         "web-artifacts-builder",
         "tdd-workflow",
-        "verification-loop"
+        "verification-loop",
+        "react-audit-grep-patterns",
+        "react18-lifecycle-patterns",
+        "react18-enzyme-to-rtl",
+        "react18-legacy-context",
+        "refactor-method-complexity-reduce"
       ],
       "agents": [
         "expert-react-frontend-engineer",
         "react19-auditor",
-        "playwright-tester"
+        "playwright-tester",
+        "react19-migrator",
+        "react19-test-guardian",
+        "react19-dep-surgeon",
+        "frontend-performance-investigator"
       ],
       "instructions": [
         "tailwind-v4-vite",
         "html-css-style-color-guide",
         "a11y",
-        "nodejs-javascript-vitest"
+        "nodejs-javascript-vitest",
+        "object-calisthenics",
+        "oop-design-patterns"
       ],
       "prompts": [
         "frontend-pr-review"
@@ -443,12 +492,29 @@
         "mcp-release-qa",
         "mcp-security-audit",
         "codebase-memory-mcp",
-        "prompt-optimizer"
+        "prompt-optimizer",
+        "agent-owasp-compliance",
+        "agentic-eval",
+        "verify-agent-action",
+        "mcp-cli",
+        "mcp-implementation-security-review",
+        "ai-prompt-engineering-safety-review",
+        "boost-prompt",
+        "sandbox-npm-install",
+        "ai-agent-sandboxing",
+        "smolvm-coding-agent",
+        "smolvm-credentials",
+        "smolvm-throwaway-machine"
       ],
-      "agents": [],
+      "agents": [
+        "prompt-builder",
+        "meta-agentic-project-scaffold"
+      ],
       "instructions": [
         "typescript-mcp-server",
-        "ai-prompt-engineering-safety-best-practices"
+        "ai-prompt-engineering-safety-best-practices",
+        "agents",
+        "agent-skills"
       ],
       "prompts": [
         "release-checklist"

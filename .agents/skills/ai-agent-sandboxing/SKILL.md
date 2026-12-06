@@ -45,7 +45,7 @@ Escalate one tier when the agent runs unattended, handles untrusted input, or ho
 
 1. **Filesystem**: mount only the project directory read-write. Everything else read-only or absent. Never mount `~`, `~/.ssh`, `~/.aws`, `~/.config`, cloud credential files, or the container runtime socket.
 2. **Network**: deny by default. Allowlist the model API, package registries, and git host. Block link-local and metadata addresses (`169.254.169.254`) and private ranges unless needed.
-3. **Secrets**: keep keys out of the sandbox. Prefer host-side injection that swaps a placeholder for the real value on outbound requests to a named host (see `smolvm-credentials`). Otherwise use short-lived, narrowly scoped tokens, never your personal or admin credentials.
+3. **Secrets**: keep keys out of the sandbox. Prefer host-side injection that swaps a placeholder for the real value on outbound requests to a named host. Otherwise use short-lived, narrowly scoped tokens, never your personal or admin credentials.
 4. **Git**: forward only a scoped deploy key or agent, work on a branch, require human review before push or merge.
 5. **Resources**: set CPU, memory, disk, process count, and wall-clock timeouts so a runaway loop cannot take the host.
 6. **Lifecycle**: ephemeral by default. Destroy on completion; snapshot only what you intend to keep.
@@ -97,7 +97,6 @@ Also confirm the positive path: package install, tests, and the model API call s
 
 ## 7. Related Resources
 
-- `smolvm-throwaway-machine`, `smolvm-coding-agent`, `smolvm-credentials`: microVM workflows and credential binding.
 - `sandbox-npm-install`: install Node dependencies correctly inside a Docker sandbox with a virtiofs mount.
 - `security-threat-model`, `security-audit`, `mcp-security-audit`: threat modeling and review of the code you are containing.
 - `agent-owasp-compliance`: map agent risks to OWASP guidance.

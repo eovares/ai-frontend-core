@@ -501,10 +501,7 @@
         "ai-prompt-engineering-safety-review",
         "boost-prompt",
         "sandbox-npm-install",
-        "ai-agent-sandboxing",
-        "smolvm-coding-agent",
-        "smolvm-credentials",
-        "smolvm-throwaway-machine"
+        "ai-agent-sandboxing"
       ],
       "agents": [
         "prompt-builder",

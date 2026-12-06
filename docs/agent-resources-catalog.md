@@ -302,9 +302,6 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `boost-prompt` | `.agents/skills/boost-prompt/SKILL.md` | Interactive prompt refinement workflow clarifying scope, deliverables, and constraints. |
 | **Skill** | `sandbox-npm-install` | `.agents/skills/sandbox-npm-install/SKILL.md` | Installs npm packages safely on local ext4 inside virtiofs Docker sandboxes. |
 | **Skill** | `ai-agent-sandboxing` | `.agents/skills/ai-agent-sandboxing/SKILL.md` | Threat model, isolation tiers, egress/secret/filesystem rules, and verification checks for sandboxing AI agents and model-generated code. |
-| **Skill** | `smolvm-coding-agent` | `.agents/skills/smolvm-coding-agent/SKILL.md` | Runs a coding agent inside a persistent smolvm microVM with its API key kept outside the machine (upstream: smol-machines/smolvm, Apache-2.0). |
-| **Skill** | `smolvm-credentials` | `.agents/skills/smolvm-credentials/SKILL.md` | Binds API credentials to named hosts so a sandboxed workload can use but never read them, with containment proof (upstream: smol-machines/smolvm). |
-| **Skill** | `smolvm-throwaway-machine` | `.agents/skills/smolvm-throwaway-machine/SKILL.md` | Disposable microVM for running untrusted code with controlled network access (upstream: smol-machines/smolvm). |
 | **Agent** | `prompt-builder.md` | `.agents/agents/prompt-builder.md` | Specialist agent for structuring, refining, and validating reusable prompts. |
 | **Agent** | `meta-agentic-project-scaffold.md` | `.agents/agents/meta-agentic-project-scaffold.md` | Bootstraps and validates agentic project folder hierarchies, instructions, skills, and prompts. |
 | **Agent** | `janitor.md` | `.agents/agents/janitor.md` | Universal codebase janitor for cleanup, dead-code removal, and tech-debt remediation. |

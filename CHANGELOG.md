@@ -39,7 +39,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Import figma-create-design-system-rules, vercel-deploy, gh-fix-ci, and security-threat-model from openai/skills
 - **skills**: Import 17 awesome-copilot frontend, React 19, a11y, CI/CD, and MCP resources and add react, ui-css, and ai-mcp-engineering profiles
 - **skills**: Import 48 resources across 5 awesome-copilot packs (React 18/19, Refactor/QA, AI/MCP/Sandboxes, SDLC/Architecture/Diagrams, GitHub/PRs) and wire into thematic profiles
-- **skills**: add ai-agent-sandboxing skill and import smolvm-coding-agent, smolvm-credentials, smolvm-throwaway-machine
+- **skills**: add ai-agent-sandboxing skill
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

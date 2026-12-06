@@ -517,6 +517,26 @@
       ],
       "mcp_servers": []
     },
+    "sandbox": {
+      "description": "Hybrid multi-model sandbox & orchestration: containment rules, verification script, virtiofs npm install, and core orchestration/QA agents.",
+      "skills": [
+        "sandbox-npm-install",
+        "verification-loop"
+      ],
+      "agents": [
+        "orchestrator-supervisor",
+        "task-researcher",
+        "principal-software-engineer",
+        "se-security-reviewer",
+        "qa-subagent"
+      ],
+      "instructions": [
+        "sandbox",
+        "quality-iso25010"
+      ],
+      "prompts": [],
+      "mcp_servers": []
+    },
     "all": {
       "description": "Complete ai-frontend-core hub: mounts all skills, agents, instructions, prompts, and MCP servers without filtering.",
       "skills": "*",

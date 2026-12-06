@@ -1,0 +1,50 @@
+# Hybrid Model Gateway (LiteLLM Proxy)
+# Start with: litellm --config sandbox/litellm/config.yaml --port 4000
+
+model_list:
+  # Supervisor & Researcher: general reasoning / instruction (local default)
+  - model_name: agent-supervisor
+    litellm_params:
+      model: ollama_chat/qwen2.5:14b
+      api_base: os.environ/OLLAMA_API_BASE
+      timeout: 120.0
+
+  # Developer: coding-specialized local model
+  - model_name: agent-developer
+    litellm_params:
+      model: ollama_chat/qwen2.5-coder:14b
+      api_base: os.environ/OLLAMA_API_BASE
+      timeout: 120.0
+
+  # Critic: different model family from Developer to avoid blind spots
+  - model_name: agent-critic
+    litellm_params:
+      model: ollama_chat/llama3.1:8b
+      api_base: os.environ/OLLAMA_API_BASE
+      timeout: 120.0
+
+  # Validator / Router: lightweight fast local model
+  - model_name: agent-validator
+    litellm_params:
+      model: ollama_chat/llama3.2:3b
+      api_base: os.environ/OLLAMA_API_BASE
+      timeout: 60.0
+
+  # Optional Cloud Free-Tier Fallback (requires GROQ_API_KEY or GEMINI_API_KEY in .env)
+  - model_name: cloud-free-fallback
+    litellm_params:
+      model: groq/llama-3.3-70b-versatile
+      api_key: os.environ/GROQ_API_KEY
+      timeout: 60.0
+
+router_settings:
+  routing_strategy: least-busy
+  num_retries: 2
+  fallbacks:
+    - {"agent-supervisor": ["cloud-free-fallback", "agent-validator"]}
+    - {"agent-developer": ["cloud-free-fallback"]}
+    - {"agent-critic": ["cloud-free-fallback"]}
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 120

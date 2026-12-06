@@ -26,6 +26,10 @@
 - **Maintainability**: Write descriptive names that clearly communicate intent without redundant comments.
 - **Naming Conventions**: Follow idiomatic naming conventions consistent with the chosen language and ecosystem.
 
+### Quality Standard (ISO/IEC 25010)
+
+All architectures, specifications, and implementations in `ai-frontend-core` and attached target repositories must adhere to **ISO/IEC 25010** across its 8 characteristics (**Functional Suitability**, **Performance Efficiency**, **Compatibility / Interoperability**, **Interaction Capability / Usability**, **Reliability** [Availability, Fault Tolerance, Robustness, Recoverability], **Security**, **Maintainability** [Reusability, Testability, Observability], and **Flexibility** [Adaptability, Scalability, Portability]). See [.agents/instructions/quality-iso25010.md](./.agents/instructions/quality-iso25010.md) for the full mapping.
+
 ---
 
 ## 3. Development Workflow and Tooling

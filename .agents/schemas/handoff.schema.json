@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Structured Handoff",
+  "type": "object",
+  "required": ["role", "task_id", "status", "summary"],
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": ["supervisor", "researcher", "developer", "critic", "validator", "specialist"]
+    },
+    "task_id": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "needs_revision", "blocked", "needs_human_approval"]
+    },
+    "iteration": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "summary": { "type": "string" },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "defects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_action": { "type": "string" }
+  }
+}

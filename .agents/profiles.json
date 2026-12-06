@@ -143,6 +143,7 @@
         "fix-design-system-finding",
         "design-system-auditor",
         "kb-design-system",
+        "web-artifacts-builder",
         "chrome-devtools",
         "playwright-explore-website",
         "data-visualization-accessibility",
@@ -289,6 +290,7 @@
         "playwright-generate-test",
         "playwright-explore-website",
         "playwright-automation-fill-in-form",
+        "webapp-testing",
         "kb-playwright-testing",
         "chrome-devtools",
         "test-gap-audit"

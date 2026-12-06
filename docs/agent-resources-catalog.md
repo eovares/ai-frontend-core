@@ -128,6 +128,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Skill** | `frontend-design` | `.agents/skills/frontend-design/SKILL.md` | Guidance for intentional, distinctive visual design, typography, and anti-generic UI aesthetics. |
+| **Skill** | `web-artifacts-builder` | `.agents/skills/web-artifacts-builder/SKILL.md` | Bundled toolkit (`init-artifact.sh`, `bundle-artifact.sh`) for multi-component React, Tailwind CSS, and shadcn/ui HTML artifacts. |
 
 #### 2.3. Browser Extensions & Manifest V3 Engineering (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -171,6 +172,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `playwright-generate-test` | `.agents/skills/playwright-generate-test/SKILL.md` | Generates Playwright end-to-end tests based on user scenarios via Playwright MCP. |
 | **Skill** | `playwright-explore-website` | `.agents/skills/playwright-explore-website/SKILL.md` | Explores live websites and interactive workflows to discover edge cases using Playwright MCP. |
 | **Skill** | `playwright-automation-fill-in-form` | `.agents/skills/playwright-automation-fill-in-form/SKILL.md` | Automates web form filling and validation workflows via Playwright MCP. |
+| **Skill** | `webapp-testing` | `.agents/skills/webapp-testing/SKILL.md` | Local web application testing toolkit with `with_server.py` helper and Playwright verification workflows. |
 | **Skill** | `kb-playwright-testing` | `.agents/skills/kb-playwright-testing/SKILL.md` | Reference data for Playwright accessibility testing with @axe-core/playwright, keyboard scans, and a11y trees. |
 | **Skill** | `test-gap-audit` | `.agents/skills/test-gap-audit/SKILL.md` | Maps source files against tests using import scanning (`scripts/coverage_map.py`) to uncover genuine test coverage gaps. |
 | **Skill** | `chrome-devtools` | `.agents/skills/chrome-devtools/SKILL.md` | Browser automation, visual inspection, console/network debugging, and performance tracing via Chrome DevTools MCP. |
@@ -258,6 +260,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `manage-agent-resources` | `.agents/skills/manage-agent-resources/SKILL.md` | Universal toolkit for discovering, scaffolding, verifying, updating, and exporting `.agents/` assets. |
 | **Skill** | `audit-skill` | `.agents/skills/audit-skill/SKILL.md` | Audits existing and new AI Agent Skills against agentskills.io specification, description quality, and Cross-Agent Neutrality. |
 | **Skill** | `create-agentsmd` | `.agents/skills/create-agentsmd/SKILL.md` | Generates a standardized AGENTS.md file for a repository adhering to the open format standard. |
+| **Skill** | `mcp-builder` | `.agents/skills/mcp-builder/SKILL.md` | Guide and evaluation scripts for building MCP (Model Context Protocol) servers in TypeScript/Node or Python. |
 
 #### 5.2. Workspace Automation & Operational Tooling (Scripts)
 | Type | Resource / File | Location | Specialization & Functional Description |

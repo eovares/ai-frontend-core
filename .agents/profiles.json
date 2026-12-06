@@ -287,11 +287,13 @@
         "playwright-cli",
         "playwright-generate-test",
         "playwright-explore-website",
+        "playwright-automation-fill-in-form",
         "kb-playwright-testing",
         "chrome-devtools",
         "test-gap-audit"
       ],
       "agents": [
+        "playwright-tester",
         "devtools-regression-investigator"
       ],
       "instructions": [

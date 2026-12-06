@@ -162,12 +162,14 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 ### 3. 🧪 Web App Testing, Playwright & Browser QA
 *Comprehensive browser automation, Playwright end-to-end test generation, website exploration, test gap audits, and runtime regression diagnostics.*
 
-#### 3.1. E2E Automation, Exploration & Test Generation (Skills)
+#### 3.1. E2E Automation, Exploration & Test Generation (Agents & Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
+| **Agent** | `playwright-tester.md` | `.agents/agents/playwright-tester.md` | Interactive browser QA and website testing agent powered by Playwright MCP (cross-agent neutralized). |
 | **Skill** | `playwright-cli` | `.agents/skills/playwright-cli/SKILL.md` | Token-efficient browser automation CLI workflows, web testing, snapshots, and session management. |
 | **Skill** | `playwright-generate-test` | `.agents/skills/playwright-generate-test/SKILL.md` | Generates Playwright end-to-end tests based on user scenarios via Playwright MCP. |
 | **Skill** | `playwright-explore-website` | `.agents/skills/playwright-explore-website/SKILL.md` | Explores live websites and interactive workflows to discover edge cases using Playwright MCP. |
+| **Skill** | `playwright-automation-fill-in-form` | `.agents/skills/playwright-automation-fill-in-form/SKILL.md` | Automates web form filling and validation workflows via Playwright MCP. |
 | **Skill** | `kb-playwright-testing` | `.agents/skills/kb-playwright-testing/SKILL.md` | Reference data for Playwright accessibility testing with @axe-core/playwright, keyboard scans, and a11y trees. |
 | **Skill** | `test-gap-audit` | `.agents/skills/test-gap-audit/SKILL.md` | Maps source files against tests using import scanning (`scripts/coverage_map.py`) to uncover genuine test coverage gaps. |
 | **Skill** | `chrome-devtools` | `.agents/skills/chrome-devtools/SKILL.md` | Browser automation, visual inspection, console/network debugging, and performance tracing via Chrome DevTools MCP. |

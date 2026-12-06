@@ -61,14 +61,18 @@ In accordance with this repository's architectural guidelines ([AGENTS.md](../AG
 }
 ```
 
-### B. Synchronize Adapters
-Run the workspace sync script to propagate settings to `.vscode/mcp.json` and `.mcp.json`:
+### B. Synchronize Adapters & Client Equivalents
+Run the workspace sync script to propagate settings from `.agents/mcp.json` to all supported adapters:
 ```bash
 python3 .agents/scripts/agents-manager.py mcp sync
 ```
 
 * **VS Code / GitHub Copilot:** Reads `.vscode/mcp.json`.
-* **Cursor & Claude Code:** Reads `.mcp.json` in the workspace root.
+* **Cursor & Claude Code:** Reads `.mcp.json` in the workspace root (standalone Claude Code CLI: `claude mcp add playwright npx @playwright/mcp@latest`).
+* **OpenCode:** Reads `opencode.json`.
+* **Qwen Code:** Reads `.qwen/settings.json`.
+* **Hermes Agent:** Export via `python3 .agents/scripts/agents-manager.py mcp export --format hermes`.
+* **Claude Desktop / Windsurf / Other MCP Clients:** Use the same `mcpServers.playwright` JSON block (`command: "npx"`, `args: ["-y", "@playwright/mcp@latest"]`) in `claude_desktop_config.json`, Windsurf `mcp_config.json`, or the client's MCP settings file.
 
 ---
 
@@ -195,3 +199,14 @@ Once installed, the skill provides structured guidance and instructions (`SKILL.
 1. **Node.js Runtime:** Requires **Node.js 20 or newer** on your host machine.
 2. **Browser Binary Download:** On its first launch, Playwright will automatically download the necessary browser binaries (Chromium/Chrome) into your local cache directory.
 3. **Local Port Binding:** If testing local web servers (`http://localhost:3000`, `http://localhost:5173`), ensure the development server is running prior to prompting the assistant.
+
+---
+
+## 8. Playwright Resources Included in `ai-frontend-core`
+
+Active in `qa-testing` (plus `accessibility`, `web-components`, `full-frontend`, and `all` subsets):
+
+- **Agent:** `playwright-tester` (`.agents/agents/playwright-tester.md`)
+- **Skills:** `playwright-cli`, `playwright-generate-test`, `playwright-explore-website`, `playwright-automation-fill-in-form`, `kb-playwright-testing`
+- **Instruction:** `playwright-typescript` (`.agents/instructions/playwright-typescript.md`)
+- **MCP Server:** `playwright` (`.agents/mcp.json`)

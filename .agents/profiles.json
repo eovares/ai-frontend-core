@@ -500,8 +500,7 @@
         "mcp-implementation-security-review",
         "ai-prompt-engineering-safety-review",
         "boost-prompt",
-        "sandbox-npm-install",
-        "ai-agent-sandboxing"
+        "sandbox-npm-install"
       ],
       "agents": [
         "prompt-builder",

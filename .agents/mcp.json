@@ -22,6 +22,21 @@
       "url": "https://api.githubcopilot.com/mcp/",
       "description": "Official GitHub remote MCP server (github/github-mcp-server) for repositories, issues, pull requests, actions, and code security"
     },
+    "storybook": {
+      "type": "http",
+      "url": "http://localhost:6006/mcp",
+      "description": "Official Storybook MCP server (@storybook/addon-mcp) for local component APIs, stories, docs, and Vitest/a11y story testing"
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com",
+      "description": "Official Vercel remote MCP server for deployments, build/runtime logs, analytics, docs, and AI Gateway"
+    },
+    "cloudflare": {
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "description": "Official Cloudflare remote MCP server for Workers, DNS, R2, Zero Trust, and Cloudflare developer docs"
+    },
     "playwright": {
       "command": "npx",
       "args": [

@@ -119,7 +119,8 @@
       ],
       "mcp_servers": [
         "playwright",
-        "chrome-devtools"
+        "chrome-devtools",
+        "storybook"
       ]
     },
     "full-frontend": {
@@ -352,7 +353,9 @@
       "instructions": [],
       "prompts": [],
       "mcp_servers": [
-        "github"
+        "github",
+        "vercel",
+        "cloudflare"
       ]
     },
     "all": {

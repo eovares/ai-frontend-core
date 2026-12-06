@@ -144,6 +144,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **MCP** | `typescript-lsp` | `.agents/mcp.json` (`typescript-language-server` bridge) | Universal TypeScript/JavaScript Language Server Protocol (LSP) bridge for code intelligence, definitions, and diagnostics. Guide: [typescript-mcp-guide.md](../docs/typescript-mcp-guide.md). |
+| **MCP** | `storybook` | `.agents/mcp.json` (`http://localhost:6006/mcp`) | Official Storybook MCP server (`@storybook/addon-mcp`) exposing local component APIs, stories, docs, and Vitest/a11y testing. |
 
 #### 2.6. Specialized Web Accessibility Engineering (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -333,10 +334,12 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 ### 6. ☁️ CI/CD, GitHub Actions & Release Automation
 *Automated GitHub Actions pipelines, security hardening, workflow specifications, Dependabot maintenance, and automated package publishing.*
 
-#### 6.0. GitHub MCP Engine (MCP)
+#### 6.0. GitHub & Cloud Platform MCP Engines (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **MCP** | `github` | `.agents/mcp.json` (`https://api.githubcopilot.com/mcp/`) | Official GitHub remote MCP server (`github/github-mcp-server`) for repositories, issues, pull requests, actions, and code security. |
+| **MCP** | `vercel` | `.agents/mcp.json` (`https://mcp.vercel.com`) | Official Vercel remote MCP server for deployments, build/runtime logs, analytics, docs, and AI Gateway. |
+| **MCP** | `cloudflare` | `.agents/mcp.json` (`https://mcp.cloudflare.com/mcp`) | Official Cloudflare remote MCP server for Workers, DNS, R2, Zero Trust, and Cloudflare developer docs. |
 
 #### 6.1. Workflow Specifications & Release Pipelines (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |

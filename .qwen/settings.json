@@ -14,6 +14,10 @@
       "httpUrl": "https://mcp.figma.com/mcp",
       "description": "Official Figma remote MCP server for design context, canvas automation, and Code Connect"
     },
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/",
+      "description": "Official GitHub remote MCP server (github/github-mcp-server) for repositories, issues, pull requests, actions, and code security"
+    },
     "playwright": {
       "command": "npx",
       "args": [

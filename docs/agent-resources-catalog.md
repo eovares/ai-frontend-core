@@ -333,6 +333,11 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 ### 6. ☁️ CI/CD, GitHub Actions & Release Automation
 *Automated GitHub Actions pipelines, security hardening, workflow specifications, Dependabot maintenance, and automated package publishing.*
 
+#### 6.0. GitHub MCP Engine (MCP)
+| Type | Resource / File | Location | Specialization & Functional Description |
+| :--- | :--- | :--- | :--- |
+| **MCP** | `github` | `.agents/mcp.json` (`https://api.githubcopilot.com/mcp/`) | Official GitHub remote MCP server (`github/github-mcp-server`) for repositories, issues, pull requests, actions, and code security. |
+
 #### 6.1. Workflow Specifications & Release Pipelines (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |

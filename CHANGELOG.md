@@ -33,6 +33,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **governance**: Document generic .agents/context/ convention in AGENTS.md and scaffold it on attach
 - **skills**: Add context-sync skill and context-sync-agent for bidirectional context/ADR sync across AI assistants
 - **qa**: Import playwright-tester agent and playwright-automation-fill-in-form skill, and expand Playwright MCP/CLI client docs
+- **mcp**: Add official GitHub remote MCP server (github/github-mcp-server) and sync adapters
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

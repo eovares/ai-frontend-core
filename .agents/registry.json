@@ -1951,6 +1951,17 @@
       "created_at": "2026-12-06T06:17:49.181369+00:00",
       "updated_at": "2026-12-06T06:17:49.181369+00:00",
       "description": ""
+    },
+    "github": {
+      "name": "github",
+      "type": "mcp",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/mcp.json",
+      "created_at": "2026-12-06T06:37:00+00:00",
+      "updated_at": "2026-12-06T06:37:00+00:00",
+      "description": "Official GitHub remote MCP server (github/github-mcp-server) for repositories, issues, pull requests, actions, and code security"
     }
   }
 }

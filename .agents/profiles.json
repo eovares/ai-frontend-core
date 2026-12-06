@@ -351,7 +351,9 @@
       "agents": [],
       "instructions": [],
       "prompts": [],
-      "mcp_servers": []
+      "mcp_servers": [
+        "github"
+      ]
     },
     "all": {
       "description": "Complete ai-frontend-core hub: mounts all skills, agents, instructions, prompts, and MCP servers without filtering.",

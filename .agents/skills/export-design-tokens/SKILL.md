@@ -55,6 +55,8 @@ The folder `assets/` holds one HTML file per page template of the Figma structur
 | `divider-semantic.html` | `— Semantic —` |
 | `divider-themes.html` | `— Themes —` |
 | `themes.html` | `Theme - Sea` |
+| `divider-components.html` | `— Components —` |
+| `component-<name>.html` (20 files: icon, spinner, field, popover, menu-item, link, badge, tag, button, checkbox, radio, toggle, card, tooltip, text-field, alert, dropdown, modal, select, form) | `L<level> - <Name>` (illustrative, A5 postponed) |
 | `foundations-color.html`, `-typography`, `-space`, `-size`, `-border`, `-radius`, `-shadow`, `-opacity`, `-motion`, `-breakpoint`, `-z-index` | `Foundations - <Name>` |
 | `semantic-color.html`, `-typography`, `-space`, `-size`, `-radius`, `-border-width`, `-elevation`, `-layer`, `-motion`, `-opacity` | `Semantic - <Block>` |
 

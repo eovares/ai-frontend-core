@@ -44,6 +44,22 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 - HTML page structure, one page per category, as in the Figma page templates: a header band with the part as overline and the category as title; a Definition, where the first paragraph of `$description` is the lead and paragraphs are split by a blank line; then the tokens table. Each value has a neutral sample, and its raw value sits below it in mono: a colour swatch for colours, a bar for dimensions and durations, a tile for shadows (offset and blur are resolved one by one), a fill for opacity, and a sample text for font families and sizes.
 - The HTML uses the frame roles of the design-system HTML notes (surface, text and border roles, with light values from the Sea theme). It is responsive: below 900 px the table stacks.
 
+## HTML page templates
+
+The folder `assets/` holds one HTML file per page template of the Figma structure. They are visual proxies: the values shown must come from `tokens/`, and the page text must match the markdown templates in `design-system-context.md` (section 5) of the design-tokens repo.
+
+| File | Page |
+| :--- | :--- |
+| `cover.html` | Cover |
+| `divider-foundations.html` | `— Foundations —` |
+| `divider-semantic.html` | `— Semantic —` |
+| `divider-themes.html` | `— Themes —` |
+| `themes.html` | `Theme - Sea` |
+| `foundations-color.html`, `-typography`, `-space`, `-size`, `-border`, `-radius`, `-shadow`, `-opacity`, `-motion`, `-breakpoint`, `-z-index` | `Foundations - <Name>` |
+| `semantic-color.html`, `-typography`, `-space`, `-size`, `-radius`, `-border-width`, `-elevation`, `-layer`, `-motion`, `-opacity` | `Semantic - <Block>` |
+
+Use the file that matches the page name. Do not edit a file to add a value that is not in `tokens/`.
+
 ## Files
 
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Themes</title>
+<title>Theme - Sea</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,26 +27,27 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
 .block{padding:56px 0}
+.block.tight{padding-top:0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;padding:20px}
 .card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
 .card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
-.tag{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-top:10px}
-.specimen{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
-.panel.light{background:#F8F9FA;color:#1A1E26}
+.panel.light{background:#FFFFFF;color:#1A1E26}
 .panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#2F3542}
 .panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
 .btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
 .panel.light .btn{background:#285A8D;color:#FFFFFF}
-.panel.dark .btn{background:#84AFDD;color:#1A1E26}
+.panel.dark .btn{background:#84AFDD;color:#0E1117}
 .lnk{display:block;margin-top:20px;font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:3px}
 .panel.light .lnk{color:#285A8D}
 .panel.dark .lnk{color:#A8CBF2}
-.mono{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--text-subtle)}
+.mono{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:20px 0 0}
+.panel.light .mono{color:#4B5260}
+.panel.dark .mono{color:#AAB0BB}
+.note{font-size:14px;line-height:20px;color:var(--text-subtle);margin:12px 0 0}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
@@ -56,7 +57,7 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){
   .title{font-size:36px;line-height:44px}
-  .grid,.grid3,.specimen{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -66,9 +67,9 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline">Design tokens / Themes</p>
-      <h1 class="title">Themes</h1>
-      <p class="summary">Modes and brands that change the semantic roles without changing components.</p>
+      <p class="overline">THEMES</p>
+      <h1 class="title">Theme - Sea</h1>
+      <p class="summary">Light and dark appearance that changes the semantic roles without changing components.</p>
     </div>
   </header>
 
@@ -76,54 +77,47 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
   <section class="block">
     <div class="col">
       <p class="overline">Definition</p>
-      <p class="lead">A theme changes the values of the semantic roles, so the same components look right in another mode or brand.</p>
-      <p class="para">There are two independent axes. The mode sets light or dark. The brand sets the identity colors of the product. Each theme overrides only the roles it changes; everything else is inherited from Semantic.</p>
+      <p class="lead">A theme changes the values of the semantic roles, so the same components look right in another mode.</p>
+      <p class="para">The mode sets light or dark. The theme overrides only the roles it changes; everything else is inherited from Semantic.</p>
     </div>
   </section>
 
-  <!-- C. Modes and brands -->
-  <section class="block" style="padding-top:0">
+  <!-- C. Specimen: light and dark -->
+  <section class="block tight">
     <div class="col">
-      <p class="overline">Modes</p>
-      <div class="grid">
-        <article class="card"><h3>Light</h3><p>Default mode. Dark text on light surfaces.</p></article>
-        <article class="card"><h3>Dark</h3><p>Light text on dark surfaces. Brand fills lighten to keep contrast.</p></article>
-      </div>
-
-      <p class="overline" style="margin-top:48px">Brands</p>
-      <div class="grid3">
-        <article class="card"><h3>Sea</h3><p>Default brand in v1. Blue fills for primary actions and links.</p><span class="tag">Active in v1</span></article>
-        <article class="card"><h3>Orchid</h3><p>Magenta brand. Defined, not shown in v1.</p><span class="tag">Not active in v1</span></article>
-        <article class="card"><h3>Jungle</h3><p>Lime brand. Defined, not shown in v1.</p><span class="tag">Not active in v1</span></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- D. Specimen -->
-  <section class="block" style="padding-top:0">
-    <div class="col">
-      <p class="overline">Specimen: Sea in light and dark</p>
-      <div class="specimen">
+      <p class="overline">Specimen: light and dark</p>
+      <div class="grid2">
         <div class="panel light">
           <p class="cap">Light</p>
           <span class="btn">Primary action</span>
           <a class="lnk">Link text</a>
-          <p class="mono" style="margin-top:20px;color:#4F5561">background.brand #285A8D · text.link #285A8D</p>
+          <p class="mono">background.brand #285A8D · text.link #285A8D</p>
         </div>
         <div class="panel dark">
           <p class="cap">Dark</p>
           <span class="btn">Primary action</span>
           <a class="lnk">Link text</a>
-          <p class="mono" style="margin-top:20px;color:#AAB0BB">background.brand #84AFDD · text.link #A8CBF2</p>
+          <p class="mono">background.brand #84AFDD · text.link #A8CBF2</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- E. Overrides -->
-  <section class="block" style="padding-top:0">
+  <!-- D. Modes -->
+  <section class="block tight">
     <div class="col">
-      <p class="overline">What Sea overrides</p>
+      <p class="overline">Modes</p>
+      <div class="grid2">
+        <article class="card"><h3>Light</h3><p>Default mode. Dark text on light surfaces.</p></article>
+        <article class="card"><h3>Dark</h3><p>Light text on dark surfaces. Primary fills lighten to keep contrast.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. Overrides -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">What the theme overrides</p>
       <table>
         <thead><tr><th>Token</th><th>Role</th></tr></thead>
         <tbody>
@@ -134,12 +128,12 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
           <tr><td class="code">border.selected</td><td>Selected items</td></tr>
         </tbody>
       </table>
-      <p class="para" style="font-size:14px;color:var(--text-subtle)">text.link is not overridden by Sea. It takes the mode value: blue.700 in light, blue.300 in dark.</p>
+      <p class="note">text.link is not a brand role. It stays a fixed blue in every theme and changes only with the mode.</p>
     </div>
   </section>
 
   <!-- F. Figma location -->
-  <section class="block" style="padding-top:0">
+  <section class="block tight">
     <div class="col">
       <p class="overline">Figma location</p>
       <table>
@@ -157,7 +151,7 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
-        <a href="#">Docs overview: design-tokens/themes/overview.md</a>
+        <a href="#">Docs file: themes/overview.md</a>
         <a href="#">Semantic divider</a>
       </div>
     </div>

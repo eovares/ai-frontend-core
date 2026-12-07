@@ -24,9 +24,17 @@ Open decisions: none.
 """
 
 
+PROFILE = {
+    "forbidden_segments": ["primary", "h1", "h2"],
+    "group_roots": {"space": ["space"], "color": ["surface", "background", "text"],
+                    "emphasis": ["background", "text"]},
+    "tshirt_groups": ["size"],
+}
+
+
 class VerifySemanticBlockTests(unittest.TestCase):
-    def errors(self, text, group=None):
-        return [m for _, level, m in check_text(text, group) if level == "error"]
+    def errors(self, text, group=None, profile=PROFILE):
+        return [m for _, level, m in check_text(text, group, profile) if level == "error"]
 
     def test_good_block_passes(self):
         self.assertEqual(self.errors(GOOD, "space"), [])
@@ -65,6 +73,18 @@ class VerifySemanticBlockTests(unittest.TestCase):
     def test_forbidden_segment_is_an_error(self):
         text = GOOD.replace("space.inset.default", "space.inset.h1")
         self.assertTrue(any("not allowed" in m for m in self.errors(text, "space")))
+
+    def test_without_a_profile_no_name_rule_applies(self):
+        text = GOOD.replace("space.inset.default", "space.inset.h1")
+        self.assertEqual(self.errors(text, "space", profile={}), [])
+
+    def test_without_a_profile_any_group_is_accepted(self):
+        self.assertEqual(self.errors(GOOD, "color", profile={}), [])
+
+    def test_tshirt_segment_outside_tshirt_group_warns(self):
+        text = GOOD.replace("space.inset.tight", "space.inset.large")
+        warnings = [m for _, level, m in check_text(text, "space", PROFILE) if level == "warning"]
+        self.assertTrue(any("T-shirt" in m for m in warnings))
 
 
 if __name__ == "__main__":

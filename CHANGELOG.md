@@ -52,6 +52,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: Document interactive npm login and secure user-level token setup for GitHub Packages.
 - **docs**: Document docs/adr/ vs local .agents/context/ boundary and npmignore auto-sync
 - **agents**: Remove ai-agent-sandboxing skill and document SDD artifact locations and Git exclusion rules in .agents/instructions/memory.md
+- **docs**: Expand hybrid-hierarchical-ai-platform-blueprint.md into an expert-level technical architecture reference covering context engineering, OWASP agentic security, OTel observability, control API, and Engineering Department subgraph
 
 ### Fixed
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.

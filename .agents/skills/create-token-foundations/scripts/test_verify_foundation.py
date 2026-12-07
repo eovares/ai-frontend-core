@@ -31,8 +31,11 @@ Short notes:
 """
 
 
-def messages(text, group=None):
-    return [message for _, message in check_text(text, group=group)]
+PROFILE = {"forbidden_segments": ["small", "medium", "large", "xl", "primary", "brand"]}
+
+
+def messages(text, group=None, profile=None):
+    return [message for _, message in check_text(text, group=group, profile=profile)]
 
 
 class VerifyFoundationTests(unittest.TestCase):
@@ -51,13 +54,22 @@ class VerifyFoundationTests(unittest.TestCase):
         text = VALID.replace("`space.16`", "`size.16`")
         self.assertTrue(any("does not start with group 'space.'" in m for m in messages(text, "space")))
 
-    def test_t_shirt_name_fails(self):
+    def test_forbidden_name_fails_with_profile(self):
         text = VALID.replace("`space.16`", "`space.large`")
-        self.assertTrue(any("forbidden name 'large'" in m for m in messages(text, "space")))
+        self.assertTrue(any("forbidden name 'large'" in m for m in messages(text, "space", PROFILE)))
 
-    def test_primary_name_fails(self):
+    def test_forbidden_name_is_allowed_without_profile(self):
+        text = VALID.replace("`space.16`", "`space.large`")
+        self.assertEqual(check_text(text, group="space"), [])
+
+    def test_primary_name_fails_with_profile(self):
         text = VALID.replace("`space.16`", "`space.primary`")
-        self.assertTrue(any("forbidden name 'primary'" in m for m in messages(text, "space")))
+        self.assertTrue(any("forbidden name 'primary'" in m for m in messages(text, "space", PROFILE)))
+
+    def test_profile_can_change_the_table_header(self):
+        text = VALID.replace("| Token | Value | Meaning | Use |", "| Token | Value | Notes | Use |", 1)
+        profile = {"table_header": ["Token", "Value", "Notes", "Use"]}
+        self.assertEqual(check_text(text, group="space", profile=profile), [])
 
     def test_duplicate_token_fails(self):
         text = VALID.replace("`space.16`", "`space.0`")

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form: page template example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface-sunken:#F1F3F5;
+  --surface-default:#F8F9FA;
+  --surface-raised:#FFFFFF;
+  --text-default:#1A1E26;
+  --text-subtle:#4B5260;
+  --border-default:#E3E6EA;
+  --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.frame{width:100%;max-width:1280px;margin:0 auto}
+.col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+.band{background:var(--surface-sunken);padding:64px 0 56px}
+.overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
+.title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
+.summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
+.block{padding:56px 0}
+.block.tight{padding-top:0}
+.lead{font-size:20px;line-height:30px;margin:16px 0 0}
+.para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;padding:20px}
+.card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
+.card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
+.panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
+.panel.light{background:#FFFFFF;color:#1A1E26}
+.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#2F3542}
+.panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
+.btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
+.panel.light .btn{background:#285A8D;color:#FFFFFF}
+.panel.dark .btn{background:#84AFDD;color:#0E1117}
+.lnk{display:block;margin-top:20px;font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:3px}
+.panel.light .lnk{color:#285A8D}
+.panel.dark .lnk{color:#A8CBF2}
+.mono{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:20px 0 0}
+.panel.light .mono{color:#4B5260}
+.panel.dark .mono{color:#AAB0BB}
+.note{font-size:14px;line-height:20px;color:var(--text-subtle);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+.related{border-top:1px solid var(--border-default);padding:40px 0 64px}
+.links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
+.links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .title{font-size:36px;line-height:44px}
+  .grid2{grid-template-columns:1fr}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chip{font:500 14px/20px var(--font-sans);border:1px solid var(--border-default);border-radius:999px;padding:8px 14px;background:var(--surface-raised);color:var(--text-default)}
+.chip.s-hover{background:#EEF1F4}
+.chip.s-pressed{background:#E3E6EA}
+.chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
+.chip.s-disabled{color:#8A909C;background:#F6F7F9}
+.chip.s-selected{border-color:#285A8D;color:#285A8D}
+.chip.s-error{border-color:#B42318;color:#B42318}
+.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+td code{font-family:var(--font-mono);font-size:12px}
+.def dt{font-weight:600;font-size:14px;margin-top:16px}
+.def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- A. Header band -->
+  <header class="band">
+    <div class="col">
+      <p class="overline">Components / L3</p>
+      <h1 class="title">Form<span class="tag-status">Illustrative (A5)</span></h1>
+      <p class="summary">A group of fields and actions that submits data. Composed of `field`, `text-field`, `select`, `checkbox`, `radio` and `button`.</p>
+    </div>
+  </header>
+
+  <!-- B. Definition -->
+  <section class="block">
+    <div class="col">
+      <p class="overline">Definition</p>
+      <p class="lead">A group of fields and actions that submits data. Composed of `field`, `text-field`, `select`, `checkbox`, `radio` and `button`.</p>
+      <p class="para">A form states its errors at the top and at each field.</p>
+    </div>
+  </section>
+
+  <!-- C. Uses and specimen -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Uses</p>
+      <p class="para" style="margin-top:12px">Uses field, text-field, select, checkbox, radio, button and alert.</p>
+      <p class="overline" style="margin-top:40px">Specimen: states</p>
+      <div class="chips"><span class="chip ">default</span><span class="chip s-disabled">disabled</span><span class="chip s-error">error</span><span class="chip ">loading</span></div>
+      <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
+    </div>
+  </section>
+
+  <!-- D. Tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Tokens</p>
+      <table>
+        <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Use</th></tr></thead>
+        <tbody><tr><td class="code">Field stack</td><td class="code"><code>space.stack.default</code></td><td>default</td><td>Between fields</td></tr><tr><td class="code">Group gap</td><td class="code"><code>space.gap.default</code></td><td>default</td><td>Between grouped controls (checkbox group, radio group)</td></tr><tr><td class="code">Section gap</td><td class="code"><code>space.stack.section.compact</code></td><td>default</td><td>Between form sections; steps down one level below 768 px</td></tr><tr><td class="code">Error summary</td><td class="code"><code>alert</code> (danger)</td><td>error</td><td>At the top, lists each error</td></tr><tr><td class="code">Actions</td><td class="code"><code>button</code> (primary and secondary)</td><td>default, loading</td><td>Submit and cancel</td></tr><tr><td class="code">Action gap</td><td class="code"><code>space.gap.default</code></td><td>default</td><td>Between buttons</td></tr><tr><td class="code">Heading</td><td class="code"><code>typography.heading.small</code>, <code>text.default</code></td><td>default</td><td>Form heading</td></tr><tr><td class="code">Disabled form</td><td class="code">the nested controls' disabled roles</td><td>disabled</td><td>Whole form unavailable</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- E. Format and behaviors -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Format and behavior</p>
+      <dl class="def">
+        <dt>Format</dt><dd><code>&lt;form&gt;</code> with a submit button. APG: — (native form).</dd>
+        <dt>What stays out</dt><dd>A form that shows errors only in color; a submit that clears the data on error.</dd>
+        <dt>Behaviors</dt><dd>On error, focus moves to the error summary; each error links to its field (3.3.1, 3.3.3); the summary is announced (<code>role="alert"</code>); a loading form keeps the entered data and sets <code>aria-busy</code> on the submit button (3.3.4 and 3.3.7 apply to the data entry rules).</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- F. Figma location -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Figma location</p>
+      <table>
+        <tbody>
+          <tr><td>Page</td><td>L3 - Form</td></tr>
+          <tr><td>Collection</td><td>Semantic (modes: Light, Dark). Components use semantic roles only.</td></tr>
+          <tr><td>Variables</td><td>None on this page; the page shows the resolved roles.</td></tr>
+          <tr><td>Styles</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- G. Related -->
+  <footer class="related">
+    <div class="col">
+      <p class="overline">Related</p>
+      <div class="links">
+        <a href="#">Components divider: — Components —</a>
+        <a href="#">Semantic divider</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

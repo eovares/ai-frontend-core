@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
+<style>:root{--sea-brand:#285A8D;--sea-brand-dark:#84AFDD;--sea-link-dark:#A8CBF2}
+
 :root{
   --surface-sunken:#F1F3F5;
   --surface-default:#F8F9FA;
@@ -39,11 +40,11 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#2F3542}
 .panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
 .btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
-.panel.light .btn{background:#285A8D;color:#FFFFFF}
-.panel.dark .btn{background:#84AFDD;color:#0E1117}
+.panel.light .btn{background:var(--sea-brand);color:#FFFFFF}
+.panel.dark .btn{background:var(--sea-brand-dark);color:#0E1117}
 .lnk{display:block;margin-top:20px;font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:3px}
-.panel.light .lnk{color:#285A8D}
-.panel.dark .lnk{color:#A8CBF2}
+.panel.light .lnk{color:var(--sea-brand)}
+.panel.dark .lnk{color:var(--sea-link-dark)}
 .mono{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:20px 0 0}
 .panel.light .mono{color:#4B5260}
 .panel.dark .mono{color:#AAB0BB}
@@ -60,18 +61,140 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
   .grid2{grid-template-columns:1fr}
 }
 
+.panel.light{--s-ok:#05893E;--s-oktxt:#026A2F;--s-bg:#FFFFFF;--s-fg:#1A1E26;--s-sub:#4B5260;--s-line:#8A909C;--s-soft:#E3E6EA;--s-brand:#285A8D;--s-brand-h:#1A446E;--s-brand-p:#0D2F50;--s-on:#FFFFFF;--s-link:#285A8D;--s-fill-h:#EEF1F4;--s-fill-p:#E3E6EA;--s-dis-fg:#8A909C;--s-dis-bg:#F6F7F9;--s-err:#B42318;--s-focus:#285A8D;--s-inv-bg:#1A1E26;--s-inv-fg:#F8F9FA}
+.panel.dark{--s-ok:#77BE87;--s-oktxt:#9FD8AA;--s-bg:#1A1E26;--s-fg:#F8F9FA;--s-sub:#AAB0BB;--s-line:#6B7280;--s-soft:#2F3542;--s-brand:#84AFDD;--s-brand-h:#A8CBF2;--s-brand-p:#C6E1FF;--s-on:#0E1117;--s-link:#A8CBF2;--s-fill-h:#2F3542;--s-fill-p:#0E1117;--s-dis-fg:#6B7280;--s-dis-bg:#2F3542;--s-err:#FFB0A6;--s-focus:#A8CBF2;--s-inv-bg:#F8F9FA;--s-inv-fg:#1A1E26}
+.sp-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;text-align:center}
+.srow .grid2>*{min-width:0}
+.sp-stage>*{max-width:100%}
+.sp-stage .sp-lab{text-align:left;width:240px}
+.sp-stage .sp-help{text-align:left}
+.sp-btn{display:inline-flex;align-items:center;gap:8px;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent;background:var(--s-brand);color:var(--s-on)}
+.sp-btn.sp-sec{background:var(--s-bg);color:var(--s-fg);border-color:var(--s-line)}
+.sp-btn.s-hover{background:var(--s-brand-h)}
+.sp-btn.sp-sec.s-hover{background:var(--s-fill-h);color:var(--s-fg)}
+.sp-btn.s-pressed{background:var(--s-brand-p)}
+.sp-btn.sp-sec.s-pressed{background:var(--s-fill-p);color:var(--s-fg)}
+.sp-btn.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-btn.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
+.sp-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp-rot .9s linear infinite}
+@keyframes sp-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp-spin,.sp-spin-l.s-loading{animation:none}}
+.sp-alert{display:flex;flex-direction:column;gap:4px;width:280px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-left:4px solid var(--s-brand);border-radius:8px;padding:12px 16px;font:400 14px/20px var(--font-sans)}
+.sp-alert b{font-weight:600}
+.sp-alert span{color:var(--s-sub)}
+.sp-badge{display:inline-block;background:var(--s-brand);color:var(--s-on);border-radius:999px;padding:2px 8px;font:600 12px/16px var(--font-sans)}
+.sp-card{display:flex;flex-direction:column;gap:6px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:16px;font:400 14px/20px var(--font-sans)}
+.sp-card b{font:600 16px/24px var(--font-sans)}
+.sp-card span{color:var(--s-sub)}
+.sp-card.s-hover{background:var(--s-fill-h)}
+.sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-opt{display:inline-flex;align-items:center;gap:10px;font:400 16px/24px var(--font-sans);color:var(--s-fg)}
+.sp-opt.s-disabled{color:var(--s-dis-fg)}
+.sp-box{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--s-line);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--s-on);background:var(--s-bg)}
+.sp-box.sp-round{border-radius:50%}
+.sp-box.sp-round.s-selected{border-color:var(--s-brand)}
+.sp-box.sp-round.s-selected::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--s-brand)}
+.sp-box.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
+.sp-box.s-hover{border-color:var(--s-brand)}
+.sp-box.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-box.s-disabled{border-color:var(--s-dis-fg);background:var(--s-dis-bg)}
+.sp-box.s-error{border-color:var(--s-err)}
+.sp-tg{position:relative;display:inline-block;width:40px;height:24px;box-sizing:border-box;border-radius:12px;background:var(--s-fill-p);border:2px solid var(--s-line)}
+.sp-tg .sp-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--s-line)}
+.sp-tg.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
+.sp-tg.s-selected .sp-knob{left:18px;background:var(--s-on)}
+.sp-tg.s-hover{border-color:var(--s-brand)}
+.sp-tg.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-tg.s-disabled{background:var(--s-dis-bg);border-color:var(--s-dis-bg)}
+.sp-tg.s-disabled .sp-knob{background:var(--s-dis-fg)}
+.sp-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--s-line);border-radius:999px;padding:4px 12px;font:500 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
+.sp-tag i{font-style:normal;color:var(--s-sub)}
+.sp-tag.s-hover{background:var(--s-fill-h)}
+.sp-tag.s-selected{border-color:var(--s-brand);color:var(--s-brand)}
+.sp-tag.s-disabled{color:var(--s-dis-fg);background:var(--s-dis-bg);border-color:transparent}
+.sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-lab{display:block;font:500 14px/20px var(--font-sans);color:var(--s-fg);margin-bottom:6px}
+.sp-in{width:240px;box-sizing:border-box;border:1px solid var(--s-line);border-radius:6px;padding:10px 12px;background:var(--s-bg);color:var(--s-sub);font:400 16px/24px var(--font-sans)}
+.sp-in.s-hover{border-color:var(--s-brand)}
+.sp-in.s-focus{outline:2px solid var(--s-focus);outline-offset:2px;color:var(--s-fg)}
+.sp-in.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
+.sp-in.s-error{border-color:var(--s-err)}
+.sp-in.s-success{border-color:var(--s-ok)}
+.sp-help.sp-oktxt{color:var(--s-oktxt)}
+.sp-in.s-inherited{border-style:dashed}
+.sp-help{font:400 12px/16px var(--font-sans);color:var(--s-sub);margin-top:4px;width:240px}
+.sp-errtxt{color:var(--s-err)}
+.sp-parts{margin-top:10px;border-top:1px dashed var(--s-line);padding-top:10px}
+.sp-aa{display:inline-block;font:600 16px/20px Inter,sans-serif}
+.sp-glyphs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end}
+.sp-gcell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sp-pair{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sp-trig{display:flex;justify-content:space-between;align-items:center;color:var(--s-fg)}
+.sp-chev{color:var(--s-sub)}
+.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg)}
+.sp-opt-row.sp-on{background:var(--s-fill-h);font-weight:600}
+.sp-mi{width:220px;box-sizing:border-box;padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
+.sp-mi.s-hover{background:var(--s-fill-h)}
+.sp-mi.s-pressed{background:var(--s-fill-p)}
+.sp-mi.s-selected{color:var(--s-brand);font-weight:600}
+.sp-mi.s-disabled{color:var(--s-dis-fg)}
+.sp-mi.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-lnk{font:400 16px/24px var(--font-sans);color:var(--s-link);text-decoration:underline;text-underline-offset:3px}
+.sp-lnk.s-hover{color:var(--s-brand-h)}
+.sp-lnk.s-pressed{color:var(--s-brand-p)}
+.sp-lnk.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-lnk.s-disabled{color:var(--s-dis-fg);text-decoration:none}
+.sp-ico{color:var(--s-fg)}
+.sp-ico.s-disabled{color:var(--s-dis-fg)}
+.sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-fill-p);border-top-color:var(--s-brand)}
+.sp-spin-l.s-loading{animation:sp-rot .9s linear infinite}
+.sp-cap{margin-left:8px;font:400 14px/20px var(--font-sans);color:var(--s-sub)}
+.sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:6px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
+.sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
+.sp-modal b{font:600 16px/24px var(--font-sans);display:block}
+.sp-modal p{margin:8px 0 16px;color:var(--s-sub)}
+.sp-acts{display:flex;gap:8px;justify-content:flex-end}
+.sp-form{display:flex;flex-direction:column;width:240px}
+.sp-form .sp-in{width:100%}
+
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .chip{font:500 14px/20px var(--font-sans);border:1px solid var(--border-default);border-radius:999px;padding:8px 14px;background:var(--surface-raised);color:var(--text-default)}
 .chip.s-hover{background:#EEF1F4}
 .chip.s-pressed{background:#E3E6EA}
 .chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
 .chip.s-disabled{color:#8A909C;background:#F6F7F9}
-.chip.s-selected{border-color:#285A8D;color:#285A8D}
+.chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
 .chip.s-error{border-color:#B42318;color:#B42318}
 .tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
 td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
+.srow{margin-top:24px}
+.scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
+.sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
+.panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
+.panel.light .sx.s-hover{background:#1A446E;color:#FFFFFF}
+.panel.light .sx.s-pressed{background:#0D2F50;color:#FFFFFF}
+.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:3px}
+.panel.light .sx.s-disabled{background:#F6F7F9;color:#8A909C;border-color:#E3E6EA}
+.panel.light .sx.s-selected{background:#FFFFFF;color:var(--sea-brand);border-color:var(--sea-brand)}
+.panel.light .sx.s-error{background:#FFFFFF;color:#B42318;border-color:#B42318}
+.panel.dark .sx{background:var(--sea-brand-dark);color:#0E1117}
+.panel.dark .sx.s-hover{background:#A8CBF2;color:#0E1117}
+.panel.dark .sx.s-pressed{background:#C6E1FF;color:#0E1117}
+.panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:3px}
+.panel.dark .sx.s-disabled{background:#2F3542;color:#6B7280}
+.panel.dark .sx.s-selected{background:transparent;color:#A8CBF2;border-color:#A8CBF2}
+.panel.dark .sx.s-error{background:transparent;color:#FFB0A6;border-color:#F5877B}
+
+.l-cell{background:#FFFFFF;color:#1A1E26}
+.d-cell{background:#1A1E26;color:#F8F9FA}
+.sw-bg{display:inline-block;width:28px;height:18px;border-radius:4px;border:1px solid rgba(128,128,128,.35);vertical-align:middle;margin-right:6px}
+.sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;vertical-align:middle;margin-right:6px}
+.sw-aa{display:inline-block;font:600 14px/18px Inter,sans-serif;vertical-align:middle;margin-right:6px}
+.sw-v{font:400 12px/18px "Geist Mono",monospace;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -101,8 +224,9 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Uses popover, menu-item and button.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="chips"><span class="chip ">default</span><span class="chip s-focus">focus-visible</span><span class="chip ">open</span><span class="chip ">closed</span><span class="chip ">per item</span></div>
+      <div class="srow"><p class="scap">default</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Choose an option<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;border-radius:6px;background:#F1F3F5;border:1px solid rgba(128,128,128,.35)"></span><span class="sp-cap">Trigger fill<br>#F1F3F5 / #285A8D</span></div><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;box-sizing:border-box;border:2px solid #858D98;border-radius:6px"></span><span class="sp-cap">Trigger outline<br>#858D98</span></div><div class="sp-gcell"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:#4B5260;display:block"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span class="sp-cap">Trigger icon<br>#4B5260</span></div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Choose an option<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;border-radius:6px;background:#2F3542;border:1px solid rgba(128,128,128,.35)"></span><span class="sp-cap">Trigger fill<br>#2F3542 / #84AFDD</span></div><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;box-sizing:border-box;border:2px solid #858D98;border-radius:6px"></span><span class="sp-cap">Trigger outline<br>#858D98</span></div><div class="sp-gcell"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:#CED3DA;display:block"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span class="sp-cap">Trigger icon<br>#CED3DA</span></div></div></div></div></div><div class="srow"><p class="scap">focus-visible</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig s-focus">Choose an option<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;box-sizing:border-box;border:2px solid #285A8D;border-radius:6px"></span><span class="sp-cap">Trigger focus<br>#285A8D / 2 px / 2 px</span></div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig s-focus">Choose an option<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;box-sizing:border-box;border:2px solid #A8CBF2;border-radius:6px"></span><span class="sp-cap">Trigger focus<br>#A8CBF2 / 2 px / 2 px</span></div></div></div></div></div><div class="srow"><p class="scap">open</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;border-radius:6px;background:#FFFFFF;border:1px solid rgba(128,128,128,.35)"></span><span class="sp-cap">Menu surface<br>#FFFFFF</span></div><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;box-sizing:border-box;border:2px solid #E3E6EA;border-radius:6px"></span><span class="sp-cap">Menu border<br>#E3E6EA</span></div><div class="sp-gcell"><span class="sp-cap">{&quot;color&quot;:&quot;{elevation.color.overlay}&quot;,&quot;offsetX&quot;:{&quot;value&quot;:0...</span><span class="sp-cap">Menu shadow<br>{&quot;color&quot;:&quot;{elevation.color.overlay}&quot;,&quot;offsetX&quot;:{&quot;value&quot;:0...</span></div><div class="sp-gcell"><span class="sp-cap">200</span><span class="sp-cap">Menu stacking<br>200 / 500</span></div><div class="sp-gcell"><span style="display:inline-block;width:64px;height:40px;box-sizing:border-box;border:2px solid currentColor;border-radius:8.0px"></span><span class="sp-cap">Menu corners<br>8 px</span></div><div class="sp-gcell"><span style="display:inline-block;width:8.0px;height:12px;border-radius:2px;background:currentColor;opacity:.55"></span><span class="sp-cap">Menu inset<br>8 px</span></div><div class="sp-gcell"><span class="sp-cap">rule</span><span class="sp-cap">Enter and exit<br>—</span></div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;border-radius:6px;background:#2F3542;border:1px solid rgba(128,128,128,.35)"></span><span class="sp-cap">Menu surface<br>#2F3542</span></div><div class="sp-gcell"><span style="display:inline-block;width:64px;height:32px;box-sizing:border-box;border:2px solid #4B5260;border-radius:6px"></span><span class="sp-cap">Menu border<br>#4B5260</span></div><div class="sp-gcell"><span class="sp-cap">{&quot;color&quot;:&quot;{elevation.color.overlay}&quot;,&quot;offsetX&quot;:{&quot;value&quot;:0...</span><span class="sp-cap">Menu shadow<br>{&quot;color&quot;:&quot;{elevation.color.overlay}&quot;,&quot;offsetX&quot;:{&quot;value&quot;:0...</span></div><div class="sp-gcell"><span class="sp-cap">200</span><span class="sp-cap">Menu stacking<br>200 / 500</span></div><div class="sp-gcell"><span style="display:inline-block;width:64px;height:40px;box-sizing:border-box;border:2px solid currentColor;border-radius:8.0px"></span><span class="sp-cap">Menu corners<br>8 px</span></div><div class="sp-gcell"><span style="display:inline-block;width:8.0px;height:12px;border-radius:2px;background:currentColor;opacity:.55"></span><span class="sp-cap">Menu inset<br>8 px</span></div><div class="sp-gcell"><span class="sp-cap">rule</span><span class="sp-cap">Enter and exit<br>—</span></div></div></div></div></div><div class="srow"><p class="scap">closed</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig s-closed">Choose an option<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span class="sp-cap">rule</span><span class="sp-cap">Enter and exit<br>—</span></div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig s-closed">Choose an option<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span class="sp-cap">rule</span><span class="sp-cap">Enter and exit<br>—</span></div></div></div></div></div><div class="srow"><p class="scap">per item</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span class="sp-cap">rule</span><span class="sp-cap">Items<br>—</span></div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div><div class="sp-glyphs sp-parts"><div class="sp-gcell"><span class="sp-cap">rule</span><span class="sp-cap">Items<br>—</span></div></div></div></div></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
+
     </div>
   </section>
 
@@ -111,8 +235,8 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Tokens</p>
       <table>
-        <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Use</th></tr></thead>
-        <tbody><tr><td class="code">Trigger fill</td><td class="code"><code>background.neutral</code> (secondary) or <code>background.brand</code> (primary)</td><td>default</td><td>Same as button</td></tr><tr><td class="code">Trigger outline</td><td class="code"><code>border.control</code></td><td>default</td><td>Boundary</td></tr><tr><td class="code">Trigger icon</td><td class="code"><code>icon.default</code>, chevron</td><td>default</td><td>Open indicator</td></tr><tr><td class="code">Trigger focus</td><td class="code"><code>border.focus</code> (<code>border.width.focus</code>, <code>border.width.focus-offset</code>)</td><td>focus-visible</td><td>Ring</td></tr><tr><td class="code">Menu surface</td><td class="code"><code>surface.overlay</code></td><td>open</td><td>Floating menu</td></tr><tr><td class="code">Menu border</td><td class="code"><code>border.default</code></td><td>open</td><td>Edge</td></tr><tr><td class="code">Menu shadow</td><td class="code"><code>elevation.overlay</code></td><td>open</td><td>Floats</td></tr><tr><td class="code">Menu stacking</td><td class="code"><code>layer.dropdown</code>; <code>layer.popover</code> inside a modal</td><td>open</td><td>Stacking rule</td></tr><tr><td class="code">Menu corners</td><td class="code"><code>radius.container</code></td><td>open</td><td>Container</td></tr><tr><td class="code">Menu inset</td><td class="code"><code>space.inset.tight</code></td><td>open</td><td>Inside the menu</td></tr><tr><td class="code">Items</td><td class="code"><code>menu-item</code></td><td>per item</td><td>Each row</td></tr><tr><td class="code">Enter and exit</td><td class="code"><code>motion.reveal.enter</code>, <code>motion.reveal.exit</code></td><td>open, closed</td><td>0 ms passes</td></tr></tbody>
+        <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+        <tbody><tr><td class="code">Trigger fill</td><td class="code"><code>background.neutral</code> (secondary) or <code>background.brand</code> (primary)</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#F1F3F5"></span><span class="sw-v">#F1F3F5</span><br><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span><br><span class="sw-bg" style="background:#84AFDD"></span><span class="sw-v">#84AFDD</span></td><td>Same as button</td></tr><tr><td class="code">Trigger outline</td><td class="code"><code>border.control</code></td><td>default</td><td class="l-cell"><span class="sw-bd" style="border-color:#858D98"></span><span class="sw-v">#858D98</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#858D98"></span><span class="sw-v">#858D98</span></td><td>Boundary</td></tr><tr><td class="code">Trigger icon</td><td class="code"><code>icon.default</code>, chevron</td><td>default</td><td class="l-cell"><span class="sw-aa" style="color:#4B5260">Aa</span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-aa" style="color:#CED3DA">Aa</span><span class="sw-v">#CED3DA</span></td><td>Open indicator</td></tr><tr><td class="code">Trigger focus</td><td class="code"><code>border.focus</code> (<code>border.width.focus</code>, <code>border.width.focus-offset</code>)</td><td>focus-visible</td><td class="l-cell"><span class="sw-bd" style="border-color:#285A8D"></span><span class="sw-v">#285A8D</span><br><span class="sw-v">2 px</span><br><span class="sw-v">2 px</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#A8CBF2"></span><span class="sw-v">#A8CBF2</span><br><span class="sw-v">2 px</span><br><span class="sw-v">2 px</span></td><td>Ring</td></tr><tr><td class="code">Menu surface</td><td class="code"><code>surface.overlay</code></td><td>open</td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating menu</td></tr><tr><td class="code">Menu border</td><td class="code"><code>border.default</code></td><td>open</td><td class="l-cell"><span class="sw-bd" style="border-color:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Edge</td></tr><tr><td class="code">Menu shadow</td><td class="code"><code>elevation.overlay</code></td><td>open</td><td class="l-cell"><span class="sw-v">{&quot;color&quot;:&quot;{elevation.color.overlay}&quot;,&quot;offsetX&quot;:{&quot;value&quot;:0,&quot;unit&quot;:&quot;px&quot;},&quot;offsetY&quot;:&quot;{shadow.offset.y.4}&quot;,&quot;blur&quot;:&quot;{shadow.blur.8}&quot;,&quot;spread&quot;:{&quot;value&quot;:0,&quot;unit&quot;:&quot;px&quot;}}</span></td><td class="d-cell"><span class="sw-v">{&quot;color&quot;:&quot;{elevation.color.overlay}&quot;,&quot;offsetX&quot;:{&quot;value&quot;:0,&quot;unit&quot;:&quot;px&quot;},&quot;offsetY&quot;:&quot;{shadow.offset.y.4}&quot;,&quot;blur&quot;:&quot;{shadow.blur.8}&quot;,&quot;spread&quot;:{&quot;value&quot;:0,&quot;unit&quot;:&quot;px&quot;}}</span></td><td>Floats</td></tr><tr><td class="code">Menu stacking</td><td class="code"><code>layer.dropdown</code>; <code>layer.popover</code> inside a modal</td><td>open</td><td class="l-cell"><span class="sw-v">200</span><br><span class="sw-v">500</span></td><td class="d-cell"><span class="sw-v">200</span><br><span class="sw-v">500</span></td><td>Stacking rule</td></tr><tr><td class="code">Menu corners</td><td class="code"><code>radius.container</code></td><td>open</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container</td></tr><tr><td class="code">Menu inset</td><td class="code"><code>space.inset.tight</code></td><td>open</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Inside the menu</td></tr><tr><td class="code">Items</td><td class="code"><code>menu-item</code></td><td>per item</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Each row</td></tr><tr><td class="code">Enter and exit</td><td class="code"><code>motion.reveal.enter</code>, <code>motion.reveal.exit</code></td><td>open, closed</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td>0 ms passes</td></tr></tbody>
       </table>
     </div>
   </section>

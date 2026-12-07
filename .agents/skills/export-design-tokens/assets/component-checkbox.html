@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox: page template example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface-sunken:#F1F3F5;
+  --surface-default:#F8F9FA;
+  --surface-raised:#FFFFFF;
+  --text-default:#1A1E26;
+  --text-subtle:#4B5260;
+  --border-default:#E3E6EA;
+  --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.frame{width:100%;max-width:1280px;margin:0 auto}
+.col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+.band{background:var(--surface-sunken);padding:64px 0 56px}
+.overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
+.title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
+.summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
+.block{padding:56px 0}
+.block.tight{padding-top:0}
+.lead{font-size:20px;line-height:30px;margin:16px 0 0}
+.para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;padding:20px}
+.card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
+.card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
+.panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
+.panel.light{background:#FFFFFF;color:#1A1E26}
+.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#2F3542}
+.panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
+.btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
+.panel.light .btn{background:#285A8D;color:#FFFFFF}
+.panel.dark .btn{background:#84AFDD;color:#0E1117}
+.lnk{display:block;margin-top:20px;font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:3px}
+.panel.light .lnk{color:#285A8D}
+.panel.dark .lnk{color:#A8CBF2}
+.mono{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:20px 0 0}
+.panel.light .mono{color:#4B5260}
+.panel.dark .mono{color:#AAB0BB}
+.note{font-size:14px;line-height:20px;color:var(--text-subtle);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+.related{border-top:1px solid var(--border-default);padding:40px 0 64px}
+.links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
+.links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .title{font-size:36px;line-height:44px}
+  .grid2{grid-template-columns:1fr}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chip{font:500 14px/20px var(--font-sans);border:1px solid var(--border-default);border-radius:999px;padding:8px 14px;background:var(--surface-raised);color:var(--text-default)}
+.chip.s-hover{background:#EEF1F4}
+.chip.s-pressed{background:#E3E6EA}
+.chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
+.chip.s-disabled{color:#8A909C;background:#F6F7F9}
+.chip.s-selected{border-color:#285A8D;color:#285A8D}
+.chip.s-error{border-color:#B42318;color:#B42318}
+.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+td code{font-family:var(--font-mono);font-size:12px}
+.def dt{font-weight:600;font-size:14px;margin-top:16px}
+.def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- A. Header band -->
+  <header class="band">
+    <div class="col">
+      <p class="overline">Components / L1</p>
+      <h1 class="title">Checkbox<span class="tag-status">Illustrative (A5)</span></h1>
+      <p class="summary">A control that turns one option on or off, or shows a mixed state (indeterminate).</p>
+    </div>
+  </header>
+
+  <!-- B. Definition -->
+  <section class="block">
+    <div class="col">
+      <p class="overline">Definition</p>
+      <p class="lead">A control that turns one option on or off, or shows a mixed state (indeterminate).</p>
+      <p class="para">A group of checkboxes goes in a `fieldset` with a `legend`.</p>
+    </div>
+  </section>
+
+  <!-- C. Uses and specimen -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Uses</p>
+      <p class="para" style="margin-top:12px">Uses field and icon.</p>
+      <p class="overline" style="margin-top:40px">Specimen: states</p>
+      <div class="chips"><span class="chip ">default</span><span class="chip s-hover">hover</span><span class="chip s-selected">selected</span><span class="chip s-focus">focus-visible</span><span class="chip s-disabled">disabled</span><span class="chip s-error">error</span></div>
+      <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
+    </div>
+  </section>
+
+  <!-- D. Tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Tokens</p>
+      <table>
+        <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Use</th></tr></thead>
+        <tbody><tr><td class="code">Box fill</td><td class="code"><code>surface.default</code></td><td>default</td><td>Unchecked box</td></tr><tr><td class="code">Row fill, hover</td><td class="code"><code>background.neutral.hover</code></td><td>hover</td><td>Hover covers the whole row (box and label), not the box. The box fill stays <code>surface.default</code> so its boundary keeps 3:1</td></tr><tr><td class="code">Box outline</td><td class="code"><code>border.input</code></td><td>default</td><td>Unchecked boundary, 3:1</td></tr><tr><td class="code">Box fill, selected</td><td class="code"><code>background.brand</code></td><td>selected</td><td>Checked or indeterminate</td></tr><tr><td class="code">Box outline, selected</td><td class="code"><code>border.selected</code></td><td>selected</td><td>Checked outline</td></tr><tr><td class="code">Mark</td><td class="code"><code>icon.inverse</code></td><td>selected</td><td>Check or dash</td></tr><tr><td class="code">Box fill, disabled</td><td class="code"><code>background.disabled</code></td><td>disabled</td><td>Unavailable</td></tr><tr><td class="code">Box outline, disabled</td><td class="code"><code>border.disabled</code></td><td>disabled</td><td>Exempt from 3:1</td></tr><tr><td class="code">Mark, disabled</td><td class="code"><code>icon.disabled</code></td><td>disabled</td><td>Mark on disabled box</td></tr><tr><td class="code">Error outline</td><td class="code"><code>border.danger</code></td><td>error</td><td>Error boundary</td></tr><tr><td class="code">Error message</td><td class="code"><code>text.danger</code>, <code>icon.danger</code></td><td>error</td><td>With the field</td></tr><tr><td class="code">Label</td><td class="code"><code>text.default</code></td><td>default</td><td>Visible label, part of the name</td></tr><tr><td class="code">Label, disabled</td><td class="code"><code>text.disabled</code></td><td>disabled</td><td>Unavailable</td></tr><tr><td class="code">Focus ring</td><td class="code"><code>border.focus</code> (<code>border.width.focus</code>, <code>border.width.focus-offset</code>)</td><td>focus-visible</td><td>Square ring, radius = box radius + offset</td></tr><tr><td class="code">Box size</td><td class="code"><code>size.icon.small</code></td><td>default</td><td>Proposed box size; to confirm in review</td></tr><tr><td class="code">Corners</td><td class="code"><code>radius.small</code></td><td>default</td><td>Box corners</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- E. Format and behaviors -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Format and behavior</p>
+      <dl class="def">
+        <dt>Format</dt><dd>native <code>&lt;input type="checkbox"&gt;</code>; <code>indeterminate</code> set through script. APG: Checkbox (native; the mixed state is <code>indeterminate</code>).</dd>
+        <dt>What stays out</dt><dd>Hover color on the mark or label; a custom box that removes the native control without an equal role.</dd>
+        <dt>Behaviors</dt><dd>Space toggles; a click on the label toggles (the label is part of the target); a mixed parent sets indeterminate from its children.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- F. Figma location -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Figma location</p>
+      <table>
+        <tbody>
+          <tr><td>Page</td><td>L1 - Checkbox</td></tr>
+          <tr><td>Collection</td><td>Semantic (modes: Light, Dark). Components use semantic roles only.</td></tr>
+          <tr><td>Variables</td><td>None on this page; the page shows the resolved roles.</td></tr>
+          <tr><td>Styles</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- G. Related -->
+  <footer class="related">
+    <div class="col">
+      <p class="overline">Related</p>
+      <div class="links">
+        <a href="#">Components divider: — Components —</a>
+        <a href="#">Semantic divider</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

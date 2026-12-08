@@ -155,7 +155,7 @@ def overview_html(name):
 def dodont_html(name):
     g = GUIDE[name]
     li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
-    return (f'<table><thead><tr><th>Do</th><th>Don\'t</th></tr></thead>'
+    return (f'<table><thead><tr><th scope="col">Do</th><th scope="col">Don\'t</th></tr></thead>'
             f'<tbody><tr><td><ul>{li(g["do"])}</ul></td><td><ul>{li(g["dont"])}</ul></td></tr></tbody></table>')
 
 def content_html(name):

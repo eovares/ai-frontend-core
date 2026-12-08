@@ -612,7 +612,9 @@ for c in comps:
     body += md_page(c) + '\n'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import template_sections
-open(os.path.join(DOCS_DIR, 'figma-page-templates.md'), 'w', encoding='utf-8').write(template_sections.finish(head + body, SKILL_ASSETS))
+# figma-page-templates.md is maintained by hand in the repo (decision CMP-93): the generator does not write it.
+# template_sections.finish() stays available for comparison runs.
+print('figma-page-templates.md not written: the repo copy is the source')
 open(os.path.join(DOCS_DIR, 'overview.md'), 'w', encoding='utf-8').write('''# Components
 
 Components are built from the semantic roles. They are grouped in four build levels: L0 base pieces (icon, spinner, field, popover, menu item), L1 simple (link, badge, tag, button, checkbox, radio, toggle, card, tooltip), L2 composed (text field, alert, dropdown, modal) and L3 composites (select, form).

@@ -78,7 +78,7 @@ class _Sections(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == 'li' and self.cell is not None:
-            self.cell.append('; ')
+            self.cell.append(' ')
         if tag in ('style', 'script', 'svg', 'template'):
             self.skip = max(0, self.skip - 1)
             return

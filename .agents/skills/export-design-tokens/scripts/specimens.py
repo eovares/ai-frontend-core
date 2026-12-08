@@ -91,7 +91,7 @@ def _dd(s, st):
     if s == 's-open' or 'per item' in st:
         lst = '<div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div>'
         return _trig('s-focus' if s == 's-focus' else '', 'Option A') + lst
-    return _trig(s, 'Choose an option')
+    return _trig(s, 'Actions')
 
 @reg('select')
 def _sl(s, st):
@@ -145,13 +145,13 @@ def _tt(s, st):
                 inner = tip + trg
             cls = 'sp-tipside ' + place
             return f'<div class="{cls}">{inner}<span class="sp-cap">{label}</span></div>'
-        return (ghead('Posición · top') +
+        return (ghead('Position · top') +
                 '<div class="sp-glyphs">' +
                 one('center', 'center · default') +
                 one('start', 'start (left)') +
                 one('end', 'end (right)') +
                 '</div>' +
-                ghead('Posición · bottom, left, right') +
+                ghead('Position · bottom, left, right') +
                 '<div class="sp-glyphs">' +
                 side('bottom', 'bottom · center') +
                 side('left', 'left · center') +
@@ -189,7 +189,7 @@ def ghead(text):
 _ICON_GROUPS = [
     ('Neutrales', ['icon.default', 'icon.subtle']),
     ('Marca y superficie', ['icon.brand', 'icon.inverse']),
-    ('Estados', ['icon.info', 'icon.success', 'icon.warning', 'icon.danger', 'icon.discovery']),
+    ('States', ['icon.info', 'icon.success', 'icon.warning', 'icon.danger', 'icon.discovery']),
 ]
 
 def _icon_specimen(st, mode):
@@ -222,7 +222,7 @@ def _icon_specimen(st, mode):
     for label, tok in _ICON_SIZES:
         w = px(tok)
         sizes.append(f'<div class="sp-gcell">{_SVG.format(w=w, c=val("icon.default"))}<span class="sp-cap">{label}<br>{tok}</span></div>')
-    out.append(ghead('Tamaños') + f'<div class="sp-glyphs">{"".join(sizes)}</div>')
+    out.append(ghead('Sizes') + f'<div class="sp-glyphs">{"".join(sizes)}</div>')
     return ''.join(out)
 
 _FLAT = {}
@@ -298,8 +298,14 @@ def _part_cell(row, mode):
 def has_value(row):
     import tokres
     flat = _flat('light')
-    return any(n in flat and tokres.resolve(flat[n], flat) is not None
-               for n in re.findall(r'`([^`]+)`', row[1]))
+    def known(n):
+        if n in flat:
+            return tokres.resolve(flat[n], flat) is not None
+        # token group (typography.label.default, a composite) or a pattern such as background.<status>.bold
+        pat = re.compile('^' + re.escape(n).replace('\\<', '<').replace('\\>', '>') + r'(\..+)?$') if '<' not in n else \
+              re.compile('^' + re.sub(r'<[^>]+>', r'[^.]+', re.escape(n).replace('\\<', '<').replace('\\>', '>')) + r'(\..+)?$')
+        return any(pat.match(k) for k in flat)
+    return any(known(n) for n in re.findall(r'`([^`]+)`', row[1]))
 
 def new_rows(st, rows, seen):
     """Rows of this state not yet shown for the component: each part appears once.

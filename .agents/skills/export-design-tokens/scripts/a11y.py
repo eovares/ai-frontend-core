@@ -45,12 +45,12 @@ A11Y = {
     apg=('Link pattern', APG + 'link/')),
  'badge': dict(
     role='Decorative element; the parent carries the meaning in its accessible name.',
-    aria=['count: parent name includes it, for example <code>aria-label="Inbox, 3 unread"</code>', 'status text stays visible; color is never the only cue', 'cap the count at "99+"'],
+    aria=['count: parent name includes it, for example <code>aria-label="Inbox, 3 unread"</code>', 'status badge: text stays visible and is not hidden; color is never the only cue', 'count or dot only: the parent names it; hide the badge only when the parent already says it', 'cap the count at "99+"'],
     keys='Not interactive: no keys.', wcag='1.4.1 Use of color, 1.4.3 Contrast (4.5:1), 1.1.1 Non-text content.',
     apg=('No APG pattern; Material 3 badge', 'https://m3.material.io/components/badges/accessibility')),
  'tag': dict(
     role='Static: text in a <code>&lt;span&gt;</code>. Interactive: a <code>&lt;button&gt;</code>. Removable: a second button.',
-    aria=['selected tag: <code>aria-pressed="true"</code>', 'remove button: <code>aria-label="Remove {tag name}"</code>', 'disabled: <code>aria-disabled="true"</code>', 'status tag: icon and label, not color alone'],
+    aria=['static tag: no ARIA, text only', 'interactive selected tag: <code>aria-pressed="true"</code>', 'remove button: <code>aria-label="Remove {tag name}"</code>', 'disabled: <code>aria-disabled="true"</code>', 'status tag: icon and label, not color alone'],
     keys='<kbd>Enter</kbd>/<kbd>Space</kbd> toggle or remove.', wcag='1.4.1 Use of color, 4.1.2 Name, role, value, 2.5.8 Target size (24 px; 48 px on coarse pointers).',
     apg=('Button pattern (toggle button)', APG + 'button/')),
  'button': dict(
@@ -60,12 +60,12 @@ A11Y = {
     apg=('Button pattern', APG + 'button/')),
  'checkbox': dict(
     role='<code>&lt;input type="checkbox"&gt;</code> in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> for a group.',
-    aria=['checked: <code>aria-checked="true"</code>', 'mixed: <code>aria-checked="mixed"</code> (set <code>indeterminate</code>)', 'disabled: <code>disabled</code> or <code>aria-disabled="true"</code>', 'error: <code>aria-invalid="true"</code> and a text message'],
+    aria=['checked: native <code>checked</code> (no ARIA on a native input)', 'mixed: set <code>indeterminate</code>; the browser exposes "mixed"', 'disabled: native <code>disabled</code>', 'error: <code>aria-invalid="true"</code> and a text message'],
     keys='<kbd>Space</kbd> toggles.', wcag='1.3.1 Info and relationships, 3.3.2 Labels, 1.4.11 Non-text contrast, 2.5.8 Target size (the whole row is the target).',
     apg=('Checkbox pattern', APG + 'checkbox/')),
  'radio': dict(
     role='<code>&lt;input type="radio"&gt;</code> in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> (radio group).',
-    aria=['selected: <code>aria-checked="true"</code>', 'group: <code>role="radiogroup"</code> labelled by the legend', 'disabled: <code>disabled</code> or <code>aria-disabled="true"</code>'],
+    aria=['selected: native <code>checked</code> (no ARIA on a native input)', 'group: <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>; <code>role="radiogroup"</code> only for custom radios', 'disabled: native <code>disabled</code>'],
     keys='<kbd>Tab</kbd> enters the group; <kbd>Arrow</kbd> keys move and select; <kbd>Space</kbd> selects.', wcag='1.3.1 Info and relationships, 3.3.2 Labels, 1.4.11 Non-text contrast, 2.5.8 Target size.',
     apg=('Radio group pattern', APG + 'radio/')),
  'toggle': dict(
@@ -96,7 +96,7 @@ A11Y = {
     apg=('Alert pattern', APG + 'alert/')),
  'dropdown': dict(
     role='A menu button: a button with <code>aria-haspopup="menu"</code> that opens a <code>role="menu"</code>.',
-    aria=['closed: <code>aria-expanded="false"</code>', 'open: <code>aria-expanded="true"</code> and <code>aria-controls</code>', 'items: <code>menuitem</code>, <code>menuitemcheckbox</code>, <code>menuitemradio</code> with <code>aria-checked</code>', 'a list of actions uses this component; a panel of content uses the popover'],
+    aria=['closed: <code>aria-expanded="false"</code>', 'open: <code>aria-expanded="true"</code> (<code>aria-controls</code> is optional; browsers barely expose it)', 'items: <code>menuitem</code>, <code>menuitemcheckbox</code>, <code>menuitemradio</code> with <code>aria-checked</code>', 'a list of actions uses this component; a panel of content uses the popover'],
     keys='<kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Down</kbd> open; <kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Home</kbd>/<kbd>End</kbd>; <kbd>Esc</kbd> closes and returns focus; type-ahead.',
     wcag='2.1.1 Keyboard, 4.1.2 Name, role, value, 2.4.3 Focus order.',
     apg=('Menu button pattern', APG + 'menu-button/')),
@@ -108,7 +108,7 @@ A11Y = {
     apg=('Dialog (modal) pattern', APG + 'dialog-modal/')),
  'select': dict(
     role='Native <code>&lt;select&gt;</code> by default. A custom one follows the select-only combobox pattern.',
-    aria=['custom: <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-activedescendant</code>', 'list: <code>role="listbox"</code>, options <code>aria-selected</code>', 'error: <code>aria-invalid="true"</code> and a text message', 'disabled: <code>aria-disabled="true"</code>'],
+    aria=['native: no ARIA; <code>disabled</code> and <code>aria-invalid</code> are enough', 'custom: <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-activedescendant</code>', 'list: <code>role="listbox"</code>, options <code>aria-selected</code>', 'error: <code>aria-invalid="true"</code> and a text message', 'disabled: native <code>disabled</code>; custom <code>aria-disabled="true"</code>'],
     keys='<kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Down</kbd> open; <kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Esc</kbd> closes.',
     wcag='4.1.2 Name, role, value, 1.4.11 Non-text contrast, 3.3.1 Error identification.',
     apg=('Select-only combobox', APG + 'combobox/examples/combobox-select-only/')),
@@ -123,27 +123,27 @@ A11Y = {
 # Attribute shown in the caption of a state row. BASE is used when the state has no override.
 BASE = {
  'icon': 'aria-hidden="true"', 'spinner': 'role="status"', 'field': 'aria-describedby', 'popover': 'aria-expanded="false"',
- 'menu-item': 'role="menuitem"', 'link': 'a href', 'badge': 'aria-hidden (parent carries the name)', 'tag': 'aria-pressed="false"',
- 'button': 'button, name = label', 'checkbox': 'aria-checked="false"', 'radio': 'aria-checked="false"', 'toggle': 'role="switch" aria-checked="false"',
+ 'menu-item': 'role="menuitem"', 'link': 'a href', 'badge': 'visible text; a count is named by the parent', 'tag': 'static span, no ARIA',
+ 'button': 'button, name = label', 'checkbox': 'native checkbox', 'radio': 'native radio', 'toggle': 'role="switch" aria-checked="false"',
  'card': 'no ARIA (static article)', 'tooltip': 'role="tooltip"', 'text-field': 'label for', 'alert': 'role="status" or role="alert"',
- 'dropdown': 'aria-haspopup="menu" aria-expanded="false"', 'modal': 'role="dialog"', 'select': 'aria-expanded="false"', 'form': 'form',
+ 'dropdown': 'aria-haspopup="menu" aria-expanded="false"', 'modal': 'role="dialog"', 'select': 'native select', 'form': 'form',
 }
 STATE_ARIA = {
- ('checkbox', 'selected'): 'aria-checked="true"', ('checkbox', 'disabled'): 'aria-disabled="true"', ('checkbox', 'mixed'): 'aria-checked="mixed"',
- ('radio', 'selected'): 'aria-checked="true"', ('radio', 'disabled'): 'aria-disabled="true"',
+ ('checkbox', 'selected'): 'checked', ('checkbox', 'disabled'): 'disabled', ('checkbox', 'mixed'): 'indeterminate (exposed as mixed)',
+ ('radio', 'selected'): 'checked', ('radio', 'disabled'): 'disabled',
  ('toggle', 'selected'): 'role="switch" aria-checked="true"', ('toggle', 'disabled'): 'aria-disabled="true"',
  ('button', 'disabled'): 'aria-disabled="true"', ('button', 'pressed'): 'aria-pressed (toggle buttons only)', ('button', 'loading'): 'aria-disabled="true", role="status"',
  ('link', 'disabled'): 'aria-disabled="true"', ('link', 'visited'): 'a href (visited not styled in v1)',
- ('tag', 'selected'): 'aria-pressed="true"', ('tag', 'disabled'): 'aria-disabled="true"',
+ ('tag', 'selected'): 'aria-pressed="true" (interactive tag)', ('tag', 'disabled'): 'aria-disabled="true" (interactive tag)',
  ('menu-item', 'selected'): 'aria-checked="true"', ('menu-item', 'disabled'): 'aria-disabled="true"',
- ('dropdown', 'open'): 'aria-expanded="true"', ('select', 'open'): 'aria-expanded="true"',
- ('select', 'error'): 'aria-invalid="true"', ('select', 'disabled'): 'aria-disabled="true"',
+ ('dropdown', 'open'): 'aria-expanded="true"', ('select', 'open'): 'browser list (custom: aria-expanded="true")',
+ ('select', 'error'): 'aria-invalid="true"', ('select', 'disabled'): 'disabled',
  ('text-field', 'error'): 'aria-invalid="true"', ('text-field', 'disabled'): 'aria-disabled="true"', ('text-field', 'success'): 'aria-describedby (message)',
  ('field', 'error'): 'aria-invalid="true"', ('field', 'success'): 'aria-describedby (message)', ('field', 'inherited'): 'aria-describedby (message)',
  ('popover', 'open'): 'aria-expanded="true"', ('tooltip', 'open'): 'aria-describedby="tip-id"', ('modal', 'open'): 'aria-modal="true"',
  ('form', 'loading'): 'aria-busy="true"', ('form', 'error'): 'aria-invalid="true", role="alert" summary', ('form', 'disabled'): 'aria-disabled="true"',
  ('spinner', 'loading'): 'role="status", aria-busy on the region', ('spinner', 'reduced motion'): 'role="status", label stays',
- ('alert', 'dismissible'): 'aria-label="Dismiss"', ('card', 'focus-visible'): ':focus-within on the card',
+ ('alert', 'dismissible'): 'aria-label="Dismiss"', ('card', 'focus-visible'): 'ring on the card via :focus-within (the link has focus)',
 }
 # States and rows that repeat another one (R-T2).
 DROP = {
@@ -162,10 +162,12 @@ TBD = {
  'dropdown': ['No dropdown tokens: it reuses <code>menu-item</code> and <code>popover</code> tokens (Q-T5).'],
  'form': ['No form tokens: it reuses <code>alert</code> and <code>field</code> tokens (Q-T5).'],
 }
+TOPLAYER = 'Stacking: a native <code>dialog</code> or <code>popover</code> opens in the top layer, so a <code>z-index</code> token has no effect on it. Use z-index only for non-top-layer fallbacks.'
 RULES = {
- 'tooltip': ['Width: <code>max-width: 28ch</code>, no token (CMP-29).'],
- 'modal': ['Width: <code>min(size, 100% - 2 x space.inset.relaxed)</code>; small 400, medium 560 (default), large 800 px; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-39).'],
- 'popover': ['Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-40).'],
+ 'dropdown': [TOPLAYER],
+ 'tooltip': ['Width: <code>max-width: 28ch</code>, no token (CMP-29).', TOPLAYER],
+ 'modal': ['Width: <code>min(size, 100% - 2 x space.inset.relaxed)</code>; small 400, medium 560 (default), large 800 px; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-39).', TOPLAYER],
+ 'popover': ['Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-40).', TOPLAYER],
 }
 
 def aria_for(name, title):
@@ -189,7 +191,8 @@ def block_html(name):
             f'<tr><td>ARIA by state</td><td><ul>{li}</ul></td></tr>'
             f'<tr><td>Keyboard</td><td>{d["keys"]}</td></tr>'
             f'<tr><td>WCAG 2.2</td><td>{d["wcag"]}</td></tr>'
-            f'<tr><td>Pattern</td><td><a href="{html.escape(url)}">{html.escape(label)}</a></td></tr>'
+            + (f'<tr><td>APG pattern</td><td>None. Reference: <a href="{html.escape(url)}">{html.escape(label.replace("No APG pattern; ", ""))}</a></td></tr>' if label.startswith('No APG pattern') or 'no APG pattern' in label else
+               f'<tr><td>APG pattern</td><td><a href="{html.escape(url)}">{html.escape(label)}</a></td></tr>') +
             f'</tbody></table>')
 
 def notes_html(name):

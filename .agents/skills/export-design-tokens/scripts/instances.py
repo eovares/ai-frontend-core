@@ -107,7 +107,7 @@ def button_blocks(mode):
     out = []
     for st in BTN_STATES:
         cells = [button_cell(flat, mode, v, st, 'size.control.medium') for v in BUTTONS]
-        out.append(specimens.ghead('Variantes') + row(cells))
+        out.append(specimens.ghead('Variants') + row(cells))
     return out
 
 def button_icon_rows(mode, state='default'):
@@ -161,7 +161,7 @@ def button_size_rows(mode):
         h = px(tv(flat, tok, mode, 'button/size/' + label)) or ''
         cells = [button_cell(flat, mode, v, 'default', tok) for v in BUTTONS]
         parts.append(f'<p class="sp-sizelbl">{esc(label)} · {esc(tok)} · {esc(h)}</p>' + row(cells))
-    return specimens.ghead('Tamaños') + ''.join(parts)
+    return specimens.ghead('Sizes') + ''.join(parts)
 
 # ---------- Badge (subtle and bold, five statuses)
 STATUSES = ['info', 'success', 'warning', 'danger', 'discovery']
@@ -321,18 +321,18 @@ def blocks(name, mode_pair=('light', 'dark')):
             note = ('Icon only: the accessible name (aria-label) is required. It shows as a tooltip on hover and focus. Types: standard, tonal, filled, outlined.' if st == 'default' else '')
             out.append(block(f'{st} · icon button', icon_button_rows(L, st), icon_button_rows(D, st), note))
     elif name == 'badge':
-        out.append(block('default · subtle', specimens.ghead('Variantes') + badge_row(fl, L, 'subtle'), specimens.ghead('Variantes') + badge_row(fd, D, 'subtle')))
-        out.append(block('default · bold', specimens.ghead('Variantes') + badge_row(fl, L, 'bold'), specimens.ghead('Variantes') + badge_row(fd, D, 'bold')))
+        out.append(block('default · subtle', specimens.ghead('Variants') + badge_row(fl, L, 'subtle'), specimens.ghead('Variants') + badge_row(fd, D, 'subtle')))
+        out.append(block('default · bold', specimens.ghead('Variants') + badge_row(fl, L, 'bold'), specimens.ghead('Variants') + badge_row(fd, D, 'bold')))
     elif name == 'alert':
         out.append(block('default · dismissible', alert_dismiss_row(fl, L), alert_dismiss_row(fd, D),
                          'Dismiss is an icon-only button; the alert keeps its status icon and text.'))
-        out.append(block('default', specimens.ghead('Variantes') + alert_row(fl, L), specimens.ghead('Variantes') + alert_row(fd, D),
+        out.append(block('default', specimens.ghead('Variants') + alert_row(fl, L), specimens.ghead('Variants') + alert_row(fd, D),
                          'Info and success use role="status"; warning and danger use role="alert".'))
     elif name == 'tag':
-        out.append(block('default · accent tones', specimens.ghead('Variantes') + tag_tones_row(fl, L), specimens.ghead('Variantes') + tag_tones_row(fd, D)))
-        out.append(block('default · status · leading icon', specimens.ghead('Variantes') + tag_status_row(fl, L, True), specimens.ghead('Variantes') + tag_status_row(fd, D, True),
+        out.append(block('default · accent tones', specimens.ghead('Variants') + tag_tones_row(fl, L), specimens.ghead('Variants') + tag_tones_row(fd, D)))
+        out.append(block('default · status · leading icon', specimens.ghead('Variants') + tag_status_row(fl, L, True), specimens.ghead('Variants') + tag_status_row(fd, D, True),
                          'Status tags pair the label with the status icon; color is never the only cue (WCAG 1.4.1).'))
-        out.append(block('default · status · no icon', specimens.ghead('Variantes') + tag_status_row(fl, L, False), specimens.ghead('Variantes') + tag_status_row(fd, D, False)))
+        out.append(block('default · status · no icon', specimens.ghead('Variants') + tag_status_row(fl, L, False), specimens.ghead('Variants') + tag_status_row(fd, D, False)))
         for st, tok in TAG_STATES:
             out.append(block(st, tag_state_row(fl, L, st, tok), tag_state_row(fd, D, st, tok)))
     return out
@@ -399,7 +399,7 @@ def alert_dismiss_row(flat, mode):
 def extras(name):
     """Size rows added below the state specimens of components not replaced."""
     if name == 'spinner':
-        return [block('sizes · default state', specimens.ghead('Tamaños') + spinner_size_rows('light'), specimens.ghead('Tamaños') + spinner_size_rows('dark'))]
+        return [block('sizes · default state', specimens.ghead('Sizes') + spinner_size_rows('light'), specimens.ghead('Sizes') + spinner_size_rows('dark'))]
     if name == 'modal':
         return [block('default · header with close', modal_header_row(specimens._flat('light'), 'light'), modal_header_row(specimens._flat('dark'), 'dark'),
                       'Close is an icon-only button, 48 x 48 px hit area; the modal size tokens are not in the token table yet (TBD).')]
@@ -410,7 +410,7 @@ def extras(name):
         return [block('default · with icon and check', menu_item_rows(specimens._flat('light'), 'light'), menu_item_rows(specimens._flat('dark'), 'dark'),
                       'Leading icon on the default row; the check marks the selected row.')]
     if name == 'text-field':
-        return [block('sizes · default state', specimens.ghead('Tamaños') + text_field_size_rows('light'), specimens.ghead('Tamaños') + text_field_size_rows('dark'),
+        return [block('sizes · default state', specimens.ghead('Sizes') + text_field_size_rows('light'), specimens.ghead('Sizes') + text_field_size_rows('dark'),
                       'Small is 40 px; the default is 48 px (tokens in the Tokens table).')]
     return []
 

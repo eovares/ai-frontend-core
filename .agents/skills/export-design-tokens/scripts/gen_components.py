@@ -274,7 +274,7 @@ def html_page(c):
         <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
         <tbody>{rows_html}</tbody>
       </table>
-      {('<p class="note">Reglas sin valor (sin muestra): ' + rule_note + '</p>') if rule_note else ''}
+      {('<p class="note">Rules without a value (no sample): ' + rule_note + '</p>') if rule_note else ''}
     </div>
   </section>
 

@@ -226,3 +226,47 @@ def component_tokens_html(name, repo):
         tgt = m.group(1) if m else v
         trs += f'<tr><td class="code"><code>{html.escape(n)}</code></td><td class="code"><code>{html.escape(tgt)}</code></td></tr>'
     return (f'<table><thead><tr><th>Component token</th><th>Alias of (semantic role)</th></tr></thead><tbody>{trs}</tbody></table>')
+
+# T-S3, priority H (CMP-72): rules that are text, not drawings. No token, no value.
+RULES_H = {
+ 'icon': ['Contrast: a meaningful icon needs 3:1 against its background (1.4.11); an icon that only repeats adjacent text is exempt. Sizes: show the four <code>size.icon.*</code> in the part row.'],
+ 'spinner': ['The live region (<code>role="status"</code>) exists in the page before its text changes, or the announcement can be lost (4.1.3).'],
+ 'badge': ['A status badge keeps its visible text; a count is capped at "99+" (max 4 characters).'],
+ 'link': ['Always underlined: color is never the only cue (1.4.1, technique G183).'],
+ 'button': ['Group order: primary action first in reading order, secondary next; buttons in one group share a height and, in a narrow stack, an equal width.',
+            'Outline hover: the border keeps its color and the fill changes by the hover role; the label does not change.'],
+ 'toggle': ['Use a toggle only for a change that applies at once. A setting that needs Save is a checkbox.'],
+ 'tooltip': ['Label vs description: a tooltip that names an icon-only control uses <code>aria-labelledby</code>; extra help uses <code>aria-describedby</code>.',
+             'Delay: show on hover after a short delay and at once on focus; hide on <kbd>Esc</kbd>. Touch: no hover, so the content must be reachable another way (a visible hint or a popover).'],
+ 'select': ['Native by default; the keys are the browser keys. A custom select follows the select-only combobox key table in the Accessibility block.'],
+}
+for _k, _v in RULES_H.items():
+    RULES.setdefault(_k, []).extend(_v)
+TBD['spinner'] = TBD.get('spinner', []) + ['Small inline size: reuse <code>size.icon.small</code> or <code>size.icon.x-small</code>; token for the spinner not defined yet (TBD).']
+TBD['link'] = TBD.get('link', []) + ['Visual cue for <code>aria-current="page"</code>: no token (TBD).']
+TBD['field'] = TBD.get('field', []) + ['Warning message: no token (TBD).']
+
+# T-S3, priority M (CMP-72): options without a token are TBD and not drawn; the rest are rules.
+TBD_M = {
+ 'icon': ['Icon in a disabled control and on a bold fill: uses the role of the parent; no icon token of its own.'],
+ 'spinner': ['Spinner on a bold fill: track color has no token (TBD).'],
+ 'badge': ['Neutral badge and badge with icon: reuse existing roles; no new token.'],
+ 'tag': ['Tag sizes: no token (TBD).'],
+ 'link': ['Inverse link on a dark surface: no token (TBD).'],
+ 'button': ['Ghost or tertiary button: no token (TBD, D7).'],
+ 'toggle': ['Small size: no token (TBD).'],
+ 'checkbox': ['Small size: no token (TBD).'],
+ 'radio': ['Small size: no token (TBD).'],
+ 'field': ['A conditional reveal must not change the focus order and its trigger exposes <code>aria-expanded</code> (GOV.UK, 4.1.2).'],
+ 'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Widths: no token (TBD). RTL: the affixes follow the inline direction.'],
+ 'select': ['Sizes: the select takes the text-field heights.'],
+ 'dropdown': ['Menu max width and max height: no token (TBD). Danger item: no token (TBD).'],
+ 'menu-item': ['Danger item: no token (TBD).'],
+ 'card': ['Clickable affordance (an arrow): no token (TBD). Interactive hover: no token (CMP-24).'],
+ 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: no token (TBD).'],
+ 'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow: no token (TBD).'],
+ 'modal': ['Wiring: <code>commandfor</code> and <code>requestClose()</code> with a click-handler fallback (D6).'],
+ 'alert': ['Accent bar sits on the inline-start side so it mirrors in RTL.'],
+}
+for _k, _v in TBD_M.items():
+    TBD[_k] = TBD.get(_k, []) + _v

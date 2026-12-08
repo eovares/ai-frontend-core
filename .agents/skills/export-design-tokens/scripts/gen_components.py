@@ -112,6 +112,8 @@ CSS = ':root{--sea-brand:#285A8D;--sea-brand-dark:#84AFDD;--sea-link-dark:#A8CBF
 CSS += specimens.CSS
 CSS += instances.CSS
 CSS += _rows.CSS
+import rows2 as _rows2
+CSS += _rows2.CSS
 CSS += '.deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}\n'
 CSS += '''
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}

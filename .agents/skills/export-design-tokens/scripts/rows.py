@@ -170,8 +170,9 @@ BUILDERS = {
 }
 
 def extras(name):
+    import rows2
     f = BUILDERS.get(name)
-    return f() if f else []
+    return (f() if f else []) + rows2.extras(name)
 
 CSS = """
 .rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}
@@ -211,3 +212,4 @@ CSS = """
 .rw-sum ul{margin:6px 0 0;padding-left:18px}
 .rw-loadbtn{display:inline-flex;align-items:center;gap:8px}
 """
+

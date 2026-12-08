@@ -175,6 +175,43 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
 .sp-pill{display:inline-flex}
+
+.rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}
+.rw-mi{display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px/20px var(--font-sans)}
+.rw-mi .rw-lead{width:16px;display:inline-flex;color:var(--s-fg)}
+.rw-mi .rw-txt{flex:1}
+.rw-mi .rw-trail{display:inline-flex;color:var(--s-sub)}
+.rw-mi.rw-sel{background:var(--s-fill-h)}
+.rw-mi.s-hover{background:var(--s-fill-h)}
+.rw-mi.rw-dis{color:var(--s-dis-fg)}
+.rw-sep{height:1px;margin:4px 0;background:var(--s-soft)}
+.rw-kbd{font:400 12px/16px var(--font-mono);color:var(--s-sub)}
+.rw-dot{width:8px;height:8px;border-radius:50%;background:var(--s-fg);display:inline-block;margin:4px}
+.rw-sw{display:inline-flex;align-items:center;gap:10px;font:400 14px/20px var(--font-sans)}
+.rw-sw.rev{flex-direction:row-reverse}
+.rw-knob{display:flex;align-items:center;justify-content:center}
+.rw-knob svg{width:10px;height:10px}
+.rw-click{cursor:pointer}
+.rw-a{text-decoration:underline;color:var(--s-link)}
+.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.rw-fs{display:flex;flex-direction:column;gap:2px;min-width:200px;text-align:left}
+.rw-leg{font:600 14px/20px var(--font-sans);margin-bottom:6px}
+.rw-rowopt{padding:8px;border-radius:6px}
+.rw-rowopt.s-hover{background:var(--s-fill-h)}
+.rw-err{display:flex;gap:6px;align-items:flex-start}
+.rw-icin{display:flex;align-items:center;gap:8px}
+.rw-grow{flex:1}
+.rw-meta{display:flex;justify-content:space-between}
+.rw-p{font:400 15px/22px var(--font-sans);margin:0;max-width:260px;text-align:left}
+.rw-sr{font:400 12px/16px var(--font-sans);color:var(--s-sub)}
+.rw-alert{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:280px}
+.rw-act{margin-top:4px}
+.rw-danger{background:var(--s-err);color:var(--s-bg)}
+.rw-pl{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rw-pl.bottom{flex-direction:column}
+.rw-sum{border:2px solid var(--s-err);border-radius:8px;padding:12px 16px;text-align:left;max-width:280px;font:400 14px/20px var(--font-sans)}
+.rw-sum ul{margin:6px 0 0;padding-left:18px}
+.rw-loadbtn{display:inline-flex;align-items:center;gap:8px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -217,7 +254,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 </style>
 </head>
 <body>
-<div class="frame">
+<main class="frame">
 
   <!-- A. Header band -->
   <header class="band">
@@ -243,7 +280,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Used by button in its loading state.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l "></span></div><div class="panel dark sp-stage"><span class="sp-spin-l "></span></div></div></div><div class="srow"><p class="scap">loading</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l s-loading"></span></div><div class="panel dark sp-stage"><span class="sp-spin-l s-loading"></span></div></div></div><div class="srow"><p class="scap">reduced motion</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span></div><div class="panel dark sp-stage"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span></div></div></div><div class="srow"><p class="scap">sizes · default state</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Tamaños</p><div class="sp-row"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Tamaños</p><div class="sp-row"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div></div></div>
+      <div class="srow"><p class="scap">default · role="status"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l "></span></div><div class="panel dark sp-stage"><span class="sp-spin-l "></span></div></div></div><div class="srow"><p class="scap">loading · role="status", aria-busy on the region</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l s-loading"></span></div><div class="panel dark sp-stage"><span class="sp-spin-l s-loading"></span></div></div></div><div class="srow"><p class="scap">reduced motion · role="status", label stays</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span></div><div class="panel dark sp-stage"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span></div></div></div><div class="srow"><p class="scap">sizes · default state · role="status"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Tamaños</p><div class="sp-row"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Tamaños</p><div class="sp-row"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div></div></div><div class="srow"><p class="scap">loading · visible label · role="status", aria-busy on the region</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><span class="rw-sw"><span class="sp-spin-l"></span><span>Loading results</span></span><span class="sp-icap">role="status" · the label names what is loading</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><span class="rw-sw"><span class="sp-spin-l"></span><span>Loading results</span></span><span class="sp-icap">role="status" · the label names what is loading</span></div></div></div></div><p class="note">Put aria-busy="true" on the region that loads, not on the spinner.</p></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -261,6 +298,14 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </section>
 
+  <!-- D2. Component tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Component tokens</p>
+      <table><thead><tr><th>Component token</th><th>Alias of (semantic role)</th></tr></thead><tbody><tr><td class="code"><code>spinner.arc.color.brand</code></td><td class="code"><code>icon.brand</code></td></tr><tr><td class="code"><code>spinner.arc.color.default</code></td><td class="code"><code>icon.default</code></td></tr><tr><td class="code"><code>spinner.rotation.easing</code></td><td class="code"><code>motion.progress.easing</code></td></tr><tr><td class="code"><code>spinner.size.large</code></td><td class="code"><code>size.icon.large</code></td></tr><tr><td class="code"><code>spinner.size.medium</code></td><td class="code"><code>size.icon.medium</code></td></tr><tr><td class="code"><code>spinner.track.color</code></td><td class="code"><code>border.default</code></td></tr></tbody></table>
+    </div>
+  </section>
+
   <!-- E. Format and behaviors -->
   <section class="block tight">
     <div class="col">
@@ -270,6 +315,15 @@ td code{font-family:var(--font-mono);font-size:12px}
         <dt>What stays out</dt><dd>A rotation duration token.</dd>
         <dt>Behaviors</dt><dd>The label of the status text is set by the parent (for example, "Saving").</dd>
       </dl>
+    </div>
+  </section>
+
+  <!-- E2. Accessibility -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Accessibility</p>
+      <table><tbody><tr><td>Role and element</td><td><code>role="status"</code> on a live region with a visible text label.</td></tr><tr><td>ARIA by state</td><td><ul><li>loading: <code>role="status"</code> and a text label ("Loading results")</li><li>region being loaded: <code>aria-busy="true"</code> on the region, not on the spinner</li><li>reduced motion: still or pulsing indicator, label stays</li></ul></td></tr><tr><td>Keyboard</td><td>Not interactive: no keys.</td></tr><tr><td>WCAG 2.2</td><td>4.1.3 Status messages, 2.3.3 Animation from interactions, 2.2.2 Pause, stop, hide.</td></tr><tr><td>Pattern</td><td><a href="https://www.w3.org/TR/wai-aria-1.2/#status">No APG pattern; ARIA status role</a></td></tr></tbody></table>
+      
     </div>
   </section>
 
@@ -299,6 +353,6 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </footer>
 
-</div>
+</main>
 </body>
 </html>

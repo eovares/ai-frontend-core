@@ -46,7 +46,7 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 
 ## HTML page templates
 
-The folder `assets/examples/` holds example HTML pages, one per page template of the Figma structure, generated from one brand's tokens (see `assets/examples/README.md`). They are visual proxies: the values shown must come from `tokens/`, and the page text is written by `scripts/gen_components.py`, which also writes the markdown templates for the components.
+The folder `assets/examples/` holds example HTML pages, one per page template of the Figma structure, generated from one brand's tokens (see `assets/examples/README.md`). They are visual proxies: the values shown must come from `tokens/`, and the page text is written by `scripts/gen_components.py`. The markdown templates for the components (`figma-page-templates.md`) are maintained by hand in the tokens repo, not generated (CMP-93).
 
 | File | Page |
 | :--- | :--- |
@@ -75,13 +75,13 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 - `DTOKENS_COMPONENTS_SRC`: components definitions markdown. Default: `<repo>/.agents/context/design-tokens-components.md`.
 - `DTOKENS_BRAND`: brand file read from `tokens/themes/brands/` for the component values. Default: `sea`.
 
-`gen_components.py` writes the 20 component pages and the divider into `assets/examples/`, and the markdown templates into `<repo>/docs/design-system/design-tokens/components/`. `check_specimen_pairs.py` runs the generator and fails on a contrast below 4.5:1 for text or 3:1 for non-text, or on a token that the page needs and the tokens do not have.
+`gen_components.py` writes the 20 component pages and the divider into `assets/examples/`, and `overview.md` into `<repo>/docs/design-system/design-tokens/components/`. It does not write `figma-page-templates.md`: that file is maintained by hand in the repo, and the run prints `figma-page-templates.md not written`. `check_specimen_pairs.py` runs the generator and fails on a contrast below 4.5:1 for text or 3:1 for non-text, or on a token that the page needs and the tokens do not have.
 
 ## Files
 
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
-- `scripts/gen_components.py`: generator of the 20 `component-*.html` pages and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `docs/design-system/design-tokens/components/figma-page-templates.md` and `overview.md` in the tokens repo. Importing it runs the whole generation.
+- `scripts/gen_components.py`: generator of the 20 `component-*.html` pages and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `overview.md` in `docs/design-system/design-tokens/components/` of the tokens repo. It does not write `figma-page-templates.md` (maintained by hand, CMP-93). Importing it runs the whole generation.
 - `scripts/a11y.py`: the Accessibility block, the ARIA attribute in each state caption, dropped rows, rules without a token and the TBD list, and the Component tokens table. `scripts/rows.py`: extra Specimen rows (roles, groups, placements, error summary).
 - `scripts/instances.py`, `scripts/specimens.py`, `scripts/tokres.py`: real instances, Specimen blocks and token resolution (light and dark, brand sea by default) used by the generator.
 - `scripts/check_specimen_pairs.py`: contrast check of every Specimen cell (4.5:1 text, 3:1 non-text, disabled exempt) and missing-token check. It runs the generator first, so it rewrites the pages; exit status 1 on any failure.

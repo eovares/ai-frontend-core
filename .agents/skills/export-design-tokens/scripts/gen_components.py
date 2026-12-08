@@ -128,6 +128,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
 .grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
 .panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
@@ -307,6 +308,9 @@ def html_page(c):
     </div>
   </section>
 
+  <!-- E3. Guide (X4) -->
+  {guide.sections_html(c)}
+
   <!-- F. Figma location -->
   <section class="block tight">
     <div class="col">
@@ -327,6 +331,7 @@ def html_page(c):
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
+        <span class="note">Related components: {guide.related_links(c['name'])}</span>
         <a href="#">Components divider: — Components —</a>
         <a href="#">Semantic divider</a>
       </div>
@@ -342,6 +347,7 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tokres as _tk
 import a11y
+import guide
 _LIGHT = _tk.flat_for('light'); _DARK = _tk.flat_for('dark')
 MISSES = []
 def _mode_cell(cell, flat, mode, part):

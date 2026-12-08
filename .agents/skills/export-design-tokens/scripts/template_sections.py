@@ -28,7 +28,7 @@ MARKS = [
     ('### Not drawn', ' · solo documentación'),
 ]
 
-LEGEND = ("Figma marks (decision CMP-88, `.agents/context/spec-figma-page-sections.md`): "
+LEGEND = ("Figma marks : "
           "**Figma** = drawn on the Figma page (Definition, Specimen: states, Tokens); "
           "**Figma: campo de descripción** = Figma component description field; "
           "**Figma: nota** = annotation next to the component; "

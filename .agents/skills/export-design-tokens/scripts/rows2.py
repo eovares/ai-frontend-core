@@ -122,8 +122,8 @@ def alert_rows2():
     emb = '<div class="sp-alert rw-alert" style="width:220px"><b>Embedded</b><span>Sits inside a card or a section, same component.</span></div>'
     dec = ('<table class="rw-tbl"><thead><tr><th>Need</th><th>Use</th></tr></thead><tbody>'
            '<tr><td>Message about the page, stays</td><td>alert</td></tr>'
-           '<tr><td>Passing confirmation</td><td>toast (not in v1)</td></tr>'
-           '<tr><td>Site-wide notice</td><td>banner (not in v1)</td></tr>'
+           '<tr><td>Passing confirmation</td><td>toast (no component yet)</td></tr>'
+           '<tr><td>Site-wide notice</td><td>banner (no component yet)</td></tr>'
            '<tr><td>Needs a decision now</td><td>modal</td></tr>'
            '<tr><td>Form errors</td><td>error summary (form)</td></tr></tbody></table>')
     return [_both('default · body only', row([cell(body, 'role="status" · a title is optional')])),

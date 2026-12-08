@@ -34,7 +34,7 @@ A11Y = {
     apg=('Disclosure pattern', APG + 'disclosure/')),
  'menu-item': dict(
     role='<code>role="menuitem"</code>, <code>menuitemcheckbox</code> or <code>menuitemradio</code> inside <code>role="menu"</code>.',
-    aria=['checkbox item: <code>aria-checked="true|false"</code>, the menu stays open', 'radio item: <code>aria-checked</code>, one per group, the menu closes', 'submenu: <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>', 'disabled: <code>aria-disabled="true"</code>, stays focusable'],
+    aria=['checkbox and radio items: <code>aria-checked="true|false"</code>, one radio per group; <kbd>Space</kbd> may keep the menu open, <kbd>Enter</kbd> activates and closes it (APG)', 'submenu: <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>', 'disabled: <code>aria-disabled="true"</code>, stays focusable'],
     keys='<kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Enter</kbd>/<kbd>Space</kbd> activate; <kbd>Right</kbd> opens a submenu, <kbd>Left</kbd> closes it; <kbd>Home</kbd>/<kbd>End</kbd>; <kbd>Esc</kbd> closes.',
     wcag='2.1.1 Keyboard, 4.1.2 Name, role, value, 1.4.11 Non-text contrast.',
     apg=('Menu pattern', APG + 'menu/')),
@@ -97,7 +97,7 @@ A11Y = {
  'dropdown': dict(
     role='A menu button: a button with <code>aria-haspopup="menu"</code> that opens a <code>role="menu"</code>.',
     aria=['closed: <code>aria-expanded="false"</code>', 'open: <code>aria-expanded="true"</code> (<code>aria-controls</code> is optional; browsers barely expose it)', 'items: <code>menuitem</code>, <code>menuitemcheckbox</code>, <code>menuitemradio</code> with <code>aria-checked</code>', 'a list of actions uses this component; a panel of content uses the popover'],
-    keys='<kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Down</kbd> open; <kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Home</kbd>/<kbd>End</kbd>; <kbd>Esc</kbd> closes and returns focus; type-ahead.',
+    keys='<kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Down</kbd> open on the first item; <kbd>Up</kbd> opens on the last item; <kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Home</kbd>/<kbd>End</kbd>; <kbd>Esc</kbd> closes and returns focus; type-ahead.',
     wcag='2.1.1 Keyboard, 4.1.2 Name, role, value, 2.4.3 Focus order.',
     apg=('Menu button pattern', APG + 'menu-button/')),
  'modal': dict(
@@ -233,7 +233,7 @@ RULES_H = {
  'spinner': ['The live region (<code>role="status"</code>) exists in the page before its text changes, or the announcement can be lost (4.1.3).'],
  'badge': ['A status badge keeps its visible text; a count is capped at "99+" (max 4 characters).'],
  'link': ['Always underlined: color is never the only cue (1.4.1, technique G183).'],
- 'button': ['Group order: primary action first in reading order, secondary next; buttons in one group share a height and, in a narrow stack, an equal width.',
+ 'button': ['Group order: on a page the primary action comes first; in a dialog footer the secondary sits left and the primary right (Carbon, Atlassian). RTL mirrors the order with logical alignment. Buttons in one group share a height and, when stacked, an equal width; two or three at most (Carbon).',
             'Outline hover: the border keeps its color and the fill changes by the hover role; the label does not change.'],
  'toggle': ['Use a toggle only for a change that applies at once. A setting that needs Save is a checkbox.'],
  'tooltip': ['Label vs description: a tooltip that names an icon-only control uses <code>aria-labelledby</code>; extra help uses <code>aria-describedby</code>.',

@@ -212,6 +212,25 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
 .rw-sum{border:2px solid var(--s-err);border-radius:8px;padding:12px 16px;text-align:left;max-width:280px;font:400 14px/20px var(--font-sans)}
 .rw-sum ul{margin:6px 0 0;padding-left:18px}
 .rw-loadbtn{display:inline-flex;align-items:center;gap:8px}
+
+.sp-box.s-disabled.s-selected{color:var(--s-dis-fg);border-color:var(--s-dis-fg)}
+.sp-box.sp-round.s-disabled.s-selected::after{background:var(--s-dis-fg)}
+.rw-req,.rw-opt{font-weight:400;color:var(--s-sub)}
+.sp-stage table.rw-tbl{border-collapse:collapse;font:400 13px/18px var(--font-sans);text-align:left;background:transparent;color:var(--s-fg);border:0;box-shadow:none}
+.sp-stage .rw-tbl th,.sp-stage .rw-tbl td{border:0;border-bottom:1px solid var(--s-soft);padding:6px 10px;background:transparent;color:var(--s-fg);text-transform:none;letter-spacing:0}
+.sp-stage .rw-tbl th{font-weight:600;color:var(--s-sub)}
+.rw-fix{color:var(--s-sub)}
+.rw-grp{padding:8px 12px 2px;font:600 12px/16px var(--font-sans);color:var(--s-sub)}
+.rw-ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.rw-li{margin:0}
+.rw-plh{display:flex;gap:8px;align-items:center}
+.rw-pophead{display:flex;flex-direction:column;gap:6px;text-align:left}
+.rw-popscroll{max-height:80px;overflow:auto;text-align:left}
+.rw-popscroll p{margin:0 0 6px}
+.rw-long{width:260px;padding-bottom:20px}
+.rw-scroll{max-height:70px;overflow:auto;text-align:left;margin:8px 0}
+.rw-scroll p{margin:0 0 6px}
+.rw-tagfocus{outline:2px solid var(--s-focus);outline-offset:3px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -324,7 +343,7 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Accessibility</p>
       <table><tbody><tr><td>Role and element</td><td><code>role="tooltip"</code>; the trigger points to it with <code>aria-describedby</code>.</td></tr><tr><td>ARIA by state</td><td><ul><li>open: trigger <code>aria-describedby="tip-id"</code></li><li>shows on hover and on focus</li><li>content is supplementary; it never holds interactive controls</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Esc</kbd> dismisses it without moving the pointer or the focus.</td></tr><tr><td>WCAG 2.2</td><td>1.4.13 Content on hover or focus: dismissible (Esc), hoverable (the pointer can move over it), persistent (stays until dismissed).</td></tr><tr><td>APG pattern</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">Tooltip pattern</a></td></tr></tbody></table>
-      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Width: <code>max-width: 28ch</code>, no token (CMP-29).</p><p class="note">Stacking: a native <code>dialog</code> or <code>popover</code> opens in the top layer, so a <code>z-index</code> token has no effect on it. Use z-index only for non-top-layer fallbacks.</p>
+      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Width: <code>max-width: 28ch</code>, no token (CMP-29).</p><p class="note">Stacking: a native <code>dialog</code> or <code>popover</code> opens in the top layer, so a <code>z-index</code> token has no effect on it. Use z-index only for non-top-layer fallbacks.</p><p class="note">Label vs description: a tooltip that names an icon-only control uses <code>aria-labelledby</code>; extra help uses <code>aria-describedby</code>.</p><p class="note">Delay: show on hover after a short delay and at once on focus; hide on <kbd>Esc</kbd>. Touch: no hover, so the content must be reachable another way (a visible hint or a popover).</p><p class="overline" style="margin-top:32px">TBD, not drawn</p><p class="note">Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: no token (TBD).</p>
     </div>
   </section>
 

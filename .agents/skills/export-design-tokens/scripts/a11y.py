@@ -170,10 +170,26 @@ RULES = {
  'popover': ['Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-40).', TOPLAYER],
 }
 
+TITLE_ARIA = {
+ ('tag', 'interactive tag'): 'button; aria-pressed when selectable',
+ ('tag', 'types: read-only, selectable, dismissible'): 'span, or button when interactive',
+ ('form', 'fieldset disabled'): 'disabled on the fieldset',
+ ('card', 'cards in a list'): 'ul and li',
+ ('card', 'footer actions'): 'card with its own button',
+ ('modal', 'sizes (rule, not tokens)'): 'role="dialog"',
+ ('alert', 'alert, toast, banner, modal, error summary'): 'decision table',
+ ('modal', 'dismissal matrix (CMP-23)'): 'role="dialog"',
+ ('popover', 'left and right'): 'aria-expanded="true"',
+ ('field', 'required and optional'): 'label text, not color alone',
+}
+
 def aria_for(name, title):
     """Attribute for the caption of a state row, from the title (for example 'hover' or 'default · with icon')."""
-    if 'on and off' in title:
+    if 'on and off' in title.lower():
         return 'aria-checked="true" and "false"'
+    tl = title.split(' · ')[-1].strip().lower()
+    if (name, tl) in TITLE_ARIA:
+        return TITLE_ARIA[(name, tl)]
     first = title.split(' · ')[0].strip().lower()
     if (name, first) in STATE_ARIA:
         return STATE_ARIA[(name, first)]
@@ -270,3 +286,5 @@ TBD_M = {
 }
 for _k, _v in TBD_M.items():
     TBD[_k] = TBD.get(_k, []) + _v
+
+RULES.setdefault('button', []).append('Disabled has one token set for every variant (CMP-76): the page shows the two real looks, filled and outline. A disabled button is exempt from contrast (1.4.3, 1.4.11).')

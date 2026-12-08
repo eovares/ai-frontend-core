@@ -102,25 +102,28 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
     # trailing icon after the label (Carbon rule; trailing is reserved for disclosure)
     return cell(f'<span style="{style}">Button{glyph}</span>', cap)
 
+# Disabled has one token set for every variant (CMP-76): show the two real looks, filled and outline.
+DIS_FILLED = ('primary, secondary, danger, warning', 'background.brand', 'text.inverse', 'icon.inverse', None)
+DIS_OUTLINE = BUTTONS[2]
+DIS_ICON = [('primary, secondary, danger, warning', 'background.brand', 'icon.inverse', None), (BUTTONS[2][0], None, 'icon.default', 'border.control')]
+
 def button_blocks(mode):
     flat = specimens._flat(mode)
     out = []
     for st in BTN_STATES:
-        cells = [button_cell(flat, mode, v, st, 'size.control.medium') for v in BUTTONS]
+        vs = [DIS_FILLED, DIS_OUTLINE] if st == 'disabled' else BUTTONS
+        cells = [button_cell(flat, mode, v, st, 'size.control.medium') for v in vs]
         out.append(specimens.ghead('Variants') + row(cells))
     return out
 
 def button_icon_rows(mode, state='default'):
     flat = specimens._flat(mode)
-    cells = [button_cell(flat, mode, v, state, 'size.control.medium', with_icon=True) for v in BUTTONS]
+    vs = [DIS_FILLED, DIS_OUTLINE] if state == 'disabled' else BUTTONS
+    cells = [button_cell(flat, mode, v, state, 'size.control.medium', with_icon=True) for v in vs]
     return row(cells)
 
-ICON_BUTTONS = [
-    ('standard', None, 'icon.default', None),
-    ('tonal', 'background.neutral', 'icon.default', None),
-    ('filled', 'background.brand', 'icon.inverse', None),
-    ('outlined', None, 'icon.default', 'border.control'),
-]
+# Same five variants as the labelled button (CMP-75); the icon takes the variant's icon token.
+ICON_BUTTONS = [(n, f, i, b) for n, f, _l, i, b in BUTTONS]
 
 def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
     where = f'button/icon-only/{kind}/{state}'
@@ -152,7 +155,8 @@ def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
 
 def icon_button_rows(mode, state='default'):
     flat = specimens._flat(mode)
-    return row([icon_button_cell(flat, mode, k, f, i, b, state) for k, f, i, b in ICON_BUTTONS])
+    items = DIS_ICON if state == 'disabled' else ICON_BUTTONS
+    return row([icon_button_cell(flat, mode, k, f, i, b, state) for k, f, i, b in items])
 
 def button_size_rows(mode):
     flat = specimens._flat(mode)
@@ -318,7 +322,7 @@ def blocks(name, mode_pair=('light', 'dark')):
             note = ('Trailing icon, after the label, as in Carbon. Icon 16 px; label and icon share the label token. Use a trailing icon for disclosure.' if st == 'default' else '')
             out.append(block(f'{st} · with icon', button_icon_rows(L, st), button_icon_rows(D, st), note))
         for st in BTN_STATES:
-            note = ('Icon only: the accessible name (aria-label) is required. It shows as a tooltip on hover and focus. Types: standard, tonal, filled, outlined.' if st == 'default' else '')
+            note = ('Icon only: the accessible name (aria-label) is required. It shows as a tooltip on hover and focus. Variants: the same five as the labelled button (primary, secondary, outline secondary, danger, warning).' if st == 'default' else '')
             out.append(block(f'{st} · icon button', icon_button_rows(L, st), icon_button_rows(D, st), note))
     elif name == 'badge':
         out.append(block('default · subtle', specimens.ghead('Variants') + badge_row(fl, L, 'subtle'), specimens.ghead('Variants') + badge_row(fd, D, 'subtle')))

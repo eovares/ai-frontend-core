@@ -54,10 +54,10 @@ def radio_rows2():
 SEP_NONE = _opt('None of these', 'radio')
 
 def field_rows2():
-    req = '<label class="sp-lab">Full name <span class="rw-req">(required)</span></label><div class="sp-in">Ada Lovelace</div>'
-    opt = '<label class="sp-lab">Phone <span class="rw-opt">(optional)</span></label><div class="sp-in">+506 8888 0000</div>'
+    req = ('<label class="sp-lab">Full name <span class="rw-req">(required)</span></label><div class="sp-in">Ada Lovelace</div>'
+           '<label class="sp-lab" style="margin-top:12px">Phone <span class="rw-opt">(optional)</span></label><div class="sp-in">+506 8888 0000</div>')
     fs = _fs('Address', [f'<div class="sp-in" style="margin-bottom:8px">Street</div>', '<div class="sp-in">City</div>'])
-    return [_both('default · required and optional', row([cell(req, 'field.required.color on the marker · the word "(required)" is text, not color alone'), cell(opt, 'optional marked in text')]),
+    return [_both('default · required and optional', row([cell(req, 'field.required.color on the marker · the words are text, not color alone')]),
                   'Recommendation D4: mark optional fields in text; keep the required marker token for the star or word already defined.'),
             _both('default · fieldset and legend', row([cell(fs, 'fieldset + legend names a group of related controls (address, date)')]))]
 
@@ -91,9 +91,9 @@ def card_rows2():
 
 def popover_rows2():
     def one(place):
-        pop = '<div class="sp-pop">Popover content</div>'
-        trg = _btn('Trigger', True)
-        return cell(f'<div class="rw-plh {place}">{trg + pop if place == "left" else pop + trg}</div>', f'{place} · aria-expanded="true"')
+        pop = '<div class="sp-pop rw-popsm">Content</div>'
+        trg = _btn('Open', True)
+        return cell(f'<div class="rw-plh {place}">{trg + pop if place == "right" else pop + trg}</div>', f'{place} · aria-expanded="true"')
     full = ('<div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act">' + _btn('Got it', True) + '</span></div>')
     scr = '<div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div>'
     return [_both('open · left and right', row([one('left'), one('right')]), 'The browser flips or shifts the panel when it does not fit.'),
@@ -102,8 +102,8 @@ def popover_rows2():
 
 def modal_rows2():
     def m(w, label):
-        return cell(f'<div class="sp-modal" style="width:{w}px"><b>Title</b><p>Body</p></div>', label)
-    sizes = row([m(100, 'small · 400 px'), m(140, 'medium · 560 px (default)'), m(190, 'large · 800 px')])
+        return (f'<div class="rw-szcol"><div class="sp-modal rw-szmod" style="width:{w}px"><b>Title</b><p>Body</p></div><span class="rw-szcap">{label}</span></div>')
+    sizes = row([cell('<div class="rw-szrow">' + m(80, 'small · 400 px') + m(112, 'medium · 560 px (default)') + m(150, 'large · 800 px') + '</div>', 'modal.container widths follow a rule, not tokens (CMP-39)')])
     lng = ('<div class="sp-modal rw-long"><b>Terms</b><div class="rw-scroll" tabindex="0"><p>Long content scrolls.</p><p>The header and the footer stay.</p><p>More text.</p><p>More text.</p><p>More text.</p></div>'
            '<div class="sp-acts"><span class="sp-btn sp-sec">Cancel</span><span class="sp-btn">Accept</span></div></div>')
     dm = ('<table class="rw-tbl"><thead><tr><th>Variant</th><th>Esc</th><th>Backdrop</th><th>Close button</th></tr></thead><tbody>'
@@ -161,7 +161,15 @@ CSS = """
 .rw-grp{padding:8px 12px 2px;font:600 12px/16px var(--font-sans);color:var(--s-sub)}
 .rw-ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
 .rw-li{margin:0}
+.rw-szrow{display:flex;gap:12px;align-items:flex-end}
+.rw-szcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rw-szcap{font:400 11px/14px var(--font-sans);color:var(--s-sub);max-width:110px}
+.sp-modal.rw-szmod{min-width:0;padding:12px}
+.rw-ul .sp-card{width:190px}
 .rw-plh{display:flex;gap:8px;align-items:center}
+.rw-popsm{width:auto;min-width:0;padding:8px 12px}
+.rw-alert{text-align:left}
+.rw-alert span{text-align:left}
 .rw-pophead{display:flex;flex-direction:column;gap:6px;text-align:left}
 .rw-popscroll{max-height:80px;overflow:auto;text-align:left}
 .rw-popscroll p{margin:0 0 6px}

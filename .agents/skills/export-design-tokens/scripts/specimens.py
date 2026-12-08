@@ -187,8 +187,8 @@ def ghead(text):
     return f'<p class="sp-ghead">{html.escape(text)}</p>'
 
 _ICON_GROUPS = [
-    ('Neutrales', ['icon.default', 'icon.subtle']),
-    ('Marca y superficie', ['icon.brand', 'icon.inverse']),
+    ('Neutrals', ['icon.default', 'icon.subtle']),
+    ('Brand and surface', ['icon.brand', 'icon.inverse']),
     ('States', ['icon.info', 'icon.success', 'icon.warning', 'icon.danger', 'icon.discovery']),
 ]
 

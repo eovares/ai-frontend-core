@@ -252,7 +252,7 @@ RULES_H = {
  'button': ['Group order: on a page the primary action comes first; in a dialog footer the secondary sits left and the primary right. RTL mirrors the order with logical alignment. Buttons in one group share a height and, when stacked, an equal width; two or three at most.',
             'Outline hover: the border keeps its color and the fill changes by the hover role; the label does not change.'],
  'toggle': ['Use a toggle only for a change that applies at once. A setting that needs Save is a checkbox.'],
- 'tooltip': ['Label vs description: a tooltip that names an icon-only control uses <code>aria-labelledby</code>; extra help uses <code>aria-describedby</code>.',
+ 'tooltip': ['Name vs description: an icon-only control gets its name from <code>aria-label</code>, with the same text as the tooltip. The tooltip is not also linked with <code>aria-describedby</code> for that text, so it is not announced twice. Extra help that is not the name uses <code>aria-describedby</code>.',
              'Delay: show on hover after a short delay and at once on focus; hide on <kbd>Esc</kbd>. Touch: no hover, so the content must be reachable another way (a visible hint or a popover).'],
  'select': ['Native by default; the keys are the browser keys. A custom select follows the select-only combobox key table in the Accessibility block.'],
 }

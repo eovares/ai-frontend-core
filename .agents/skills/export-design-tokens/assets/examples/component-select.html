@@ -228,6 +228,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
 .grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
 .panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
@@ -327,6 +328,14 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </section>
 
+  <!-- E3. Guide (X4) -->
+  <section class="block tight"><div class="col"><p class="overline">Overview</p><table><tbody><tr><td>Use it for</td><td>One value from a list of five or more options.</td></tr><tr><td>Do not use it for</td><td>A short visible set (use radios) or actions (use a dropdown).</td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Trigger</li><li>Trigger chevron</li><li>Trigger focus</li><li>Error</li><li>Disabled</li><li>Option list</li></ol></div></section>
+<section class="block tight"><div class="col"><p class="overline">Do and don't</p><table><thead><tr><th>Do</th><th>Don't</th></tr></thead><tbody><tr><td><ul><li>Use the native select unless the list needs custom content.</li><li>Keep a visible label.</li></ul></td><td><ul><li>Do not use it to navigate.</li><li>Do not put actions in the list.</li></ul></td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Options are parallel and sorted in a way that fits the task.</p></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><table><tbody><tr><td>Forced colors</td><td>Needs a real border.</td></tr><tr><td>Target size (2.5.8)</td><td>Control height follows <code>size.control</code> (2.5.8).</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></section>
+
+
   <!-- F. Figma location -->
   <section class="block tight">
     <div class="col">
@@ -347,6 +356,7 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
+        <span class="note">Related components: <code>radio</code>, <code>dropdown</code>, <code>field</code></span>
         <a href="#">Components divider: — Components —</a>
         <a href="#">Semantic divider</a>
       </div>

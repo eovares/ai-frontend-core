@@ -175,6 +175,43 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
 .sp-pill{display:inline-flex}
+
+.rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}
+.rw-mi{display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px/20px var(--font-sans)}
+.rw-mi .rw-lead{width:16px;display:inline-flex;color:var(--s-fg)}
+.rw-mi .rw-txt{flex:1}
+.rw-mi .rw-trail{display:inline-flex;color:var(--s-sub)}
+.rw-mi.rw-sel{background:var(--s-fill-h)}
+.rw-mi.s-hover{background:var(--s-fill-h)}
+.rw-mi.rw-dis{color:var(--s-dis-fg)}
+.rw-sep{height:1px;margin:4px 0;background:var(--s-soft)}
+.rw-kbd{font:400 12px/16px var(--font-mono);color:var(--s-sub)}
+.rw-dot{width:8px;height:8px;border-radius:50%;background:var(--s-fg);display:inline-block;margin:4px}
+.rw-sw{display:inline-flex;align-items:center;gap:10px;font:400 14px/20px var(--font-sans)}
+.rw-sw.rev{flex-direction:row-reverse}
+.rw-knob{display:flex;align-items:center;justify-content:center}
+.rw-knob svg{width:10px;height:10px}
+.rw-click{cursor:pointer}
+.rw-a{text-decoration:underline;color:var(--s-link)}
+.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.rw-fs{display:flex;flex-direction:column;gap:2px;min-width:200px;text-align:left}
+.rw-leg{font:600 14px/20px var(--font-sans);margin-bottom:6px}
+.rw-rowopt{padding:8px;border-radius:6px}
+.rw-rowopt.s-hover{background:var(--s-fill-h)}
+.rw-err{display:flex;gap:6px;align-items:flex-start}
+.rw-icin{display:flex;align-items:center;gap:8px}
+.rw-grow{flex:1}
+.rw-meta{display:flex;justify-content:space-between}
+.rw-p{font:400 15px/22px var(--font-sans);margin:0;max-width:260px;text-align:left}
+.rw-sr{font:400 12px/16px var(--font-sans);color:var(--s-sub)}
+.rw-alert{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:280px}
+.rw-act{margin-top:4px}
+.rw-danger{background:var(--s-err);color:var(--s-bg)}
+.rw-pl{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rw-pl.bottom{flex-direction:column}
+.rw-sum{border:2px solid var(--s-err);border-radius:8px;padding:12px 16px;text-align:left;max-width:280px;font:400 14px/20px var(--font-sans)}
+.rw-sum ul{margin:6px 0 0;padding-left:18px}
+.rw-loadbtn{display:inline-flex;align-items:center;gap:8px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -217,7 +254,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 </style>
 </head>
 <body>
-<div class="frame">
+<main class="frame">
 
   <!-- A. Header band -->
   <header class="band">
@@ -243,7 +280,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Uses popover.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div><div class="srow"><p class="scap">open</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Posición · top</p><div class="sp-glyphs"><div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">center · default</span></div><div class="sp-tipbox start"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">start (left)</span></div><div class="sp-tipbox end"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">end (right)</span></div></div><p class="sp-ghead">Posición · bottom, left, right</p><div class="sp-glyphs"><div class="sp-tipside bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">bottom · center</span></div><div class="sp-tipside left"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">left · center</span></div><div class="sp-tipside right"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">right · center</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Posición · top</p><div class="sp-glyphs"><div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">center · default</span></div><div class="sp-tipbox start"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">start (left)</span></div><div class="sp-tipbox end"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">end (right)</span></div></div><p class="sp-ghead">Posición · bottom, left, right</p><div class="sp-glyphs"><div class="sp-tipside bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">bottom · center</span></div><div class="sp-tipside left"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">left · center</span></div><div class="sp-tipside right"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">right · center</span></div></div></div></div></div><div class="srow"><p class="scap">closed</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div>
+      <div class="srow"><p class="scap">default · role="tooltip"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div><div class="srow"><p class="scap">open · aria-describedby="tip-id"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Posición · top</p><div class="sp-glyphs"><div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">center · default</span></div><div class="sp-tipbox start"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">start (left)</span></div><div class="sp-tipbox end"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">end (right)</span></div></div><p class="sp-ghead">Posición · bottom, left, right</p><div class="sp-glyphs"><div class="sp-tipside bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">bottom · center</span></div><div class="sp-tipside left"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">left · center</span></div><div class="sp-tipside right"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">right · center</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Posición · top</p><div class="sp-glyphs"><div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">center · default</span></div><div class="sp-tipbox start"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">start (left)</span></div><div class="sp-tipbox end"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">end (right)</span></div></div><p class="sp-ghead">Posición · bottom, left, right</p><div class="sp-glyphs"><div class="sp-tipside bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">bottom · center</span></div><div class="sp-tipside left"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span><span class="sp-cap">left · center</span></div><div class="sp-tipside right"><span class="sp-btn sp-sec">Trigger</span><div class="sp-tip">Tooltip text</div><span class="sp-cap">right · center</span></div></div></div></div></div><div class="srow"><p class="scap">open · dismiss, hover, persist · aria-describedby="tip-id"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">Esc dismisses · the pointer can move onto the tooltip · it stays until dismissed</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">Esc dismisses · the pointer can move onto the tooltip · it stays until dismissed</span></div></div></div></div><p class="note">WCAG 1.4.13: dismissible, hoverable and persistent. Shown on hover and on keyboard focus.</p></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -261,6 +298,14 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </section>
 
+  <!-- D2. Component tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Component tokens</p>
+      <table><thead><tr><th>Component token</th><th>Alias of (semantic role)</th></tr></thead><tbody><tr><td class="code"><code>tooltip.label.typography.font-family</code></td><td class="code"><code>typography.label.small.font-family</code></td></tr><tr><td class="code"><code>tooltip.label.typography.font-size</code></td><td class="code"><code>typography.label.small.font-size</code></td></tr><tr><td class="code"><code>tooltip.label.typography.font-weight</code></td><td class="code"><code>typography.label.small.font-weight</code></td></tr><tr><td class="code"><code>tooltip.label.typography.letter-spacing</code></td><td class="code"><code>typography.label.small.letter-spacing</code></td></tr><tr><td class="code"><code>tooltip.label.typography.line-height</code></td><td class="code"><code>typography.label.small.line-height</code></td></tr><tr><td class="code"><code>tooltip.layer</code></td><td class="code"><code>layer.tooltip</code></td></tr><tr><td class="code"><code>tooltip.motion.show.duration</code></td><td class="code"><code>motion.feedback.duration</code></td></tr><tr><td class="code"><code>tooltip.motion.show.easing</code></td><td class="code"><code>motion.feedback.easing</code></td></tr><tr><td class="code"><code>tooltip.padding</code></td><td class="code"><code>space.inset.tight</code></td></tr><tr><td class="code"><code>tooltip.radius</code></td><td class="code"><code>radius.small</code></td></tr><tr><td class="code"><code>tooltip.shadow</code></td><td class="code"><code>elevation.overlay</code></td></tr><tr><td class="code"><code>tooltip.surface.background</code></td><td class="code"><code>surface.inverse</code></td></tr><tr><td class="code"><code>tooltip.text.color</code></td><td class="code"><code>text.inverse</code></td></tr></tbody></table>
+    </div>
+  </section>
+
   <!-- E. Format and behaviors -->
   <section class="block tight">
     <div class="col">
@@ -270,6 +315,15 @@ td code{font-family:var(--font-mono);font-size:12px}
         <dt>What stays out</dt><dd>A tooltip with a control or a link (use a popover); a tooltip with the only copy of a required instruction.</dd>
         <dt>Behaviors</dt><dd></dd>
       </dl>
+    </div>
+  </section>
+
+  <!-- E2. Accessibility -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Accessibility</p>
+      <table><tbody><tr><td>Role and element</td><td><code>role="tooltip"</code>; the trigger points to it with <code>aria-describedby</code>.</td></tr><tr><td>ARIA by state</td><td><ul><li>open: trigger <code>aria-describedby="tip-id"</code></li><li>shows on hover and on focus</li><li>content is supplementary; it never holds interactive controls</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Esc</kbd> dismisses it without moving the pointer or the focus.</td></tr><tr><td>WCAG 2.2</td><td>1.4.13 Content on hover or focus: dismissible (Esc), hoverable (the pointer can move over it), persistent (stays until dismissed).</td></tr><tr><td>Pattern</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/">Tooltip pattern</a></td></tr></tbody></table>
+      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Width: <code>max-width: 28ch</code>, no token (CMP-29).</p>
     </div>
   </section>
 
@@ -299,6 +353,6 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </footer>
 
-</div>
+</main>
 </body>
 </html>

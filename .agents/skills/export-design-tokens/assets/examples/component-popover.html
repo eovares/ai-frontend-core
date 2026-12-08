@@ -175,6 +175,43 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
 .sp-pill{display:inline-flex}
+
+.rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}
+.rw-mi{display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px/20px var(--font-sans)}
+.rw-mi .rw-lead{width:16px;display:inline-flex;color:var(--s-fg)}
+.rw-mi .rw-txt{flex:1}
+.rw-mi .rw-trail{display:inline-flex;color:var(--s-sub)}
+.rw-mi.rw-sel{background:var(--s-fill-h)}
+.rw-mi.s-hover{background:var(--s-fill-h)}
+.rw-mi.rw-dis{color:var(--s-dis-fg)}
+.rw-sep{height:1px;margin:4px 0;background:var(--s-soft)}
+.rw-kbd{font:400 12px/16px var(--font-mono);color:var(--s-sub)}
+.rw-dot{width:8px;height:8px;border-radius:50%;background:var(--s-fg);display:inline-block;margin:4px}
+.rw-sw{display:inline-flex;align-items:center;gap:10px;font:400 14px/20px var(--font-sans)}
+.rw-sw.rev{flex-direction:row-reverse}
+.rw-knob{display:flex;align-items:center;justify-content:center}
+.rw-knob svg{width:10px;height:10px}
+.rw-click{cursor:pointer}
+.rw-a{text-decoration:underline;color:var(--s-link)}
+.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.rw-fs{display:flex;flex-direction:column;gap:2px;min-width:200px;text-align:left}
+.rw-leg{font:600 14px/20px var(--font-sans);margin-bottom:6px}
+.rw-rowopt{padding:8px;border-radius:6px}
+.rw-rowopt.s-hover{background:var(--s-fill-h)}
+.rw-err{display:flex;gap:6px;align-items:flex-start}
+.rw-icin{display:flex;align-items:center;gap:8px}
+.rw-grow{flex:1}
+.rw-meta{display:flex;justify-content:space-between}
+.rw-p{font:400 15px/22px var(--font-sans);margin:0;max-width:260px;text-align:left}
+.rw-sr{font:400 12px/16px var(--font-sans);color:var(--s-sub)}
+.rw-alert{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:280px}
+.rw-act{margin-top:4px}
+.rw-danger{background:var(--s-err);color:var(--s-bg)}
+.rw-pl{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rw-pl.bottom{flex-direction:column}
+.rw-sum{border:2px solid var(--s-err);border-radius:8px;padding:12px 16px;text-align:left;max-width:280px;font:400 14px/20px var(--font-sans)}
+.rw-sum ul{margin:6px 0 0;padding-left:18px}
+.rw-loadbtn{display:inline-flex;align-items:center;gap:8px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -217,7 +254,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 </style>
 </head>
 <body>
-<div class="frame">
+<main class="frame">
 
   <!-- A. Header band -->
   <header class="band">
@@ -243,7 +280,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Used by dropdown and tooltip for positioning.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div><div class="srow"><p class="scap">open</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div></div></div><div class="srow"><p class="scap">closed</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div>
+      <div class="srow"><p class="scap">default · aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div></div></div><div class="srow"><p class="scap">open · placements · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div></div><p class="note">Placement and flip belong to the component; the panel is role="dialog" without aria-modal.</p></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -261,6 +298,14 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </section>
 
+  <!-- D2. Component tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Component tokens</p>
+      <table><thead><tr><th>Component token</th><th>Alias of (semantic role)</th></tr></thead><tbody><tr><td class="code"><code>popover.border.color</code></td><td class="code"><code>border.default</code></td></tr><tr><td class="code"><code>popover.border.width</code></td><td class="code"><code>border.width.default</code></td></tr><tr><td class="code"><code>popover.layer.default</code></td><td class="code"><code>layer.popover</code></td></tr><tr><td class="code"><code>popover.layer.dropdown</code></td><td class="code"><code>layer.dropdown</code></td></tr><tr><td class="code"><code>popover.motion.enter.duration</code></td><td class="code"><code>motion.reveal.enter.duration</code></td></tr><tr><td class="code"><code>popover.motion.enter.easing</code></td><td class="code"><code>motion.reveal.enter.easing</code></td></tr><tr><td class="code"><code>popover.motion.exit.duration</code></td><td class="code"><code>motion.reveal.exit.duration</code></td></tr><tr><td class="code"><code>popover.motion.exit.easing</code></td><td class="code"><code>motion.reveal.exit.easing</code></td></tr><tr><td class="code"><code>popover.padding</code></td><td class="code"><code>space.inset.default</code></td></tr><tr><td class="code"><code>popover.radius</code></td><td class="code"><code>radius.container</code></td></tr><tr><td class="code"><code>popover.shadow</code></td><td class="code"><code>elevation.overlay</code></td></tr><tr><td class="code"><code>popover.surface.background</code></td><td class="code"><code>surface.overlay</code></td></tr><tr><td class="code"><code>popover.text.color</code></td><td class="code"><code>text.default</code></td></tr></tbody></table>
+    </div>
+  </section>
+
   <!-- E. Format and behaviors -->
   <section class="block tight">
     <div class="col">
@@ -270,6 +315,15 @@ td code{font-family:var(--font-mono);font-size:12px}
         <dt>What stays out</dt><dd>A dimension in px outside a token.</dd>
         <dt>Behaviors</dt><dd>Escape closes; focus stays in the popover when it is interactive; focus returns to the trigger on close; dismisses on outside click (not on hover alone). Hover-triggered content follows AC-A7.</dd>
       </dl>
+    </div>
+  </section>
+
+  <!-- E2. Accessibility -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Accessibility</p>
+      <table><tbody><tr><td>Role and element</td><td>Trigger is a button with the disclosure attributes; the panel is <code>role="dialog"</code> without <code>aria-modal</code>, labelled by its heading.</td></tr><tr><td>ARIA by state</td><td><ul><li>trigger closed: <code>aria-expanded="false"</code> and <code>aria-controls</code></li><li>trigger open: <code>aria-expanded="true"</code></li><li>panel: <code>role="dialog" aria-labelledby</code>, no <code>aria-modal</code>, no focus trap</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Enter</kbd> or <kbd>Space</kbd> toggles; <kbd>Esc</kbd> closes and returns focus to the trigger; <kbd>Tab</kbd> moves through the content.</td></tr><tr><td>WCAG 2.2</td><td>1.4.13 Content on hover or focus, 2.1.1 Keyboard, 2.4.3 Focus order, 4.1.2 Name, role, value.</td></tr><tr><td>Pattern</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">Disclosure pattern</a></td></tr></tbody></table>
+      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-40).</p>
     </div>
   </section>
 
@@ -299,6 +353,6 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </footer>
 
-</div>
+</main>
 </body>
 </html>

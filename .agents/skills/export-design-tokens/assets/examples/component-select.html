@@ -300,7 +300,7 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Definition</p>
       <p class="lead">A native `&lt;select&gt;` that chooses one value from a list. The browser provides the keyboard and the list; the component styles only the trigger.</p>
-      <p class="para">A select with few options can be a radio group instead. Decided CMP-19: native in v1; the custom combobox is not built in v1.</p>
+      <p class="para">A select with few options can be a radio group instead. Decided : native in v1; the custom combobox is not built in v1.</p>
     </div>
   </section>
 
@@ -332,7 +332,7 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Component tokens</p>
-      <p class="note">No component tokens yet: this component reuses the tokens of L0 and L1 components and the semantic roles (Q-T5).</p>
+      <p class="note">No component tokens yet: this component reuses the tokens of L0 and L1 components and the semantic roles.</p>
     </div>
   </section>
 
@@ -353,11 +353,11 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Accessibility</p>
       <table><tbody><tr><td>Role and element</td><td>Native <code>&lt;select&gt;</code> by default. A custom one follows the select-only combobox pattern.</td></tr><tr><td>ARIA by state</td><td><ul><li>native: no ARIA; <code>disabled</code> and <code>aria-invalid</code> are enough</li><li>custom: <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-activedescendant</code></li><li>list: <code>role="listbox"</code>, options <code>aria-selected</code></li><li>error: <code>aria-invalid="true"</code> and a text message</li><li>disabled: native <code>disabled</code>; custom <code>aria-disabled="true"</code></li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Down</kbd> open; <kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Esc</kbd> closes.</td></tr><tr><td>WCAG 2.2</td><td>4.1.2 Name, role, value, 1.4.11 Non-text contrast, 3.3.1 Error identification.</td></tr><tr><td>APG pattern</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/">Select-only combobox</a></td></tr></tbody></table>
-      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Native by default; the keys are the browser keys. A custom select follows the select-only combobox key table in the Accessibility block.</p><p class="overline" style="margin-top:32px">Not drawn</p><p class="note">Size rows: select takes the text-field heights; no select tokens until the L2 scope opens (Q-T5).</p><p class="note">Sizes: the select takes the text-field heights.</p>
+      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Native by default; the keys are the browser keys. A custom select follows the select-only combobox key table in the Accessibility block.</p><p class="overline" style="margin-top:32px">Not drawn</p><p class="note">Size rows: select takes the text-field heights; no select tokens until the L2 scope opens.</p><p class="note">Sizes: the select takes the text-field heights.</p>
     </div>
   </section>
 
-  <!-- E3. Guide (X4) -->
+  <!-- E3. Guide -->
   <section class="block tight"><div class="col"><p class="overline">Overview</p><table><tbody><tr><td>Use it for</td><td>One value from a list that is too long for radios. Reduce the options first; a select is the last resort.</td></tr><tr><td>Do not use it for</td><td>A short visible set (use radios) or actions (use a dropdown).</td></tr></tbody></table></div></section>
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Trigger</li><li>Trigger chevron</li><li>Trigger focus</li><li>Error</li><li>Disabled</li><li>Option list</li></ol></div></section>
 <section class="block tight"><div class="col"><p class="overline">Do and don't</p><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Use the native select unless the list needs custom content.</li><li>Try fewer options or radios before a select.</li><li>Keep a visible label.</li></ul></td><td><ul><li>Do not use it to navigate.</li><li>Do not put actions in the list.</li></ul></td></tr></tbody></table></div></section>

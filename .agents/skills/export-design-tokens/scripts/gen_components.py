@@ -573,6 +573,7 @@ Rules that apply to every page:
 - Hover and pressed change the background only; text, icon and border never change on hover.
 - Every token name in a table is a semantic name checked against `tokens/semantic/`. A dash (—) means no token: a rule, an open question or a behavior.
 - The page text is English. The values come from `tokens/`; the HTML colors are visual proxies.
+- The Light and Dark columns show the sea brand. The brand roles (`background.brand` with its hover and pressed states, `text.brand`, `icon.brand`, `border.selected`, `border.focus`) and every token that points to them change with orchid and jungle; read those values from the brand files in `dist/`.
 
 Source: the components definitions markdown (`SRC` in `gen_components.py`): definitions, token tables and behaviors.
 

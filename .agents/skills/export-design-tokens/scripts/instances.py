@@ -97,9 +97,7 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
              f'border:2px solid {bc or "transparent"};height:{h};border-radius:{rad};'
              f'padding:0 16px;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;'
              f'font:600 16px/24px var(--font-sans);white-space:nowrap;{outline}')
-    cap = f'{name} · fill {f_tok or "none"} · label {l_tok}'
-    if with_icon:
-        cap += f' · icon {i_tok}'
+    cap = f'{name} · fill {f_tok or "none"}'
     glyph = icon(ic, 16, "plus") if with_icon else ''
     # trailing icon after the label (Carbon rule; trailing is reserved for disclosure)
     return cell(f'<span style="{style}">Button{glyph}</span>', cap)
@@ -112,9 +110,9 @@ def button_blocks(mode):
         out.append(specimens.ghead('Variantes') + row(cells))
     return out
 
-def button_icon_rows(mode):
+def button_icon_rows(mode, state='default'):
     flat = specimens._flat(mode)
-    cells = [button_cell(flat, mode, v, 'default', 'size.control.medium', with_icon=True) for v in BUTTONS]
+    cells = [button_cell(flat, mode, v, state, 'size.control.medium', with_icon=True) for v in BUTTONS]
     return row(cells)
 
 ICON_BUTTONS = [
@@ -124,28 +122,37 @@ ICON_BUTTONS = [
     ('outlined', None, 'icon.default', 'border.control'),
 ]
 
-def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok):
-    where = f'button/icon-only/{kind}'
-    bg = tv(flat, fill, mode, where) if fill else None
-    ic = tv(flat, ic_tok, mode, where)
-    bc = tv(flat, bd_tok, mode, where) if bd_tok else None
+def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
+    where = f'button/icon-only/{kind}/{state}'
+    if state == 'disabled':
+        f_tok = 'background.disabled' if fill else None
+        i_tok = 'icon.disabled'
+        b_tok = 'border.disabled' if bd_tok else None
+    else:
+        f_tok = fill
+        if fill and state == 'hover' and (fill + '.hover') in flat:
+            f_tok = fill + '.hover'
+        i_tok, b_tok = ic_tok, bd_tok
+    bg = tv(flat, f_tok, mode, where) if f_tok else None
+    ic = tv(flat, i_tok, mode, where)
+    bc = tv(flat, b_tok, mode, where) if b_tok else None
     h = px(tv(flat, 'size.control.medium', mode, where)) or '48px'
     rad = px(tv(flat, 'radius.control', mode, where)) or '6px'
-    ok(ic, bg or PANEL[mode], 3, where + '/icon')  # icon is non-text: 3:1 (WCAG 1.4.11)
-    if bc:
-        ok(bc, PANEL[mode], 3, where + '/border')
+    focus = tv(flat, 'border.focus', mode, where)
+    if state != 'disabled':  # disabled controls are exempt from contrast (WCAG 1.4.3, 1.4.11)
+        ok(ic, bg or PANEL[mode], 3, where + '/icon')  # icon is non-text: 3:1 (WCAG 1.4.11)
+        if bc:
+            ok(bc, PANEL[mode], 3, where + '/border')
+    outline = f'outline:2px solid {focus};outline-offset:3px;' if (state == 'focus' and focus) else ''
     style = (f'background:{bg or "transparent"};border:2px solid {bc or "transparent"};'
              f'width:{h};height:{h};border-radius:{rad};display:inline-flex;align-items:center;'
-             f'justify-content:center;box-sizing:border-box')
-    cap = f'icon only · {kind} · fill {fill or "none"} · icon {ic_tok}'
-    if bd_tok:
-        cap += f' · border {bd_tok}'
-    cap += ' · aria-label required'
+             f'justify-content:center;box-sizing:border-box;{outline}')
+    cap = f'{kind} · fill {f_tok or "none"}'
     return cell(f'<span style="{style}">{icon(ic, 20, "plus")}</span>', cap)
 
-def icon_button_rows(mode):
+def icon_button_rows(mode, state='default'):
     flat = specimens._flat(mode)
-    return row([icon_button_cell(flat, mode, k, f, i, b) for k, f, i, b in ICON_BUTTONS])
+    return row([icon_button_cell(flat, mode, k, f, i, b, state) for k, f, i, b in ICON_BUTTONS])
 
 def button_size_rows(mode):
     flat = specimens._flat(mode)
@@ -176,7 +183,7 @@ def badge_row(flat, mode, fam):
         style = (f'background:{bg};color:{fg};border-radius:999px;padding:2px 10px;display:inline-flex;'
                  f'align-items:center;gap:6px;font:600 12px/16px var(--font-sans);box-sizing:border-box')
         cells.append(cell(f'<span style="{style}">{icon(ic, 14, st)}{st.capitalize()}</span>',
-                          f'{fam} · fill {fill} · label {lab} · icon {ic_tok}'))
+                          f'{fam} · fill {fill}'))
     return row(cells)
 
 # ---------- Alert (status variants with icon and text, V-7; role note Q-S6)
@@ -307,10 +314,12 @@ def blocks(name, mode_pair=('light', 'dark')):
             out.append(block(st, button_blocks(L)[i], button_blocks(D)[i]))
         out.append(block('sizes · default state', button_size_rows(L), button_size_rows(D),
                          'Small keeps a 48 px hit area on coarse pointers (values in Tokens).'))
-        out.append(block('default · with icon', button_icon_rows(L), button_icon_rows(D),
-                         'Trailing icon, after the label, as in Carbon. Icon 16 px; label and icon share the label token. Use a trailing icon for disclosure.'))
-        out.append(block('default · icon button', icon_button_rows(L), icon_button_rows(D),
-                         'Icon only: the accessible name (aria-label) is required. Show that name on hover and focus. Types: standard, tonal, filled, outlined.'))
+        for st in BTN_STATES:
+            note = ('Trailing icon, after the label, as in Carbon. Icon 16 px; label and icon share the label token. Use a trailing icon for disclosure.' if st == 'default' else '')
+            out.append(block(f'{st} · with icon', button_icon_rows(L, st), button_icon_rows(D, st), note))
+        for st in BTN_STATES:
+            note = ('Icon only: the accessible name (aria-label) is required. It shows as a tooltip on hover and focus. Types: standard, tonal, filled, outlined.' if st == 'default' else '')
+            out.append(block(f'{st} · icon button', icon_button_rows(L, st), icon_button_rows(D, st), note))
     elif name == 'badge':
         out.append(block('default · subtle', specimens.ghead('Variantes') + badge_row(fl, L, 'subtle'), specimens.ghead('Variantes') + badge_row(fd, D, 'subtle')))
         out.append(block('default · bold', specimens.ghead('Variantes') + badge_row(fl, L, 'bold'), specimens.ghead('Variantes') + badge_row(fd, D, 'bold')))

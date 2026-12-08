@@ -86,7 +86,7 @@ A11Y = {
     apg=('Tooltip pattern', APG + 'tooltip/')),
  'text-field': dict(
     role='<code>&lt;input&gt;</code> with a visible <code>&lt;label&gt;</code>.',
-    aria=['hint and character count: <code>aria-describedby</code>', 'error: <code>aria-invalid="true"</code>, icon and text message', 'read-only: <code>readonly</code> (token TBD)', 'purpose: <code>autocomplete</code> where it applies'],
+    aria=['hint and character count: <code>aria-describedby</code>', 'error: <code>aria-invalid="true"</code>, icon and text message', 'read-only: <code>readonly</code> (default tokens, CMP-84)', 'purpose: <code>autocomplete</code> where it applies'],
     keys='<kbd>Tab</kbd> focuses; typing edits.', wcag='1.3.5 Identify input purpose, 3.3.1 Error identification, 3.3.2 Labels, 1.4.11 Non-text contrast, 2.5.8 Target size.',
     apg=('No APG pattern', '')),
  'alert': dict(
@@ -153,9 +153,9 @@ DROP = {
 RENAME = {}  # the old link row 'all states' is replaced by the real 'inline in text' row in rows.py
 
 TBD = {
- 'badge': ['Dot (small, no content) and count (large) sizes: no token (Q-T2). Count is capped at "99+", max 4 characters.'],
+ 'badge': ['Dot (small, no content): half of <code>badge.count.height</code>, a component rule (CMP-83). Count is capped at "99+", max 4 characters.'],
  'link': ['Visited color: no token (Q-T3); visited is not styled in v1.'],
- 'text-field': ['Read-only state: no token.'],
+ 'text-field': ['Read-only state: the default tokens plus the <code>readonly</code> attribute (CMP-84).'],
  'modal': ['Close control has no hover layer in v1 (CMP-81): it uses <code>icon.default</code>.'],
  'alert': ['Close control has no hover layer in v1 (CMP-81): it uses <code>icon.default</code>.'],
  'select': ['Size rows: select takes the text-field heights; no select tokens until the L2 scope opens (Q-T5).'],
@@ -216,7 +216,7 @@ def notes_html(name):
     if name in RULES:
         out += '<p class="overline" style="margin-top:32px">Rules without a token</p>' + ''.join(f'<p class="note">{r}</p>' for r in RULES[name])
     if name in TBD:
-        out += '<p class="overline" style="margin-top:32px">TBD, not drawn</p>' + ''.join(f'<p class="note">{r}</p>' for r in TBD[name])
+        out += '<p class="overline" style="margin-top:32px">Not drawn</p>' + ''.join(f'<p class="note">{r}</p>' for r in TBD[name])
     return out
 
 import json, os, re
@@ -262,22 +262,18 @@ for _k, _v in RULES_H.items():
 # T-S3, priority M (CMP-72): options without a token are TBD and not drawn; the rest are rules.
 TBD_M = {
  'icon': ['Icon in a disabled control and on a bold fill: uses the role of the parent; no icon token of its own.'],
- 'spinner': ['Spinner on a bold fill: track color has no token (TBD).'],
+ 'spinner': ['Spinner on a bold fill: no track, only the arc in <code>icon.inverse</code> (CMP-84).'],
  'badge': ['Neutral badge and badge with icon: reuse existing roles; no new token.'],
- 'tag': ['Tag sizes: no token (TBD).'],
- 'link': ['Inverse link on a dark surface: no token (TBD).'],
- 'button': ['Ghost or tertiary button: no token (TBD, D7).'],
- 'toggle': ['Small size: no token (TBD).'],
- 'checkbox': ['Small size: no token (TBD).'],
- 'radio': ['Small size: no token (TBD).'],
+ 'link': ['Inverse link on a dark surface: <code>link.inverse.color</code> aliases <code>text.inverse</code>; hover and pressed thicken the underline instead of changing the color (CMP-84).'],
+ 'button': ['Ghost or tertiary button: not in v1 (CMP-84).'],
  'field': ['A conditional reveal must not change the focus order and its trigger exposes <code>aria-expanded</code> (WCAG 4.1.2).'],
- 'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Widths: no token (TBD). RTL: the affixes follow the inline direction.'],
+ 'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Width is fluid and set by the layout; read-only uses the default tokens (CMP-84). RTL: the affixes follow the inline direction.'],
  'select': ['Sizes: the select takes the text-field heights.'],
- 'dropdown': ['Menu max width and max height: no token (TBD). Danger item: no token (TBD).'],
+ 'dropdown': ['Menu size is a component rule: min width 160, max width 288, max height 312 with scrolling (CMP-84).'],
  'menu-item': ['Danger item: <code>menu-item.label.color.danger</code> and <code>menu-item.icon.danger.color</code> alias <code>text.danger</code> and <code>icon.danger</code> (CMP-81). Keep the word that says it is destructive.'],
- 'card': ['Clickable affordance (an arrow): no token (TBD). Interactive hover: no token (CMP-24).'],
- 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: no token (TBD).'],
- 'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow: no token (TBD).'],
+ 'card': ['Interactive hover uses <code>background.neutral.hover</code>; the optional arrow uses <code>icon.default</code> (CMP-84).'],
+ 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: <code>tooltip.arrow.size</code> and <code>tooltip.offset</code> (CMP-84). Show after 400 ms on hover and at once on focus.'],
+ 'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow and offset: <code>popover.arrow.size</code> and <code>popover.offset</code> (CMP-84).'],
  'modal': ['Wiring: <code>commandfor</code> and <code>requestClose()</code> with a click-handler fallback (D6).'],
  'alert': ['Accent bar sits on the inline-start side so it mirrors in RTL.'],
 }

@@ -70,7 +70,16 @@ BARE_ID = re.compile(r'\b(?:CMP-\d+|A11-[a-z])\s*')
 def scrub_out(v):
     v = INTERNAL.sub('', v)
     v = BARE_ID.sub('', v)
-    return re.sub(r';\s*\)', ')', v)
+    return wrap_tables(re.sub(r';\s*\)', ')', v))
+
+TABLE_WRAP = re.compile(r'(<p class="overline"[^>]*>([^<]*)</p>\s*)?<table>(.*?)</table>', re.S)
+def wrap_tables(v):
+    # Token tables are wider than a narrow viewport: scroll them inside a labelled, focusable region.
+    def rep(m):
+        pre = m.group(1) or ''
+        label = m.group(2) or 'Table'
+        return pre + '<div class="tbl-scroll" role="region" tabindex="0" aria-label="' + label + '"><table>' + m.group(3) + '</table></div>'
+    return TABLE_WRAP.sub(rep, v)
 def clean(v):
     if not isinstance(v, str): return v
     v = INTERNAL.sub('', v)

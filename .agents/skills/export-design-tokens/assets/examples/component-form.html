@@ -49,10 +49,12 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .panel.light .mono{color:#4B5260}
 .panel.dark .mono{color:#AAB0BB}
 .note{font-size:14px;line-height:20px;color:var(--text-subtle);margin:12px 0 0}
+.tbl-scroll{overflow-x:auto;max-width:100%}
+.tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
-td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -320,10 +322,10 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table>
         <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
         <tbody><tr class="grp"><td colspan="6">space</td></tr><tr><td class="code">Field stack</td><td class="code"><code>space.stack.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">16 px</span></td><td class="d-cell"><span class="sw-v">16 px</span></td><td>Between fields</td></tr><tr><td class="code">Group gap</td><td class="code"><code>space.gap.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Between grouped controls (checkbox group, radio group)</td></tr><tr><td class="code">Section gap</td><td class="code"><code>space.stack.section.compact</code></td><td>default</td><td class="l-cell"><span class="sw-v">48 px</span></td><td class="d-cell"><span class="sw-v">48 px</span></td><td>Between form sections; steps down one level below 768 px</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Error summary</td><td class="code"><code>alert</code> (danger)</td><td>error</td><td class="l-cell">—</td><td class="d-cell">—</td><td>At the top, lists each error</td></tr><tr><td class="code">Actions</td><td class="code"><code>button</code> (primary and secondary)</td><td>default, loading</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Submit and cancel</td></tr><tr class="grp"><td colspan="6">space</td></tr><tr><td class="code">Action gap</td><td class="code"><code>space.gap.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Between buttons</td></tr><tr class="grp"><td colspan="6">typography</td></tr><tr><td class="code">Heading</td><td class="code"><code>typography.heading.small</code>, <code>text.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Form heading</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Disabled form</td><td class="code">the nested controls' disabled roles</td><td>disabled</td><td class="l-cell">—</td><td class="d-cell">—</td><td>Whole form unavailable</td></tr></tbody>
-      </table>
+      </table></div>
       <p class="note">Rules without a value (no sample): Disabled form, Error summary</p>
     </div>
   </section>
@@ -352,31 +354,31 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Accessibility</p>
-      <table><tbody><tr><td>Role and element</td><td><code>&lt;form&gt;</code> with an error summary at the top.</td></tr><tr><td>ARIA by state</td><td><ul><li>error summary: <code>role="alert"</code>, a heading ("There is a problem") and links to each field</li><li>each field keeps its own message: <code>aria-invalid="true"</code></li><li>loading: <code>aria-busy="true"</code> on the form region</li><li>submit button keeps its label</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Tab</kbd> moves between fields; <kbd>Enter</kbd> submits; the summary links move focus to the field.</td></tr><tr><td>WCAG 2.2</td><td>3.3.1 Error identification, 3.3.3 Error suggestion, 3.3.4 Error prevention, 4.1.3 Status messages.</td></tr><tr><td>APG pattern</td><td>None</td></tr></tbody></table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Accessibility"><table><tbody><tr><td>Role and element</td><td><code>&lt;form&gt;</code> with an error summary at the top.</td></tr><tr><td>ARIA by state</td><td><ul><li>error summary: <code>role="alert"</code>, a heading ("There is a problem") and links to each field</li><li>each field keeps its own message: <code>aria-invalid="true"</code></li><li>loading: <code>aria-busy="true"</code> on the form region</li><li>submit button keeps its label</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Tab</kbd> moves between fields; <kbd>Enter</kbd> submits; the summary links move focus to the field.</td></tr><tr><td>WCAG 2.2</td><td>3.3.1 Error identification, 3.3.3 Error suggestion, 3.3.4 Error prevention, 4.1.3 Status messages.</td></tr><tr><td>APG pattern</td><td>None</td></tr></tbody></table></div>
       <p class="overline" style="margin-top:32px">Not drawn</p><p class="note">No form tokens: it reuses <code>alert</code> and <code>field</code> tokens.</p>
     </div>
   </section>
 
   <!-- E3. Guide -->
-  <section class="block tight"><div class="col"><p class="overline">Overview</p><table><tbody><tr><td>Use it for</td><td>A set of fields that are sent together.</td></tr><tr><td>Do not use it for</td><td>A single instant setting (use a toggle).</td></tr></tbody></table></div></section>
+  <section class="block tight"><div class="col"><p class="overline">Overview</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Overview"><table><tbody><tr><td>Use it for</td><td>A set of fields that are sent together.</td></tr><tr><td>Do not use it for</td><td>A single instant setting (use a toggle).</td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Field stack</li><li>Group gap</li><li>Section gap</li><li>Error summary</li><li>Actions</li><li>Action gap</li><li>Heading</li><li>Disabled form</li></ol></div></section>
-<section class="block tight"><div class="col"><p class="overline">Do and don't</p><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Validate on submit and show an error summary at the top.</li><li>Link each error to its field.</li></ul></td><td><ul><li>Do not lose the data on error.</li><li>Do not put <code>aria-busy</code> on the submit button.</li></ul></td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Validate on submit and show an error summary at the top.</li><li>Link each error to its field.</li></ul></td><td><ul><li>Do not lose the data on error.</li><li>Do not put <code>aria-busy</code> on the submit button.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Summary heading: "There is a problem". Each message names the field.</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><table><tbody><tr><td>Forced colors</td><td>The error summary keeps its border and icon.</td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.7 Dragging: no drag-only action. 3.3.7 Redundant entry: do not ask again for data already given in the same process. 3.3.8 Accessible authentication: no cognitive test to sign in.</td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>The error summary keeps its border and icon.</td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.7 Dragging: no drag-only action. 3.3.7 Redundant entry: do not ask again for data already given in the same process. 3.3.8 Accessible authentication: no cognitive test to sign in.</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
   <section class="block tight">
     <div class="col">
       <p class="overline">Figma location</p>
-      <table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Figma location"><table>
         <tbody>
           <tr><td>Page</td><td>L3 - Form</td></tr>
           <tr><td>Collection</td><td>Semantic (modes: Light, Dark). Components use semantic roles only.</td></tr>
           <tr><td>Variables</td><td>None on this page; the page shows the resolved roles.</td></tr>
           <tr><td>Styles</td><td>None</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 

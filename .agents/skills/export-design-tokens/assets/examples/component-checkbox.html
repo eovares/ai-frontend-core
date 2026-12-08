@@ -228,6 +228,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
 .grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
 .panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
@@ -327,6 +328,14 @@ td code{font-family:var(--font-mono);font-size:12px}
     </div>
   </section>
 
+  <!-- E3. Guide (X4) -->
+  <section class="block tight"><div class="col"><p class="overline">Overview</p><table><tbody><tr><td>Use it for</td><td>Zero or more choices from a list, or one independent yes or no.</td></tr><tr><td>Do not use it for</td><td>Exactly one choice from a set (use radios) or an instant setting (use a toggle).</td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Box fill</li><li>Row fill</li><li>Box outline</li><li>Mark</li><li>Error outline</li><li>Error message</li><li>Label</li><li>Focus ring</li><li>Box size</li><li>Corners</li></ol></div></section>
+<section class="block tight"><div class="col"><p class="overline">Do and don't</p><table><thead><tr><th>Do</th><th>Don't</th></tr></thead><tbody><tr><td><ul><li>Group related boxes in a fieldset with a legend.</li><li>Make the label part of the target.</li></ul></td><td><ul><li>Do not change the label when the state changes.</li><li>Do not use a mixed state without a parent that controls children.</li></ul></td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">A positive statement the person agrees with.</p></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><table><tbody><tr><td>Forced colors</td><td>The mark uses a system color; the box keeps its border.</td></tr><tr><td>Target size (2.5.8)</td><td>The whole row is the target, not only the box (2.5.8).</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></section>
+
+
   <!-- F. Figma location -->
   <section class="block tight">
     <div class="col">
@@ -347,6 +356,7 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
+        <span class="note">Related components: <code>radio</code>, <code>toggle</code>, <code>field</code></span>
         <a href="#">Components divider: — Components —</a>
         <a href="#">Semantic divider</a>
       </div>

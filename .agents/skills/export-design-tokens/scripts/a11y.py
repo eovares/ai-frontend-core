@@ -156,8 +156,8 @@ TBD = {
  'badge': ['Dot (small, no content) and count (large) sizes: no token (Q-T2). Count is capped at "99+", max 4 characters.'],
  'link': ['Visited color: no token (Q-T3); visited is not styled in v1.'],
  'text-field': ['Read-only state: no token.'],
- 'modal': ['Close control hover layer and fill: no token (uses <code>icon.default</code>).'],
- 'alert': ['Close control hover layer and fill: no token (uses <code>icon.default</code>).'],
+ 'modal': ['Close control has no hover layer in v1 (CMP-81): it uses <code>icon.default</code>.'],
+ 'alert': ['Close control has no hover layer in v1 (CMP-81): it uses <code>icon.default</code>.'],
  'select': ['Size rows: select takes the text-field heights; no select tokens until the L2 scope opens (Q-T5).'],
  'dropdown': ['No dropdown tokens: it reuses <code>menu-item</code> and <code>popover</code> tokens (Q-T5).'],
  'form': ['No form tokens: it reuses <code>alert</code> and <code>field</code> tokens (Q-T5).'],
@@ -258,9 +258,6 @@ RULES_H = {
 }
 for _k, _v in RULES_H.items():
     RULES.setdefault(_k, []).extend(_v)
-TBD['spinner'] = TBD.get('spinner', []) + ['Small inline size: reuse <code>size.icon.small</code> or <code>size.icon.x-small</code>; token for the spinner not defined yet (TBD).']
-TBD['link'] = TBD.get('link', []) + ['Visual cue for <code>aria-current="page"</code>: no token (TBD).']
-TBD['field'] = TBD.get('field', []) + ['Warning message: no token (TBD).']
 
 # T-S3, priority M (CMP-72): options without a token are TBD and not drawn; the rest are rules.
 TBD_M = {
@@ -277,7 +274,7 @@ TBD_M = {
  'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Widths: no token (TBD). RTL: the affixes follow the inline direction.'],
  'select': ['Sizes: the select takes the text-field heights.'],
  'dropdown': ['Menu max width and max height: no token (TBD). Danger item: no token (TBD).'],
- 'menu-item': ['Danger item: no token (TBD).'],
+ 'menu-item': ['Danger item: <code>menu-item.label.color.danger</code> and <code>menu-item.icon.danger.color</code> alias <code>text.danger</code> and <code>icon.danger</code> (CMP-81). Keep the word that says it is destructive.'],
  'card': ['Clickable affordance (an arrow): no token (TBD). Interactive hover: no token (CMP-24).'],
  'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: no token (TBD).'],
  'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow: no token (TBD).'],
@@ -289,3 +286,7 @@ for _k, _v in TBD_M.items():
 
 RULES.setdefault('button', []).append('Disabled has one token set for every variant (CMP-76): the page shows the two real looks, filled and outline. A disabled button is exempt from contrast (1.4.3, 1.4.11).')
 RULES.setdefault('button', []).append('Avoid disabling (CMP-79): prefer an inactive button (aria-disabled="true", focusable, same disabled look) with visible helper text that says why and what to do. Use native disabled only in rare cases, and do not rely on a tooltip alone.')
+
+RULES.setdefault('spinner', []).append('Small inline size reuses <code>size.icon.small</code> or <code>size.icon.x-small</code>; the spinner has no size token of its own (CMP-81).')
+RULES.setdefault('link', []).append('Current page (<code>aria-current="page"</code>): mark it with a cue that is not color alone, such as a different font weight or underline (1.4.1; CMP-81). No token.')
+RULES.setdefault('field', []).append('Warning message: <code>field.warning.color</code> and <code>field.warning.icon.color</code> alias <code>text.warning</code> and <code>icon.warning</code>; pair with an icon and words (CMP-81).')

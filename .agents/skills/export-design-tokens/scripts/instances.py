@@ -6,6 +6,7 @@ import html, re
 import specimens, tokres
 
 MISSING = []   # (mode, where, token)
+EXEMPT_ATTR = ' data-wcag-exempt="inactive"'  # WCAG 1.4.3 and 1.4.11 exempt inactive components
 FAILS = []     # (where, fg, bg, ratio, need)
 PANEL = {'light': '#FFFFFF', 'dark': '#1A1E26'}
 
@@ -100,7 +101,8 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
     cap = f'{name} · fill {f_tok or "none"}'
     glyph = icon(ic, 16, "plus") if with_icon else ''
     # trailing icon after the label (trailing is reserved for disclosure)
-    return cell(f'<span style="{style}">Button{glyph}</span>', cap)
+    attr = EXEMPT_ATTR if state == 'disabled' else ''  # inactive control: exempt from 1.4.3 and 1.4.11
+    return cell(f'<span style="{style}"{attr}>Button{glyph}</span>', cap)
 
 # Disabled has one token set for every variant (CMP-76): show the two real looks, filled and outline.
 DIS_FILLED = ('primary, secondary, danger, warning', 'background.brand', 'text.inverse', 'icon.inverse', None)
@@ -151,7 +153,8 @@ def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
              f'width:{h};height:{h};border-radius:{rad};display:inline-flex;align-items:center;'
              f'justify-content:center;box-sizing:border-box;{outline}')
     cap = f'{kind} · fill {f_tok or "none"}'
-    return cell(f'<span style="{style}">{icon(ic, 20, "plus")}</span>', cap)
+    attr = EXEMPT_ATTR if state == 'disabled' else ''  # inactive control: exempt from 1.4.3 and 1.4.11
+    return cell(f'<span style="{style}"{attr}>{icon(ic, 20, "plus")}</span>', cap)
 
 def icon_button_rows(mode, state='default'):
     flat = specimens._flat(mode)
@@ -270,7 +273,8 @@ def tag_state_row(flat, mode, state, tok):
         bc = tv(flat, 'border.control', mode, where)
         outline = f'border:1px solid {bc};'
     ok(fg, bg or PANEL[mode], 4.5, where) if state != 'disabled' else None
-    return row([cell(f'<span style="{tag_style(bg or "transparent", fg, outline)}">Tag{icon(ic, 12, "close")}</span>',
+    attr = EXEMPT_ATTR if state == 'disabled' else ''  # inactive tag: exempt from 1.4.3
+    return row([cell(f'<span style="{tag_style(bg or "transparent", fg, outline)}"{attr}>Tag{icon(ic, 12, "close")}</span>',
                      f'neutral · {state} · fill {tok} · label {"text.disabled" if state == "disabled" else "text.default"}')])
 
 # ---------- Spinner sizes and text field sizes (8.2 size rows)

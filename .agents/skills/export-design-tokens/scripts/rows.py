@@ -18,10 +18,12 @@ def _btn(label, sec=False, state=''):
     return f'<span class="{cls}">{label}</span>'
 
 def _menu(items):
-    return '<div class="rw-menu" role="presentation">' + ''.join(items) + '</div>'
+    return '<div class="rw-menu">' + ''.join(items) + '</div>'
 
 def _mi(label, lead='', trail='', cls=''):
-    return f'<div class="rw-mi {cls}"><span class="rw-lead">{lead}</span><span class="rw-txt">{label}</span><span class="rw-trail">{trail}</span></div>'
+    # disabled menu item: inactive, exempt from 1.4.3 (the axe test skips data-wcag-exempt)
+    attr = ' data-wcag-exempt="inactive"' if 'rw-dis' in cls else ''
+    return f'<div class="rw-mi {cls}"{attr}><span class="rw-lead">{lead}</span><span class="rw-txt">{label}</span><span class="rw-trail">{trail}</span></div>'
 
 SEP = '<div class="rw-sep"></div>'
 CHECK = icon(None, 16, 'check')
@@ -151,7 +153,7 @@ def popover_rows():
                   'Placement and flip belong to the component; the panel is role="dialog" without aria-modal.')]
 
 def form_rows():
-    summ = ('<div class="rw-sum" role="presentation"><b>There is a problem</b>'
+    summ = ('<div class="rw-sum"><b>There is a problem</b>'
             '<ul><li><span class="rw-a">Enter a valid email</span></li><li><span class="rw-a">Choose a country</span></li></ul></div>')
     load = ('<div class="sp-form"><label class="sp-lab">Email</label><div class="sp-in">name@example.com</div>'
             '<div style="margin-top:12px"><span class="sp-btn sp-sec rw-loadbtn"><span class="sp-spin-l"></span>Submitting</span></div></div>')

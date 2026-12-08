@@ -149,6 +149,10 @@ td code{font-family:var(--font-mono);font-size:12px}
 .panel.dark .sx.s-error{background:transparent;color:#FFB0A6;border-color:#F5877B}
 '''
 
+def strip_trailing(text):
+    # html-validate no-trailing-whitespace: generated lines never end in spaces.
+    return '\n'.join(line.rstrip() for line in text.split('\n'))
+
 def state_class(s):
     s0 = s.split(',')[0].strip()
     m = {'hover':'s-hover','pressed':'s-pressed','focus-visible':'s-focus','focus':'s-focus','disabled':'s-disabled','selected':'s-selected','error':'s-error'}
@@ -161,17 +165,34 @@ TK_CSS = """
 .sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;vertical-align:middle;margin-right:6px}
 .sw-aa{display:inline-block;font:600 14px/18px Inter,sans-serif;vertical-align:middle;margin-right:6px}
 .sw-v{font:400 12px/18px "Geist Mono",monospace;vertical-align:middle}
+.sw-chip{display:inline-flex;align-items:center;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.sw-chip .sw-aa,.sw-chip .sw-bg{margin-right:0}
 """
-def _sw(name, v):
+# Inverse text and icons are drawn on the surface they are designed for (the same mode's surface),
+# not on the specimen panel. Text.on-warning-bold sits on the warning bold fill.
+SWATCH_SURFACE = {
+    'text.inverse': 'surface.inverse',
+    'icon.inverse': 'surface.inverse',
+    'text.on-warning-bold': 'background.warning.bold',
+}
+def _sw(name, v, surface=None):
     esc_v = html.escape(str(v))
     p = name.split('.')[0]
     if isinstance(v, str) and v.startswith('#'):
-        if p in ('text', 'icon'):
-            inner = f'<span class="sw-aa" style="color:{v}">Aa</span>'
+        if p == 'text':
+            # Disabled text is exempt from 1.4.3 (inactive components). The attribute lets the axe test skip it.
+            exempt = ' data-wcag-exempt="inactive"' if name.endswith('.disabled') else ''
+            inner = f'<span class="sw-aa" style="color:{v}"{exempt}>Aa</span>'
         elif p == 'border':
             inner = f'<span class="sw-bd" style="border-color:{v}"></span>'
+        elif p == 'icon':
+            # Icons are non-text (1.4.11, 3:1): a shape, not "Aa", so the text contrast rule does not apply.
+            exempt = ' data-wcag-exempt="inactive"' if name.endswith('.disabled') else ''
+            inner = f'<span class="sw-bg" style="background:{v}"{exempt}></span>'
         else:
             inner = f'<span class="sw-bg" style="background:{v}"></span>'
+        if surface:
+            inner = f'<span class="sw-chip" style="background:{surface}">{inner}</span>'
         return f'{inner}<span class="sw-v">{esc_v}</span>'
     return f'<span class="sw-v">{esc_v}</span>'
 def _html_mode(cell, flat):
@@ -180,7 +201,9 @@ def _html_mode(cell, flat):
     for n in names:
         if n in flat:
             v = _tk.resolve(flat[n], flat)
-            if v is not None: out.append(_sw(n, v))
+            surf_name = SWATCH_SURFACE.get(n)
+            surf = _tk.resolve(flat[surf_name], flat) if surf_name and surf_name in flat else None
+            if v is not None: out.append(_sw(n, v, surf))
         elif any(k.startswith(n + '.') for k in flat):
             out.append(f'<span class="sw-v">{html.escape(_mode_cell(n, flat, "", ""))}</span>')
     return '<br>'.join(out) if out else '—'
@@ -274,7 +297,7 @@ def html_page(c):
     <div class="col">
       <p class="overline">Tokens</p>
       <table>
-        <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
         <tbody>{rows_html}</tbody>
       </table>
       {('<p class="note">Rules without a value (no sample): ' + rule_note + '</p>') if rule_note else ''}
@@ -414,7 +437,7 @@ Page: "L{c['level'][1]} - {c['title']}". Collection: Semantic (modes: Light, Dar
 # ---- write HTML files
 os.makedirs(SKILL_ASSETS, exist_ok=True)
 for c in comps:
-    open(os.path.join(SKILL_ASSETS, f"component-{c['name']}.html"), 'w', encoding='utf-8').write(html_page(c))
+    open(os.path.join(SKILL_ASSETS, f"component-{c['name']}.html"), 'w', encoding='utf-8').write(strip_trailing(html_page(c)))
 
 # ---- divider
 groups = {}
@@ -521,7 +544,7 @@ divider = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-open(os.path.join(SKILL_ASSETS, 'divider-components.html'), 'w', encoding='utf-8').write(divider)
+open(os.path.join(SKILL_ASSETS, 'divider-components.html'), 'w', encoding='utf-8').write(strip_trailing(divider))
 
 # ---- markdown doc
 os.makedirs(DOCS_DIR, exist_ok=True)

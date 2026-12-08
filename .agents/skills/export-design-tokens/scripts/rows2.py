@@ -62,7 +62,7 @@ def field_rows2():
             _both('default · fieldset and legend', row([cell(fs, 'fieldset + legend names a group of related controls (address, date)')]))]
 
 def text_field_rows2():
-    types = ('<table class="rw-tbl"><thead><tr><th>Data</th><th>type</th><th>inputmode</th><th>autocomplete</th></tr></thead><tbody>'
+    types = ('<table class="rw-tbl"><thead><tr><th scope="col">Data</th><th scope="col">type</th><th scope="col">inputmode</th><th scope="col">autocomplete</th></tr></thead><tbody>'
              '<tr><td>Email</td><td>email</td><td>email</td><td>email</td></tr>'
              '<tr><td>Phone</td><td>tel</td><td>tel</td><td>tel</td></tr>'
              '<tr><td>One-time code</td><td>text</td><td>numeric</td><td>one-time-code</td></tr>'
@@ -106,7 +106,7 @@ def modal_rows2():
     sizes = row([cell('<div class="rw-szrow">' + m(80, 'small · 400 px') + m(112, 'medium · 560 px (default)') + m(150, 'large · 800 px') + '</div>', 'modal.container widths follow a rule, not tokens (CMP-39)')])
     lng = ('<div class="sp-modal rw-long"><b>Terms</b><div class="rw-scroll" tabindex="0"><p>Long content scrolls.</p><p>The header and the footer stay.</p><p>More text.</p><p>More text.</p><p>More text.</p></div>'
            '<div class="sp-acts"><span class="sp-btn sp-sec">Cancel</span><span class="sp-btn">Accept</span></div></div>')
-    dm = ('<table class="rw-tbl"><thead><tr><th>Variant</th><th>Esc</th><th>Backdrop</th><th>Close button</th></tr></thead><tbody>'
+    dm = ('<table class="rw-tbl"><thead><tr><th scope="col">Variant</th><th scope="col">Esc</th><th scope="col">Backdrop</th><th scope="col">Close button</th></tr></thead><tbody>'
           '<tr><td>Form</td><td>Closes</td><td>No</td><td>Yes, plus Cancel</td></tr>'
           '<tr><td>Informational</td><td>Closes</td><td>Opt-in</td><td>Yes</td></tr>'
           '<tr><td>Danger</td><td>Closes</td><td>No</td><td>Cancel is the safe action</td></tr></tbody></table>')
@@ -114,13 +114,16 @@ def modal_rows2():
     return [_both('open · sizes (rule, not tokens)', sizes, 'Widths are the CMP-39 rule; the drawing is scaled.'),
             _both('open · long content, fixed header and footer', row([cell(lng, 'the body scrolls; max-height from the rule; header and footer stay')])),
             _both('default · dismissal matrix (CMP-23)', row([cell(dm, 'Esc always closes; a click on the backdrop does not unless the dialog is informational')])),
-            _both('open · danger with described action', row([cell(dng, 'role="alertdialog" aria-describedby points to the consequence text · danger button is the confirm action')]),
-                  'Scroll lock: overscroll-behavior: contain on the dialog; the page behind is inert.')]
+            # Light and dark panels get their own id: a page must not repeat an id (html-validate no-dup-id).
+            ('open · danger with described action',
+             row([cell(dng.replace('id="d"', 'id="d-light"'), 'role="alertdialog" aria-describedby points to the consequence text · danger button is the confirm action')]),
+             row([cell(dng.replace('id="d"', 'id="d-dark"'), 'role="alertdialog" aria-describedby points to the consequence text · danger button is the confirm action')]),
+             'Scroll lock: overscroll-behavior: contain on the dialog; the page behind is inert.')]
 
 def alert_rows2():
     body = '<div class="sp-alert rw-alert"><span>Your changes were saved.</span></div>'
     emb = '<div class="sp-alert rw-alert" style="width:220px"><b>Embedded</b><span>Sits inside a card or a section, same component.</span></div>'
-    dec = ('<table class="rw-tbl"><thead><tr><th>Need</th><th>Use</th></tr></thead><tbody>'
+    dec = ('<table class="rw-tbl"><thead><tr><th scope="col">Need</th><th scope="col">Use</th></tr></thead><tbody>'
            '<tr><td>Message about the page, stays</td><td>alert</td></tr>'
            '<tr><td>Passing confirmation</td><td>toast (no component yet)</td></tr>'
            '<tr><td>Site-wide notice</td><td>banner (no component yet)</td></tr>'
@@ -133,7 +136,7 @@ def alert_rows2():
 
 def form_rows2():
     ok = '<div class="sp-alert rw-alert"><b>Saved</b><span>Your profile was updated.</span></div>'
-    srv = ('<div class="rw-sum" role="presentation"><b>There is a problem</b><ul><li>We could not save your changes. Try again in a few minutes.</li></ul></div>')
+    srv = ('<div class="rw-sum"><b>There is a problem</b><ul><li>We could not save your changes. Try again in a few minutes.</li></ul></div>')
     sec = _fs('Personal details', ['<div class="sp-in" style="margin-bottom:8px">Name</div>', '<div class="sp-in">Email</div>'])
     dis = ('<div class="rw-fs" style="opacity:1"><div class="rw-leg">Billing</div><div class="sp-in s-disabled">Card number</div></div>')
     return [_both('default · success', row([cell(ok, 'role="status" · focus stays where it is')])),

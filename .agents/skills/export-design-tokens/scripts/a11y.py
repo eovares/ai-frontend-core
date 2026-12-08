@@ -241,7 +241,7 @@ def component_tokens_html(name, repo):
         m = re.fullmatch(r'\{([^{}]+)\}', v.strip())
         tgt = m.group(1) if m else v
         trs += f'<tr><td class="code"><code>{html.escape(n)}</code></td><td class="code"><code>{html.escape(tgt)}</code></td></tr>'
-    return (f'<table><thead><tr><th>Component token</th><th>Alias of (semantic role)</th></tr></thead><tbody>{trs}</tbody></table>')
+    return (f'<table><thead><tr><th scope="col">Component token</th><th scope="col">Alias of (semantic role)</th></tr></thead><tbody>{trs}</tbody></table>')
 
 # T-S3, priority H (CMP-72): rules that are text, not drawings. No token, no value.
 RULES_H = {

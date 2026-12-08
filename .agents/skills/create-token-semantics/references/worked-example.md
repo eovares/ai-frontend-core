@@ -1,11 +1,12 @@
-# Worked example: decisions reached on this project
+# Worked example: decisions reached on one project
 
-This file records the decisions made while defining the semantic layer of the project
-`eovares/design-tokens`, on 2026-12-03. Use it to calibrate the skill: how many options to offer,
-how the recommendations were framed, and what a finished block looks like.
+This file records the decisions made while defining the semantic layer of one example project.
+Use it only to calibrate the skill: how many options to offer, how the recommendations were
+framed, and what a finished block looks like.
 
-These are not requirements for another project. A new project brings its own base layer,
-brands and decisions. Do not copy values from here without a new Analyze phase.
+These are not requirements for any project, including the one it came from. Every project brings
+its own base layer, brands and decisions. Do not copy values or IDs from here without a new
+Analyze phase.
 
 ## Base layer assumed
 
@@ -23,7 +24,7 @@ Fonts: Inter (sans) and Geist Mono (code).
 | S-2 | Motion as `duration` and `easing` groups; add `motion.duration.0`; reduced motion as a modifier | `transition` needs a `delay`; reduced motion needs a zero token |
 | S-3 | Keep the composite `shadow`, with color routed through `elevation.color.*`; literal zero allowed for `offsetX` and `spread` | Each mode changes only the color |
 | S-4 | `text.subtle` is `neutral.700`, not 600; `background.selected` is neutral | `neutral.600` fails 4.5:1 on the sunken surface |
-| S-5 | Control heights 40, 48, 64; target minimum 24 and comfortable 48 | Touch target 48 for touch pointers (A11-a) |
+| S-5 | Control heights 40, 48, 64; target minimum 24 and comfortable 48 | Touch target 48 for touch pointers |
 | S-6 | Space and radius names by use | Names describe the role, not the value |
 | S-7 | Border width in its own semantic file (default, emphasis, focus) | Focus thickness can change without touching other borders |
 | S-8 | Only breakpoints stay public | Components read them directly; CSS variables do not work in `@media` |
@@ -77,17 +78,17 @@ Fonts: Inter (sans) and Geist Mono (code).
 ## Radius, border width
 
 - Radius: small, control, container, dialog, pill. Focus ring radius is computed in code, not
-  tokenized (A11-d).
+  tokenized.
 - Border width: default 1, emphasis 2, focus 2. No composite `border` and no stroke-style token
-  (A10-i): DTCG requires color, width and style together, and Figma variables have no stroke-style
+ : DTCG requires color, width and style together, and Figma variables have no stroke-style
   type. Dashed lines are a component rule.
 
 ## Elevation
 
 - Three levels: raised, overlay, modal. Each pairs a surface, a shadow, a layer and a border.
 - Shadow color is its own token per level, so dark mode changes only the color.
-- Alphas are starting values, tuned later on real screens (A10-l). Second sources for the
-  geometry were Fluent 2 and UX4G (A10-k).
+- Alphas are starting values, tuned later on real screens. Second sources for the
+  geometry were Fluent 2 and UX4G.
 
 ## Layer (option A)
 

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes divider: page template example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface-sunken:#F6F7F9;   /* neutral.50 */
+  --surface-default:#FFFFFF;
+  --surface-raised:#FFFFFF;
+  --text-default:#1C2027;     /* neutral.900 */
+  --text-subtle:#4F5561;      /* neutral.700 */
+  --border-default:#CFD3DA;   /* neutral.300 */
+  --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.frame{width:100%;max-width:1280px;margin:0 auto}
+.col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* A. Header band */
+.band{background:var(--surface-sunken);padding:64px 0 56px}
+.overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle)}
+.title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0;text-wrap:balance}
+.summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
+
+/* B. Definition */
+.block{padding:56px 0}
+.lead{font-size:20px;line-height:30px;margin:16px 0 0}
+.para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
+.label{margin:0}
+
+/* C. Contents */
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;padding:20px}
+.card a{font-size:20px;line-height:28px;font-weight:600;color:var(--text-default);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border-default)}
+.card a::after{content:" \2192";color:var(--text-subtle);text-decoration:none;display:inline-block}
+.card a:focus-visible{outline:2px solid var(--text-default);outline-offset:3px;border-radius:4px}
+.card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
+
+/* D. Related */
+.related{border-top:1px solid var(--border-default);padding:40px 0 64px}
+.links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
+.links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:640px){
+  .title{font-size:36px;line-height:44px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- A. Header band -->
+  <header class="band">
+    <div class="col">
+      <p class="overline">Design tokens / Themes</p>
+      <h1 class="title">Themes</h1>
+      <p class="summary">Modes and brands that change the semantic roles without changing components.</p>
+    </div>
+  </header>
+
+  <!-- B. Definition -->
+  <section class="block">
+    <div class="col">
+      <p class="overline label">Definition</p>
+      <p class="lead">A theme changes the values of the semantic roles, so the same components look right in another mode or brand.</p>
+      <p class="para">There are two independent axes. The mode sets light or dark. The brand sets the identity colors of the product. Each theme overrides only the roles it changes; everything else is inherited from Semantic.</p>
+    </div>
+  </section>
+
+  <!-- C. Contents -->
+  <section class="block" style="padding-top:0">
+    <div class="col">
+      <p class="overline label">Contents</p>
+      <div class="grid">
+        <article class="card"><a href="#">Theme - Sea</a><p>Light and dark appearance of the default brand, with the roles it overrides.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. Related -->
+  <footer class="related">
+    <div class="col">
+      <p class="overline label">Related</p>
+      <div class="links">
+        <a href="#">Docs overview: design-tokens/themes/overview.md</a>
+        <a href="#">Semantic divider</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field: page template example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--sea-brand:#285A8D;--sea-brand-dark:#84AFDD;--sea-link-dark:#A8CBF2}
+
+:root{
+  --surface-sunken:#F1F3F5;
+  --surface-default:#F8F9FA;
+  --surface-raised:#FFFFFF;
+  --text-default:#1A1E26;
+  --text-subtle:#4B5260;
+  --border-default:#E3E6EA;
+  --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.frame{width:100%;max-width:1280px;margin:0 auto}
+.col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+.band{background:var(--surface-sunken);padding:64px 0 56px}
+.overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
+.title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
+.summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
+.block{padding:56px 0}
+.block.tight{padding-top:0}
+.lead{font-size:20px;line-height:30px;margin:16px 0 0}
+.para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;padding:20px}
+.card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
+.card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
+.panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
+.panel.light{background:#FFFFFF;color:#1A1E26}
+.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#2F3542}
+.panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
+.btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
+.panel.light .btn{background:var(--sea-brand);color:#FFFFFF}
+.panel.dark .btn{background:var(--sea-brand-dark);color:#0E1117}
+.lnk{display:block;margin-top:20px;font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:3px}
+.panel.light .lnk{color:var(--sea-brand)}
+.panel.dark .lnk{color:var(--sea-link-dark)}
+.mono{font-family:var(--font-mono);font-size:12px;line-height:16px;margin:20px 0 0}
+.panel.light .mono{color:#4B5260}
+.panel.dark .mono{color:#AAB0BB}
+.note{font-size:14px;line-height:20px;color:var(--text-subtle);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+.related{border-top:1px solid var(--border-default);padding:40px 0 64px}
+.links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
+.links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .title{font-size:36px;line-height:44px}
+  .grid2{grid-template-columns:1fr}
+}
+
+.panel.light{--s-ok:#05893E;--s-oktxt:#026A2F;--s-bg:#FFFFFF;--s-fg:#1A1E26;--s-sub:#4B5260;--s-line:#8A909C;--s-soft:#E3E6EA;--s-brand:#285A8D;--s-brand-h:#1A446E;--s-brand-p:#0D2F50;--s-on:#FFFFFF;--s-link:#285A8D;--s-fill-h:#EEF1F4;--s-fill-p:#E3E6EA;--s-dis-fg:#8A909C;--s-dis-bg:#F6F7F9;--s-err:#B42318;--s-focus:#285A8D;--s-inv-bg:#1A1E26;--s-inv-fg:#F8F9FA}
+.panel.dark{--s-ok:#77BE87;--s-oktxt:#9FD8AA;--s-bg:#1A1E26;--s-fg:#F8F9FA;--s-sub:#AAB0BB;--s-line:#6B7280;--s-soft:#2F3542;--s-brand:#84AFDD;--s-brand-h:#A8CBF2;--s-brand-p:#C6E1FF;--s-on:#0E1117;--s-link:#A8CBF2;--s-fill-h:#2F3542;--s-fill-p:#0E1117;--s-dis-fg:#6B7280;--s-dis-bg:#2F3542;--s-err:#FFB0A6;--s-focus:#A8CBF2;--s-inv-bg:#F8F9FA;--s-inv-fg:#1A1E26}
+.sp-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;text-align:center}
+.srow .grid2>*{min-width:0}
+.sp-stage>*{max-width:100%}
+.sp-stage .sp-lab{text-align:left;width:240px}
+.sp-stage .sp-help{text-align:left}
+.sp-btn{display:inline-flex;align-items:center;gap:8px;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent;background:var(--s-brand);color:var(--s-on)}
+.sp-btn.sp-sec{background:var(--s-bg);color:var(--s-fg);border-color:var(--s-line)}
+.sp-btn.s-hover{background:var(--s-brand-h)}
+.sp-btn.sp-sec.s-hover{background:var(--s-fill-h);color:var(--s-fg)}
+.sp-btn.s-pressed{background:var(--s-brand-p)}
+.sp-btn.sp-sec.s-pressed{background:var(--s-fill-p);color:var(--s-fg)}
+.sp-btn.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-btn.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
+.sp-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp-rot .9s linear infinite}
+@keyframes sp-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp-spin,.sp-spin-l.s-loading{animation:none}}
+.sp-alert{display:flex;flex-direction:column;gap:4px;width:280px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-left:4px solid var(--s-brand);border-radius:8px;padding:12px 16px;font:400 14px/20px var(--font-sans)}
+.sp-alert b{font-weight:600}
+.sp-alert span{color:var(--s-sub)}
+.sp-badge{display:inline-block;background:var(--s-brand);color:var(--s-on);border-radius:999px;padding:2px 8px;font:600 12px/16px var(--font-sans)}
+.sp-card{display:flex;flex-direction:column;gap:6px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:16px;font:400 14px/20px var(--font-sans)}
+.sp-card b{font:600 16px/24px var(--font-sans)}
+.sp-card span{color:var(--s-sub)}
+.sp-card.s-hover{background:var(--s-fill-h)}
+.sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-opt{display:inline-flex;align-items:center;gap:10px;font:400 16px/24px var(--font-sans);color:var(--s-fg)}
+.sp-opt.s-disabled{color:var(--s-dis-fg)}
+.sp-box{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--s-line);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--s-on);background:var(--s-bg)}
+.sp-box.sp-round{border-radius:50%}
+.sp-box.sp-round.s-selected{border-color:var(--s-brand)}
+.sp-box.sp-round.s-selected::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--s-brand)}
+.sp-box.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
+.sp-box.s-hover{border-color:var(--s-brand)}
+.sp-box.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-box.s-disabled{border-color:var(--s-dis-fg);background:var(--s-dis-bg)}
+.sp-box.s-error{border-color:var(--s-err)}
+.sp-tg{position:relative;display:inline-block;width:40px;height:24px;box-sizing:border-box;border-radius:12px;background:var(--s-fill-p);border:2px solid var(--s-line)}
+.sp-tg .sp-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--s-line)}
+.sp-tg.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
+.sp-tg.s-selected .sp-knob{left:18px;background:var(--s-on)}
+.sp-tg.s-hover{border-color:var(--s-brand)}
+.sp-tg.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-tg.s-disabled{background:var(--s-dis-bg);border-color:var(--s-dis-bg)}
+.sp-tg.s-disabled .sp-knob{background:var(--s-dis-fg)}
+.sp-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--s-line);border-radius:999px;padding:4px 12px;font:500 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
+.sp-tag i{font-style:normal;color:var(--s-sub)}
+.sp-tag.s-hover{background:var(--s-fill-h)}
+.sp-tag.s-selected{border-color:var(--s-brand);color:var(--s-brand)}
+.sp-tag.s-disabled{color:var(--s-dis-fg);background:var(--s-dis-bg);border-color:transparent}
+.sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-lab{display:block;font:500 14px/20px var(--font-sans);color:var(--s-fg);margin-bottom:6px}
+.sp-in{width:240px;box-sizing:border-box;border:1px solid var(--s-line);border-radius:6px;padding:10px 12px;background:var(--s-bg);color:var(--s-sub);font:400 16px/24px var(--font-sans)}
+.sp-in.s-hover{border-color:var(--s-brand)}
+.sp-in.s-focus{outline:2px solid var(--s-focus);outline-offset:2px;color:var(--s-fg)}
+.sp-in.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
+.sp-in.s-error{border-color:var(--s-err)}
+.sp-in.s-success{border-color:var(--s-ok)}
+.sp-help.sp-oktxt{color:var(--s-oktxt)}
+.sp-in.s-inherited{border-style:dashed}
+.sp-help{font:400 12px/16px var(--font-sans);color:var(--s-sub);margin-top:4px;width:240px}
+.sp-errtxt{color:var(--s-err)}
+.sp-parts{margin-top:10px;border-top:1px dashed var(--s-line);padding-top:10px}
+.sp-aa{display:inline-block;font:600 16px/20px Inter,sans-serif}
+.sp-glyphs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end}
+.sp-tipbox{display:flex;flex-direction:column;align-items:center;gap:8px;width:220px}
+.sp-tipbox.start{align-items:flex-start}
+.sp-tipbox.end{align-items:flex-end}
+.sp-tipbox .sp-cap{font:400 12px/16px var(--font-sans);color:var(--s-sub)}
+.sp-tipside{display:flex;flex-direction:column;align-items:center;gap:8px;width:220px}
+.sp-tipside.left,.sp-tipside.right{flex-direction:row;width:auto;min-width:300px;justify-content:center}
+.sp-tipside .sp-cap{font:400 12px/16px var(--font-sans);color:var(--s-sub)}
+.sp-ghead{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--s-sub);width:100%;text-align:center;margin:14px 0 6px}
+.sp-gcell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sp-pair{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sp-trig{display:flex;justify-content:space-between;align-items:center;color:var(--s-fg)}
+.sp-chev{color:var(--s-sub)}
+.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg)}
+.sp-opt-row.sp-on{background:var(--s-fill-h);font-weight:600}
+.sp-mi{width:220px;box-sizing:border-box;padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
+.sp-mi.s-hover{background:var(--s-fill-h)}
+.sp-mi.s-pressed{background:var(--s-fill-p)}
+.sp-mi.s-selected{color:var(--s-brand);font-weight:600}
+.sp-mi.s-disabled{color:var(--s-dis-fg)}
+.sp-mi.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-lnk{font:400 16px/24px var(--font-sans);color:var(--s-link);text-decoration:underline;text-underline-offset:3px}
+.sp-lnk.s-hover{color:var(--s-brand-h)}
+.sp-lnk.s-pressed{color:var(--s-brand-p)}
+.sp-lnk.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
+.sp-lnk.s-disabled{color:var(--s-dis-fg);text-decoration:none}
+.sp-ico{color:var(--s-fg)}
+.sp-ico.s-disabled{color:var(--s-dis-fg)}
+.sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-fill-p);border-top-color:var(--s-brand)}
+.sp-spin-l.s-loading{animation:sp-rot .9s linear infinite}
+.sp-cap{margin-left:8px;font:400 14px/20px var(--font-sans);color:var(--s-sub)}
+.sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:6px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
+.sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
+.sp-modal b{font:600 16px/24px var(--font-sans);display:block}
+.sp-modal p{margin:8px 0 16px;color:var(--s-sub)}
+.sp-acts{display:flex;gap:8px;justify-content:flex-end}
+.sp-form{display:flex;flex-direction:column;width:240px}
+.sp-form .sp-in{width:100%}
+
+.sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
+
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
+.sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
+.sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
+.sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
+.sp-pill{display:inline-flex}
+.deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chip{font:500 14px/20px var(--font-sans);border:1px solid var(--border-default);border-radius:999px;padding:8px 14px;background:var(--surface-raised);color:var(--text-default)}
+.chip.s-hover{background:#EEF1F4}
+.chip.s-pressed{background:#E3E6EA}
+.chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
+.chip.s-disabled{color:#8A909C;background:#F6F7F9}
+.chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
+.chip.s-error{border-color:#B42318;color:#B42318}
+.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+td code{font-family:var(--font-mono);font-size:12px}
+.def dt{font-weight:600;font-size:14px;margin-top:16px}
+.def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
+.srow{margin-top:24px}
+.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
+.sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
+.panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
+.panel.light .sx.s-hover{background:#1A446E;color:#FFFFFF}
+.panel.light .sx.s-pressed{background:#0D2F50;color:#FFFFFF}
+.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:3px}
+.panel.light .sx.s-disabled{background:#F6F7F9;color:#8A909C;border-color:#E3E6EA}
+.panel.light .sx.s-selected{background:#FFFFFF;color:var(--sea-brand);border-color:var(--sea-brand)}
+.panel.light .sx.s-error{background:#FFFFFF;color:#B42318;border-color:#B42318}
+.panel.dark .sx{background:var(--sea-brand-dark);color:#0E1117}
+.panel.dark .sx.s-hover{background:#A8CBF2;color:#0E1117}
+.panel.dark .sx.s-pressed{background:#C6E1FF;color:#0E1117}
+.panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:3px}
+.panel.dark .sx.s-disabled{background:#2F3542;color:#6B7280}
+.panel.dark .sx.s-selected{background:transparent;color:#A8CBF2;border-color:#A8CBF2}
+.panel.dark .sx.s-error{background:transparent;color:#FFB0A6;border-color:#F5877B}
+
+.l-cell{background:#FFFFFF;color:#1A1E26}
+.d-cell{background:#1A1E26;color:#F8F9FA}
+.sw-bg{display:inline-block;width:28px;height:18px;border-radius:4px;border:1px solid rgba(128,128,128,.35);vertical-align:middle;margin-right:6px}
+.sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;vertical-align:middle;margin-right:6px}
+.sw-aa{display:inline-block;font:600 14px/18px Inter,sans-serif;vertical-align:middle;margin-right:6px}
+.sw-v{font:400 12px/18px "Geist Mono",monospace;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- A. Header band -->
+  <header class="band">
+    <div class="col">
+      <p class="overline">Components / L0</p>
+      <h1 class="title">Field<span class="tag-status">Illustrative</span></h1>
+      <p class="summary">A composition that adds a label, optional hint and error message around one control (text-field, select, checkbox group).</p>
+    </div>
+  </header>
+
+  <!-- B. Definition -->
+  <section class="block">
+    <div class="col">
+      <p class="overline">Definition</p>
+      <p class="lead">A composition that adds a label, optional hint and error message around one control (text-field, select, checkbox group).</p>
+      <p class="para">The label is always visible. A placeholder is never used as the label.</p>
+    </div>
+  </section>
+
+  <!-- C. Uses and specimen -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Uses</p>
+      <p class="para" style="margin-top:12px">Wraps text-field, select, checkbox and radio groups.</p>
+      <p class="overline" style="margin-top:40px">Specimen: states</p>
+      <div class="srow"><p class="scap">default</p><div class="grid2"><div class="panel light sp-stage"><label class="sp-lab">Label</label><div class="sp-in ">Value</div><div class="sp-help">Help text</div></div><div class="panel dark sp-stage"><label class="sp-lab">Label</label><div class="sp-in ">Value</div><div class="sp-help">Help text</div></div></div></div><div class="srow"><p class="scap">error</p><div class="grid2"><div class="panel light sp-stage"><label class="sp-lab">Label</label><div class="sp-in s-error">Value</div><div class="sp-help sp-errtxt">Error text</div></div><div class="panel dark sp-stage"><label class="sp-lab">Label</label><div class="sp-in s-error">Value</div><div class="sp-help sp-errtxt">Error text</div></div></div></div><div class="srow"><p class="scap">success</p><div class="grid2"><div class="panel light sp-stage"><label class="sp-lab">Label</label><div class="sp-in s-success">Value</div><div class="sp-help sp-oktxt">Saved</div></div><div class="panel dark sp-stage"><label class="sp-lab">Label</label><div class="sp-in s-success">Value</div><div class="sp-help sp-oktxt">Saved</div></div></div></div><div class="srow"><p class="scap">inherited</p><div class="grid2"><div class="panel light sp-stage"><label class="sp-lab">Label</label><div class="sp-in s-inherited">Value</div><div class="sp-help">Inherited from the parent</div></div><div class="panel dark sp-stage"><label class="sp-lab">Label</label><div class="sp-in s-inherited">Value</div><div class="sp-help">Inherited from the parent</div></div></div></div>
+      <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
+
+    </div>
+  </section>
+
+  <!-- D. Tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Tokens</p>
+      <table>
+        <thead><tr><th>Part</th><th>Token</th><th>State</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+        <tbody><tr class="grp"><td colspan="6">typography</td></tr><tr><td class="code">Label</td><td class="code"><code>typography.label.default</code>, <code>text.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Visible label</td></tr><tr class="grp"><td colspan="6">text</td></tr><tr><td class="code">Required marker</td><td class="code"><code>text.subtle</code></td><td>default</td><td class="l-cell"><span class="sw-aa" style="color:#4B5260">Aa</span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-aa" style="color:#CED3DA">Aa</span><span class="sw-v">#CED3DA</span></td><td>Marks a required field; the word "required" is also in text</td></tr><tr class="grp"><td colspan="6">typography</td></tr><tr><td class="code">Hint</td><td class="code"><code>typography.body.small</code>, <code>text.subtle</code></td><td>default</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-aa" style="color:#4B5260">Aa</span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-aa" style="color:#CED3DA">Aa</span><span class="sw-v">#CED3DA</span></td><td>Help text</td></tr><tr class="grp"><td colspan="6">text</td></tr><tr><td class="code">Error message</td><td class="code"><code>text.danger</code>, <code>icon.danger</code>, <code>typography.body.small</code></td><td>error</td><td class="l-cell"><span class="sw-aa" style="color:#A01F1E">Aa</span><span class="sw-v">#A01F1E</span><br><span class="sw-aa" style="color:#C9302D">Aa</span><span class="sw-v">#C9302D</span><br><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-aa" style="color:#FFB0A6">Aa</span><span class="sw-v">#FFB0A6</span><br><span class="sw-aa" style="color:#F5877B">Aa</span><span class="sw-v">#F5877B</span><br><span class="sw-v">—</span></td><td>Error text with icon</td></tr><tr><td class="code">Success message</td><td class="code"><code>text.success</code>, <code>icon.success</code></td><td>success</td><td class="l-cell"><span class="sw-aa" style="color:#026A2F">Aa</span><span class="sw-v">#026A2F</span><br><span class="sw-aa" style="color:#05893E">Aa</span><span class="sw-v">#05893E</span></td><td class="d-cell"><span class="sw-aa" style="color:#9FD8AA">Aa</span><span class="sw-v">#9FD8AA</span><br><span class="sw-aa" style="color:#77BE87">Aa</span><span class="sw-v">#77BE87</span></td><td>Optional, paired with an icon</td></tr><tr class="grp"><td colspan="6">space</td></tr><tr><td class="code">Vertical gap</td><td class="code"><code>space.stack.tight</code></td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Label to control, control to message</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Control</td><td class="code">(nested control's tokens)</td><td>inherited</td><td class="l-cell">—</td><td class="d-cell">—</td><td>Control states come from the nested component</td></tr></tbody>
+      </table>
+      <p class="note">Reglas sin valor (sin muestra): Control</p>
+    </div>
+  </section>
+
+  <!-- E. Format and behaviors -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Format and behavior</p>
+      <dl class="def">
+        <dt>Format</dt><dd>label above control; the hint and the error are linked with <code>aria-describedby</code>. APG: — (native form labelling).</dd>
+        <dt>What stays out</dt><dd>Color as the only sign of error (1.4.1); a placeholder used as a label.</dd>
+        <dt>Behaviors</dt><dd><code>aria-invalid="true"</code> on the control while an error shows.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- F. Figma location -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Figma location</p>
+      <table>
+        <tbody>
+          <tr><td>Page</td><td>L0 - Field</td></tr>
+          <tr><td>Collection</td><td>Semantic (modes: Light, Dark). Components use semantic roles only.</td></tr>
+          <tr><td>Variables</td><td>None on this page; the page shows the resolved roles.</td></tr>
+          <tr><td>Styles</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- G. Related -->
+  <footer class="related">
+    <div class="col">
+      <p class="overline">Related</p>
+      <div class="links">
+        <a href="#">Components divider: — Components —</a>
+        <a href="#">Semantic divider</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

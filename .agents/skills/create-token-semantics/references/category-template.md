@@ -1,7 +1,7 @@
 # Category block template
 
-Each category is one section in `claude/design-tokens-semantic.md`. Use these headings in this
-order. The block is in English; the prose around it stays in Spanish.
+Each category is one section in the project's semantic doc. Use these headings in this order. The
+block follows the project's language rule (English unless it says otherwise).
 
 ```
 ## <Category name> (<status>, <date>)
@@ -29,7 +29,7 @@ Short notes:
 
 **Format:** file name in `semantic/`, the DTCG type, and any composite used.
 
-**Open decisions:** "none in this category", or the register IDs of the open items.
+**Open decisions:** "none in this category", or the decision register IDs of the open items.
 ```
 
 Optional sections, when the category needs them: a recipe table (for example the control recipe

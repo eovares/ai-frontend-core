@@ -37,23 +37,62 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 - Definition text comes from the `$description` of the category group. Meaning comes from the `$description` of each token. Use comes from `$extensions.docs.use` of each token. A missing value is written as `-`, and the summary reports how many tokens have no `$description`.
 - Aliases are shown as the reference followed by the resolved value, for example `{color.blue.500} -> #1a3380`. An alias that cannot be resolved is marked `(unresolved)` and listed as a warning.
 - Deprecated tokens (`$deprecated`) keep their row and say so in Meaning.
-- Output is in English, because the docs are English (AGENTS.md rule 3).
+- Output is in English.
 - Do not copy values into the templates. Everything is read from `tokens/`.
 - Markdown tables: Foundations and Components tables have a `Use` column. Semantics and Themes tables do not (the semantic blocks have no Use column in the design-tokens decisions register).
 - HTML tables are `Token | Value | Meaning` in every part. There is no Use column in the HTML.
 - HTML page structure, one page per category, as in the Figma page templates: a header band with the part as overline and the category as title; a Definition, where the first paragraph of `$description` is the lead and paragraphs are split by a blank line; then the tokens table. Each value has a neutral sample, and its raw value sits below it in mono: a colour swatch for colours, a bar for dimensions and durations, a tile for shadows (offset and blur are resolved one by one), a fill for opacity, and a sample text for font families and sizes.
-- The HTML uses the frame roles of the design-system HTML notes (surface, text and border roles, with light values from the Sea theme). It is responsive: below 900 px the table stacks.
+- The HTML uses the frame roles of the design-system HTML notes (surface, text and border roles, with light values from the brand theme). It is responsive: below 900 px the table stacks.
+
+## HTML page templates
+
+The folder `assets/examples/` holds example HTML pages, one per page template of the Figma structure, generated from one brand's tokens (see `assets/examples/README.md`). They are visual proxies: the values shown must come from `tokens/`, and the page text is written by `scripts/gen_components.py`, which also writes the markdown templates for the components.
+
+| File | Page |
+| :--- | :--- |
+| `cover.html` | Cover |
+| `divider-foundations.html` | `— Foundations —` |
+| `divider-semantic.html` | `— Semantic —` |
+| `divider-themes.html` | `— Themes —` |
+| `themes.html` | `Theme - <Brand>` |
+| `divider-components.html` | `— Components —` |
+| `component-<name>.html` (20 files: icon, spinner, field, popover, menu-item, link, badge, tag, button, checkbox, radio, toggle, card, tooltip, text-field, alert, dropdown, modal, select, form) | `L<level> - <Name>` (illustrative) |
+| `foundations-color.html`, `-typography`, `-space`, `-size`, `-border`, `-radius`, `-shadow`, `-opacity`, `-motion`, `-breakpoint`, `-z-index` | `Foundations - <Name>` |
+| `semantic-color.html`, `-typography`, `-space`, `-size`, `-radius`, `-border-width`, `-elevation`, `-layer`, `-motion`, `-opacity` | `Semantic - <Block>` |
+
+Use the file that matches the page name. Do not edit a file to add a value that is not in `tokens/`.
+
+## Component templates
+
+The component pages in `assets/examples/` are generated, not edited by hand. Run the generator from the skill folder, pointing it at the tokens repo:
+
+```
+DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/gen_components.py
+DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
+```
+
+- `DESIGN_TOKENS_REPO`: root of the repo that has `tokens/`. Default: the current directory.
+- `DTOKENS_COMPONENTS_SRC`: components definitions markdown. Default: `<repo>/.agents/context/design-tokens-components.md`.
+- `DTOKENS_BRAND`: brand file read from `tokens/themes/brands/` for the component values. Default: `sea`.
+
+`gen_components.py` writes the 20 component pages and the divider into `assets/examples/`, and the markdown templates into `<repo>/docs/design-system/design-tokens/components/`. `check_specimen_pairs.py` runs the generator and fails on a contrast below 4.5:1 for text or 3:1 for non-text, or on a token that the page needs and the tokens do not have.
 
 ## Files
 
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
+- `assets/examples/`: example pages from one brand (Sea); not part of the export.
+- `scripts/gen_components.py`: generates the component pages and their markdown templates.
+- `scripts/instances.py`, `scripts/specimens.py`: build the example instances and specimen cells used by the generator.
+- `scripts/tokres.py`: resolves token values from `tokens/` for the light and dark modes.
+- `scripts/check_specimen_pairs.py`: contrast and missing-token check for every specimen cell.
 
 ## Limits
 
 - The exporter reads one token per DTCG object (a node with `$value`). It does not evaluate resolver modifiers. Themes are exported as the token files found in `themes/`.
-- The HTML file uses system fonts as fallbacks. Self-hosted Inter and Geist Mono are not bundled yet (A10-aa).
+- The HTML file uses system fonts as fallbacks. Self-hosted fonts are not bundled yet.
 - The HTML has no Specimen block and no page-specific layouts (matrix, ruler, stack). It uses one generic sample per token type, so a page that needs its own layout must be built by hand.
 - The dark-mode colours of the HTML are approximations. They are not read from `tokens/`.
+- The component pages use the brand colours of the Sea theme as CSS variables, so they are not yet regenerated for other brands.
 - The Definition texts come from the token files, so they must be written there first. A `$description` with no blank line shows as one lead paragraph.
 - Exporting `themes` keeps the first definition of a repeated name and reports the rest as warnings. The brand files (sea, orchid, jungle) repeat the same contract slot names, so those warnings are expected. The exporter cannot load one brand at a time yet. Every run reads all the token folders, so these warnings also appear when only Foundations is exported.

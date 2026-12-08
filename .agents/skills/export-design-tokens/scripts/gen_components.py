@@ -2,6 +2,7 @@ import re, html, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import specimens
 import instances
+import rows as _rows
 # Paths are set by environment variables; defaults are relative to the tokens repo (cwd) and the skill.
 #   DESIGN_TOKENS_REPO      root of the design-tokens repo (has tokens/). Default: current directory.
 #   DTOKENS_COMPONENTS_SRC  components definitions markdown. Default: <repo>/.agents/context/design-tokens-components.md
@@ -110,6 +111,7 @@ CSS = CSS.replace('#285A8D','var(--sea-brand)').replace('#84AFDD','var(--sea-bra
 CSS = ':root{--sea-brand:#285A8D;--sea-brand-dark:#84AFDD;--sea-link-dark:#A8CBF2}\n' + CSS
 CSS += specimens.CSS
 CSS += instances.CSS
+CSS += _rows.CSS
 CSS += '.deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}\n'
 CSS += '''
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -185,7 +187,8 @@ def html_page(c):
     chips = ''.join(f'<span class="chip {state_class(s)}">{esc(s)}</span>' for s in c['states'])
     def srow(title, l, d, note=''):
         n = f'<p class="note">{esc(note)}</p>' if note else ''
-        return (f'<div class="srow"><p class="scap">{esc(title)}</p><div class="grid2">'
+        cap = f'{title} · {a11y.aria_for(c["name"], title)}'
+        return (f'<div class="srow"><p class="scap">{esc(cap)}</p><div class="grid2">'
                 f'<div class="panel light sp-stage">{l}</div>'
                 f'<div class="panel dark sp-stage">{d}</div></div>{n}</div>')
     spec_parts = []
@@ -197,9 +200,13 @@ def html_page(c):
                 spec_parts.append(srow(t, l, d, n))
     else:
         for st in c['states']:
-            spec_parts.append(srow(st, specimens.specimen(c['name'], st, 'light'),
+            if st in a11y.DROP.get(c['name'], ()):
+                continue
+            spec_parts.append(srow(a11y.RENAME.get((c['name'], st), st), specimens.specimen(c['name'], st, 'light'),
                                    specimens.specimen(c['name'], st, 'dark')))
     for t, l, d, n in instances.extras(c['name']):
+        spec_parts.append(srow(t, l, d, n))
+    for t, l, d, n in _rows.extras(c['name']):
         spec_parts.append(srow(t, l, d, n))
     spec = ''.join(spec_parts)
     rule_note = ', '.join(specimens.rule_names(c['rows']))
@@ -227,7 +234,7 @@ def html_page(c):
 <style>{CSS}{TK_CSS}</style>
 </head>
 <body>
-<div class="frame">
+<main class="frame">
 
   <!-- A. Header band -->
   <header class="band">
@@ -271,6 +278,14 @@ def html_page(c):
     </div>
   </section>
 
+  <!-- D2. Component tokens -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Component tokens</p>
+      {a11y.component_tokens_html(c['name'], REPO)}
+    </div>
+  </section>
+
   <!-- E. Format and behaviors -->
   <section class="block tight">
     <div class="col">
@@ -280,6 +295,15 @@ def html_page(c):
         <dt>What stays out</dt><dd>{esc_code(c['stays'])}</dd>
         <dt>Behaviors</dt><dd>{esc_code(c['behaviors'])}</dd>
       </dl>
+    </div>
+  </section>
+
+  <!-- E2. Accessibility -->
+  <section class="block tight">
+    <div class="col">
+      <p class="overline">Accessibility</p>
+      {a11y.block_html(c['name'])}
+      {a11y.notes_html(c['name'])}
     </div>
   </section>
 
@@ -309,7 +333,7 @@ def html_page(c):
     </div>
   </footer>
 
-</div>
+</main>
 </body>
 </html>
 '''
@@ -317,6 +341,7 @@ def html_page(c):
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tokres as _tk
+import a11y
 _LIGHT = _tk.flat_for('light'); _DARK = _tk.flat_for('dark')
 MISSES = []
 def _mode_cell(cell, flat, mode, part):

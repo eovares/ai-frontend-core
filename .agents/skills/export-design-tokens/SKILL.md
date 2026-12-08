@@ -82,6 +82,7 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
 - `scripts/gen_components.py`: generator of the 20 `component-*.html` pages and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `docs/design-system/design-tokens/components/figma-page-templates.md` and `overview.md` in the tokens repo. Importing it runs the whole generation.
+- `scripts/a11y.py`: the Accessibility block, the ARIA attribute in each state caption, dropped rows, rules without a token and the TBD list, and the Component tokens table. `scripts/rows.py`: extra Specimen rows (roles, groups, placements, error summary).
 - `scripts/instances.py`, `scripts/specimens.py`, `scripts/tokres.py`: real instances, Specimen blocks and token resolution (light and dark, brand sea by default) used by the generator.
 - `scripts/check_specimen_pairs.py`: contrast check of every Specimen cell (4.5:1 text, 3:1 non-text, disabled exempt) and missing-token check. It runs the generator first, so it rewrites the pages; exit status 1 on any failure.
 

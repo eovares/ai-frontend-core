@@ -104,7 +104,7 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
     attr = EXEMPT_ATTR if state == 'disabled' else ''  # inactive control: exempt from 1.4.3 and 1.4.11
     return cell(f'<span style="{style}"{attr}>Button{glyph}</span>', cap)
 
-# Disabled has one token set for every variant (CMP-76): show the two real looks, filled and outline.
+# Disabled has one token set for every variant: show the two real looks, filled and outline.
 DIS_FILLED = ('primary, secondary, danger, warning', 'background.brand', 'text.inverse', 'icon.inverse', None)
 DIS_OUTLINE = BUTTONS[2]
 DIS_ICON = [('primary, secondary, danger, warning', 'background.brand', 'icon.inverse', None), (BUTTONS[2][0], None, 'icon.default', 'border.control')]
@@ -124,7 +124,7 @@ def button_icon_rows(mode, state='default'):
     cells = [button_cell(flat, mode, v, state, 'size.control.medium', with_icon=True) for v in vs]
     return row(cells)
 
-# Same five variants as the labelled button (CMP-75); the icon takes the variant's icon token.
+# Same five variants as the labelled button; the icon takes the variant's icon token.
 ICON_BUTTONS = [(n, f, i, b) for n, f, _l, i, b in BUTTONS]
 
 def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
@@ -181,7 +181,7 @@ def badge_row(flat, mode, fam):
         bg = tv(flat, fill, mode, where)
         lab = 'text.default' if fam == 'subtle' else ('text.on-warning-bold' if st == 'warning' else 'text.inverse')
         fg = tv(flat, lab, mode, where)
-        # On a bold fill the icon takes the same pairing as the label (C-4); icon.<status> is for subtle fills.
+        # On a bold fill the icon takes the same pairing as the label; icon.<status> is for subtle fills.
         ic_tok = lab if fam == 'bold' else f'icon.{st}'
         ic = tv(flat, ic_tok, mode, where)
         ok(fg, bg or PANEL[mode], 4.5, where)
@@ -410,7 +410,7 @@ def extras(name):
         return [block('sizes · default state', specimens.ghead('Sizes') + spinner_size_rows('light'), specimens.ghead('Sizes') + spinner_size_rows('dark'))]
     if name == 'modal':
         return [block('default · header with close', modal_header_row(specimens._flat('light'), 'light'), modal_header_row(specimens._flat('dark'), 'dark'),
-                      'Close is an icon-only button, 48 x 48 px hit area; the modal widths are a component rule (400, 560, 800 px), not tokens (CMP-39).')]
+                      'Close is an icon-only button, 48 x 48 px hit area; the modal widths are a component rule (400, 560, 800 px), not tokens.')]
     if name == 'checkbox':
         return [block('default · mixed', checkbox_mixed_row(specimens._flat('light'), 'light'), checkbox_mixed_row(specimens._flat('dark'), 'dark'),
                       'Mixed is the partially checked state (APG tri-state checkbox).')]

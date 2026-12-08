@@ -1,4 +1,4 @@
-"""Extra Specimen rows for the template review (spec-component-template-review T-R4 to T-R8, amendments of 2026-12-07).
+"""Extra Specimen rows for the template review (spec-component-template-review, amendments of 2026-12-07).
 
 Each row is (title, light_html, dark_html, note). The markup uses the Specimen classes of specimens.py; the colors
 come from the panel variables, which are the resolved roles of each mode. Nothing here invents a value: an option
@@ -78,13 +78,13 @@ def menu_item_rows():
     sel = '<div class="rw-menu"><div class="rw-mi rw-sel s-hover"><span class="rw-lead">' + CHECK + '</span><span class="rw-txt">Selected, hovered</span><span class="rw-trail"></span></div></div>'
     return [
         _both('default · checkbox, radio, submenu, shortcut, separator, disabled', row([cell(menu_roles(), 'menuitemcheckbox · menuitemradio · submenu arrow menu-item.icon.trailing.color · shortcut text · separator · disabled stays focusable (aria-disabled)')])),
-        _both('selected · hover', row([cell(sel, 'selected keeps its fill on hover; the check shows it without the fill (R-17)')])),
+        _both('selected · hover', row([cell(sel, 'selected keeps its fill on hover; the check shows it without the fill')])),
     ]
 
 def dropdown_rows():
     trig = '<div class="sp-in sp-trig">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>'
     return [_both('open · item roles', row([cell(trig + menu_roles(), 'trigger aria-haspopup="menu" aria-expanded="true" · items menuitem, menuitemcheckbox, menuitemradio')]),
-                  'Uses the menu-item and popover tokens; the dropdown has no tokens of its own (Q-T5).')]
+                  'Uses the menu-item and popover tokens; the dropdown has no tokens of its own.')]
 
 def card_rows():
     st = '<div class="sp-card"><b>Card title</b><span>Supporting text.</span></div>'
@@ -112,7 +112,7 @@ def text_field_rows():
     inner = ('<label class="sp-lab">Search</label><div class="sp-in rw-icin">' + icon(None, 16, 'info') + '<span class="rw-grow">Placeholder</span>' + icon(None, 16, 'close') + '</div>'
              '<div class="rw-meta"><span class="sp-help">Hint text</span><span class="sp-help">12 / 80</span></div>')
     return [_both('default · icons, hint, count', row([cell(inner, 'text-field.icon.default · text-field.icon.subtle · hint and count in aria-describedby')]),
-                  'Read-only uses the default tokens plus the readonly attribute (CMP-84).')]
+                  'Read-only uses the default tokens plus the readonly attribute.')]
 
 def link_rows():
     inl = '<p class="rw-p">Read the <span class="sp-lnk">terms of use</span> before you continue.</p>'
@@ -124,11 +124,11 @@ def link_rows():
 def button_rows():
     return [_both('pressed', row([cell(_btn('Button', False, 's-pressed') + _btn('Button', True, 's-pressed'), 'pressed · aria-pressed only for toggle buttons')])),
             _both('loading · spinner in the icon slot', row([cell('<span class="sp-btn sp-sec rw-loadbtn"><span class="sp-spin-l"></span>Saving</span>', 'aria-disabled="true" · label stays · no opacity token · role="status" announcement')]),
-                  'Button loading keeps height and grows by spinner size plus gap (CMP-59).')]
+                  'Button loading keeps height and grows by spinner size plus gap.')]
 
 def tag_rows():
     t = '<span class="sp-tag s-selected s-hover">' + icon(None, 14, 'check') + 'Selected<i>×</i></span>'
-    return [_both('selected · hover', row([cell(t, 'aria-pressed="true" · keeps its fill on hover; leading check icon.color.default (R-17)')]))]
+    return [_both('selected · hover', row([cell(t, 'aria-pressed="true" · keeps its fill on hover; leading check icon.color.default')]))]
 
 def alert_rows():
     inner = ('<div class="sp-alert rw-alert"><b>Payment failed</b><span>Your card was declined. Try another card.</span>'

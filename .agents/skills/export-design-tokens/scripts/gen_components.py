@@ -65,7 +65,11 @@ ORDER = ['icon','spinner','field','popover','menu-item','link','badge','tag','bu
 
 
 ID_PAREN = re.compile(r'\s*\((?:(?:[A-Z]{1,4}-?[A-Za-z]*\d[\w.-]*)|Q\d+|G\d+|\d\.\d+|[A-Z]\d+[\w-]*)(?:[,;] ?[^)]*)?\)')
-INTERNAL = re.compile(r'\s*\((?:Q\d|CMP|R-\d|S-\d|AC-|A\d|G1|TM-|SP-|C-\d|D-\d|OD-|F-\d)[^)]*\)')
+INTERNAL = re.compile(r'\s*\((?:Q-?T?\d|CMP-|R-\d|T-?R?S?\d|S-\d|AC-|A\d|A11-|G1\b|G8\b|TM-|SP-|C-\d|D\d|OD-|F-\d|X\d)[^)]*\)')
+BARE_ID = re.compile(r'\b(?:CMP-\d+|A11-[a-z])\s*')
+def scrub_out(v):
+    v = INTERNAL.sub('', v)
+    return BARE_ID.sub('', v)
 def clean(v):
     if not isinstance(v, str): return v
     v = INTERNAL.sub('', v)
@@ -437,7 +441,7 @@ Page: "L{c['level'][1]} - {c['title']}". Collection: Semantic (modes: Light, Dar
 # ---- write HTML files
 os.makedirs(SKILL_ASSETS, exist_ok=True)
 for c in comps:
-    open(os.path.join(SKILL_ASSETS, f"component-{c['name']}.html"), 'w', encoding='utf-8').write(strip_trailing(html_page(c)))
+    open(os.path.join(SKILL_ASSETS, f"component-{c['name']}.html"), 'w', encoding='utf-8').write(strip_trailing(scrub_out(html_page(c))))
 
 # ---- divider
 groups = {}
@@ -544,7 +548,7 @@ divider = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-open(os.path.join(SKILL_ASSETS, 'divider-components.html'), 'w', encoding='utf-8').write(strip_trailing(divider))
+open(os.path.join(SKILL_ASSETS, 'divider-components.html'), 'w', encoding='utf-8').write(strip_trailing(scrub_out(divider)))
 
 # ---- markdown doc
 os.makedirs(DOCS_DIR, exist_ok=True)

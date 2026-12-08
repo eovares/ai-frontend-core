@@ -3,7 +3,7 @@
 Covers the rules that html-validate reported on the component pages: duplicate ids, header cells
 without a scope, trailing whitespace, and presentation roles on styled containers. Inline styles
 are not checked here: they are the generator's current output (see the open decision in
-decisions.md, A11-m).
+decisions.md).
 """
 import os
 import re

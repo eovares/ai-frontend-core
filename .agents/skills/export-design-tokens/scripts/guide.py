@@ -1,4 +1,4 @@
-"""Page sections added by spec-specimen-v2 (CMP-72, X1 to X4).
+"""Page sections added by spec-specimen-v2.
 
 GUIDE: Overview (when to use, when not), Do and Don't, Content, Related, per component.
 checks_html: the cross-cutting checks table (forced colors, target size, RTL, long text,
@@ -108,7 +108,7 @@ TARGET = {
  'dropdown': 'The trigger follows <code>size.control</code>; rows follow <code>menu-item.row.height</code>.',
  'select': 'Control height follows <code>size.control</code> (2.5.8).',
  'menu-item': 'The row is the target; its height is <code>menu-item.row.height</code>.',
- 'modal': 'The close control has a 48 x 48 px hit area (CMP-55).',
+ 'modal': 'The close control has a 48 x 48 px hit area.',
  'alert': 'The action and the close control have a 24 px target at least.',
  'popover': 'Controls inside follow their own component.',
  'form': 'Controls inside follow their own component.',

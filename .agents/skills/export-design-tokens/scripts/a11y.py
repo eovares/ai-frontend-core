@@ -1,10 +1,10 @@
-"""Accessibility data for the 20 component pages (spec-component-template-review R-T1, R-T2, R-T3).
+"""Accessibility data for the 20 component pages (spec-component-template-review).
 
 A11Y: one block per component (role and element, ARIA by state, keyboard, WCAG criteria, APG pattern).
-BASE and STATE_ARIA: the ARIA attribute shown in the caption of each state row (R-T3).
-DROP and RENAME: Specimen rows that repeat another row are removed or renamed (R-T2).
-TBD: options that have no token yet. They are listed, never drawn (R-T4, T-R8).
-RULES: dimensions that are component rules, not tokens (CMP-29, CMP-39, CMP-40).
+BASE and STATE_ARIA: the ARIA attribute shown in the caption of each state row.
+DROP and RENAME: Specimen rows that repeat another row are removed or renamed.
+TBD: options that have no token yet. They are listed, never drawn.
+RULES: dimensions that are component rules, not tokens.
 """
 import html
 
@@ -86,7 +86,7 @@ A11Y = {
     apg=('Tooltip pattern', APG + 'tooltip/')),
  'text-field': dict(
     role='<code>&lt;input&gt;</code> with a visible <code>&lt;label&gt;</code>.',
-    aria=['hint and character count: <code>aria-describedby</code>', 'error: <code>aria-invalid="true"</code>, icon and text message', 'read-only: <code>readonly</code> (default tokens, CMP-84)', 'purpose: <code>autocomplete</code> where it applies'],
+    aria=['hint and character count: <code>aria-describedby</code>', 'error: <code>aria-invalid="true"</code>, icon and text message', 'read-only: <code>readonly</code> (default tokens)', 'purpose: <code>autocomplete</code> where it applies'],
     keys='<kbd>Tab</kbd> focuses; typing edits.', wcag='1.3.5 Identify input purpose, 3.3.1 Error identification, 3.3.2 Labels, 1.4.11 Non-text contrast, 2.5.8 Target size.',
     apg=('No APG pattern', '')),
  'alert': dict(
@@ -145,7 +145,7 @@ STATE_ARIA = {
  ('spinner', 'loading'): 'role="status", aria-busy on the region', ('spinner', 'reduced motion'): 'role="status", label stays',
  ('alert', 'dismissible'): 'aria-label="Dismiss"', ('card', 'focus-visible'): 'ring on the card via :focus-within (the link has focus)',
 }
-# States and rows that repeat another one (R-T2).
+# States and rows that repeat another one.
 DROP = {
  'tooltip': {'closed'}, 'modal': {'closed'}, 'popover': {'closed'},
  'dropdown': {'closed', 'per item'}, 'select': {'per field state'}, 'link': {'all states'},
@@ -153,21 +153,21 @@ DROP = {
 RENAME = {}  # the old link row 'all states' is replaced by the real 'inline in text' row in rows.py
 
 TBD = {
- 'badge': ['Dot (small, no content): half of <code>badge.count.height</code>, a component rule (CMP-83). Count is capped at "99+", max 4 characters.'],
- 'link': ['Visited color: no token (Q-T3); visited is not styled in v1.'],
- 'text-field': ['Read-only state: the default tokens plus the <code>readonly</code> attribute (CMP-84).'],
- 'modal': ['Close control has no hover layer in v1 (CMP-81): it uses <code>icon.default</code>.'],
- 'alert': ['Close control has no hover layer in v1 (CMP-81): it uses <code>icon.default</code>.'],
- 'select': ['Size rows: select takes the text-field heights; no select tokens until the L2 scope opens (Q-T5).'],
- 'dropdown': ['No dropdown tokens: it reuses <code>menu-item</code> and <code>popover</code> tokens (Q-T5).'],
- 'form': ['No form tokens: it reuses <code>alert</code> and <code>field</code> tokens (Q-T5).'],
+ 'badge': ['Dot (small, no content): half of <code>badge.count.height</code>, a component rule. Count is capped at "99+", max 4 characters.'],
+ 'link': ['Visited color: no token; visited is not styled in v1.'],
+ 'text-field': ['Read-only state: the default tokens plus the <code>readonly</code> attribute.'],
+ 'modal': ['Close control has no hover layer in v1: it uses <code>icon.default</code>.'],
+ 'alert': ['Close control has no hover layer in v1: it uses <code>icon.default</code>.'],
+ 'select': ['Size rows: select takes the text-field heights; no select tokens until the L2 scope opens.'],
+ 'dropdown': ['No dropdown tokens: it reuses <code>menu-item</code> and <code>popover</code> tokens.'],
+ 'form': ['No form tokens: it reuses <code>alert</code> and <code>field</code> tokens.'],
 }
 TOPLAYER = 'Stacking: a native <code>dialog</code> or <code>popover</code> opens in the top layer, so a <code>z-index</code> token has no effect on it. Use z-index only for non-top-layer fallbacks.'
 RULES = {
  'dropdown': [TOPLAYER],
- 'tooltip': ['Width: <code>max-width: 28ch</code>, no token (CMP-29).', TOPLAYER],
- 'modal': ['Width: <code>min(size, 100% - 2 x space.inset.relaxed)</code>; small 400, medium 560 (default), large 800 px; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-39).', TOPLAYER],
- 'popover': ['Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token (CMP-40).', TOPLAYER],
+ 'tooltip': ['Width: <code>max-width: 28ch</code>, no token.', TOPLAYER],
+ 'modal': ['Width: <code>min(size, 100% - 2 x space.inset.relaxed)</code>; small 400, medium 560 (default), large 800 px; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token.', TOPLAYER],
+ 'popover': ['Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token.', TOPLAYER],
 }
 
 TITLE_ARIA = {
@@ -178,7 +178,7 @@ TITLE_ARIA = {
  ('card', 'footer actions'): 'card with its own button',
  ('modal', 'sizes (rule, not tokens)'): 'role="dialog"',
  ('alert', 'alert, toast, banner, modal, error summary'): 'decision table',
- ('modal', 'dismissal matrix (CMP-23)'): 'role="dialog"',
+ ('modal', 'dismissal matrix'): 'role="dialog"',
  ('popover', 'left and right'): 'aria-expanded="true"',
  ('field', 'required and optional'): 'label text, not color alone',
 }
@@ -232,7 +232,7 @@ def component_tokens_html(name, repo):
     """Tier 3 tokens of the component (alias -> semantic role), read from tokens/components (G-1 of the gap plan)."""
     f = os.path.join(repo, 'tokens', 'components', f'{name}.tokens.json')
     if not os.path.exists(f):
-        return ('<p class="note">No component tokens yet: this component reuses the tokens of L0 and L1 components and the semantic roles (Q-T5).</p>')
+        return ('<p class="note">No component tokens yet: this component reuses the tokens of L0 and L1 components and the semantic roles.</p>')
     out = []
     _walk(json.load(open(f, encoding='utf-8')), [], out)
     trs = ''
@@ -243,7 +243,7 @@ def component_tokens_html(name, repo):
         trs += f'<tr><td class="code"><code>{html.escape(n)}</code></td><td class="code"><code>{html.escape(tgt)}</code></td></tr>'
     return (f'<table><thead><tr><th scope="col">Component token</th><th scope="col">Alias of (semantic role)</th></tr></thead><tbody>{trs}</tbody></table>')
 
-# T-S3, priority H (CMP-72): rules that are text, not drawings. No token, no value.
+# Priority H: rules that are text, not drawings. No token, no value.
 RULES_H = {
  'icon': ['Contrast: a meaningful icon needs 3:1 against its background (1.4.11); an icon that only repeats adjacent text is exempt. Sizes: show the four <code>size.icon.*</code> in the part row.'],
  'spinner': ['The live region (<code>role="status"</code>) exists in the page before its text changes, or the announcement can be lost (4.1.3).'],
@@ -259,30 +259,30 @@ RULES_H = {
 for _k, _v in RULES_H.items():
     RULES.setdefault(_k, []).extend(_v)
 
-# T-S3, priority M (CMP-72): options without a token are TBD and not drawn; the rest are rules.
+# Priority M: options without a token are TBD and not drawn; the rest are rules.
 TBD_M = {
  'icon': ['Icon in a disabled control and on a bold fill: uses the role of the parent; no icon token of its own.'],
- 'spinner': ['Spinner on a bold fill: no track, only the arc in <code>icon.inverse</code> (CMP-84).'],
+ 'spinner': ['Spinner on a bold fill: no track, only the arc in <code>icon.inverse</code>.'],
  'badge': ['Neutral badge and badge with icon: reuse existing roles; no new token.'],
- 'link': ['Inverse link on a dark surface: <code>link.inverse.color</code> aliases <code>text.inverse</code>; hover and pressed thicken the underline instead of changing the color (CMP-84).'],
- 'button': ['Ghost or tertiary button: not in v1 (CMP-84).'],
+ 'link': ['Inverse link on a dark surface: <code>link.inverse.color</code> aliases <code>text.inverse</code>; hover and pressed thicken the underline instead of changing the color.'],
+ 'button': ['Ghost or tertiary button: not in v1.'],
  'field': ['A conditional reveal must not change the focus order and its trigger exposes <code>aria-expanded</code> (WCAG 4.1.2).'],
- 'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Width is fluid and set by the layout; read-only uses the default tokens (CMP-84). RTL: the affixes follow the inline direction.'],
+ 'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Width is fluid and set by the layout; read-only uses the default tokens. RTL: the affixes follow the inline direction.'],
  'select': ['Sizes: the select takes the text-field heights.'],
- 'dropdown': ['Menu size is a component rule: min width 160, max width 288, max height 312 with scrolling (CMP-84).'],
- 'menu-item': ['Danger item: <code>menu-item.label.color.danger</code> and <code>menu-item.icon.danger.color</code> alias <code>text.danger</code> and <code>icon.danger</code> (CMP-81). Keep the word that says it is destructive.'],
- 'card': ['Interactive hover uses <code>background.neutral.hover</code>; the optional arrow uses <code>icon.default</code> (CMP-84).'],
- 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: <code>tooltip.arrow.size</code> and <code>tooltip.offset</code> (CMP-84). Show after 400 ms on hover and at once on focus.'],
- 'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow and offset: <code>popover.arrow.size</code> and <code>popover.offset</code> (CMP-84).'],
- 'modal': ['Wiring: <code>commandfor</code> and <code>requestClose()</code> with a click-handler fallback (D6).'],
+ 'dropdown': ['Menu size is a component rule: min width 160, max width 288, max height 312 with scrolling.'],
+ 'menu-item': ['Danger item: <code>menu-item.label.color.danger</code> and <code>menu-item.icon.danger.color</code> alias <code>text.danger</code> and <code>icon.danger</code>. Keep the word that says it is destructive.'],
+ 'card': ['Interactive hover uses <code>background.neutral.hover</code>; the optional arrow uses <code>icon.default</code>.'],
+ 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: <code>tooltip.arrow.size</code> and <code>tooltip.offset</code>. Show after 400 ms on hover and at once on focus.'],
+ 'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow and offset: <code>popover.arrow.size</code> and <code>popover.offset</code>.'],
+ 'modal': ['Wiring: <code>commandfor</code> and <code>requestClose()</code> with a click-handler fallback.'],
  'alert': ['Accent bar sits on the inline-start side so it mirrors in RTL.'],
 }
 for _k, _v in TBD_M.items():
     TBD[_k] = TBD.get(_k, []) + _v
 
-RULES.setdefault('button', []).append('Disabled has one token set for every variant (CMP-76): the page shows the two real looks, filled and outline. A disabled button is exempt from contrast (1.4.3, 1.4.11).')
-RULES.setdefault('button', []).append('Avoid disabling (CMP-79): prefer an inactive button (aria-disabled="true", focusable, same disabled look) with visible helper text that says why and what to do. Use native disabled only in rare cases, and do not rely on a tooltip alone.')
+RULES.setdefault('button', []).append('Disabled has one token set for every variant: the page shows the two real looks, filled and outline. A disabled button is exempt from contrast (1.4.3, 1.4.11).')
+RULES.setdefault('button', []).append('Avoid disabling: prefer an inactive button (aria-disabled="true", focusable, same disabled look) with visible helper text that says why and what to do. Use native disabled only in rare cases, and do not rely on a tooltip alone.')
 
-RULES.setdefault('spinner', []).append('Small inline size reuses <code>size.icon.small</code> or <code>size.icon.x-small</code>; the spinner has no size token of its own (CMP-81).')
-RULES.setdefault('link', []).append('Current page (<code>aria-current="page"</code>): mark it with a cue that is not color alone, such as a different font weight or underline (1.4.1; CMP-81). No token.')
-RULES.setdefault('field', []).append('Warning message: <code>field.warning.color</code> and <code>field.warning.icon.color</code> alias <code>text.warning</code> and <code>icon.warning</code>; pair with an icon and words (CMP-81).')
+RULES.setdefault('spinner', []).append('Small inline size reuses <code>size.icon.small</code> or <code>size.icon.x-small</code>; the spinner has no size token of its own.')
+RULES.setdefault('link', []).append('Current page (<code>aria-current="page"</code>): mark it with a cue that is not color alone, such as a different font weight or underline (1.4.1). No token.')
+RULES.setdefault('field', []).append('Warning message: <code>field.warning.color</code> and <code>field.warning.icon.color</code> alias <code>text.warning</code> and <code>icon.warning</code>; pair with an icon and words.')

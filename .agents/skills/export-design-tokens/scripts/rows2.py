@@ -1,4 +1,4 @@
-"""Component rows of spec-specimen-v2 T-S3, priority H (CMP-72). Same conventions as rows.py:
+"""Component rows of spec-specimen-v2, priority H. Same conventions as rows.py:
 (title, light_html, dark_html, note); classes from specimens.py; no value invented. Options without a token are
 listed as TBD in a11y.py, never drawn."""
 from instances import icon, cell, row
@@ -25,7 +25,7 @@ def link_rows2():
     cur = '<p class="rw-p"><span class="sp-lnk">Home</span> · <span class="sp-lnk">Pricing</span> · <span class="sp-lnk">Docs</span></p>'
     wrap = '<p class="rw-p" style="max-width:150px">Read the <span class="sp-lnk s-focus">terms of use and the privacy policy</span> before you continue.</p>'
     return [_both('default · current page', row([cell(cur, 'aria-current="page" on the link of the current page')]),
-                  'The current page is marked with a cue that is not color alone, such as a different font weight or underline (CMP-81); it has no token.'),
+                  'The current page is marked with a cue that is not color alone, such as a different font weight or underline; it has no token.'),
             _both('focus-visible · wrapped inline link', row([cell(wrap, 'the focus ring follows every line box of the link')]))]
 
 def toggle_rows2():
@@ -58,7 +58,7 @@ def field_rows2():
            '<label class="sp-lab" style="margin-top:12px">Phone <span class="rw-opt">(optional)</span></label><div class="sp-in">+506 8888 0000</div>')
     fs = _fs('Address', [f'<div class="sp-in" style="margin-bottom:8px">Street</div>', '<div class="sp-in">City</div>'])
     return [_both('default · required and optional', row([cell(req, 'field.required.color on the marker · the words are text, not color alone')]),
-                  'Recommendation D4: mark optional fields in text; keep the required marker token for the star or word already defined.'),
+                  'Recommendation: mark optional fields in text; keep the required marker token for the star or word already defined.'),
             _both('default · fieldset and legend', row([cell(fs, 'fieldset + legend names a group of related controls (address, date)')]))]
 
 def text_field_rows2():
@@ -98,12 +98,12 @@ def popover_rows2():
     scr = '<div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div>'
     return [_both('open · left and right', row([one('left'), one('right')]), 'The browser flips or shifts the panel when it does not fit.'),
             _both('open · heading, body and actions', row([cell(full, 'aria-labelledby on the heading · actions after the body')])),
-            _both('open · scrolling content', row([cell(scr, 'max-height from CMP-40 · tabindex="0" on the scroll area if it has no focusable child')]))]
+            _both('open · scrolling content', row([cell(scr, 'max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child')]))]
 
 def modal_rows2():
     def m(w, label):
         return (f'<div class="rw-szcol"><div class="sp-modal rw-szmod" style="width:{w}px"><b>Title</b><p>Body</p></div><span class="rw-szcap">{label}</span></div>')
-    sizes = row([cell('<div class="rw-szrow">' + m(80, 'small · 400 px') + m(112, 'medium · 560 px (default)') + m(150, 'large · 800 px') + '</div>', 'modal.container widths follow a rule, not tokens (CMP-39)')])
+    sizes = row([cell('<div class="rw-szrow">' + m(80, 'small · 400 px') + m(112, 'medium · 560 px (default)') + m(150, 'large · 800 px') + '</div>', 'modal.container widths follow a rule, not tokens')])
     lng = ('<div class="sp-modal rw-long"><b>Terms</b><div class="rw-scroll" tabindex="0"><p>Long content scrolls.</p><p>The header and the footer stay.</p><p>More text.</p><p>More text.</p><p>More text.</p></div>'
            '<div class="sp-acts"><span class="sp-btn sp-sec">Cancel</span><span class="sp-btn">Accept</span></div></div>')
     dm = ('<table class="rw-tbl"><thead><tr><th scope="col">Variant</th><th scope="col">Esc</th><th scope="col">Backdrop</th><th scope="col">Close button</th></tr></thead><tbody>'
@@ -111,9 +111,9 @@ def modal_rows2():
           '<tr><td>Informational</td><td>Closes</td><td>Opt-in</td><td>Yes</td></tr>'
           '<tr><td>Danger</td><td>Closes</td><td>No</td><td>Cancel is the safe action</td></tr></tbody></table>')
     dng = ('<div class="sp-modal"><b>Delete file?</b><p id="d">This cannot be undone.</p><div class="sp-acts"><span class="sp-btn sp-sec">Cancel</span><span class="sp-btn rw-danger">Delete</span></div></div>')
-    return [_both('open · sizes (rule, not tokens)', sizes, 'Widths are the CMP-39 rule; the drawing is scaled.'),
+    return [_both('open · sizes (rule, not tokens)', sizes, 'Widths are the rule; the drawing is scaled.'),
             _both('open · long content, fixed header and footer', row([cell(lng, 'the body scrolls; max-height from the rule; header and footer stay')])),
-            _both('default · dismissal matrix (CMP-23)', row([cell(dm, 'Esc always closes; a click on the backdrop does not unless the dialog is informational')])),
+            _both('default · dismissal matrix', row([cell(dm, 'Esc always closes; a click on the backdrop does not unless the dialog is informational')])),
             # Light and dark panels get their own id: a page must not repeat an id (html-validate no-dup-id).
             ('open · danger with described action',
              row([cell(dng.replace('id="d"', 'id="d-light"'), 'role="alertdialog" aria-describedby points to the consequence text · danger button is the confirm action')]),
@@ -143,7 +143,7 @@ def form_rows2():
             _both('error · server error', row([cell(srv, 'same summary pattern; the text does not blame the person')])),
             _both('default · sections with fieldset and legend', row([cell(sec, 'fieldset + legend per section')])),
             _both('disabled · fieldset disabled', row([cell(dis, '<fieldset disabled> disables every control inside; text stays readable')]),
-                  'Validation timing: on submit (D3). The error summary text is identical to the inline message and sits above the h1.')]
+                  'Validation timing: on submit. The error summary text is identical to the inline message and sits above the h1.')]
 
 BUILDERS = {'tag': tag_rows2, 'link': link_rows2, 'toggle': toggle_rows2, 'checkbox': checkbox_rows2, 'radio': radio_rows2,
             'field': field_rows2, 'text-field': text_field_rows2, 'dropdown': dropdown_rows2, 'card': card_rows2,

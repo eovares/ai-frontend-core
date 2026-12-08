@@ -406,7 +406,7 @@ def extras(name):
         return [block('sizes · default state', specimens.ghead('Sizes') + spinner_size_rows('light'), specimens.ghead('Sizes') + spinner_size_rows('dark'))]
     if name == 'modal':
         return [block('default · header with close', modal_header_row(specimens._flat('light'), 'light'), modal_header_row(specimens._flat('dark'), 'dark'),
-                      'Close is an icon-only button, 48 x 48 px hit area; the modal size tokens are not in the token table yet (TBD).')]
+                      'Close is an icon-only button, 48 x 48 px hit area; the modal widths are a component rule (400, 560, 800 px), not tokens (CMP-39).')]
     if name == 'checkbox':
         return [block('default · mixed', checkbox_mixed_row(specimens._flat('light'), 'light'), checkbox_mixed_row(specimens._flat('dark'), 'dark'),
                       'Mixed is the partially checked state (APG tri-state checkbox).')]

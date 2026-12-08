@@ -110,7 +110,7 @@ def text_field_rows():
     inner = ('<label class="sp-lab">Search</label><div class="sp-in rw-icin">' + icon(None, 16, 'info') + '<span class="rw-grow">Placeholder</span>' + icon(None, 16, 'close') + '</div>'
              '<div class="rw-meta"><span class="sp-help">Hint text</span><span class="sp-help">12 / 80</span></div>')
     return [_both('default · icons, hint, count', row([cell(inner, 'text-field.icon.default · text-field.icon.subtle · hint and count in aria-describedby')]),
-                  'Read-only has no token yet (TBD).')]
+                  'Read-only uses the default tokens plus the readonly attribute (CMP-84).')]
 
 def link_rows():
     inl = '<p class="rw-p">Read the <span class="sp-lnk">terms of use</span> before you continue.</p>'

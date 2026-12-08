@@ -25,7 +25,7 @@ def link_rows2():
     cur = '<p class="rw-p"><span class="sp-lnk">Home</span> · <span class="sp-lnk">Pricing</span> · <span class="sp-lnk">Docs</span></p>'
     wrap = '<p class="rw-p" style="max-width:150px">Read the <span class="sp-lnk s-focus">terms of use and the privacy policy</span> before you continue.</p>'
     return [_both('default · current page', row([cell(cur, 'aria-current="page" on the link of the current page')]),
-                  'The visual cue for the current page has no token yet (TBD); do not rely on color alone.'),
+                  'The current page is marked with a cue that is not color alone, such as a different font weight or underline (CMP-81); it has no token.'),
             _both('focus-visible · wrapped inline link', row([cell(wrap, 'the focus ring follows every line box of the link')]))]
 
 def toggle_rows2():

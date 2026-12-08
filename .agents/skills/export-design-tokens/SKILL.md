@@ -46,7 +46,7 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 
 ## HTML page templates
 
-The folder `assets/` holds one HTML file per page template of the Figma structure. They are visual proxies: the values shown must come from `tokens/`, and the page text is written by `scripts/gen_components.py`, which also writes the markdown templates for the components.
+The folder `assets/examples/` holds example HTML pages, one per page template of the Figma structure, generated from one brand's tokens (see `assets/examples/README.md`). They are visual proxies: the values shown must come from `tokens/`, and the page text is written by `scripts/gen_components.py`, which also writes the markdown templates for the components.
 
 | File | Page |
 | :--- | :--- |
@@ -64,7 +64,7 @@ Use the file that matches the page name. Do not edit a file to add a value that 
 
 ## Component templates
 
-The page templates in `assets/` for the components are generated, not edited by hand. Run the generator from the skill folder, pointing it at the tokens repo:
+The component pages in `assets/examples/` are generated, not edited by hand. Run the generator from the skill folder, pointing it at the tokens repo:
 
 ```
 DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/gen_components.py
@@ -75,12 +75,13 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 - `DTOKENS_COMPONENTS_SRC`: components definitions markdown. Default: `<repo>/.agents/context/design-tokens-components.md`.
 - `DTOKENS_BRAND`: brand file read from `tokens/themes/brands/` for the component values. Default: `sea`.
 
-`gen_components.py` writes the 20 component pages and the divider into `assets/`, and the markdown templates into `<repo>/docs/design-system/design-tokens/components/`. `check_specimen_pairs.py` runs the generator and fails on a contrast below 4.5:1 for text or 3:1 for non-text, or on a token that the page needs and the tokens do not have.
+`gen_components.py` writes the 20 component pages and the divider into `assets/examples/`, and the markdown templates into `<repo>/docs/design-system/design-tokens/components/`. `check_specimen_pairs.py` runs the generator and fails on a contrast below 4.5:1 for text or 3:1 for non-text, or on a token that the page needs and the tokens do not have.
 
 ## Files
 
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
+- `assets/examples/`: example pages from one brand (Sea); not part of the export.
 - `scripts/gen_components.py`: generates the component pages and their markdown templates.
 - `scripts/instances.py`, `scripts/specimens.py`: build the example instances and specimen cells used by the generator.
 - `scripts/tokres.py`: resolves token values from `tokens/` for the light and dark modes.

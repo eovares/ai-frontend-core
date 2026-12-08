@@ -8,7 +8,7 @@ import instances
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.environ.get('DESIGN_TOKENS_REPO', os.getcwd()))
 SRC = os.environ.get('DTOKENS_COMPONENTS_SRC', os.path.join(REPO, '.agents', 'context', 'design-tokens-components.md'))
-SKILL_ASSETS = os.path.join(SKILL_DIR, 'assets')
+SKILL_ASSETS = os.path.join(SKILL_DIR, 'assets', 'examples')
 DOCS_DIR = os.path.join(REPO, 'docs', 'design-system', 'design-tokens', 'components')
 text = open(SRC, encoding='utf-8').read()
 

@@ -101,7 +101,8 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
     if with_icon:
         cap += f' · icon {i_tok}'
     glyph = icon(ic, 16, "plus") if with_icon else ''
-    return cell(f'<span style="{style}">{glyph}Button</span>', cap)
+    # trailing icon after the label (Carbon rule; trailing is reserved for disclosure)
+    return cell(f'<span style="{style}">Button{glyph}</span>', cap)
 
 def button_blocks(mode):
     flat = specimens._flat(mode)
@@ -307,7 +308,7 @@ def blocks(name, mode_pair=('light', 'dark')):
         out.append(block('sizes · default state', button_size_rows(L), button_size_rows(D),
                          'Small keeps a 48 px hit area on coarse pointers (values in Tokens).'))
         out.append(block('default · with icon', button_icon_rows(L), button_icon_rows(D),
-                         'Leading icon, right of the label. Icon 16 px; label and icon share the label token.'))
+                         'Trailing icon, after the label, as in Carbon. Icon 16 px; label and icon share the label token. Use a trailing icon for disclosure.'))
         out.append(block('default · icon button', icon_button_rows(L), icon_button_rows(D),
                          'Icon only: the accessible name (aria-label) is required. Show that name on hover and focus. Types: standard, tonal, filled, outlined.'))
     elif name == 'badge':

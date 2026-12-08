@@ -49,10 +49,12 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .panel.light .mono{color:#4B5260}
 .panel.dark .mono{color:#AAB0BB}
 .note{font-size:14px;line-height:20px;color:var(--text-subtle);margin:12px 0 0}
+.tbl-scroll{overflow-x:auto;max-width:100%}
+.tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
-td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
+td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -320,10 +322,10 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table>
         <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
         <tbody><tr class="grp"><td colspan="6">icon</td></tr><tr><td class="code">Arc</td><td class="code"><code>icon.default</code> (neutral); <code>icon.brand</code> (on a surface); <code>icon.inverse</code> (on a bold fill)</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span><br><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span><br><span class="sw-chip" style="background:#1A1E26"><span class="sw-bg" style="background:#FFFFFF"></span></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#CED3DA"></span><span class="sw-v">#CED3DA</span><br><span class="sw-bg" style="background:#A8CBF2"></span><span class="sw-v">#A8CBF2</span><br><span class="sw-chip" style="background:#F1F3F5"><span class="sw-bg" style="background:#0E1117"></span></span><span class="sw-v">#0E1117</span></td><td>Spinner color; on a bold fill the spinner has no track, only the arc</td></tr><tr class="grp"><td colspan="6">spinner</td></tr><tr><td class="code">Track</td><td class="code"><code>spinner.track.color</code> (= <code>border.default</code>)</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span><br><span class="sw-bd" style="border-color:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span><br><span class="sw-bd" style="border-color:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Accepted G1; the arc keeps <code>icon.default</code></td></tr><tr class="grp"><td colspan="6">size</td></tr><tr><td class="code">Size</td><td class="code"><code>size.icon.medium</code>, <code>size.icon.large</code></td><td>default</td><td class="l-cell"><span class="sw-v">24 px</span><br><span class="sw-v">32 px</span></td><td class="d-cell"><span class="sw-v">24 px</span><br><span class="sw-v">32 px</span></td><td>Default and large</td></tr><tr class="grp"><td colspan="6">motion</td></tr><tr><td class="code">Rotation timing</td><td class="code"><code>motion.progress.easing</code></td><td>loading</td><td class="l-cell"><span class="sw-v">[0, 0, 1, 1]</span></td><td class="d-cell"><span class="sw-v">[0, 0, 1, 1]</span></td><td>Duration is set by the component (<code>motion.progress</code> has no duration)</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Still indicator</td><td class="code">— (component rule)</td><td>reduced motion</td><td class="l-cell">—</td><td class="d-cell">—</td><td>Pulsing or still arc; replaces rotation</td></tr></tbody>
-      </table>
+      </table></div>
       <p class="note">Rules without a value (no sample): Still indicator</p>
     </div>
   </section>
@@ -332,7 +334,7 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Component tokens</p>
-      <table><thead><tr><th scope="col">Component token</th><th scope="col">Alias of (semantic role)</th></tr></thead><tbody><tr><td class="code"><code>spinner.arc.color.brand</code></td><td class="code"><code>icon.brand</code></td></tr><tr><td class="code"><code>spinner.arc.color.default</code></td><td class="code"><code>icon.default</code></td></tr><tr><td class="code"><code>spinner.arc.color.inverse</code></td><td class="code"><code>icon.inverse</code></td></tr><tr><td class="code"><code>spinner.rotation.easing</code></td><td class="code"><code>motion.progress.easing</code></td></tr><tr><td class="code"><code>spinner.size.large</code></td><td class="code"><code>size.icon.large</code></td></tr><tr><td class="code"><code>spinner.size.medium</code></td><td class="code"><code>size.icon.medium</code></td></tr><tr><td class="code"><code>spinner.track.color</code></td><td class="code"><code>border.default</code></td></tr></tbody></table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Component tokens"><table><thead><tr><th scope="col">Component token</th><th scope="col">Alias of (semantic role)</th></tr></thead><tbody><tr><td class="code"><code>spinner.arc.color.brand</code></td><td class="code"><code>icon.brand</code></td></tr><tr><td class="code"><code>spinner.arc.color.default</code></td><td class="code"><code>icon.default</code></td></tr><tr><td class="code"><code>spinner.arc.color.inverse</code></td><td class="code"><code>icon.inverse</code></td></tr><tr><td class="code"><code>spinner.rotation.easing</code></td><td class="code"><code>motion.progress.easing</code></td></tr><tr><td class="code"><code>spinner.size.large</code></td><td class="code"><code>size.icon.large</code></td></tr><tr><td class="code"><code>spinner.size.medium</code></td><td class="code"><code>size.icon.medium</code></td></tr><tr><td class="code"><code>spinner.track.color</code></td><td class="code"><code>border.default</code></td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -352,31 +354,31 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Accessibility</p>
-      <table><tbody><tr><td>Role and element</td><td><code>role="status"</code> on a live region with a visible text label.</td></tr><tr><td>ARIA by state</td><td><ul><li>loading: <code>role="status"</code> and a text label ("Loading results")</li><li>region being loaded: <code>aria-busy="true"</code> on the region, not on the spinner</li><li>reduced motion: still or pulsing indicator, label stays</li></ul></td></tr><tr><td>Keyboard</td><td>Not interactive: no keys.</td></tr><tr><td>WCAG 2.2</td><td>4.1.3 Status messages, 2.3.3 Animation from interactions, 2.2.2 Pause, stop, hide.</td></tr><tr><td>APG pattern</td><td>None</td></tr></tbody></table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Accessibility"><table><tbody><tr><td>Role and element</td><td><code>role="status"</code> on a live region with a visible text label.</td></tr><tr><td>ARIA by state</td><td><ul><li>loading: <code>role="status"</code> and a text label ("Loading results")</li><li>region being loaded: <code>aria-busy="true"</code> on the region, not on the spinner</li><li>reduced motion: still or pulsing indicator, label stays</li></ul></td></tr><tr><td>Keyboard</td><td>Not interactive: no keys.</td></tr><tr><td>WCAG 2.2</td><td>4.1.3 Status messages, 2.3.3 Animation from interactions, 2.2.2 Pause, stop, hide.</td></tr><tr><td>APG pattern</td><td>None</td></tr></tbody></table></div>
       <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">The live region (<code>role="status"</code>) exists in the page before its text changes, or the announcement can be lost (4.1.3).</p><p class="note">Small inline size reuses <code>size.icon.small</code> or <code>size.icon.x-small</code>; the spinner has no size token of its own.</p><p class="overline" style="margin-top:32px">Not drawn</p><p class="note">Spinner on a bold fill: no track, only the arc in <code>icon.inverse</code>.</p>
     </div>
   </section>
 
   <!-- E3. Guide -->
-  <section class="block tight"><div class="col"><p class="overline">Overview</p><table><tbody><tr><td>Use it for</td><td>Work in progress with no known end, inside a control or a region.</td></tr><tr><td>Do not use it for</td><td>When progress is known (use a progress bar) or the wait is very short.</td></tr></tbody></table></div></section>
+  <section class="block tight"><div class="col"><p class="overline">Overview</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Overview"><table><tbody><tr><td>Use it for</td><td>Work in progress with no known end, inside a control or a region.</td></tr><tr><td>Do not use it for</td><td>When progress is known (use a progress bar) or the wait is very short.</td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Arc</li><li>Track</li><li>Size</li><li>Rotation timing</li><li>Still indicator</li></ol></div></section>
-<section class="block tight"><div class="col"><p class="overline">Do and don't</p><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Keep a visible text label or a live status text.</li><li>Put <code>aria-busy</code> on the region being loaded.</li></ul></td><td><ul><li>Do not remove the label of the control that is loading.</li><li>Do not keep the rotation under reduced motion; use a still or pulsing indicator.</li></ul></td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Keep a visible text label or a live status text.</li><li>Put <code>aria-busy</code> on the region being loaded.</li></ul></td><td><ul><li>Do not remove the label of the control that is loading.</li><li>Do not keep the rotation under reduced motion; use a still or pulsing indicator.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Name what is loading: "Loading results", not "Loading".</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><table><tbody><tr><td>Forced colors</td><td>Uses <code>currentColor</code>; the label stays.</td></tr><tr><td>Target size (2.5.8)</td><td>Not interactive: no target size rule.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Uses <code>currentColor</code>; the label stays.</td></tr><tr><td>Target size (2.5.8)</td><td>Not interactive: no target size rule.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
   <section class="block tight">
     <div class="col">
       <p class="overline">Figma location</p>
-      <table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Figma location"><table>
         <tbody>
           <tr><td>Page</td><td>L0 - Spinner</td></tr>
           <tr><td>Collection</td><td>Semantic (modes: Light, Dark). Components use semantic roles only.</td></tr>
           <tr><td>Variables</td><td>None on this page; the page shows the resolved roles.</td></tr>
           <tr><td>Styles</td><td>None</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 

@@ -81,6 +81,13 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune).
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
+- `scripts/gen_components.py`: generator of the 20 `component-*.html` pages and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `docs/design-system/design-tokens/components/figma-page-templates.md` and `overview.md` in the tokens repo. Importing it runs the whole generation.
+- `scripts/instances.py`, `scripts/specimens.py`, `scripts/tokres.py`: real instances, Specimen blocks and token resolution (light and dark, brand sea by default) used by the generator.
+- `scripts/check_specimen_pairs.py`: contrast check of every Specimen cell (4.5:1 text, 3:1 non-text, disabled exempt) and missing-token check. It runs the generator first, so it rewrites the pages; exit status 1 on any failure.
+
+## Regenerating the component pages
+
+Environment variables: `DESIGN_TOKENS_REPO` (root of the tokens repo, default the current directory), `DTOKENS_COMPONENTS_SRC` (definitions markdown) and `DTOKENS_BRAND` (default `sea`). Back up `assets/examples/component-*.html` and the two files in `docs/design-system/design-tokens/components/` first, because they are overwritten. Run `python3 scripts/check_specimen_pairs.py` from the tokens repo; expect `failures: 0`.
 - `assets/examples/`: example pages from one brand (Sea); not part of the export.
 - `scripts/gen_components.py`: generates the component pages and their markdown templates.
 - `scripts/instances.py`, `scripts/specimens.py`: build the example instances and specimen cells used by the generator.
@@ -91,7 +98,7 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 
 - The exporter reads one token per DTCG object (a node with `$value`). It does not evaluate resolver modifiers. Themes are exported as the token files found in `themes/`.
 - The HTML file uses system fonts as fallbacks. Self-hosted fonts are not bundled yet.
-- The HTML has no Specimen block and no page-specific layouts (matrix, ruler, stack). It uses one generic sample per token type, so a page that needs its own layout must be built by hand.
+- The exporter's HTML has no Specimen block and no page-specific layouts (matrix, ruler, stack); the component pages with Specimen come from `gen_components.py`. It uses one generic sample per token type, so a page that needs its own layout must be built by hand.
 - The dark-mode colours of the HTML are approximations. They are not read from `tokens/`.
 - The component pages use the brand colours of the Sea theme as CSS variables, so they are not yet regenerated for other brands.
 - The Definition texts come from the token files, so they must be written there first. A `$description` with no blank line shows as one lead paragraph.

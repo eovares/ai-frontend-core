@@ -157,6 +157,10 @@ def _tt(s, st):
                 side('left', 'left · center') +
                 side('right', 'right · center') +
                 '</div>')
+    if s in ('s-hover', 's-focus'):
+        # Hover and focus show the tooltip above the trigger, with the state on the trigger.
+        return ('<div class="sp-tipbox center"><div class="sp-tip">Tooltip text</div>'
+                + _btn(s, 'Trigger', sec=True) + '</div>')
     return _btn('', 'Trigger', sec=True)
 
 @reg('modal')

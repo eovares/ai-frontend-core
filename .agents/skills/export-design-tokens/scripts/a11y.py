@@ -272,7 +272,7 @@ TBD_M = {
  'dropdown': ['Menu size is a component rule: min width 160, max width 288, max height 312 with scrolling.'],
  'menu-item': ['Danger item: <code>menu-item.label.color.danger</code> and <code>menu-item.icon.danger.color</code> alias <code>text.danger</code> and <code>icon.danger</code>. Keep the word that says it is destructive.'],
  'card': ['Interactive hover uses <code>background.neutral.hover</code>; the optional arrow uses <code>icon.default</code>.'],
- 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: <code>tooltip.arrow.size</code> and <code>tooltip.offset</code>. Show after 400 ms on hover and at once on focus.'],
+ 'tooltip': ['Toggletip (a tooltip opened by a button) is a sibling pattern, not in v1. Forced colors: needs a real border. Arrow and offset: <code>tooltip.arrow.size</code> and <code>tooltip.offset</code>. Show after 300 ms on hover and at once on focus.'],
  'popover': ['The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow and offset: <code>popover.arrow.size</code> and <code>popover.offset</code>.'],
  'modal': ['Wiring: <code>commandfor</code> and <code>requestClose()</code> with a click-handler fallback.'],
  'alert': ['Accent bar sits on the inline-start side so it mirrors in RTL.'],

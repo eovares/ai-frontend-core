@@ -99,7 +99,7 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
              f'font:600 16px/24px var(--font-sans);white-space:nowrap;{outline}')
     cap = f'{name} · fill {f_tok or "none"}'
     glyph = icon(ic, 16, "plus") if with_icon else ''
-    # trailing icon after the label (Carbon rule; trailing is reserved for disclosure)
+    # trailing icon after the label (trailing is reserved for disclosure)
     return cell(f'<span style="{style}">Button{glyph}</span>', cap)
 
 # Disabled has one token set for every variant (CMP-76): show the two real looks, filled and outline.
@@ -319,7 +319,7 @@ def blocks(name, mode_pair=('light', 'dark')):
         out.append(block('sizes · default state', button_size_rows(L), button_size_rows(D),
                          'Small keeps a 48 px hit area on coarse pointers (values in Tokens).'))
         for st in BTN_STATES:
-            note = ('Trailing icon, after the label, as in Carbon. Icon 16 px; label and icon share the label token. Use a trailing icon for disclosure.' if st == 'default' else '')
+            note = ('Trailing icon, after the label. Icon 16 px; label and icon share the label token. Use a trailing icon for disclosure.' if st == 'default' else '')
             out.append(block(f'{st} · with icon', button_icon_rows(L, st), button_icon_rows(D, st), note))
         for st in BTN_STATES:
             note = ('Icon only: the accessible name (aria-label) is required. It shows as a tooltip on hover and focus. Variants: the same five as the labelled button (primary, secondary, outline secondary, danger, warning).' if st == 'default' else '')

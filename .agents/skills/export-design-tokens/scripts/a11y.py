@@ -25,7 +25,7 @@ A11Y = {
     role='<code>&lt;label for&gt;</code> plus the control; hint and error linked with <code>aria-describedby</code>.',
     aria=['hint: <code>aria-describedby="hint-id"</code>', 'error: <code>aria-invalid="true"</code> and <code>aria-describedby="error-id"</code> (icon + text, never color alone)', 'required: visible text plus <code>required</code>'],
     keys='<kbd>Tab</kbd> moves to the control.', wcag='1.3.1 Info and relationships, 3.3.1 Error identification, 3.3.2 Labels or instructions, 1.4.1 Use of color.',
-    apg=('No APG pattern; GOV.UK error message', 'https://design-system.service.gov.uk/components/error-message/')),
+    apg=('No APG pattern', '')),
  'popover': dict(
     role='Trigger is a button with the disclosure attributes; the panel is <code>role="dialog"</code> without <code>aria-modal</code>, labelled by its heading.',
     aria=['trigger closed: <code>aria-expanded="false"</code> and <code>aria-controls</code>', 'trigger open: <code>aria-expanded="true"</code>', 'panel: <code>role="dialog" aria-labelledby</code>, no <code>aria-modal</code>, no focus trap'],
@@ -47,7 +47,7 @@ A11Y = {
     role='Decorative element; the parent carries the meaning in its accessible name.',
     aria=['count: parent name includes it, for example <code>aria-label="Inbox, 3 unread"</code>', 'status badge: text stays visible and is not hidden; color is never the only cue', 'count or dot only: the parent names it; hide the badge only when the parent already says it', 'cap the count at "99+"'],
     keys='Not interactive: no keys.', wcag='1.4.1 Use of color, 1.4.3 Contrast (4.5:1), 1.1.1 Non-text content.',
-    apg=('No APG pattern; Material 3 badge', 'https://m3.material.io/components/badges/accessibility')),
+    apg=('No APG pattern', '')),
  'tag': dict(
     role='Static: text in a <code>&lt;span&gt;</code>. Interactive: a <code>&lt;button&gt;</code>. Removable: a second button.',
     aria=['static tag: no ARIA, text only', 'interactive selected tag: <code>aria-pressed="true"</code>', 'remove button: <code>aria-label="Remove {tag name}"</code>', 'disabled: <code>aria-disabled="true"</code>', 'status tag: icon and label, not color alone'],
@@ -88,7 +88,7 @@ A11Y = {
     role='<code>&lt;input&gt;</code> with a visible <code>&lt;label&gt;</code>.',
     aria=['hint and character count: <code>aria-describedby</code>', 'error: <code>aria-invalid="true"</code>, icon and text message', 'read-only: <code>readonly</code> (token TBD)', 'purpose: <code>autocomplete</code> where it applies'],
     keys='<kbd>Tab</kbd> focuses; typing edits.', wcag='1.3.5 Identify input purpose, 3.3.1 Error identification, 3.3.2 Labels, 1.4.11 Non-text contrast, 2.5.8 Target size.',
-    apg=('No APG pattern; GOV.UK text input', 'https://design-system.service.gov.uk/components/text-input/')),
+    apg=('No APG pattern', '')),
  'alert': dict(
     role='<code>role="status"</code> for info and success; <code>role="alert"</code> for warning and danger.',
     aria=['info, success: <code>role="status"</code> (polite)', 'warning, danger: <code>role="alert"</code> (assertive)', 'dismiss: icon-only button with <code>aria-label="Dismiss"</code>', 'icon and text, not color alone'],
@@ -117,7 +117,7 @@ A11Y = {
     aria=['error summary: <code>role="alert"</code>, a heading ("There is a problem") and links to each field', 'each field keeps its own message: <code>aria-invalid="true"</code>', 'loading: <code>aria-busy="true"</code> on the form region', 'submit button keeps its label'],
     keys='<kbd>Tab</kbd> moves between fields; <kbd>Enter</kbd> submits; the summary links move focus to the field.',
     wcag='3.3.1 Error identification, 3.3.3 Error suggestion, 3.3.4 Error prevention, 4.1.3 Status messages.',
-    apg=('No APG pattern; GOV.UK error summary', 'https://design-system.service.gov.uk/components/error-summary/')),
+    apg=('No APG pattern', '')),
 }
 
 # Attribute shown in the caption of a state row. BASE is used when the state has no override.
@@ -207,7 +207,7 @@ def block_html(name):
             f'<tr><td>ARIA by state</td><td><ul>{li}</ul></td></tr>'
             f'<tr><td>Keyboard</td><td>{d["keys"]}</td></tr>'
             f'<tr><td>WCAG 2.2</td><td>{d["wcag"]}</td></tr>'
-            + (f'<tr><td>APG pattern</td><td>None. Reference: <a href="{html.escape(url)}">{html.escape(label.replace("No APG pattern; ", ""))}</a></td></tr>' if label.startswith('No APG pattern') or 'no APG pattern' in label else
+            + (f'<tr><td>APG pattern</td><td>None</td></tr>' if label.startswith('No APG pattern') or 'no APG pattern' in label else
                f'<tr><td>APG pattern</td><td><a href="{html.escape(url)}">{html.escape(label)}</a></td></tr>') +
             f'</tbody></table>')
 
@@ -249,7 +249,7 @@ RULES_H = {
  'spinner': ['The live region (<code>role="status"</code>) exists in the page before its text changes, or the announcement can be lost (4.1.3).'],
  'badge': ['A status badge keeps its visible text; a count is capped at "99+" (max 4 characters).'],
  'link': ['Always underlined: color is never the only cue (1.4.1, technique G183).'],
- 'button': ['Group order: on a page the primary action comes first; in a dialog footer the secondary sits left and the primary right (Carbon, Atlassian). RTL mirrors the order with logical alignment. Buttons in one group share a height and, when stacked, an equal width; two or three at most (Carbon).',
+ 'button': ['Group order: on a page the primary action comes first; in a dialog footer the secondary sits left and the primary right. RTL mirrors the order with logical alignment. Buttons in one group share a height and, when stacked, an equal width; two or three at most (Carbon).',
             'Outline hover: the border keeps its color and the fill changes by the hover role; the label does not change.'],
  'toggle': ['Use a toggle only for a change that applies at once. A setting that needs Save is a checkbox.'],
  'tooltip': ['Label vs description: a tooltip that names an icon-only control uses <code>aria-labelledby</code>; extra help uses <code>aria-describedby</code>.',
@@ -273,7 +273,7 @@ TBD_M = {
  'toggle': ['Small size: no token (TBD).'],
  'checkbox': ['Small size: no token (TBD).'],
  'radio': ['Small size: no token (TBD).'],
- 'field': ['A conditional reveal must not change the focus order and its trigger exposes <code>aria-expanded</code> (GOV.UK, 4.1.2).'],
+ 'field': ['A conditional reveal must not change the focus order and its trigger exposes <code>aria-expanded</code> (WCAG 4.1.2).'],
  'text-field': ['Autofill background: the browser sets it; do not override without a contrast check. Widths: no token (TBD). RTL: the affixes follow the inline direction.'],
  'select': ['Sizes: the select takes the text-field heights.'],
  'dropdown': ['Menu max width and max height: no token (TBD). Danger item: no token (TBD).'],
@@ -288,3 +288,4 @@ for _k, _v in TBD_M.items():
     TBD[_k] = TBD.get(_k, []) + _v
 
 RULES.setdefault('button', []).append('Disabled has one token set for every variant (CMP-76): the page shows the two real looks, filled and outline. A disabled button is exempt from contrast (1.4.3, 1.4.11).')
+RULES.setdefault('button', []).append('Avoid disabling (CMP-79): prefer an inactive button (aria-disabled="true", focusable, same disabled look) with visible helper text that says why and what to do. Use native disabled only in rare cases, and do not rely on a tooltip alone.')

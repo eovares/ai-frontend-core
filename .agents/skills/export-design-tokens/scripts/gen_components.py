@@ -69,7 +69,8 @@ INTERNAL = re.compile(r'\s*\((?:Q-?T?\d|CMP-|R-\d|T-?R?S?\d|S-\d|AC-|A\d|A11-|G1
 BARE_ID = re.compile(r'\b(?:CMP-\d+|A11-[a-z])\s*')
 def scrub_out(v):
     v = INTERNAL.sub('', v)
-    return BARE_ID.sub('', v)
+    v = BARE_ID.sub('', v)
+    return re.sub(r';\s*\)', ')', v)
 def clean(v):
     if not isinstance(v, str): return v
     v = INTERNAL.sub('', v)

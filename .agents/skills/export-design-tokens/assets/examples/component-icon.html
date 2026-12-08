@@ -212,6 +212,25 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle)}
 .rw-sum{border:2px solid var(--s-err);border-radius:8px;padding:12px 16px;text-align:left;max-width:280px;font:400 14px/20px var(--font-sans)}
 .rw-sum ul{margin:6px 0 0;padding-left:18px}
 .rw-loadbtn{display:inline-flex;align-items:center;gap:8px}
+
+.sp-box.s-disabled.s-selected{color:var(--s-dis-fg);border-color:var(--s-dis-fg)}
+.sp-box.sp-round.s-disabled.s-selected::after{background:var(--s-dis-fg)}
+.rw-req,.rw-opt{font-weight:400;color:var(--s-sub)}
+.sp-stage table.rw-tbl{border-collapse:collapse;font:400 13px/18px var(--font-sans);text-align:left;background:transparent;color:var(--s-fg);border:0;box-shadow:none}
+.sp-stage .rw-tbl th,.sp-stage .rw-tbl td{border:0;border-bottom:1px solid var(--s-soft);padding:6px 10px;background:transparent;color:var(--s-fg);text-transform:none;letter-spacing:0}
+.sp-stage .rw-tbl th{font-weight:600;color:var(--s-sub)}
+.rw-fix{color:var(--s-sub)}
+.rw-grp{padding:8px 12px 2px;font:600 12px/16px var(--font-sans);color:var(--s-sub)}
+.rw-ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.rw-li{margin:0}
+.rw-plh{display:flex;gap:8px;align-items:center}
+.rw-pophead{display:flex;flex-direction:column;gap:6px;text-align:left}
+.rw-popscroll{max-height:80px;overflow:auto;text-align:left}
+.rw-popscroll p{margin:0 0 6px}
+.rw-long{width:260px;padding-bottom:20px}
+.rw-scroll{max-height:70px;overflow:auto;text-align:left;margin:8px 0}
+.rw-scroll p{margin:0 0 6px}
+.rw-tagfocus{outline:2px solid var(--s-focus);outline-offset:3px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -324,7 +343,7 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Accessibility</p>
       <table><tbody><tr><td>Role and element</td><td>Decorative: <code>&lt;svg aria-hidden="true"&gt;</code>. Meaningful: <code>role="img"</code> with <code>aria-label</code>.</td></tr><tr><td>ARIA by state</td><td><ul><li>decorative: <code>aria-hidden="true"</code></li><li>meaningful: <code>role="img" aria-label="Warning"</code></li><li>inside a named control: decorative</li></ul></td></tr><tr><td>Keyboard</td><td>Not interactive: no keys.</td></tr><tr><td>WCAG 2.2</td><td>1.1.1 Non-text content, 1.4.11 Non-text contrast (3:1).</td></tr><tr><td>APG pattern</td><td>None. Reference: <a href="https://www.w3.org/WAI/tutorials/images/">Images tutorial (no APG pattern)</a></td></tr></tbody></table>
-      
+      <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Contrast: a meaningful icon needs 3:1 against its background (1.4.11); an icon that only repeats adjacent text is exempt. Sizes: show the four <code>size.icon.*</code> in the part row.</p><p class="overline" style="margin-top:32px">TBD, not drawn</p><p class="note">Icon in a disabled control and on a bold fill: uses the role of the parent; no icon token of its own.</p>
     </div>
   </section>
 

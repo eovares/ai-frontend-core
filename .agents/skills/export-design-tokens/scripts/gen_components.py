@@ -2,9 +2,14 @@ import re, html, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import specimens
 import instances
-SRC = os.path.expanduser('~/mnt/design-tokens/.agents/context/design-tokens-components.md')
-SKILL_ASSETS = os.path.expanduser('~/mnt/ai-frontend-core/.agents/skills/export-design-tokens/assets')
-DOCS_DIR = os.path.expanduser('~/mnt/design-tokens/docs/design-system/design-tokens/components')
+# Paths are set by environment variables; defaults are relative to the tokens repo (cwd) and the skill.
+#   DESIGN_TOKENS_REPO      root of the design-tokens repo (has tokens/). Default: current directory.
+#   DTOKENS_COMPONENTS_SRC  components definitions markdown. Default: <repo>/.agents/context/design-tokens-components.md
+SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.abspath(os.environ.get('DESIGN_TOKENS_REPO', os.getcwd()))
+SRC = os.environ.get('DTOKENS_COMPONENTS_SRC', os.path.join(REPO, '.agents', 'context', 'design-tokens-components.md'))
+SKILL_ASSETS = os.path.join(SKILL_DIR, 'assets')
+DOCS_DIR = os.path.join(REPO, 'docs', 'design-system', 'design-tokens', 'components')
 text = open(SRC, encoding='utf-8').read()
 
 LEVEL_OF = {}
@@ -72,7 +77,6 @@ def clean(v):
     return v
 def fix_open(v):
     if not isinstance(v,str): return v
-    v = v.replace('Decided CMP-19 (2026-12-07): native in v1;', 'Native in v1;').replace('Decided CMP-19: native in v1;', 'Native in v1;')
     return v
 def cap(v):
     return v[:1].upper() + v[1:] if v else v
@@ -229,7 +233,7 @@ def html_page(c):
   <header class="band">
     <div class="col">
       <p class="overline">Components / {lvl}</p>
-      <h1 class="title">{esc(c['title'])}<span class="tag-status">Illustrative (A5)</span></h1>
+      <h1 class="title">{esc(c['title'])}<span class="tag-status">Illustrative</span></h1>
       <p class="summary">{lead}</p>
     </div>
   </header>
@@ -338,12 +342,12 @@ def md_page(c):
     rows_md = '\n'.join(_row(r) for r in c['rows'])
     return f'''## L{c['level'][1]} - {c['title']}
 
-HTML example: {URL_OF.get(c['name'],'TBD')}
+HTML example: {URL_OF.get(c['name']) or 'TBD'}
 
 ```
 # {c['title']}                          <- page "L{c['level'][1]} - {c['title']}", component page
 Overline: "Components / {c['level']}"
-Status: illustrative (A5 postponed)
+Status: illustrative
 
 ## Definition (fill: surface.default)
 Lead: "{c['definition']}"   body.large
@@ -388,26 +392,26 @@ for lvl in ['L0','L1','L2','L3']:
     cards += f'''        <article class="card"><p class="overline label">{lvl} · {LEVEL_NAME[lvl]}</p><div class="links" style="margin-top:12px">{items}</div></article>\n'''
 
 ORDER = [
- ('icon','Icon','https://claude.ai/artifact/WyRRAJyurjNqsQac6A9HNN'),
- ('spinner','Spinner','https://claude.ai/artifact/GcszGjbQ4cYvip3rZ5h11Q'),
- ('field','Field','https://claude.ai/artifact/RKQgccKVrqZV5GgAw2geHf'),
- ('popover','Popover','https://claude.ai/artifact/9GufCNir1SdPUprB4szkmi'),
- ('menu-item','Menu item','https://claude.ai/artifact/EyHzhJVGCZDgAcvLoyeMxf'),
- ('link','Link','https://claude.ai/artifact/TYw7pQ2zt8bw37XCBEvooA'),
- ('badge','Badge','https://claude.ai/artifact/PGC1brZa7JTyuVq4Ust8Qn'),
- ('tag','Tag','https://claude.ai/artifact/GxijZLyAKtZ4jcVaFh8ZrB'),
- ('button','Button','https://claude.ai/artifact/KjpLQfaSfpqLukjUJxcfDZ'),
- ('checkbox','Checkbox','https://claude.ai/artifact/5BoAS2sXfwGbhKGiY3YR2H'),
- ('radio','Radio','https://claude.ai/artifact/JTNURrWBC3VHUBnhQbJeRP'),
- ('toggle','Toggle','https://claude.ai/artifact/LvTgzVuTwto51wHSVsKMpP'),
- ('card','Card','https://claude.ai/artifact/2QUWrh1xJTojFnCGeThDmB'),
- ('tooltip','Tooltip','https://claude.ai/artifact/BoR9YKtgEyngWpNU3rvqpk'),
- ('text-field','Text field','https://claude.ai/artifact/9E2asDw7imVTiWzuEZS8Wv'),
- ('alert','Alert','https://claude.ai/artifact/HrSSadLg3VqDokATm92Z8p'),
- ('dropdown','Dropdown','https://claude.ai/artifact/QLcoDgu5oNgXgoHBxi6oGJ'),
- ('modal','Modal','https://claude.ai/artifact/8RMoCSo5wewD7oVrynQD2W'),
- ('select','Select','https://claude.ai/artifact/26R87drHKchv6NKmtBroMg'),
- ('form','Form','https://claude.ai/artifact/LkVUc4URpAWHRpWtL3qEdy'),
+ ('icon','Icon',''),
+ ('spinner','Spinner',''),
+ ('field','Field',''),
+ ('popover','Popover',''),
+ ('menu-item','Menu item',''),
+ ('link','Link',''),
+ ('badge','Badge',''),
+ ('tag','Tag',''),
+ ('button','Button',''),
+ ('checkbox','Checkbox',''),
+ ('radio','Radio',''),
+ ('toggle','Toggle',''),
+ ('card','Card',''),
+ ('tooltip','Tooltip',''),
+ ('text-field','Text field',''),
+ ('alert','Alert',''),
+ ('dropdown','Dropdown',''),
+ ('modal','Modal',''),
+ ('select','Select',''),
+ ('form','Form',''),
 ]
 def _first_sentence(name):
     f = os.path.join(SKILL_ASSETS, f'component-{name}.html')
@@ -475,7 +479,7 @@ divider = f"""<!DOCTYPE html>
     <div class="col">
       <p class="overline label">Related</p>
       <div class="links">
-        <a href="https://claude.ai/artifact/RuPF22AWLzRdAM9pfGgGvb">Themes divider</a>
+        <a href="#">Themes divider</a>
       </div>
     </div>
   </footer>
@@ -490,11 +494,9 @@ open(os.path.join(SKILL_ASSETS, 'divider-components.html'), 'w', encoding='utf-8
 os.makedirs(DOCS_DIR, exist_ok=True)
 head = '''# Components: Figma page templates
 
-These are the page templates for the Components group in the Figma file `Design System - Tokens`. The layer is illustrative in this phase (A5 is postponed), so the pages are examples, not committed scope. Each template has a markdown version (the text and the layout order) and an HTML file in the export skill of `ai-frontend-core` (`assets/component-<name>.html`, and `assets/divider-components.html` for the divider).
+These are the page templates for the Components group of the Figma file. The layer may be illustrative in a given phase, so the pages are examples until their scope is committed. Each template has a markdown version (the text and the layout order) and an HTML file in the export skill of `ai-frontend-core` (`assets/component-<name>.html`, and `assets/divider-components.html` for the divider).
 
-Token table: the Light and Dark columns show each token's resolved value from `tokens/` in that mode (brand Sea). A name that is a group of properties, such as a text style or a motion pair, lists each property with its value. `—` means there is no value to show (a rule, a behavior or a placeholder).
-
-Source of the approved templates: `.agents/context/design-system-context.md`, section 5.14 and the index in section 5.13 (HTML approved 2026-12-07). Each page below names its HTML example.
+Token table: the Light and Dark columns show each token's resolved value from `tokens/` in that mode (brand from the Themes part). A name that is a group of properties, such as a text style or a motion pair, lists each property with its value. `—` means there is no value to show (a rule, a behavior or a placeholder).
 
 Rules that apply to every page:
 - Components read semantic roles only, never base values (rule 4).
@@ -502,11 +504,11 @@ Rules that apply to every page:
 - Every token name in a table is a semantic name checked against `tokens/semantic/`. A dash (—) means no token: a rule, an open question or a behavior.
 - The page text is English. The values come from `tokens/`; the HTML colors are visual proxies.
 
-Source: `.agents/context/design-tokens-components.md` (definitions, token tables, behaviors) and `.agents/context/design-system-context.md` (levels and notes, section 1; component template, section 3.4).
+Source: the components definitions markdown (`SRC` in `gen_components.py`): definitions, token tables and behaviors.
 
 ## Divider: `— Components —`
 
-HTML example: https://claude.ai/artifact/CvuQBqMdB4y2tWWVnVuZrs
+HTML example: TBD
 
 ```
 # — Components —                        <- page "— Components —", divider of the group
@@ -518,7 +520,7 @@ Summary: "Components built from semantic roles only, in four levels, from base p
 
 ## Definition (fill: surface.default)
 Lead: "A component reads semantic roles and never a base value. Each level builds on the one before it."
-Paragraph: "Components are illustrative in this phase (A5 is postponed). Their tokens are listed on each page. The 16 component token files in `tokens/components/` (313 names) each alias one semantic or base token."
+Paragraph: "Components are illustrative in this phase. Their tokens are listed on each page. The component token files in `tokens/components/` each alias one semantic or base token."
 
 ## Contents (cards, one per level, each with links to its component pages)
 - L0 · Base pieces: Icon, Spinner, Field, Popover, Menu item
@@ -543,7 +545,7 @@ open(os.path.join(DOCS_DIR, 'overview.md'), 'w', encoding='utf-8').write('''# Co
 
 Components are built from the semantic roles. They are grouped in four build levels: L0 base pieces (icon, spinner, field, popover, menu item), L1 simple (link, badge, tag, button, checkbox, radio, toggle, card, tooltip), L2 composed (text field, alert, dropdown, modal) and L3 composites (select, form).
 
-This layer is illustrative in this phase: A5 is postponed. The repo has 16 component token files in `tokens/components/` (313 names), each an alias of one semantic or base token. The Figma templates for each page are in [Figma page templates](figma-page-templates.md).
+This layer is illustrative in this phase. The repo has component token files in `tokens/components/`, each an alias of one semantic or base token. The Figma templates for each page are in [Figma page templates](figma-page-templates.md).
 
 Related:
 

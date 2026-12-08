@@ -307,9 +307,9 @@ def blocks(name, mode_pair=('light', 'dark')):
         out.append(block('sizes · default state', button_size_rows(L), button_size_rows(D),
                          'Small keeps a 48 px hit area on coarse pointers (values in Tokens).'))
         out.append(block('default · with icon', button_icon_rows(L), button_icon_rows(D),
-                         'Leading icon, right of the label in Carbon. Icon 16 px; label and icon share the label token.'))
+                         'Leading icon, right of the label. Icon 16 px; label and icon share the label token.'))
         out.append(block('default · icon button', icon_button_rows(L), icon_button_rows(D),
-                         'Icon only: the accessible name (aria-label) is required. Carbon shows that name on hover and focus. Types: standard, tonal, filled, outlined.'))
+                         'Icon only: the accessible name (aria-label) is required. Show that name on hover and focus. Types: standard, tonal, filled, outlined.'))
     elif name == 'badge':
         out.append(block('default · subtle', specimens.ghead('Variantes') + badge_row(fl, L, 'subtle'), specimens.ghead('Variantes') + badge_row(fd, D, 'subtle')))
         out.append(block('default · bold', specimens.ghead('Variantes') + badge_row(fl, L, 'bold'), specimens.ghead('Variantes') + badge_row(fd, D, 'bold')))
@@ -398,7 +398,7 @@ def extras(name):
                       'Mixed is the partially checked state (APG tri-state checkbox).')]
     if name == 'menu-item':
         return [block('default · with icon and check', menu_item_rows(specimens._flat('light'), 'light'), menu_item_rows(specimens._flat('dark'), 'dark'),
-                      'Leading icon on the default row; the check marks the selected row (SEL-2, CMP-47).')]
+                      'Leading icon on the default row; the check marks the selected row.')]
     if name == 'text-field':
         return [block('sizes · default state', specimens.ghead('Tamaños') + text_field_size_rows('light'), specimens.ghead('Tamaños') + text_field_size_rows('dark'),
                       'Small is 40 px; the default is 48 px (tokens in the Tokens table).')]

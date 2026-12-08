@@ -1,5 +1,7 @@
 import json, os, re, glob
-ROOT = os.path.expanduser('~/mnt/design-tokens/tokens')
+# DESIGN_TOKENS_REPO: root of the design-tokens repo (default: current directory). DTOKENS_BRAND: brand file (default: sea).
+ROOT = os.path.join(os.path.abspath(os.environ.get('DESIGN_TOKENS_REPO', os.getcwd())), 'tokens')
+BRAND = os.environ.get('DTOKENS_BRAND', 'sea')
 def walk(d, prefix, out):
     if isinstance(d, dict):
         if '$value' in d:
@@ -16,7 +18,7 @@ def flat_for(mode):
     base = sorted(glob.glob(f'{ROOT}/base/**/*.json', recursive=True))
     sem = sorted(glob.glob(f'{ROOT}/semantic/**/*.json', recursive=True))
     comp = sorted(glob.glob(f'{ROOT}/components/*.json'))
-    brand = [f'{ROOT}/themes/brands/sea.tokens.json']
+    brand = [f'{ROOT}/themes/brands/{BRAND}.tokens.json']
     m = [f'{ROOT}/themes/modes/{mode}.tokens.json']
     out = {}
     load(base + sem + comp + brand + m, out)

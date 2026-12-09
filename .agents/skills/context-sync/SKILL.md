@@ -23,6 +23,13 @@ Keep project knowledge synchronized **bidirectionally** across all AI coding ass
 | **Domain Lessons** | `.agents/instructions/<domain>-memory.md` | Local/private | Short 1–3 line rules learned during sessions |
 | **Local Entrypoint** | `AGENTS.md` (target repo root) | Local or repo-tracked | Links & when-to-read triggers pointing to `docs/adr/` and `.agents/context/` |
 
+## 2. Deterministic Link Sync
+
+```bash
+python3 .agents/skills/context-sync/scripts/sync_context.py --check
+python3 .agents/skills/context-sync/scripts/sync_context.py --sync
+```
+
 > **Immutable Hub Shims**: Never overwrite hub-managed root adapter shims listed in `.agents/.core-state.json` (or `ROOT_ADAPTER_FILES`). They already forward to `AGENTS.md`.
 
 ---

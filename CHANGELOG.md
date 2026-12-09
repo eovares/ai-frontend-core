@@ -44,6 +44,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **design-tokens**: Add automatic DTCG component token SemVer/lifecycle engine (version_tokens.py + pre-commit hook), validator rules, and specimen HTML visual/WCAG 1.4.11 fixes
 - **design-tokens**: Extend automatic DTCG lifecycle and tier-aware SemVer rollup across Foundations, Semantics, Themes, and Components
 - **sync**: Add auto-core-pull skill, core-sync-runner agent, and husky post-commit/post-merge hooks to run ai-core pull automatically when the hub changes
+- **sync**: Add auto-commit skill, auto-commit-runner agent (in minimal profile), and deterministic sync_context.py script for context-sync
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

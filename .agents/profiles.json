@@ -23,12 +23,14 @@
         "documentation-writer",
         "changelog-manager",
         "context-sync",
+        "auto-commit",
         "commit-message-storyteller"
       ],
       "agents": [
         "agents-manager",
         "repo-sync-watchdog",
         "context-sync-agent",
+        "auto-commit-runner",
         "janitor",
         "principal-software-engineer"
       ],

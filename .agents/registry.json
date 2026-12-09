@@ -3099,6 +3099,28 @@
       "created_at": "2026-12-09T22:13:23.893174+00:00",
       "updated_at": "2026-12-09T22:13:23.893174+00:00",
       "description": "-"
+    },
+    "auto-commit": {
+      "name": "auto-commit",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/auto-commit",
+      "created_at": "2026-12-09T22:20:19.499672+00:00",
+      "updated_at": "2026-12-09T22:20:19.499672+00:00",
+      "description": "-"
+    },
+    "auto-commit-runner": {
+      "name": "auto-commit-runner",
+      "type": "agent",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/auto-commit-runner.md",
+      "created_at": "2026-12-09T22:20:19.499672+00:00",
+      "updated_at": "2026-12-09T22:20:19.499672+00:00",
+      "description": "-"
     }
   }
 }

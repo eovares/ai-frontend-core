@@ -32,6 +32,9 @@ Invoke or run whenever any context, decision, or assistant memory changes—rega
 
 ## 2. Sync Workflow
 
+0. **Fast Deterministic Check (Low-Cost First)**:
+   - Run `python3 .agents/skills/context-sync/scripts/sync_context.py --check` (and `--sync` to append missing `docs/adr/` or `.agents/context/` links to `AGENTS.md`).
+
 1. **Detect Active Layers**:
    - Inspect `docs/adr/`, `.agents/context/`, local `AGENTS.md`, `.agents/instructions/*-memory.md`, and any active vendor context stores (e.g., Claude project memory, `.cursor/rules/`, `.windsurf/rules/`, `.github/instructions/`, `.codex/`, `.gemini/`, `.qwen/`, `.opencode/`).
 2. **Classify & Route**:

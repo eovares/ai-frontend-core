@@ -414,6 +414,37 @@ class ResolverTests(unittest.TestCase):
         items = run(doc(dep_warn))
         self.assertTrue(any(lvl == "warning" and "without native DTCG '$deprecated'" in m for lvl, _, m in items))
 
+    def test_document_root_and_leaf_token_lifecycle(self):
+        multi_group_and_leaf = {
+            "$extensions": {
+                "com.design-system.lifecycle": {
+                    "version": "1.0.0",
+                    "status": "stable",
+                    "updated": "2026-12-09",
+                }
+            },
+            "surface": {
+                "$type": "color",
+                "default": {"$value": WHITE},
+            },
+            "text": {
+                "$type": "color",
+                "subtle": {"$value": BLUE},
+                "legacy": {
+                    "$value": BLUE,
+                    "$deprecated": "Use text.subtle",
+                    "$extensions": {
+                        "com.design-system.lifecycle": {
+                            "status": "deprecated",
+                            "since": "1.2.0",
+                            "replacement": "text.subtle",
+                        }
+                    },
+                },
+            },
+        }
+        self.assertEqual(errors(doc(multi_group_and_leaf)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,15 +1,15 @@
 #!/bin/sh
-# Pre-commit hook: auto-version staged DTCG component token files and validate them.
+# Pre-commit hook: auto-version staged 4-tier DTCG token files and validate them.
 set -eu
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-STAGED_COMP=""
+STAGED_TOKENS=""
 while IFS= read -r file; do
   case "$file" in
-    tokens/components/*.json)
+    tokens/base/*.json|tokens/base/*/*.json|tokens/foundations/*.json|tokens/foundations/*/*.json|tokens/semantic/*.json|tokens/semantic/*/*.json|tokens/semantics/*.json|tokens/semantics/*/*.json|tokens/themes/*.json|tokens/themes/*/*.json|tokens/components/*.json)
       case "$file" in
         *.resolver.json|*/.*) ;;
-        *) STAGED_COMP="${STAGED_COMP}
+        *) STAGED_TOKENS="${STAGED_TOKENS}
 $file" ;;
       esac
       ;;
@@ -18,8 +18,8 @@ done <<EOF
 $(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null || true)
 EOF
 
-STAGED_COMP="$(printf '%s' "$STAGED_COMP" | sed '/^$/d')"
-if [ -z "$STAGED_COMP" ]; then
+STAGED_TOKENS="$(printf '%s' "$STAGED_TOKENS" | sed '/^$/d')"
+if [ -z "$STAGED_TOKENS" ]; then
   exit 0
 fi
 
@@ -27,11 +27,9 @@ VERSION_SCRIPT="$ROOT/.agents/skills/design-tokens-workflow/scripts/version_toke
 VALIDATE_SCRIPT="$ROOT/.agents/skills/design-tokens/scripts/validate_tokens.py"
 
 if [ -f "$VERSION_SCRIPT" ]; then
-  python3 "$VERSION_SCRIPT" --tokens "$ROOT/tokens" --auto --stage
+  python3 "$VERSION_SCRIPT" --tokens "$ROOT/tokens" --tier all --auto --stage
 fi
 
-if [ -f "$VALIDATE_SCRIPT" ]; then
-  if [ -d "$ROOT/tokens" ]; then
-    python3 "$VALIDATE_SCRIPT" "$ROOT/tokens"
-  fi
+if [ -f "$VALIDATE_SCRIPT" ] && [ -d "$ROOT/tokens" ]; then
+  python3 "$VALIDATE_SCRIPT" "$ROOT/tokens"
 fi

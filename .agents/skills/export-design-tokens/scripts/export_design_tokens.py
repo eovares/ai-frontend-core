@@ -66,6 +66,7 @@ class Token:
     deprecated: Optional[str]
     use: str
     source: str
+    lifecycle: Optional[Dict[str, str]] = None
 
 
 @dataclass
@@ -88,8 +89,15 @@ def part_for(rel_parts: Tuple[str, ...]) -> Optional[str]:
 
 def walk(node: dict, path: List[str], inherited_type: Optional[str], part: str, source: str, index: Index) -> None:
     if "$value" in node:
-        docs = node.get("$extensions", {}).get("docs", {}) if isinstance(node.get("$extensions"), dict) else {}
+        ext = node.get("$extensions")
+        docs = ext.get("docs", {}) if isinstance(ext, dict) else {}
         use = str(docs.get("use", "")) if isinstance(docs, dict) else ""
+        lc_raw = ext.get(LIFECYCLE_NS, {}) if isinstance(ext, dict) else {}
+        tok_lc = (
+            {k: str(v) for k, v in lc_raw.items() if k in ("status", "since", "replacement") and v}
+            if isinstance(lc_raw, dict) and lc_raw.get("status")
+            else None
+        )
         dotted = ".".join(path)
         token = Token(
             path=dotted,
@@ -100,6 +108,7 @@ def walk(node: dict, path: List[str], inherited_type: Optional[str], part: str, 
             deprecated=node.get("$deprecated"),
             use=use,
             source=source,
+            lifecycle=tok_lc,
         )
         if any(t.part == part and t.path == dotted for t in index.tokens):
             index.warnings.append(f"duplicate token {dotted} in {source}; first definition kept")
@@ -132,20 +141,34 @@ def load_index(tokens_dir: Path) -> Index:
         if not isinstance(data, dict):
             index.warnings.append(f"skipped {file}: top level is not an object")
             continue
+        file_ext = data.get("$extensions")
+        file_lc = None
+        if isinstance(file_ext, dict) and isinstance(file_ext.get(LIFECYCLE_NS), dict):
+            raw_lc = file_ext[LIFECYCLE_NS]
+            if raw_lc.get("version") or raw_lc.get("status"):
+                file_lc = {
+                    "version": str(raw_lc.get("version", "0.1.0")),
+                    "status": str(raw_lc.get("status", "draft")),
+                    "updated": str(raw_lc.get("updated", "")),
+                }
         for key, node in data.items():
             if key.startswith("$") or not isinstance(node, dict):
                 continue
             if "$value" not in node:
                 index.groups.setdefault((part, key), str(node.get("$description", "")))
                 ext = node.get("$extensions")
+                grp_lc = None
                 if isinstance(ext, dict) and isinstance(ext.get(LIFECYCLE_NS), dict):
                     lc = ext[LIFECYCLE_NS]
                     if lc.get("version") or lc.get("status"):
-                        index.lifecycle[(part, key)] = {
+                        grp_lc = {
                             "version": str(lc.get("version", "0.1.0")),
                             "status": str(lc.get("status", "draft")),
                             "updated": str(lc.get("updated", "")),
                         }
+                effective_lc = grp_lc or file_lc
+                if effective_lc:
+                    index.lifecycle.setdefault((part, key), effective_lc)
             walk(node, [key], None, part, file.name, index)
     return index
 
@@ -229,6 +252,15 @@ def md_cell(text: str) -> str:
 
 def meaning_of(token: Token) -> str:
     text = token.description or "-"
+    if token.lifecycle:
+        st = token.lifecycle.get("status", "")
+        since = token.lifecycle.get("since", "")
+        rep = token.lifecycle.get("replacement", "")
+        tag = f"{st}, since {since}" if since else st
+        if tag:
+            text = f"{text} [{tag}]"
+        if rep and not token.deprecated:
+            text = f"{text} Replacement: {rep}"
     if token.deprecated:
         text = f"{text} Deprecated: {token.deprecated}"
     return text

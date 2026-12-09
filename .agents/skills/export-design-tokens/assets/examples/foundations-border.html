@@ -26,11 +26,18 @@ table{width:100%;border-collapse:collapse;background:var(--surface-raised);borde
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border-default);vertical-align:middle}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 .code{font-family:var(--font-mono);font-size:13px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
+.title-row h1,.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
 </style>
 </head>
 <body>
 <div class="page">
-<section class="band"><div class="wrap"><p class="overline">Foundation</p><h1>Border</h1></div></section>
+<section class="band"><div class="wrap"><p class="overline">Foundation</p><div class="title-row"><h1>Border</h1><span class="status" data-version="0.1.0" data-status="draft">v0.1.0 · draft</span></div></div></section>
 <section class="block"><div class="wrap">
   <p class="overline">Definition</p>
   <p class="lead">Border holds the line thicknesses of the system: six steps from 0 to 8 px. Each value is a width and has no use on its own. Border styles such as solid or dashed are not part of the base; they are rules of each component.</p>

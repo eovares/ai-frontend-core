@@ -188,6 +188,45 @@ class ExportTests(unittest.TestCase):
         page = (html_out / edt.HTML_FILE).read_text(encoding="utf-8")
         self.assertIn('data-version="0.2.0" data-status="draft">v0.2.0 · draft</span>', page)
 
+    def test_document_root_and_leaf_token_lifecycle_in_semantics(self):
+        sem = {
+            "$extensions": {
+                "com.design-system.lifecycle": {
+                    "version": "1.0.0",
+                    "status": "stable",
+                    "updated": "2026-12-09",
+                }
+            },
+            "text": {
+                "$type": "color",
+                "$description": "Text roles.",
+                "default": {"$value": "{color.blue.500}", "$description": "Main text."},
+                "legacy": {
+                    "$value": "{color.blue.500}",
+                    "$description": "Old text.",
+                    "$extensions": {
+                        "com.design-system.lifecycle": {
+                            "status": "beta",
+                            "since": "1.1.0",
+                            "replacement": "text.default",
+                        }
+                    },
+                },
+            },
+        }
+        (self.tokens / "semantic" / "text.json").write_text(json.dumps(sem), encoding="utf-8")
+
+        docs_out = self.tmp / "docs"
+        self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(docs_out))
+        text_md = (docs_out / "semantics" / "text.md").read_text(encoding="utf-8")
+        self.assertIn("Status: `v1.0.0 · stable` (updated 2026-12-09)", text_md)
+        self.assertIn("[beta, since 1.1.0] Replacement: text.default", text_md)
+
+        html_out = self.tmp / "dist"
+        self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(html_out), "--parts", "semantics")
+        page = (html_out / edt.HTML_FILE).read_text(encoding="utf-8")
+        self.assertIn('data-version="1.0.0" data-status="stable">v1.0.0 · stable</span>', page)
+
 
 if __name__ == "__main__":
     unittest.main()

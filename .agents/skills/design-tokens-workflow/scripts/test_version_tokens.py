@@ -132,6 +132,75 @@ class VersionTokensTests(unittest.TestCase):
         self.assertEqual(data["button"]["$extensions"][vt.DEFAULT_NAMESPACE]["status"], "deprecated")
         self.assertEqual(data["button"]["$extensions"][vt.DEFAULT_NAMESPACE]["version"], "1.0.0")
 
+    def test_four_tier_document_root_disambiguation_and_tier_aware_rollup(self):
+        (self.tokens / "base").mkdir(parents=True)
+        (self.tokens / "semantic").mkdir(parents=True)
+        (self.tokens / "themes" / "brands").mkdir(parents=True)
+
+        base_color = self.tokens / "base" / "color.tokens.json"
+        sem_color = self.tokens / "semantic" / "color.tokens.json"
+        sea_brand = self.tokens / "themes" / "brands" / "sea.tokens.json"
+
+        base_color.write_text(json.dumps({
+            "color": {
+                "$type": "color",
+                "blue": {"500": {"$value": {"colorSpace": "srgb", "components": [0.1, 0.3, 0.7], "hex": "#1a4db3"}}},
+                "legacy": {"100": {"$value": {"colorSpace": "srgb", "components": [0.9, 0.9, 0.9], "hex": "#e6e6e6"}}},
+            }
+        }), encoding="utf-8")
+        sem_color.write_text(json.dumps({
+            "surface": {"$type": "color", "default": {"$value": "{color.blue.500}"}},
+            "text": {"$type": "color", "default": {"$value": "{color.blue.500}"}},
+        }), encoding="utf-8")
+        sea_brand.write_text(json.dumps({
+            "brand": {"$type": "color", "light": {"fill": {"$value": "{color.blue.500}"}}},
+        }), encoding="utf-8")
+
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        sem_data = json.loads(sem_color.read_text(encoding="utf-8"))
+        sea_data = json.loads(sea_brand.read_text(encoding="utf-8"))
+        self.assertEqual(sem_data["$extensions"][vt.DEFAULT_NAMESPACE]["version"], "0.1.0")
+        self.assertEqual(sea_data["$extensions"][vt.DEFAULT_NAMESPACE]["version"], "0.1.0")
+
+        # Ambiguous bare "color" fails with exit 2; qualified targets succeed
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--set-status", "color", "stable"]), 2)
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--set-status", "foundations/color", "stable"]), 0)
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--set-status", "semantics/color", "stable"]), 0)
+
+        _git(self.tmp, "add", ".")
+        _git(self.tmp, "commit", "-m", "4 tiers stable")
+        _git(self.tmp, "checkout", "-b", "feature/base-cleanup")
+
+        # Removing an unused base token bumps foundations module major (2.0.0) but rollup stays minor
+        bc = json.loads(base_color.read_text(encoding="utf-8"))
+        del bc["color"]["legacy"]
+        base_color.write_text(json.dumps(bc), encoding="utf-8")
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        self.assertEqual(json.loads(base_color.read_text(encoding="utf-8"))["color"]["$extensions"][vt.DEFAULT_NAMESPACE]["version"], "2.0.0")
+
+        # Verify rollup caps private foundations change at minor (1.0.0 -> 1.1.0)
+        from io import StringIO
+        from contextlib import redirect_stdout
+        buf = StringIO()
+        with redirect_stdout(buf):
+            rc = vt.main(["--tokens", str(self.tokens), "--rollup", "--package-version", "1.0.0", "--format", "json"])
+        self.assertEqual(rc, 0)
+        rollup_base = json.loads(buf.getvalue())
+        self.assertEqual(rollup_base["recommended_bump"], "minor")
+        self.assertEqual(rollup_base["next_package_version"], "1.1.0")
+
+        # Removing a stable semantic token triggers global major (1.0.0 -> 2.0.0)
+        sc = json.loads(sem_color.read_text(encoding="utf-8"))
+        del sc["text"]
+        sem_color.write_text(json.dumps(sc), encoding="utf-8")
+        buf2 = StringIO()
+        with redirect_stdout(buf2):
+            rc = vt.main(["--tokens", str(self.tokens), "--rollup", "--package-version", "1.0.0", "--format", "json"])
+        self.assertEqual(rc, 0)
+        rollup_sem = json.loads(buf2.getvalue())
+        self.assertEqual(rollup_sem["recommended_bump"], "major")
+        self.assertEqual(rollup_sem["next_package_version"], "2.0.0")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -79,7 +79,7 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 
 ## Files
 
-- `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune), rendering per-component `v<version> · <status>` lifecycle badges from `$extensions["com.design-system.lifecycle"]`.
+- `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune), rendering per-module `v<version> · <status>` lifecycle badges and leaf-token lifecycle notes across all 4 tiers (`foundations`, `semantics`, `themes`, `components`) from `$extensions["com.design-system.lifecycle"]`.
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
 - `scripts/gen_components.py`: generator of the 20 `component-*.html` pages and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `overview.md` in `docs/design-system/design-tokens/components/` of the tokens repo. It does not write `figma-page-templates.md` (maintained by hand, CMP-93). Importing it runs the whole generation.
 - `scripts/a11y.py`: the Accessibility block, the ARIA attribute in each state caption, dropped rows, rules without a token and the TBD list, and the Component tokens table. `scripts/rows.py`: extra Specimen rows (roles, groups, placements, error summary).

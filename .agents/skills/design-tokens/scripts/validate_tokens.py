@@ -501,9 +501,11 @@ def check_token_syntax(report: Report, file: str, data, prefix: str = "") -> boo
                     unknown_lc = sorted(set(lc) - LIFECYCLE_KEYS)
                     if unknown_lc:
                         err(segs, f"unknown lifecycle key(s): {', '.join(unknown_lc)}", suffix=lc_suffix)
+                    tok_node = is_token_node(node)
                     ver = lc.get("version")
-                    if not isinstance(ver, str) or not SEMVER_RE.fullmatch(ver.strip()):
-                        err(segs, "lifecycle 'version' must be a valid SemVer string", suffix=lc_suffix + "/version")
+                    if not tok_node or "version" in lc:
+                        if not isinstance(ver, str) or not SEMVER_RE.fullmatch(ver.strip()):
+                            err(segs, "lifecycle 'version' must be a valid SemVer string", suffix=lc_suffix + "/version")
                     st = lc.get("status")
                     if not isinstance(st, str) or st not in LIFECYCLE_STATUSES:
                         err(
@@ -511,11 +513,18 @@ def check_token_syntax(report: Report, file: str, data, prefix: str = "") -> boo
                             f"lifecycle 'status' must be one of {', '.join(sorted(LIFECYCLE_STATUSES))}",
                             suffix=lc_suffix + "/status",
                         )
-                    for date_key in ("updated", "since"):
-                        if date_key in lc:
-                            dv = lc[date_key]
-                            if not isinstance(dv, str) or not ISO_DATE_RE.fullmatch(dv):
-                                err(segs, f"lifecycle '{date_key}' must be YYYY-MM-DD", suffix=lc_suffix + f"/{date_key}")
+                    if "updated" in lc:
+                        dv = lc["updated"]
+                        if not isinstance(dv, str) or not ISO_DATE_RE.fullmatch(dv):
+                            err(segs, "lifecycle 'updated' must be YYYY-MM-DD", suffix=lc_suffix + "/updated")
+                    if "since" in lc:
+                        sv = lc["since"]
+                        if not isinstance(sv, str) or not (ISO_DATE_RE.fullmatch(sv) or SEMVER_RE.fullmatch(sv.strip())):
+                            err(segs, "lifecycle 'since' must be YYYY-MM-DD or SemVer", suffix=lc_suffix + "/since")
+                    if "replacement" in lc:
+                        rep = lc["replacement"]
+                        if not isinstance(rep, str) or not rep.strip():
+                            err(segs, "lifecycle 'replacement' must be a non-empty string", suffix=lc_suffix + "/replacement")
                     if isinstance(ver, str) and SEMVER_RE.fullmatch(ver.strip()) and st == "stable" and ver.strip().startswith("0."):
                         err(segs, "stable lifecycle status requires major version >= 1 (e.g. '1.0.0')", suffix=lc_suffix)
                     if st == "deprecated" and not node.get("$deprecated"):

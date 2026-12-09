@@ -492,7 +492,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Hook** | `prevent-ai-ip-leak` | `.agents/hooks/prevent-ai-ip-leak` | Git `pre-commit` guardrail installed into attached target repositories to block staging or committing private AI orchestration files. |
-| **Hook** | `auto-version-component-tokens` | `.agents/hooks/auto-version-component-tokens` | Git `pre-commit` hook that auto-versions and validates staged DTCG component token files via `version_tokens.py` and `validate_tokens.py`. |
+| **Hook** | `auto-version-component-tokens` | `.agents/hooks/auto-version-component-tokens` | Git `pre-commit` hook that auto-versions and validates staged 4-tier DTCG token files (`foundations`, `semantics`, `themes`, `components`) via `version_tokens.py` and `validate_tokens.py`. |
 
 #### 9.2. Namespaced Multi-Resource Bundles (Plugins)
 | Type | Location | Purpose & Extension Protocol |

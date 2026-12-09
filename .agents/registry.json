@@ -3076,7 +3076,7 @@
       "target_path": ".agents/hooks/auto-version-component-tokens",
       "created_at": "2026-12-09T14:00:00+00:00",
       "updated_at": "2026-12-09T14:00:00+00:00",
-      "description": "Git pre-commit hook that auto-versions and validates staged DTCG component token files via version_tokens.py and validate_tokens.py."
+      "description": "Git pre-commit hook that auto-versions and validates staged 4-tier DTCG token files (foundations, semantics, themes, components) via version_tokens.py and validate_tokens.py."
     }
   }
 }

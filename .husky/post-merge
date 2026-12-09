@@ -1,0 +1,7 @@
+#!/bin/sh
+# Keep attached repos in sync with the hub after `git pull` or merge (non-blocking, silent).
+SCRIPT="$(git rev-parse --show-toplevel)/.agents/skills/auto-core-pull/scripts/auto_pull.py"
+if [ -f "$SCRIPT" ]; then
+  python3 "$SCRIPT" --quiet >/dev/null 2>&1 &
+fi
+exit 0

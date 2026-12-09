@@ -3077,6 +3077,28 @@
       "created_at": "2026-12-09T14:00:00+00:00",
       "updated_at": "2026-12-09T14:00:00+00:00",
       "description": "Git pre-commit hook that auto-versions and validates staged 4-tier DTCG token files (foundations, semantics, themes, components) via version_tokens.py and validate_tokens.py."
+    },
+    "auto-core-pull": {
+      "name": "auto-core-pull",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/auto-core-pull",
+      "created_at": "2026-12-09T22:13:23.893174+00:00",
+      "updated_at": "2026-12-09T22:13:23.893174+00:00",
+      "description": "-"
+    },
+    "core-sync-runner": {
+      "name": "core-sync-runner",
+      "type": "agent",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/core-sync-runner.md",
+      "created_at": "2026-12-09T22:13:23.893174+00:00",
+      "updated_at": "2026-12-09T22:13:23.893174+00:00",
+      "description": "-"
     }
   }
 }

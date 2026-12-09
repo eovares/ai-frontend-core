@@ -277,7 +277,9 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | :--- | :--- | :--- | :--- |
 | **Agent** | `agents-manager.md` | `.agents/agents/agents-manager.md` | Custodian agent for resource lifecycle: discovery, import, neutralization, verification, and MCP management. |
 | **Agent** | `repo-sync-watchdog.md` | `.agents/agents/repo-sync-watchdog.md` | Proactive drift, profile-gap, and IP-safety watchdog operating agentically with confirmation (or manual fallback) for `ai-core pull` and `profile add\|remove`. |
+| **Agent** | `core-sync-runner.md` | `.agents/agents/core-sync-runner.md` | Minimal runner for `auto-core-pull`: executes one script and reports; intended for the lowest-cost model tier. |
 | **Agent** | `context-sync-agent.md` | `.agents/agents/context-sync-agent.md` | Proactive bidirectional context synchronization agent keeping `docs/adr/`, `.agents/context/`, local `AGENTS.md`, and assistant memory/context stores synchronized across all AI tools. |
+| **Skill** | `auto-core-pull` | `.agents/skills/auto-core-pull/SKILL.md` | Hub-only, deterministic (LLM-free) drift detector that runs `ai-core pull` on attached repos whose recorded `hub_commit` is behind the hub HEAD; optional `--git-pull` (ff-only), launchd/cron generators, and lock file. Triggered by `.husky/post-commit` and `.husky/post-merge`. |
 | **Skill** | `context-sync` | `.agents/skills/context-sync/SKILL.md` | Bidirectionally synchronizes project decisions (`docs/adr/`), local AI context (`.agents/context/`), local `AGENTS.md` links, and vendor memory/context files across all AI assistants. |
 | **Skill** | `manage-agent-resources` | `.agents/skills/manage-agent-resources/SKILL.md` | Universal toolkit for discovering, scaffolding, verifying, updating, and exporting `.agents/` assets. |
 | **Skill** | `audit-skill` | `.agents/skills/audit-skill/SKILL.md` | Audits existing and new AI Agent Skills against agentskills.io specification, description quality, and Cross-Agent Neutrality. |
@@ -491,6 +493,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 9.1. Tool Execution & Lifecycle Interceptors (Hooks)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
+| **Hook** | `.husky/post-commit`, `.husky/post-merge` | `.husky/` | Hub-local hooks that run `auto-core-pull` silently in the background so attached repos follow the hub after every commit or merge. |
 | **Hook** | `prevent-ai-ip-leak` | `.agents/hooks/prevent-ai-ip-leak` | Git `pre-commit` guardrail installed into attached target repositories to block staging or committing private AI orchestration files. |
 | **Hook** | `auto-version-component-tokens` | `.agents/hooks/auto-version-component-tokens` | Git `pre-commit` hook that auto-versions and validates staged 4-tier DTCG token files (`foundations`, `semantics`, `themes`, `components`) via `version_tokens.py` and `validate_tokens.py`. |
 

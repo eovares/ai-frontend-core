@@ -356,7 +356,7 @@ def html_page(c):
       <p class="overline">Figma location</p>
       <table>
         <tbody>
-          <tr><td>Page</td><td>{esc('L' + lvl[1] + ' - ' + c['title'])}</td></tr>
+          <tr><td>Page</td><td>{esc('Components - ' + c['title'])}</td></tr>
           <tr><td>Collection</td><td>Semantic (modes: Light, Dark). Components use semantic roles only.</td></tr>
           <tr><td>Variables</td><td>None on this page; the page shows the resolved roles.</td></tr>
           <tr><td>Styles</td><td>None</td></tr>

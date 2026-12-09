@@ -105,7 +105,7 @@ for name in ORDER:
         definition=cap(clean(field(sec,'Definition'))), notes=cap(fix_open(clean(field(sec,'Short notes')))),
         rows=rr, format=clean(field(sec,'Format')), stays=cap(clean(field(sec,'What stays out'))),
         behaviors=cap(clean(field(sec,'Behaviors'))), uses=USES[name],
-        states=sorted({s.strip() for r in rr for s in r[2].split(',') if s.strip()}, key=lambda s: ['default','hover','pressed','selected','focus-visible','focus','disabled','error','success','open','closed','loading','reduced motion','pressed','on','off','inside','open'].index(s) if s in ['default','hover','pressed','selected','focus-visible','focus','disabled','error','success','open','closed','loading','reduced motion'] else 99),
+        states=sorted({s.strip() for r in rr for s in r[2].split(',') if s.strip()}, key=lambda s: (['default','hover','pressed','selected','focus-visible','focus','disabled','error','success','open','closed','loading','reduced motion','pressed','on','off','inside','open'].index(s) if s in ['default','hover','pressed','selected','focus-visible','focus','disabled','error','success','open','closed','loading','reduced motion'] else 99, s)),  # name breaks ties: set order varies with PYTHONHASHSEED
     ))
 
 def md_inline(s):

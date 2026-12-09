@@ -207,12 +207,12 @@ def alert_row(flat, mode):
         bw = px(tv(flat, 'border.width.default', mode, where)) or '1px'
         ok(fg, bg or PANEL[mode], 4.5, where)
         ok(bc, PANEL[mode], 3, where + '/border')
-        inner = (f'<div style="width:220px;box-sizing:border-box;background:{bg};color:{fg};'
+        inner = (f'<div style="width:100%;max-width:220px;box-sizing:border-box;background:{bg};color:{fg};'
                  f'border:{bw} solid {bc};border-radius:8px;padding:10px 12px;'
                  f'font:400 14px/20px var(--font-sans)">'
                  f'<div style="display:flex;align-items:center;gap:8px;font-weight:600">{icon(ic, 18, st)}{st.capitalize()}</div>'
                  f'<div>Message text for the user.</div></div>')
-        cells.append(cell(inner, f'{st} · fill background.{st}.subtle · border border.{st} · icon icon.{st} · role {role}'))
+        cells.append(cell(inner, f'{st} · background.{st}.subtle'))  # border and icon tokens: block note (V1/D-L5)
     return row(cells)
 
 # ---------- Tag (five accent tones in one default row; neutral states)
@@ -235,8 +235,7 @@ def tag_tones_row(flat, mode):
         bd = tv(flat, 'border.control', mode, where)
         ok(bd, PANEL[mode], 3, where + '/border')
         glyph = f'<span style="{tag_style(bg, fg, "border:1px solid " + bd + ";box-sizing:border-box")}">{t.capitalize()}{icon(ic, 12, "close")}</span>'
-        cap = (f'<span class="sp-icap">accent {t} · fill background.accent.{t}.subtle<br>'
-               f'label text.default · remove icon.subtle</span>')
+        cap = f'<span class="sp-icap">accent {t} · background.accent.{t}.subtle</span>'  # label and icon tokens: block note (V3)
         cells.append(f'<div class="sp-icell">{glyph}{cap}</div>')
     return row(cells)
 
@@ -249,15 +248,11 @@ def tag_status_row(flat, mode, with_icon):
         bd = tv(flat, 'border.control', mode, where)
         ok(fg, bg or PANEL[mode], 4.5, where)
         ok(bd, PANEL[mode], 3, where + '/border')
-        lead, cap = '', f'status {st} · fill background.{st}.subtle · label text.default'
+        lead, cap = '', f'{st} · background.{st}.subtle'
         if with_icon:
             ic_lead = tv(flat, f'icon.{st}', mode, where)
             ok(ic_lead, bg or PANEL[mode], 3, where + '/icon')  # non-text: 3:1
             lead = icon(ic_lead, 12, st)
-            cap += f' · leading icon.{st}'
-        else:
-            cap += ' · no leading icon'
-        cap += ' · remove icon.subtle'
         rm = icon(tv(flat, 'icon.subtle', mode, where), 12, 'close')
         style = tag_style(bg or 'transparent', fg, f'border:1px solid {bd};box-sizing:border-box')
         cells.append(cell(f'<span style="{style}">{lead}{st.capitalize()}{rm}</span>', cap))
@@ -335,12 +330,14 @@ def blocks(name, mode_pair=('light', 'dark')):
         out.append(block('default · dismissible', alert_dismiss_row(fl, L), alert_dismiss_row(fd, D),
                          'Dismiss is an icon-only button; the alert keeps its status icon and text.'))
         out.append(block('default', specimens.ghead('Variants') + alert_row(fl, L), specimens.ghead('Variants') + alert_row(fd, D),
-                         'Info and success use role="status"; warning and danger use role="alert".'))
+                         'Border uses border.<status> and the icon uses icon.<status>. Info and success use role="status"; warning and danger use role="alert".'))
     elif name == 'tag':
-        out.append(block('default · accent tones', specimens.ghead('Variants') + tag_tones_row(fl, L), specimens.ghead('Variants') + tag_tones_row(fd, D)))
+        out.append(block('default · accent tones', specimens.ghead('Variants') + tag_tones_row(fl, L), specimens.ghead('Variants') + tag_tones_row(fd, D),
+                         'Label uses text.default and the remove icon uses icon.subtle on every tag.'))
         out.append(block('default · status · leading icon', specimens.ghead('Variants') + tag_status_row(fl, L, True), specimens.ghead('Variants') + tag_status_row(fd, D, True),
-                         'Status tags pair the label with the status icon; color is never the only cue (WCAG 1.4.1).'))
-        out.append(block('default · status · no icon', specimens.ghead('Variants') + tag_status_row(fl, L, False), specimens.ghead('Variants') + tag_status_row(fd, D, False)))
+                         'Status tags pair the label with the icon.<status> token; color is never the only cue (WCAG 1.4.1).'))
+        out.append(block('default · status · no icon', specimens.ghead('Variants') + tag_status_row(fl, L, False), specimens.ghead('Variants') + tag_status_row(fd, D, False),
+                         'Same fill as the row above, without the leading icon.'))
         for st, tok in TAG_STATES:
             out.append(block(st, tag_state_row(fl, L, st, tok), tag_state_row(fd, D, st, tok)))
     return out
@@ -350,7 +347,7 @@ def close_cell(flat, mode, where):
     ic = tv(flat, ic_tok, mode, where)
     ok(ic, PANEL[mode], 3, where + '/icon')  # non-text: 3:1
     glyph = f'<span style="width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px">{icon(ic, 16, "close")}</span>'
-    return cell(glyph, f'icon only · close · icon {ic_tok} · aria-label required')
+    return glyph  # bare glyph: the caption belongs to the outer cell, never inside the sample box (V1)
 
 def modal_header_row(flat, mode):
     where = 'modal/header'

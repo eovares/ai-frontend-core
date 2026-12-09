@@ -116,7 +116,7 @@ def text_field_rows():
 
 def link_rows():
     inl = '<p class="rw-p">Read the <span class="sp-lnk">terms of use</span> before you continue.</p>'
-    nt = '<p class="rw-p"><span class="sp-lnk">Help center</span> ' + icon(None, 14, 'plus') + '<span class="rw-sr"> (opens in a new tab)</span></p>'
+    nt = '<p class="rw-p"><span class="sp-lnk">Help center</span> ' + icon(None, 14, 'plus').replace('display:block', 'display:inline-block;vertical-align:-2px') + '<span class="rw-sr"> (opens in a new tab)</span></p>'
     return [_both('inline in text', row([cell(inl, 'a href · underlined, color is not the only cue (1.4.1)')])),
             _both('new tab', row([cell(nt, 'text "(opens in a new tab)" or an icon with a name · rel="noopener"')]),
                   'The safest default is not to open a new tab (G201).')]

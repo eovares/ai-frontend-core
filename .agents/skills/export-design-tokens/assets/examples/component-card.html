@@ -27,16 +27,7 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
-.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
-.title-row .title{margin:0}
-.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
-.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
-.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
-.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
-.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
-.block{padding:40px 0}
-.block.tight{padding-top:0}
+.block{padding:32px 0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -65,12 +56,7 @@ th{padding:16px}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
 table.tokens{table-layout:fixed}
-.tokens th:nth-child(1){width:14%}
-.tokens th:nth-child(2){width:24%}
-.tokens th:nth-child(3){width:11%}
-.tokens th:nth-child(4){width:14%}
-.tokens th:nth-child(5){width:14%}
-.tokens th:nth-child(6){width:23%}
+.tokens th{width:16.66%}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -101,8 +87,8 @@ table.tokens{table-layout:fixed}
 .sp-alert b{font-weight:600}
 .sp-alert span{color:var(--s-sub)}
 .sp-badge{display:inline-block;background:var(--s-brand);color:var(--s-on);border-radius:999px;padding:2px 8px;font:600 12px/16px var(--font-sans)}
-.sp-card{display:flex;flex-direction:column;gap:6px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:16px;font:400 14px/20px var(--font-sans);text-align:left}
-.sp-card b{font:600 16px/24px var(--font-sans)}
+.sp-card{display:flex;flex-direction:column;gap:6px;width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:16px;font:400 16px/24px var(--font-sans);text-align:left}
+.sp-card b{font:600 20px/28px var(--font-sans)}
 .sp-card span{color:var(--s-sub)}
 .sp-card.s-hover{background:var(--s-fill-h)}
 .sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
@@ -188,7 +174,7 @@ table.tokens{table-layout:fixed}
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
@@ -245,7 +231,7 @@ table.tokens{table-layout:fixed}
 .rw-szcol{display:flex;flex-direction:column;align-items:center;gap:6px}
 .rw-szcap{font:400 11px/14px var(--font-sans);color:var(--s-sub);max-width:110px}
 .sp-modal.rw-szmod{min-width:0;padding:12px}
-.rw-ul .sp-card{width:190px}
+.rw-ul .sp-card{width:230px}
 .rw-plh{display:flex;gap:8px;align-items:center}
 .rw-popsm{width:auto;min-width:0;padding:8px 12px}
 .rw-alert{text-align:left}
@@ -307,8 +293,8 @@ td code{font-family:var(--font-mono);font-size:12px}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline"><a href="cover.html">Design tokens</a> / <a href="divider-components.html">Components</a> / Card</p>
-      <div class="title-row"><h1 class="title">Card</h1><span class="status" data-version="0.1.0" data-status="draft">v0.1.0 · draft</span></div>
+      <p class="overline"><a href="#">Design tokens</a> / <a href="#">Components</a> / Card</p>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0"><h1 class="title">Card</h1><span class="status" data-version="0.1.0" data-status="draft" style="display:inline-block;margin-left:16px;padding:3px 10px;border:1px solid #E3E6EA;border-radius:999px;background:#fff;font:500 12px/16px var(--font-sans);color:#4A4F5C;vertical-align:middle">v0.1.0 · draft</span></div>
       <p class="summary">A surface that groups related content, with a title, body and optional footer.</p>
     </div>
   </header>
@@ -328,7 +314,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Standalone; a link or a button may sit inside.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card "><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">default · no ARIA (static article)</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card "><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">default · no ARIA (static article)</span></div></div></div></div><div class="srow"><p class="scap">hover · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-hover"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">hover · no ARIA (static article)</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-hover"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">hover · no ARIA (static article)</span></div></div></div></div><div class="srow"><p class="scap">focus-visible · ring on the card via :focus-within (the link has focus)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-focus"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">focus-visible · ring on the card via :focus-within (the link has focus)</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-focus"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">focus-visible · ring on the card via :focus-within (the link has focus)</span></div></div></div></div><div class="srow"><p class="scap">default · static · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">no ARIA, a heading and text</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">no ARIA, a heading and text</span></div></div></div></div></div><div class="srow"><p class="scap">default · clickable (stretched link) · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card rw-click s-focus"><b><span class="rw-a">Card title</span></b><span>Supporting text.</span></div><span class="sp-icap">one focusable link on the title; its ::after covers the card; focus ring on the whole card</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card rw-click s-focus"><b><span class="rw-a">Card title</span></b><span>Supporting text.</span></div><span class="sp-icap">one focusable link on the title; its ::after covers the card; focus ring on the whole card</span></div></div></div></div><p class="note">No nested interactive controls inside a clickable card.</p></div><div class="srow"><p class="scap">default · cards in a list · ul and li</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><ul class="rw-ul" style="display:flex;flex-direction:column;align-items:center;gap:24px;margin:0;padding:0;list-style:none"><li class="rw-li"><div class="sp-card"><b>Card one</b><span>Supporting text.</span></div><span class="sp-icap">default · Card one</span></li><li class="rw-li"><div class="sp-card"><b>Card two</b><span>Supporting text.</span></div><span class="sp-icap">default · Card two</span></li></ul></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><ul class="rw-ul" style="display:flex;flex-direction:column;align-items:center;gap:24px;margin:0;padding:0;list-style:none"><li class="rw-li"><div class="sp-card"><b>Card one</b><span>Supporting text.</span></div><span class="sp-icap">default · Card one</span></li><li class="rw-li"><div class="sp-card"><b>Card two</b><span>Supporting text.</span></div><span class="sp-icap">default · Card two</span></li></ul></div></div></div></div></div><div class="srow"><p class="scap">default · footer actions · card with its own button</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span><span class="rw-act"><span class="sp-btn sp-sec">Action</span></span></div><span class="sp-icap">a card with a footer action is not a clickable card: the action is its own control</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span><span class="rw-act"><span class="sp-btn sp-sec">Action</span></span></div><span class="sp-icap">a card with a footer action is not a clickable card: the action is its own control</span></div></div></div></div><p class="note">A clickable card uses the stretched link; the text of the card stays selectable.</p></div>
+      <div class="srow"><p class="scap">default · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card "><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">default · no ARIA (static article)</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card "><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">default · no ARIA (static article)</span></div></div></div></div><div class="srow"><p class="scap">hover · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-hover"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">hover · no ARIA (static article)</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-hover"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">hover · no ARIA (static article)</span></div></div></div></div><div class="srow"><p class="scap">focus-visible · ring on the card via :focus-within (the link has focus)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-focus"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">focus-visible · ring on the card via :focus-within (the link has focus)</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-card s-focus"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">focus-visible · ring on the card via :focus-within (the link has focus)</span></div></div></div></div><div class="srow"><p class="scap">default · static · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">no ARIA, a heading and text</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span></div><span class="sp-icap">no ARIA, a heading and text</span></div></div></div></div></div><div class="srow"><p class="scap">default · clickable (stretched link) · no ARIA (static article)</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card rw-click"><b><span class="rw-a">Card title</span></b><span>Supporting text.</span></div><span class="sp-icap">one focusable link on the title; its ::after covers the card; focus ring on the whole card</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card rw-click"><b><span class="rw-a">Card title</span></b><span>Supporting text.</span></div><span class="sp-icap">one focusable link on the title; its ::after covers the card; focus ring on the whole card</span></div></div></div></div><p class="note">No nested interactive controls inside a clickable card.</p></div><div class="srow"><p class="scap">default · cards in a list · ul and li</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><ul class="rw-ul" style="display:flex;flex-direction:column;align-items:center;gap:24px;margin:0;padding:0;list-style:none"><li class="rw-li"><div class="sp-card"><b>Card one</b><span>Supporting text.</span></div><span class="sp-icap">default · Card one</span></li><li class="rw-li"><div class="sp-card"><b>Card two</b><span>Supporting text.</span></div><span class="sp-icap">default · Card two</span></li></ul></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><ul class="rw-ul" style="display:flex;flex-direction:column;align-items:center;gap:24px;margin:0;padding:0;list-style:none"><li class="rw-li"><div class="sp-card"><b>Card one</b><span>Supporting text.</span></div><span class="sp-icap">default · Card one</span></li><li class="rw-li"><div class="sp-card"><b>Card two</b><span>Supporting text.</span></div><span class="sp-icap">default · Card two</span></li></ul></div></div></div></div></div><div class="srow"><p class="scap">default · footer actions · card with its own button</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span><span class="rw-act"><span class="sp-btn sp-sec">Action</span></span></div><span class="sp-icap">a card with a footer action is not a clickable card: the action is its own control</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-card"><b>Card title</b><span>Supporting text.</span><span class="rw-act"><span class="sp-btn sp-sec">Action</span></span></div><span class="sp-icap">a card with a footer action is not a clickable card: the action is its own control</span></div></div></div></div><p class="note">A clickable card uses the stretched link; the text of the card stays selectable.</p></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -425,9 +411,9 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
-        <span class="note">Related components: <a href="component-link.html"><code>link</code></a>, <a href="component-tag.html"><code>tag</code></a>, <a href="component-badge.html"><code>badge</code></a></span>
-        <a href="cover.html">Cover</a>
-        <a href="divider-components.html">Components</a>
+        <span class="note">Related components: <code>link</code>, <code>tag</code>, <code>badge</code></span>
+        <a href="#">Cover</a>
+        <a href="#">Components</a>
       </div>
     </div>
   </footer>

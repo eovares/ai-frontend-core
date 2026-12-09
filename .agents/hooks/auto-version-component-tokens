@@ -1,0 +1,37 @@
+#!/bin/sh
+# Pre-commit hook: auto-version staged DTCG component token files and validate them.
+set -eu
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+STAGED_COMP=""
+while IFS= read -r file; do
+  case "$file" in
+    tokens/components/*.json)
+      case "$file" in
+        *.resolver.json|*/.*) ;;
+        *) STAGED_COMP="${STAGED_COMP}
+$file" ;;
+      esac
+      ;;
+  esac
+done <<EOF
+$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null || true)
+EOF
+
+STAGED_COMP="$(printf '%s' "$STAGED_COMP" | sed '/^$/d')"
+if [ -z "$STAGED_COMP" ]; then
+  exit 0
+fi
+
+VERSION_SCRIPT="$ROOT/.agents/skills/design-tokens-workflow/scripts/version_tokens.py"
+VALIDATE_SCRIPT="$ROOT/.agents/skills/design-tokens/scripts/validate_tokens.py"
+
+if [ -f "$VERSION_SCRIPT" ]; then
+  python3 "$VERSION_SCRIPT" --tokens "$ROOT/tokens" --auto --stage
+fi
+
+if [ -f "$VALIDATE_SCRIPT" ]; then
+  if [ -d "$ROOT/tokens" ]; then
+    python3 "$VALIDATE_SCRIPT" "$ROOT/tokens"
+  fi
+fi

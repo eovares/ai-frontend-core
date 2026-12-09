@@ -19,7 +19,7 @@ Every token has a name and a value. The DTCG format adds a type and optional met
 | Value | `$value` | yes | The data for the decision |
 | Type | `$type` | no (inherited) | The kind of value and the rules it must follow |
 | Description | `$description` | no | Why the decision exists |
-| Extensions | `$extensions` | no | Vendor data under reverse-domain keys, e.g. `"com.example.tool"` |
+| Extensions | `$extensions` | no | Vendor data under reverse-domain keys, e.g. `"com.example.tool"` or `"com.design-system.lifecycle"` (`validate_tokens.py` validates SemVer, `status`, and `$deprecated` coherence) |
 | Deprecated | `$deprecated` | no | `true`, `false`, or an explanation with the replacement |
 
 ```json

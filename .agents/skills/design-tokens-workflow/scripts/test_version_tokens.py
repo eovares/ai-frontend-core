@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Unit tests for version_tokens.py."""
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import version_tokens as vt  # noqa: E402
+
+
+def _git(cwd: Path, *args: str) -> str:
+    r = subprocess.run(["git", *args], cwd=str(cwd), capture_output=True, text=True, check=True)
+    return r.stdout.strip()
+
+
+def _button_doc(bg: str = "{background.brand}", extra: dict | None = None, lc: dict | None = None) -> dict:
+    btn: dict = {
+        "$description": "Button component tokens.",
+        "background": {
+            "$type": "color",
+            "default": {"$value": bg, "$description": "Primary fill."},
+        },
+    }
+    if extra:
+        btn.update(extra)
+    if lc is not None:
+        btn["$extensions"] = {vt.DEFAULT_NAMESPACE: lc}
+    return {"button": btn}
+
+
+class VersionTokensTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        _git(self.tmp, "init", "-b", "main")
+        _git(self.tmp, "config", "user.name", "Test User")
+        _git(self.tmp, "config", "user.email", "test@example.com")
+        self.tokens = self.tmp / "tokens"
+        (self.tokens / "components").mkdir(parents=True)
+        self.btn_file = self.tokens / "components" / "button.tokens.json"
+
+    def _write_btn(self, data: dict) -> None:
+        self.btn_file.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+    def _read_lc(self) -> dict:
+        data = json.loads(self.btn_file.read_text(encoding="utf-8"))
+        return data["button"]["$extensions"][vt.DEFAULT_NAMESPACE]
+
+    def test_initializes_new_component_at_0_1_0_draft(self):
+        self._write_btn(_button_doc())
+        rc = vt.main(["--tokens", str(self.tokens), "--auto"])
+        self.assertEqual(rc, 0)
+        lc = self._read_lc()
+        self.assertEqual(lc["version"], "0.1.0")
+        self.assertEqual(lc["status"], "draft")
+        self.assertRegex(lc["updated"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_draft_value_edit_bumps_patch_and_addition_bumps_minor_idempotently(self):
+        self._write_btn(_button_doc(lc={"version": "0.1.0", "status": "draft", "updated": "2026-12-01"}))
+        _git(self.tmp, "add", ".")
+        _git(self.tmp, "commit", "-m", "init")
+        _git(self.tmp, "checkout", "-b", "feature/button-tweak")
+
+        # Value change -> patch 0.1.1
+        self._write_btn(_button_doc(bg="{background.brand.hover}", lc={"version": "0.1.0", "status": "draft", "updated": "2026-12-01"}))
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--check"]), 1)
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        self.assertEqual(self._read_lc()["version"], "0.1.1")
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--check"]), 0)
+
+        # Adding a token on the same branch -> 0.2.0, and running --auto twice is idempotent
+        data = json.loads(self.btn_file.read_text(encoding="utf-8"))
+        data["button"]["radius"] = {"$type": "dimension", "$value": "{radius.control}"}
+        self._write_btn(data)
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        self.assertEqual(self._read_lc()["version"], "0.2.0")
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        self.assertEqual(self._read_lc()["version"], "0.2.0")
+
+    def test_draft_removal_stays_0_x_minor_not_1_0_0(self):
+        self._write_btn(
+            _button_doc(
+                extra={"radius": {"$type": "dimension", "$value": "{radius.control}"}},
+                lc={"version": "0.2.0", "status": "draft", "updated": "2026-12-01"},
+            )
+        )
+        _git(self.tmp, "add", ".")
+        _git(self.tmp, "commit", "-m", "init")
+        _git(self.tmp, "checkout", "-b", "feature/remove-radius")
+
+        self._write_btn(_button_doc(lc={"version": "0.2.0", "status": "draft", "updated": "2026-12-01"}))
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        self.assertEqual(self._read_lc()["version"], "0.3.0")
+
+    def test_set_status_stable_graduates_to_1_0_0_and_enforces_semver_on_changes(self):
+        self._write_btn(
+            _button_doc(
+                extra={"radius": {"$type": "dimension", "$value": "{radius.control}"}},
+                lc={"version": "0.3.0", "status": "draft", "updated": "2026-12-01"},
+            )
+        )
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--set-status", "button", "stable"]), 0)
+        lc = self._read_lc()
+        self.assertEqual(lc["version"], "1.0.0")
+        self.assertEqual(lc["status"], "stable")
+
+        # Demoting stable -> draft fails without --force
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--set-status", "button", "draft"]), 2)
+
+        _git(self.tmp, "add", ".")
+        _git(self.tmp, "commit", "-m", "stable 1.0.0")
+        _git(self.tmp, "checkout", "-b", "feature/breaking")
+
+        # Removing a token in stable bumps major -> 2.0.0
+        self._write_btn(_button_doc(lc={"version": "1.0.0", "status": "stable", "updated": "2026-12-01"}))
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        self.assertEqual(self._read_lc()["version"], "2.0.0")
+
+    def test_set_status_deprecated_sets_native_dtcg_deprecated(self):
+        self._write_btn(_button_doc(lc={"version": "1.0.0", "status": "stable", "updated": "2026-12-01"}))
+        rc = vt.main([
+            "--tokens", str(self.tokens),
+            "--set-status", "button", "deprecated",
+            "--reason", "Use action-button instead.",
+        ])
+        self.assertEqual(rc, 0)
+        data = json.loads(self.btn_file.read_text(encoding="utf-8"))
+        self.assertEqual(data["button"]["$deprecated"], "Use action-button instead.")
+        self.assertEqual(data["button"]["$extensions"][vt.DEFAULT_NAMESPACE]["status"], "deprecated")
+        self.assertEqual(data["button"]["$extensions"][vt.DEFAULT_NAMESPACE]["version"], "1.0.0")
+
+
+if __name__ == "__main__":
+    unittest.main()

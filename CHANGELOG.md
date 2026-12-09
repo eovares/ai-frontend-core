@@ -41,6 +41,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Import 48 resources across 5 awesome-copilot packs (React 18/19, Refactor/QA, AI/MCP/Sandboxes, SDLC/Architecture/Diagrams, GitHub/PRs) and wire into thematic profiles
 - **skills**: add ai-agent-sandboxing skill
 - **sandbox**: Add Level 2 hybrid multi-model sandbox architecture (spec, ADR-0001, plan, ISO/IEC 25010 standard, sandbox profile/instructions/verify script, orchestrator-supervisor agent, handoff schema, LiteLLM config, and rootless Dockerfile)
+- **design-tokens**: Add automatic DTCG component token SemVer/lifecycle engine (version_tokens.py + pre-commit hook), validator rules, and specimen HTML visual/WCAG 1.4.11 fixes
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

@@ -23,11 +23,19 @@
 html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .frame{width:100%;max-width:1280px;margin:0 auto}
 .col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
-.band{background:var(--surface-sunken);padding:64px 0 56px}
+.band{background:var(--surface-sunken);padding:64px 0}
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
-.block{padding:56px 0}
+.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
+.block{padding:40px 0}
 .block.tight{padding-top:0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
@@ -36,8 +44,8 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
 .card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
 .panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
-.panel.light{background:#FFFFFF;color:#1A1E26}
-.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
+.panel.light{--s-in:#FFFFFF;background:#FFFFFF;color:#1A1E26}
+.panel.dark{--s-in:#0E1117;background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
 .panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
 .btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
 .panel.light .btn{background:var(--sea-brand);color:#FFFFFF}
@@ -52,9 +60,17 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .tbl-scroll{overflow-x:auto;max-width:100%}
 .tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th{padding:16px}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
+table.tokens{table-layout:fixed}
+.tokens th:nth-child(1){width:14%}
+.tokens th:nth-child(2){width:24%}
+.tokens th:nth-child(3){width:11%}
+.tokens th:nth-child(4){width:14%}
+.tokens th:nth-child(5){width:14%}
+.tokens th:nth-child(6){width:23%}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -116,15 +132,15 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-tag.s-disabled{color:var(--s-dis-fg);background:var(--s-dis-bg);border-color:transparent}
 .sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-lab{display:block;font:500 14px/20px var(--font-sans);color:var(--s-fg);margin-bottom:6px}
-.sp-in{width:240px;box-sizing:border-box;border:1px solid var(--s-line);border-radius:6px;padding:10px 12px;background:var(--s-bg);color:var(--s-sub);font:400 16px/24px var(--font-sans)}
-.sp-in.s-hover{border-color:var(--s-brand)}
+.sp-in{width:240px;height:48px;display:flex;align-items:center;box-sizing:border-box;border:1px solid var(--s-line);border-radius:6px;padding:0 16px;background:var(--s-in);color:var(--s-sub);font:400 16px/24px var(--font-sans)}
+.sp-in.s-hover{border-width:2px;border-color:var(--s-line)}
 .sp-in.s-focus{outline:2px solid var(--s-focus);outline-offset:2px;color:var(--s-fg)}
 .sp-in.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
 .sp-in.s-error{border-color:var(--s-err)}
 .sp-in.s-success{border-color:var(--s-ok)}
 .sp-help.sp-oktxt{color:var(--s-oktxt)}
 .sp-in.s-inherited{border-style:dashed}
-.sp-help{font:400 12px/16px var(--font-sans);color:var(--s-sub);margin-top:4px;width:240px}
+.sp-help{font:400 14px/20px var(--font-sans);color:var(--s-sub);margin-top:4px;width:240px}
 .sp-errtxt{color:var(--s-err)}
 .sp-parts{margin-top:10px;border-top:1px dashed var(--s-line);padding-top:10px}
 .sp-aa{display:inline-block;font:600 16px/20px Inter,sans-serif}
@@ -141,9 +157,9 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-pair{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .sp-trig{display:flex;justify-content:space-between;align-items:center;color:var(--s-fg)}
 .sp-chev{color:var(--s-sub)}
-.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg)}
-.sp-opt-row.sp-on{background:var(--s-fill-h);font-weight:600}
+.sp-opt-row.sp-on{background:var(--s-fill-h)}
 .sp-mi{width:220px;box-sizing:border-box;padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
 .sp-mi.s-hover{background:var(--s-fill-h)}
 .sp-mi.s-pressed{background:var(--s-fill-p)}
@@ -172,7 +188,7 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
@@ -256,7 +272,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
-.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 .anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
@@ -291,8 +307,8 @@ td code{font-family:var(--font-mono);font-size:12px}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline">Components / L3</p>
-      <h1 class="title">Select<span class="tag-status">Illustrative</span></h1>
+      <p class="overline"><a href="cover.html">Design tokens</a> / <a href="divider-components.html">Components</a> / Select</p>
+      <div class="title-row"><h1 class="title">Select</h1><span class="status" data-version="0.1.0" data-status="draft">v0.1.0 · draft</span></div>
       <p class="summary">A native `&lt;select&gt;` that chooses one value from a list. The browser provides the keyboard and the list; the component styles only the trigger.</p>
     </div>
   </header>
@@ -312,7 +328,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Native select: uses field and text-field tokens, and icon for the chevron. It does not use dropdown or menu-item.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default · native select</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div></div></div><div class="srow"><p class="scap">focus-visible · native select</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig s-focus">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig s-focus">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div></div></div><div class="srow"><p class="scap">disabled · disabled</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig s-disabled">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig s-disabled">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div></div></div><div class="srow"><p class="scap">error · aria-invalid="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig s-error">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help sp-errtxt">Error text</div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig s-error">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help sp-errtxt">Error text</div></div></div></div><div class="srow"><p class="scap">open · browser list (custom: aria-expanded="true")</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div></div></div></div></div><div class="srow"><p class="scap">default · hint · native select</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><label class="sp-lab">Country</label><div class="sp-in sp-trig">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help">Pick the country of your address.</div><span class="sp-icap">native select · aria-describedby for the hint; a custom one uses the select-only combobox</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><label class="sp-lab">Country</label><div class="sp-in sp-trig">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help">Pick the country of your address.</div><span class="sp-icap">native select · aria-describedby for the hint; a custom one uses the select-only combobox</span></div></div></div></div></div>
+      <div class="srow"><p class="scap">default · native select</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">default · native select</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">default · native select</span></div></div></div></div><div class="srow"><p class="scap">focus-visible · native select</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-focus">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">focus-visible · native select</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-focus">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">focus-visible · native select</span></div></div></div></div><div class="srow"><p class="scap">disabled · disabled</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-disabled">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">disabled · disabled</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-disabled">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">disabled · disabled</span></div></div></div></div><div class="srow"><p class="scap">error · aria-invalid="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-error">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help sp-errtxt">Error text</div><span class="sp-icap">error · aria-invalid="true"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-error">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help sp-errtxt">Error text</div><span class="sp-icap">error · aria-invalid="true"</span></div></div></div></div><div class="srow"><p class="scap">open · browser list (custom: aria-expanded="true")</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div></div><span class="sp-icap">open · browser list (custom: aria-expanded="true")</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div></div><span class="sp-icap">open · browser list (custom: aria-expanded="true")</span></div></div></div></div><div class="srow"><p class="scap">default · hint · native select</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><label class="sp-lab">Country</label><div class="sp-in sp-trig">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help">Pick the country of your address.</div><span class="sp-icap">native select · aria-describedby for the hint; a custom one uses the select-only combobox</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><label class="sp-lab">Country</label><div class="sp-in sp-trig">Choose one<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help">Pick the country of your address.</div><span class="sp-icap">native select · aria-describedby for the hint; a custom one uses the select-only combobox</span></div></div></div></div></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -322,9 +338,36 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table class="tokens">
         <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
-        <tbody><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Trigger</td><td class="code"><code>text-field</code> tokens (fill, outline, value, placeholder)</td><td>per field state</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Same as the field</td></tr><tr class="grp"><td colspan="6">icon</td></tr><tr><td class="code">Trigger chevron</td><td class="code"><code>icon.subtle</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#6B7280"></span><span class="sw-v">#6B7280</span></td><td class="d-cell"><span class="sw-bg" style="background:#A9B0BA"></span><span class="sw-v">#A9B0BA</span></td><td>Open indicator (SVG with <code>currentColor</code>, so forced colors keep it)</td></tr><tr class="grp"><td colspan="6">border</td></tr><tr><td class="code">Trigger focus</td><td class="code"><code>border.focus</code> (<code>border.width.focus</code>, <code>border.width.focus-offset</code>)</td><td>focus-visible</td><td class="l-cell"><span class="sw-bd" style="border-color:#285A8D"></span><span class="sw-v">#285A8D</span><br><span class="sw-v">2 px</span><br><span class="sw-v">2 px</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#A8CBF2"></span><span class="sw-v">#A8CBF2</span><br><span class="sw-v">2 px</span><br><span class="sw-v">2 px</span></td><td>Ring set by <code>outline</code>, not by the browser default alone</td></tr><tr><td class="code">Error</td><td class="code"><code>border.danger</code>, <code>text.danger</code>, <code>icon.danger</code></td><td>error</td><td class="l-cell"><span class="sw-bd" style="border-color:#C9302D"></span><span class="sw-v">#C9302D</span><br><span class="sw-aa" style="color:#A01F1E">Aa</span><span class="sw-v">#A01F1E</span><br><span class="sw-bg" style="background:#C9302D"></span><span class="sw-v">#C9302D</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#F5877B"></span><span class="sw-v">#F5877B</span><br><span class="sw-aa" style="color:#FFD2CC">Aa</span><span class="sw-v">#FFD2CC</span><br><span class="sw-bg" style="background:#F5877B"></span><span class="sw-v">#F5877B</span></td><td>With message</td></tr><tr class="grp"><td colspan="6">background</td></tr><tr><td class="code">Disabled</td><td class="code"><code>background.disabled</code>, <code>border.disabled</code>, <code>text.disabled</code></td><td>disabled</td><td class="l-cell"><span class="sw-bg" style="background:#F1F3F5"></span><span class="sw-v">#F1F3F5</span><br><span class="sw-bd" style="border-color:#A9B0BA"></span><span class="sw-v">#A9B0BA</span><br><span class="sw-aa" style="color:#A9B0BA" data-wcag-exempt="inactive">Aa</span><span class="sw-v">#A9B0BA</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span><br><span class="sw-bd" style="border-color:#6B7280"></span><span class="sw-v">#6B7280</span><br><span class="sw-aa" style="color:#6B7280" data-wcag-exempt="inactive">Aa</span><span class="sw-v">#6B7280</span></td><td>Unavailable</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Option list</td><td class="code">— (browser UI)</td><td>open</td><td class="l-cell">—</td><td class="d-cell">—</td><td>Not tokenized: the list is drawn by the browser or the OS. Colors and hover of options cannot be set with tokens in v1</td></tr></tbody>
+        <tbody>
+        <tr class="grp"><td colspan="6">background</td></tr>
+        <tr><td class="code">Trigger fill</td><td class="code"><code>background.input</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#0E1117"></span><span class="sw-v">#0E1117</span></td><td>Same as the text field</td></tr>
+        <tr><td class="code">Trigger fill, disabled</td><td class="code"><code>background.disabled</code></td><td>disabled</td><td class="l-cell"><span class="sw-bg" style="background:#F1F3F5"></span><span class="sw-v">#F1F3F5</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Unavailable</td></tr>
+        <tr class="grp"><td colspan="6">border</td></tr>
+        <tr><td class="code">Trigger outline</td><td class="code"><code>border.input</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#858D98"></span><span class="sw-v">#858D98</span></td><td class="d-cell"><span class="sw-bg" style="background:#858D98"></span><span class="sw-v">#858D98</span></td><td>Boundary, 3:1</td></tr>
+        <tr><td class="code">Trigger outline, hover</td><td class="code"><code>border.control</code></td><td>hover</td><td class="l-cell"><span class="sw-bg" style="background:#858D98"></span><span class="sw-v">#858D98</span></td><td class="d-cell"><span class="sw-bg" style="background:#858D98"></span><span class="sw-v">#858D98</span></td><td>Hover shows a wider outline</td></tr>
+        <tr><td class="code">Trigger outline, focus</td><td class="code"><code>border.focus</code></td><td>focus-visible</td><td class="l-cell"><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span></td><td class="d-cell"><span class="sw-bg" style="background:#A8CBF2"></span><span class="sw-v">#A8CBF2</span></td><td>Ring set by outline; width 2 px (border.width.focus)</td></tr>
+        <tr><td class="code">Trigger outline, error</td><td class="code"><code>border.danger</code></td><td>error</td><td class="l-cell"><span class="sw-bg" style="background:#C9302D"></span><span class="sw-v">#C9302D</span></td><td class="d-cell"><span class="sw-bg" style="background:#F5877B"></span><span class="sw-v">#F5877B</span></td><td>With text and icon</td></tr>
+        <tr><td class="code">Trigger outline, disabled</td><td class="code"><code>border.disabled</code></td><td>disabled</td><td class="l-cell"><span class="sw-bg" style="background:#A9B0BA"></span><span class="sw-v">#A9B0BA</span></td><td class="d-cell"><span class="sw-bg" style="background:#6B7280"></span><span class="sw-v">#6B7280</span></td><td>Exempt from 3:1</td></tr>
+        <tr class="grp"><td colspan="6">text</td></tr>
+        <tr><td class="code">Value</td><td class="code"><code>text.default</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#1A1E26"></span><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-bg" style="background:#F8F9FA"></span><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Chosen value</td></tr>
+        <tr><td class="code">Value, disabled</td><td class="code"><code>text.disabled</code></td><td>disabled</td><td class="l-cell"><span class="sw-bg" style="background:#A9B0BA"></span><span class="sw-aa" style="color:#A9B0BA">Aa</span><span class="sw-v">#A9B0BA</span></td><td class="d-cell"><span class="sw-bg" style="background:#6B7280"></span><span class="sw-aa" style="color:#6B7280">Aa</span><span class="sw-v">#6B7280</span></td><td>Chosen value when disabled</td></tr>
+        <tr><td class="code">Placeholder</td><td class="code"><code>text.placeholder</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-aa" style="color:#4B5260">Aa</span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-bg" style="background:#A9B0BA"></span><span class="sw-aa" style="color:#A9B0BA">Aa</span><span class="sw-v">#A9B0BA</span></td><td>Placeholder option</td></tr>
+        <tr><td class="code">Error text</td><td class="code"><code>text.danger</code></td><td>error</td><td class="l-cell"><span class="sw-bg" style="background:#A01F1E"></span><span class="sw-aa" style="color:#A01F1E">Aa</span><span class="sw-v">#A01F1E</span></td><td class="d-cell"><span class="sw-bg" style="background:#FFD2CC"></span><span class="sw-aa" style="color:#FFD2CC">Aa</span><span class="sw-v">#FFD2CC</span></td><td>With message</td></tr>
+        <tr class="grp"><td colspan="6">icon</td></tr>
+        <tr><td class="code">Chevron</td><td class="code"><code>icon.subtle</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#6B7280"></span><span class="sw-v">#6B7280</span></td><td class="d-cell"><span class="sw-bg" style="background:#A9B0BA"></span><span class="sw-v">#A9B0BA</span></td><td>Open indicator (SVG with currentColor)</td></tr>
+        <tr><td class="code">Error icon</td><td class="code"><code>icon.danger</code></td><td>error</td><td class="l-cell"><span class="sw-bg" style="background:#C9302D"></span><span class="sw-v">#C9302D</span></td><td class="d-cell"><span class="sw-bg" style="background:#F5877B"></span><span class="sw-v">#F5877B</span></td><td>With message</td></tr>
+        <tr><td class="code">Option list</td><td class="code"><code>—</code></td><td>open</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Browser UI; not tokenized in v1</td></tr>
+        <tr class="grp"><td colspan="6">radius</td></tr>
+        <tr><td class="code">Corners</td><td class="code"><code>radius.control</code></td><td>default</td><td class="l-cell"><span class="sw-v">6 px</span></td><td class="d-cell"><span class="sw-v">6 px</span></td><td>Control radius</td></tr>
+        <tr class="grp"><td colspan="6">size</td></tr>
+        <tr><td class="code">Height</td><td class="code"><code>size.control.medium</code></td><td>default</td><td class="l-cell"><span class="sw-v">48 px</span></td><td class="d-cell"><span class="sw-v">48 px</span></td><td>Takes the text-field height</td></tr>
+        <tr class="grp"><td colspan="6">space</td></tr>
+        <tr><td class="code">Padding</td><td class="code"><code>space.inset.control.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">16 px</span></td><td class="d-cell"><span class="sw-v">16 px</span></td><td>Inside the trigger</td></tr>
+        <tr class="grp"><td colspan="6">typography</td></tr>
+        <tr><td class="code">Value typography</td><td class="code"><code>typography.body.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">font-family Inter; font-size 16 px; font-weight 400; letter-spacing 0; line-height 1.5; paragraph-spacing 24 px</span></td><td class="d-cell"><span class="sw-v">font-family Inter; font-size 16 px; font-weight 400; letter-spacing 0; line-height 1.5; paragraph-spacing 24 px</span></td><td>Value text (font group)</td></tr>
+        </tbody>
       </table></div>
       <p class="note">Rules without a value (no sample): Option list</p>
     </div>
@@ -364,7 +407,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Trigger</li><li>Trigger chevron</li><li>Trigger focus</li><li>Error</li><li>Disabled</li><li>Option list</li></ol></div></section>
 <section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Use the native select unless the list needs custom content.</li><li>Try fewer options or radios before a select.</li><li>Keep a visible label.</li></ul></td><td><ul><li>Do not use it to navigate.</li><li>Do not put actions in the list.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Options are parallel and sorted in a way that fits the task.</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Needs a real border.</td></tr><tr><td>Target size (2.5.8)</td><td>Control height follows <code>size.control</code> (2.5.8).</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Needs a real border.</td></tr><tr><td>Target size (2.5.8)</td><td>Control height follows <code>size.control</code> (2.5.8).</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
@@ -387,9 +430,9 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
-        <span class="note">Related components: <code>radio</code>, <code>dropdown</code>, <code>field</code></span>
-        <a href="#">Components divider: — Components —</a>
-        <a href="#">Semantic divider</a>
+        <span class="note">Related components: <a href="component-radio.html"><code>radio</code></a>, <a href="component-dropdown.html"><code>dropdown</code></a>, <a href="component-field.html"><code>field</code></a></span>
+        <a href="cover.html">Cover</a>
+        <a href="divider-components.html">Components</a>
       </div>
     </div>
   </footer>

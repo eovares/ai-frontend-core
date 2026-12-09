@@ -238,6 +238,10 @@ def _install_ip_guard_hook(target: Path, git_dir: Optional[Path]) -> Tuple[bool,
         'if [ -x "$AI_CORE_GUARD" ]; then',
         '  "$AI_CORE_GUARD" || exit 1',
         "fi",
+        'AI_CORE_TOKEN_VER="$(git rev-parse --show-toplevel)/.agents/hooks/auto-version-component-tokens"',
+        'if [ -x "$AI_CORE_TOKEN_VER" ]; then',
+        '  "$AI_CORE_TOKEN_VER" || exit 1',
+        "fi",
     ]
 
     if not pre_commit.exists():

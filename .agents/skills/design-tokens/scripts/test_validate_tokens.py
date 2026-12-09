@@ -374,6 +374,46 @@ class ResolverTests(unittest.TestCase):
         files = {"x.resolver.json": bad, "base.tokens.json": {"b": {"$type": "number", "$value": 0}}}
         self.assertTrue(any("default must be one of the contexts" in m for m in errors(files)))
 
+    def test_lifecycle_extension_valid_and_invalid_cases(self):
+        valid = {
+            "button": {
+                "$extensions": {
+                    "com.design-system.lifecycle": {
+                        "version": "0.1.0",
+                        "status": "draft",
+                        "updated": "2026-12-09",
+                    }
+                },
+                "bg": {"$type": "color", "$value": BLUE},
+            }
+        }
+        self.assertEqual(errors(doc(valid)), [])
+
+        bad_ver = {
+            "button": {
+                "$extensions": {"com.design-system.lifecycle": {"version": "v1", "status": "draft"}},
+                "bg": {"$type": "color", "$value": BLUE},
+            }
+        }
+        self.assertTrue(any("valid SemVer" in m for m in errors(doc(bad_ver))))
+
+        bad_stable = {
+            "button": {
+                "$extensions": {"com.design-system.lifecycle": {"version": "0.2.0", "status": "stable"}},
+                "bg": {"$type": "color", "$value": BLUE},
+            }
+        }
+        self.assertTrue(any("major version >= 1" in m for m in errors(doc(bad_stable))))
+
+        dep_warn = {
+            "button": {
+                "$extensions": {"com.design-system.lifecycle": {"version": "1.0.0", "status": "deprecated"}},
+                "bg": {"$type": "color", "$value": BLUE},
+            }
+        }
+        items = run(doc(dep_warn))
+        self.assertTrue(any(lvl == "warning" and "without native DTCG '$deprecated'" in m for lvl, _, m in items))
+
 
 if __name__ == "__main__":
     unittest.main()

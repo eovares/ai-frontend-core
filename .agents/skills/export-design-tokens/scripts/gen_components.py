@@ -1,4 +1,4 @@
-import re, html, os, sys
+import re, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import specimens
 import instances
@@ -138,7 +138,24 @@ CSS += '''
 .chip.s-disabled{color:#8A909C;background:#F6F7F9}
 .chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
 .chip.s-error{border-color:#B42318;color:#B42318}
-.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+.band{background:var(--surface-sunken);padding:64px 0}
+.block{padding:40px 0}
+.block.tight{padding-top:0}
+.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
+table.tokens{table-layout:fixed}
+.tokens th:nth-child(1){width:14%}
+.tokens th:nth-child(2){width:24%}
+.tokens th:nth-child(3){width:11%}
+.tokens th:nth-child(4){width:14%}
+.tokens th:nth-child(5){width:14%}
+.tokens th:nth-child(6){width:23%}
 td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
@@ -222,8 +239,29 @@ def _html_mode(cell, flat):
             out.append(f'<span class="sw-v">{html.escape(_mode_cell(n, flat, "", ""))}</span>')
     return '<br>'.join(out) if out else '—'
 
+LIFECYCLE_NS = os.environ.get('DTOKENS_LIFECYCLE_NS', 'com.design-system.lifecycle')
+
+def component_lifecycle(name, repo_root):
+    for cand in (
+        os.path.join(repo_root, 'tokens', 'components', f'{name}.tokens.json'),
+        os.path.join(repo_root, 'tokens', 'components', f'{name}.json'),
+    ):
+        if os.path.isfile(cand):
+            try:
+                data = json.load(open(cand, encoding='utf-8'))
+                grp = data.get(name) if isinstance(data, dict) else None
+                if not isinstance(grp, dict) and isinstance(data, dict):
+                    grp = next((v for k, v in data.items() if not k.startswith('$') and isinstance(v, dict)), None)
+                lc = grp.get('$extensions', {}).get(LIFECYCLE_NS, {}) if isinstance(grp, dict) else {}
+                if isinstance(lc, dict) and (lc.get('version') or lc.get('status')):
+                    return str(lc.get('version', '0.1.0')), str(lc.get('status', 'draft'))
+            except (OSError, json.JSONDecodeError):
+                pass
+    return '0.1.0', 'draft'
+
 def html_page(c):
     lead = esc(c['definition'])
+    ver, st = component_lifecycle(c['name'], REPO)
     chips = ''.join(f'<span class="chip {state_class(s)}">{esc(s)}</span>' for s in c['states'])
     def srow(title, l, d, note=''):
         n = f'<p class="note">{esc(note)}</p>' if note else ''
@@ -279,8 +317,8 @@ def html_page(c):
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline">Components / {lvl}</p>
-      <h1 class="title">{esc(c['title'])}<span class="tag-status">Illustrative</span></h1>
+      <p class="overline"><a href="cover.html">Design tokens</a> / <a href="divider-components.html">Components</a> / {esc(c['title'])}</p>
+      <div class="title-row"><h1 class="title">{esc(c['title'])}</h1><span class="status" data-version="{esc(ver)}" data-status="{esc(st)}">v{esc(ver)} · {esc(st)}</span></div>
       <p class="summary">{lead}</p>
     </div>
   </header>
@@ -310,7 +348,7 @@ def html_page(c):
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <table>
+      <table class="tokens">
         <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
         <tbody>{rows_html}</tbody>
       </table>
@@ -371,8 +409,8 @@ def html_page(c):
       <p class="overline">Related</p>
       <div class="links">
         <span class="note">Related components: {guide.related_links(c['name'])}</span>
-        <a href="#">Components divider: — Components —</a>
-        <a href="#">Semantic divider</a>
+        <a href="cover.html">Cover</a>
+        <a href="divider-components.html">Components</a>
       </div>
     </div>
   </footer>

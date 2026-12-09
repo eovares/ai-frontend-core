@@ -52,8 +52,9 @@ def icon(color, size=16, key='plus'):
 def cell(inner, caption):
     return f'<div class="sp-icell">{inner}<span class="sp-icap">{esc(caption)}</span></div>'
 
-def row(cells):
-    return f'<div class="sp-row">{"".join(cells)}</div>'
+def row(cells, col=False):
+    cls = 'sp-row sp-col' if col else 'sp-row'
+    return f'<div class="{cls}">{"".join(cells)}</div>'
 
 def block(title, light, dark, note=''):
     # plain text: srow() adds the <p class="note"> wrapper once and escapes it
@@ -61,26 +62,28 @@ def block(title, light, dark, note=''):
 
 # ---------- Button (8.2 matrix B, 8.3 instances)
 BUTTONS = [
-    ('primary', 'background.brand', 'text.inverse', 'icon.inverse', None),
-    ('secondary', 'background.neutral', 'text.default', 'icon.default', None),
-    ('outline secondary', None, 'text.default', 'icon.default', 'border.control'),
-    ('danger', 'background.danger.bold', 'text.inverse', 'icon.inverse', None),
-    ('warning', 'background.warning.bold', 'text.on-warning-bold', 'text.on-warning-bold', None),
+    ('primary', 'background.brand', 'text.inverse', 'icon.inverse', None, None),
+    ('secondary', 'background.neutral', 'text.default', 'icon.default', 'border.control', '1px'),
+    ('outline secondary', None, 'text.default', 'icon.default', 'border.control', '2px'),
+    ('danger', 'background.danger.bold', 'text.inverse', 'icon.inverse', None, None),
+    ('warning', 'background.warning.bold', 'text.on-warning-bold', 'text.on-warning-bold', None, None),
 ]
 BTN_SIZES = [('small', 'size.control.small'), ('medium', 'size.control.medium'), ('large', 'size.control.large')]
 BTN_STATES = ['default', 'hover', 'focus', 'disabled']
 
 def button_cell(flat, mode, v, state, size_tok, with_icon=False):
-    name, fill, lab, ico, bd = v
+    name, fill, lab, ico, bd, bw = v
     where = f'button/{name}/{state}/{size_tok}'
     if state == 'disabled':
         f_tok, l_tok, i_tok = 'background.disabled', 'text.disabled', 'icon.disabled'
-        b_tok = 'border.disabled' if bd else None
+        b_tok = 'border.disabled' if (bd and not fill) else None
+        b_width = bw or '2px'
     else:
         f_tok = fill
         if fill and state == 'hover' and (fill + '.hover') in flat:
             f_tok = fill + '.hover'
         l_tok, i_tok, b_tok = lab, ico, bd
+        b_width = bw or '2px'
     bg = tv(flat, f_tok, mode, where) if f_tok else None
     fg = tv(flat, l_tok, mode, where)
     ic = tv(flat, i_tok, mode, where)
@@ -95,7 +98,7 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
         ok(bc, panel, 3, where + '/border')
     outline = f'outline:2px solid {focus};outline-offset:3px;' if (state == 'focus' and focus) else ''
     style = (f'background:{bg or "transparent"};color:{fg or "inherit"};'
-             f'border:2px solid {bc or "transparent"};height:{h};border-radius:{rad};'
+             f'border:{b_width} solid {bc or "transparent"};height:{h};border-radius:{rad};'
              f'padding:0 16px;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;'
              f'font:600 16px/24px var(--font-sans);white-space:nowrap;{outline}')
     cap = f'{name} · fill {f_tok or "none"}'
@@ -105,9 +108,9 @@ def button_cell(flat, mode, v, state, size_tok, with_icon=False):
     return cell(f'<span style="{style}"{attr}>Button{glyph}</span>', cap)
 
 # Disabled has one token set for every variant: show the two real looks, filled and outline.
-DIS_FILLED = ('primary, secondary, danger, warning', 'background.brand', 'text.inverse', 'icon.inverse', None)
+DIS_FILLED = ('primary, secondary, danger, warning', 'background.brand', 'text.inverse', 'icon.inverse', None, None)
 DIS_OUTLINE = BUTTONS[2]
-DIS_ICON = [('primary, secondary, danger, warning', 'background.brand', 'icon.inverse', None), (BUTTONS[2][0], None, 'icon.default', 'border.control')]
+DIS_ICON = [('primary, secondary, danger, warning', 'background.brand', 'icon.inverse', None, None), (BUTTONS[2][0], None, 'icon.default', 'border.control', '2px')]
 
 def button_blocks(mode):
     flat = specimens._flat(mode)
@@ -125,14 +128,14 @@ def button_icon_rows(mode, state='default'):
     return row(cells)
 
 # Same five variants as the labelled button; the icon takes the variant's icon token.
-ICON_BUTTONS = [(n, f, i, b) for n, f, _l, i, b in BUTTONS]
+ICON_BUTTONS = [(n, f, i, b, bw) for n, f, _l, i, b, bw in BUTTONS]
 
-def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
+def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, bw='2px', state='default'):
     where = f'button/icon-only/{kind}/{state}'
     if state == 'disabled':
         f_tok = 'background.disabled' if fill else None
         i_tok = 'icon.disabled'
-        b_tok = 'border.disabled' if bd_tok else None
+        b_tok = 'border.disabled' if (bd_tok and not fill) else None
     else:
         f_tok = fill
         if fill and state == 'hover' and (fill + '.hover') in flat:
@@ -141,6 +144,7 @@ def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
     bg = tv(flat, f_tok, mode, where) if f_tok else None
     ic = tv(flat, i_tok, mode, where)
     bc = tv(flat, b_tok, mode, where) if b_tok else None
+    b_width = bw or '2px'
     h = px(tv(flat, 'size.control.medium', mode, where)) or '48px'
     rad = px(tv(flat, 'radius.control', mode, where)) or '6px'
     focus = tv(flat, 'border.focus', mode, where)
@@ -149,7 +153,7 @@ def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
         if bc:
             ok(bc, PANEL[mode], 3, where + '/border')
     outline = f'outline:2px solid {focus};outline-offset:3px;' if (state == 'focus' and focus) else ''
-    style = (f'background:{bg or "transparent"};border:2px solid {bc or "transparent"};'
+    style = (f'background:{bg or "transparent"};border:{b_width} solid {bc or "transparent"};'
              f'width:{h};height:{h};border-radius:{rad};display:inline-flex;align-items:center;'
              f'justify-content:center;box-sizing:border-box;{outline}')
     cap = f'{kind} · fill {f_tok or "none"}'
@@ -159,7 +163,7 @@ def icon_button_cell(flat, mode, kind, fill, ic_tok, bd_tok, state='default'):
 def icon_button_rows(mode, state='default'):
     flat = specimens._flat(mode)
     items = DIS_ICON if state == 'disabled' else ICON_BUTTONS
-    return row([icon_button_cell(flat, mode, k, f, i, b, state) for k, f, i, b in items])
+    return row([icon_button_cell(flat, mode, k, f, i, b, bw, state) for k, f, i, b, bw in items])
 
 def button_size_rows(mode):
     flat = specimens._flat(mode)
@@ -399,7 +403,7 @@ def alert_dismiss_row(flat, mode):
     box = (f'<div style="width:260px;box-sizing:border-box;background:{bg};color:{fg};border:1px solid {bc};'
            f'border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
            f'<span style="font:400 14px/20px var(--font-sans)">Alert message</span>{close_cell(flat, mode, where)}</div>')
-    return row([cell(box, 'info · dismissible · close icon.default · aria-label required')])
+    return row([cell(box, 'info · dismissible · close icon.default · aria-label required')], col=True)
 
 def extras(name):
     """Size rows added below the state specimens of components not replaced."""
@@ -420,7 +424,8 @@ def extras(name):
     return []
 
 CSS = """
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}
+.sp-row.sp-col{grid-template-columns:1fr;gap:24px;justify-items:center}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}

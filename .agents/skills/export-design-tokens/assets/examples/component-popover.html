@@ -23,11 +23,19 @@
 html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .frame{width:100%;max-width:1280px;margin:0 auto}
 .col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
-.band{background:var(--surface-sunken);padding:64px 0 56px}
+.band{background:var(--surface-sunken);padding:64px 0}
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
-.block{padding:56px 0}
+.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
+.block{padding:40px 0}
 .block.tight{padding-top:0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
@@ -36,8 +44,8 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
 .card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
 .panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
-.panel.light{background:#FFFFFF;color:#1A1E26}
-.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
+.panel.light{--s-bdr:#E3E6EA;--s-ov:#FFFFFF;--s-shd:0 4px 8px rgba(0,0,0,.2);background:#FFFFFF;color:#1A1E26}
+.panel.dark{--s-bdr:#4B5260;--s-ov:#2F3542;--s-shd:0 4px 8px rgba(0,0,0,.5);background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
 .panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
 .btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
 .panel.light .btn{background:var(--sea-brand);color:#FFFFFF}
@@ -52,9 +60,17 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .tbl-scroll{overflow-x:auto;max-width:100%}
 .tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th{padding:16px}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
+table.tokens{table-layout:fixed}
+.tokens th:nth-child(1){width:14%}
+.tokens th:nth-child(2){width:24%}
+.tokens th:nth-child(3){width:11%}
+.tokens th:nth-child(4){width:14%}
+.tokens th:nth-child(5){width:14%}
+.tokens th:nth-child(6){width:23%}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -160,7 +176,7 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-fill-p);border-top-color:var(--s-brand)}
 .sp-spin-l.s-loading{animation:sp-rot .9s linear infinite}
 .sp-cap{margin-left:8px;font:400 14px/20px var(--font-sans);color:var(--s-sub)}
-.sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-pop{margin-top:4px;width:220px;box-sizing:border-box;background:var(--s-ov);color:var(--s-fg);border:1px solid var(--s-bdr);border-radius:8px;padding:16px;font:400 14px/20px var(--font-sans);box-shadow:var(--s-shd)}
 .sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:6px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
 .sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
 .sp-modal b{font:600 16px/24px var(--font-sans);display:block}
@@ -172,7 +188,7 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}.sp-row.sp-col{grid-template-columns:1fr;gap:24px;justify-items:center}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
@@ -256,7 +272,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
-.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 .anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
@@ -291,8 +307,8 @@ td code{font-family:var(--font-mono);font-size:12px}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline">Components / L0</p>
-      <h1 class="title">Popover<span class="tag-status">Illustrative</span></h1>
+      <p class="overline"><a href="cover.html">Design tokens</a> / <a href="divider-components.html">Components</a> / Popover</p>
+      <div class="title-row"><h1 class="title">Popover</h1><span class="status" data-version="0.1.0" data-status="draft">v0.1.0 · draft</span></div>
       <p class="summary">A floating surface anchored to a trigger. Shows extra content or actions.</p>
     </div>
   </header>
@@ -312,7 +328,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Used by dropdown and tooltip for positioning.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default · aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div></div></div><div class="srow"><p class="scap">open · placements · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div></div><p class="note">Placement and flip belong to the component; the panel is role="dialog" without aria-modal.</p></div><div class="srow"><p class="scap">open · left and right · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div></div><p class="note">The browser flips or shifts the panel when it does not fit.</p></div><div class="srow"><p class="scap">open · heading, body and actions · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn sp-sec">Got it</span></span></div><span class="sp-icap">aria-labelledby on the heading · actions after the body</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn sp-sec">Got it</span></span></div><span class="sp-icap">aria-labelledby on the heading · actions after the body</span></div></div></div></div></div><div class="srow"><p class="scap">open · scrolling content · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child</span></div></div></div></div></div>
+      <div class="srow"><p class="scap">default · aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><span class="sp-icap">default · aria-expanded="false"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><span class="sp-icap">default · aria-expanded="false"</span></div></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div><span class="sp-icap">open · aria-expanded="true"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div><span class="sp-icap">open · aria-expanded="true"</span></div></div></div></div><div class="srow"><p class="scap">open · placements · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div></div><p class="note">Placement and flip belong to the component; the panel is role="dialog" without aria-modal.</p></div><div class="srow"><p class="scap">open · left and right · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div></div><p class="note">The browser flips or shifts the panel when it does not fit.</p></div><div class="srow"><p class="scap">open · heading, body and actions · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn sp-sec">Got it</span></span></div><span class="sp-icap">aria-labelledby on the heading · actions after the body</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn sp-sec">Got it</span></span></div><span class="sp-icap">aria-labelledby on the heading · actions after the body</span></div></div></div></div></div><div class="srow"><p class="scap">open · scrolling content · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child</span></div></div></div></div></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -322,9 +338,29 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table class="tokens">
         <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
-        <tbody><tr class="grp"><td colspan="6">surface</td></tr><tr><td class="code">Surface</td><td class="code"><code>surface.overlay</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating surface</td></tr><tr class="grp"><td colspan="6">border</td></tr><tr><td class="code">Border</td><td class="code"><code>border.default</code> (<code>border.width.default</code>)</td><td>default</td><td class="l-cell"><span class="sw-bd" style="border-color:#E3E6EA"></span><span class="sw-v">#E3E6EA</span><br><span class="sw-v">1 px</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#4B5260"></span><span class="sw-v">#4B5260</span><br><span class="sw-v">1 px</span></td><td>Edge against the page</td></tr><tr class="grp"><td colspan="6">elevation</td></tr><tr><td class="code">Shadow</td><td class="code"><code>elevation.overlay</code></td><td>default</td><td class="l-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.2)</span></td><td class="d-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.5)</span></td><td>Floats above the page</td></tr><tr class="grp"><td colspan="6">space</td></tr><tr><td class="code">Padding</td><td class="code"><code>space.inset.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">16 px</span></td><td class="d-cell"><span class="sw-v">16 px</span></td><td>Content inset</td></tr><tr class="grp"><td colspan="6">radius</td></tr><tr><td class="code">Corners</td><td class="code"><code>radius.container</code></td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container radius</td></tr><tr class="grp"><td colspan="6">text</td></tr><tr><td class="code">Text</td><td class="code"><code>text.default</code></td><td>default</td><td class="l-cell"><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Body text</td></tr><tr class="grp"><td colspan="6">layer</td></tr><tr><td class="code">Stacking</td><td class="code"><code>layer.popover</code>; <code>layer.dropdown</code> when not in a modal</td><td>open</td><td class="l-cell"><span class="sw-v">500</span><br><span class="sw-v">200</span></td><td class="d-cell"><span class="sw-v">500</span><br><span class="sw-v">200</span></td><td>Popover above a modal uses <code>layer.popover</code></td></tr><tr class="grp"><td colspan="6">popover</td></tr><tr><td class="code">Arrow and offset</td><td class="code"><code>popover.arrow.size</code> (= <code>space.gap.default</code>, 8), <code>popover.offset</code> (= <code>space.gap.tight</code>, 4)</td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span><br><span class="sw-v">8 px</span><br><span class="sw-v">4 px</span><br><span class="sw-v">4 px</span></td><td class="d-cell"><span class="sw-v">8 px</span><br><span class="sw-v">8 px</span><br><span class="sw-v">4 px</span><br><span class="sw-v">4 px</span></td><td>Caret size and gap from the trigger</td></tr><tr class="grp"><td colspan="6">motion</td></tr><tr><td class="code">Enter and exit</td><td class="code"><code>motion.reveal.enter</code>, <code>motion.reveal.exit</code></td><td>open, closed</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td>Open and close timing (0 ms passes, R-11)</td></tr></tbody>
+        <tbody>
+        <tr class="grp"><td colspan="6">surface</td></tr>
+        <tr><td class="code">Surface</td><td class="code"><code>surface.overlay</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating surface</td></tr>
+        <tr class="grp"><td colspan="6">border</td></tr>
+        <tr><td class="code">Border</td><td class="code"><code>border.default</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Edge against the page; width 1 px (border.width.default)</td></tr>
+        <tr class="grp"><td colspan="6">elevation</td></tr>
+        <tr><td class="code">Shadow</td><td class="code"><code>elevation.overlay</code></td><td>default</td><td class="l-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.2)</span></td><td class="d-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.5)</span></td><td>Floats above the page</td></tr>
+        <tr class="grp"><td colspan="6">space</td></tr>
+        <tr><td class="code">Padding</td><td class="code"><code>space.inset.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">16 px</span></td><td class="d-cell"><span class="sw-v">16 px</span></td><td>Content inset</td></tr>
+        <tr class="grp"><td colspan="6">radius</td></tr>
+        <tr><td class="code">Corners</td><td class="code"><code>radius.container</code></td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container radius</td></tr>
+        <tr class="grp"><td colspan="6">text</td></tr>
+        <tr><td class="code">Text</td><td class="code"><code>text.default</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#1A1E26"></span><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-bg" style="background:#F8F9FA"></span><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Body text</td></tr>
+        <tr class="grp"><td colspan="6">layer</td></tr>
+        <tr><td class="code">Stacking</td><td class="code"><code>layer.popover</code></td><td>open</td><td class="l-cell"><span class="sw-v">500</span></td><td class="d-cell"><span class="sw-v">500</span></td><td>Popover above a modal uses layer.popover</td></tr>
+        <tr><td class="code">Stacking, no modal</td><td class="code"><code>layer.dropdown</code></td><td>open</td><td class="l-cell"><span class="sw-v">200</span></td><td class="d-cell"><span class="sw-v">200</span></td><td>Used when the popover is not in a modal</td></tr>
+        <tr><td class="code">Arrow and offset</td><td class="code"><code>—</code></td><td>default</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Dimension without a token</td></tr>
+        <tr class="grp"><td colspan="6">motion</td></tr>
+        <tr><td class="code">Enter</td><td class="code"><code>motion.reveal.enter</code></td><td>open</td><td class="l-cell"><span class="sw-v">duration 200 ms; easing [0, 0, 0.58, 1]</span></td><td class="d-cell"><span class="sw-v">duration 200 ms; easing [0, 0, 0.58, 1]</span></td><td>Open timing; 0 ms under reduced motion</td></tr>
+        <tr><td class="code">Exit</td><td class="code"><code>motion.reveal.exit</code></td><td>closed</td><td class="l-cell"><span class="sw-v">duration 150 ms; easing [0.42, 0, 1, 1]</span></td><td class="d-cell"><span class="sw-v">duration 150 ms; easing [0.42, 0, 1, 1]</span></td><td>Close timing; 0 ms under reduced motion</td></tr>
+        </tbody>
       </table></div>
 
     </div>
@@ -364,7 +400,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Surface</li><li>Border</li><li>Shadow</li><li>Padding</li><li>Corners</li><li>Text</li><li>Stacking</li><li>Arrow and offset</li><li>Enter and exit</li></ol></div></section>
 <section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Return focus to the trigger on close.</li><li>Close on <kbd>Esc</kbd> and on an outside click.</li></ul></td><td><ul><li>Do not trap focus.</li><li>Do not open it on hover alone.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Start with a heading that labels the panel; keep the body short.</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Needs a real border; a box-shadow disappears.</td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Needs a real border; a box-shadow disappears.</td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
@@ -387,9 +423,9 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
-        <span class="note">Related components: <code>tooltip</code>, <code>dropdown</code>, <code>modal</code></span>
-        <a href="#">Components divider: — Components —</a>
-        <a href="#">Semantic divider</a>
+        <span class="note">Related components: <a href="component-tooltip.html"><code>tooltip</code></a>, <a href="component-dropdown.html"><code>dropdown</code></a>, <a href="component-modal.html"><code>modal</code></a></span>
+        <a href="cover.html">Cover</a>
+        <a href="divider-components.html">Components</a>
       </div>
     </div>
   </footer>

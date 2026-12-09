@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -52,6 +53,14 @@ RESOLVER_ROOT_KEYS = {
 }
 SET_KEYS = {"description", "sources", "$extensions"}
 MODIFIER_KEYS = {"description", "contexts", "default", "$extensions"}
+LIFECYCLE_EXT_KEY = os.environ.get("DTOKENS_LIFECYCLE_NS", "com.design-system.lifecycle")
+LIFECYCLE_STATUSES = {"draft", "beta", "stable", "deprecated"}
+LIFECYCLE_KEYS = {"version", "status", "updated", "since", "replacement"}
+SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
+)
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 COLOR_SPACES = {
     "srgb": 3, "srgb-linear": 3, "hsl": 3, "hwb": 3, "lab": 3, "lch": 3, "oklab": 3,
@@ -479,8 +488,50 @@ def check_token_syntax(report: Report, file: str, data, prefix: str = "") -> boo
             err(segs, "$description must be a string", suffix="/$description")
         if "$deprecated" in node and not isinstance(node["$deprecated"], (bool, str)):
             err(segs, "$deprecated must be true, false, or a string", suffix="/$deprecated")
-        if "$extensions" in node and not isinstance(node["$extensions"], dict):
-            err(segs, "$extensions must be an object", suffix="/$extensions")
+        if "$extensions" in node:
+            ext = node["$extensions"]
+            if not isinstance(ext, dict):
+                err(segs, "$extensions must be an object", suffix="/$extensions")
+            elif LIFECYCLE_EXT_KEY in ext:
+                lc = ext[LIFECYCLE_EXT_KEY]
+                lc_suffix = f"/$extensions/{LIFECYCLE_EXT_KEY}"
+                if not isinstance(lc, dict):
+                    err(segs, f"{LIFECYCLE_EXT_KEY} must be an object", suffix=lc_suffix)
+                else:
+                    unknown_lc = sorted(set(lc) - LIFECYCLE_KEYS)
+                    if unknown_lc:
+                        err(segs, f"unknown lifecycle key(s): {', '.join(unknown_lc)}", suffix=lc_suffix)
+                    ver = lc.get("version")
+                    if not isinstance(ver, str) or not SEMVER_RE.fullmatch(ver.strip()):
+                        err(segs, "lifecycle 'version' must be a valid SemVer string", suffix=lc_suffix + "/version")
+                    st = lc.get("status")
+                    if not isinstance(st, str) or st not in LIFECYCLE_STATUSES:
+                        err(
+                            segs,
+                            f"lifecycle 'status' must be one of {', '.join(sorted(LIFECYCLE_STATUSES))}",
+                            suffix=lc_suffix + "/status",
+                        )
+                    for date_key in ("updated", "since"):
+                        if date_key in lc:
+                            dv = lc[date_key]
+                            if not isinstance(dv, str) or not ISO_DATE_RE.fullmatch(dv):
+                                err(segs, f"lifecycle '{date_key}' must be YYYY-MM-DD", suffix=lc_suffix + f"/{date_key}")
+                    if isinstance(ver, str) and SEMVER_RE.fullmatch(ver.strip()) and st == "stable" and ver.strip().startswith("0."):
+                        err(segs, "stable lifecycle status requires major version >= 1 (e.g. '1.0.0')", suffix=lc_suffix)
+                    if st == "deprecated" and not node.get("$deprecated"):
+                        err(
+                            segs,
+                            "lifecycle status is 'deprecated' without native DTCG '$deprecated' property",
+                            level="warning",
+                            suffix=lc_suffix,
+                        )
+                    elif node.get("$deprecated") and st in LIFECYCLE_STATUSES and st != "deprecated":
+                        err(
+                            segs,
+                            "node has '$deprecated' set but lifecycle status is not 'deprecated'",
+                            level="warning",
+                            suffix=lc_suffix,
+                        )
         if not segs:
             if "$schema" in node and not isinstance(node["$schema"], str):
                 err(segs, "$schema must be a string", suffix="/$schema")

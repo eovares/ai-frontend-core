@@ -158,6 +158,36 @@ class ExportTests(unittest.TestCase):
         self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(out))
         self.assertIn("(unresolved)", (out / "semantics" / "text.md").read_text(encoding="utf-8"))
 
+    def test_component_lifecycle_metadata_is_rendered_in_docs_and_html(self):
+        comp_dir = self.tokens / "components"
+        comp_dir.mkdir(parents=True)
+        button = {
+            "button": {
+                "$description": "Button component tokens.",
+                "$extensions": {
+                    "com.design-system.lifecycle": {
+                        "version": "0.2.0",
+                        "status": "draft",
+                        "updated": "2026-12-09",
+                    }
+                },
+                "bg": {"$type": "color", "$value": "{text.default}", "$description": "Fill."},
+            }
+        }
+        (comp_dir / "button.tokens.json").write_text(json.dumps(button), encoding="utf-8")
+
+        docs_out = self.tmp / "docs"
+        self.run_main("--tokens", str(self.tokens), "--mode", "docs", "--out", str(docs_out))
+        btn_md = (docs_out / "components" / "button.md").read_text(encoding="utf-8")
+        self.assertIn("Status: `v0.2.0 · draft` (updated 2026-12-09)", btn_md)
+        comp_readme = (docs_out / "components" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| button | 1 | `0.2.0` | draft |", comp_readme)
+
+        html_out = self.tmp / "dist"
+        self.run_main("--tokens", str(self.tokens), "--mode", "html", "--out", str(html_out), "--parts", "components")
+        page = (html_out / edt.HTML_FILE).read_text(encoding="utf-8")
+        self.assertIn('data-version="0.2.0" data-status="draft">v0.2.0 · draft</span>', page)
+
 
 if __name__ == "__main__":
     unittest.main()

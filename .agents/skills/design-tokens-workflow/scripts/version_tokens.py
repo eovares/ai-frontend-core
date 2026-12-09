@@ -1,0 +1,482 @@
+#!/usr/bin/env python3
+"""Deterministic SemVer and lifecycle manager for W3C DTCG component token files.
+
+Tracks per-component version, status (draft|beta|stable|deprecated), and updated date
+inside the component root group's `$extensions["com.design-system.lifecycle"]` object.
+
+Standard library only. Python 3.9+.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+DEFAULT_NAMESPACE = os.environ.get("DTOKENS_LIFECYCLE_NS", "com.design-system.lifecycle")
+VALID_STATUSES = ("draft", "beta", "stable", "deprecated")
+SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
+)
+RANK_CHANGE = {"patch": 1, "minor": 2, "major": 3}
+
+
+def today_iso() -> str:
+    return _dt.date.today().isoformat()
+
+
+def parse_semver(ver: str) -> Tuple[int, int, int]:
+    m = SEMVER_RE.fullmatch(ver.strip())
+    if not m:
+        raise ValueError(f"invalid SemVer '{ver}'")
+    return int(m.group(1)), int(m.group(2)), int(m.group(3))
+
+
+def find_component_files(tokens_dir: Path) -> List[Path]:
+    comp_dir = tokens_dir / "components"
+    if not comp_dir.is_dir():
+        return []
+    return sorted(
+        p
+        for p in comp_dir.glob("*.json")
+        if p.is_file() and not p.name.startswith(".") and not p.name.endswith(".resolver.json")
+    )
+
+
+def find_component_root_key(doc: dict) -> Optional[str]:
+    for key, val in doc.items():
+        if not key.startswith("$") and isinstance(val, dict) and "$value" not in val:
+            return key
+    return None
+
+
+def extract_tokens(doc: dict, namespace: str = DEFAULT_NAMESPACE) -> Dict[str, dict]:
+    """Flatten all tokens in a DTCG document, ignoring lifecycle metadata."""
+    out: Dict[str, dict] = {}
+
+    def walk(node: dict, path: List[str], inherited_type: Optional[str]) -> None:
+        if "$value" in node or "$ref" in node:
+            ext = node.get("$extensions")
+            docs_ext = ext.get("docs") if isinstance(ext, dict) else None
+            out[".".join(path)] = {
+                "$type": node.get("$type", inherited_type),
+                "$value": node.get("$value"),
+                "$ref": node.get("$ref"),
+                "$description": node.get("$description", ""),
+                "$deprecated": node.get("$deprecated"),
+                "docs": docs_ext,
+            }
+            return
+        group_type = node.get("$type", inherited_type)
+        root_tok = node.get("$root")
+        if isinstance(root_tok, dict) and ("$value" in root_tok or "$ref" in root_tok):
+            walk(root_tok, path + ["$root"], group_type)
+        for key, child in node.items():
+            if key.startswith("$") or not isinstance(child, dict):
+                continue
+            walk(child, path + [key], group_type)
+
+    walk(doc, [], None)
+    return out
+
+
+def _group_meta(doc: dict) -> Tuple[str, Any]:
+    root_key = find_component_root_key(doc)
+    if not root_key:
+        return "", None
+    grp = doc[root_key]
+    return str(grp.get("$description", "")), grp.get("$deprecated")
+
+
+def classify_change(old_doc: Optional[dict], new_doc: dict, namespace: str = DEFAULT_NAMESPACE) -> Optional[str]:
+    """Classify semantic change between old_doc and new_doc as 'init'|'major'|'minor'|'patch'|None."""
+    if old_doc is None:
+        return "init"
+    old_tokens = extract_tokens(old_doc, namespace)
+    new_tokens = extract_tokens(new_doc, namespace)
+
+    old_keys = set(old_tokens)
+    new_keys = set(new_tokens)
+
+    # Removed token or changed $type is a breaking (major) change
+    if old_keys - new_keys:
+        return "major"
+    for k in old_keys & new_keys:
+        if old_tokens[k]["$type"] != new_tokens[k]["$type"]:
+            return "major"
+
+    # Added token or newly added/changed $deprecated is a minor change
+    if new_keys - old_keys:
+        return "minor"
+    old_desc, old_dep = _group_meta(old_doc)
+    new_desc, new_dep = _group_meta(new_doc)
+    if old_dep != new_dep:
+        return "minor"
+    for k in old_keys & new_keys:
+        if old_tokens[k]["$deprecated"] != new_tokens[k]["$deprecated"]:
+            return "minor"
+
+    # Value, ref, description, or docs extension changes are patch
+    if old_desc != new_desc:
+        return "patch"
+    for k in old_keys & new_keys:
+        ot, nt = old_tokens[k], new_tokens[k]
+        if (
+            ot["$value"] != nt["$value"]
+            or ot["$ref"] != nt["$ref"]
+            or ot["$description"] != nt["$description"]
+            or ot["docs"] != nt["docs"]
+        ):
+            return "patch"
+
+    return None
+
+
+def compute_next_version(
+    base_version: str,
+    current_status: str,
+    change_kind: Optional[str],
+) -> str:
+    """Compute target SemVer from base_version given current_status and AST change_kind."""
+    maj, min_, pat = parse_semver(base_version)
+    if current_status == "stable" and maj == 0:
+        return "1.0.0"
+    if change_kind is None:
+        return f"{maj}.{min_}.{pat}"
+    if change_kind == "init":
+        return "1.0.0" if current_status == "stable" else "0.1.0"
+
+    if maj == 0:
+        # SemVer 2.0 §4: in 0.y.z, breaking/minor edits bump minor; value/doc edits bump patch
+        if change_kind in ("major", "minor"):
+            return f"0.{min_ + 1}.0"
+        return f"0.{min_}.{pat + 1}"
+
+    if change_kind == "major":
+        return f"{maj + 1}.0.0"
+    if change_kind == "minor":
+        return f"{maj}.{min_ + 1}.0"
+    return f"{maj}.{min_}.{pat + 1}"
+
+
+def get_lifecycle(doc: dict, namespace: str = DEFAULT_NAMESPACE) -> Optional[dict]:
+    root_key = find_component_root_key(doc)
+    if not root_key:
+        return None
+    ext = doc[root_key].get("$extensions")
+    if not isinstance(ext, dict):
+        return None
+    lc = ext.get(namespace)
+    return lc if isinstance(lc, dict) else None
+
+
+def set_lifecycle(
+    doc: dict,
+    version: str,
+    status: str,
+    updated: str,
+    namespace: str = DEFAULT_NAMESPACE,
+    deprecated_reason: Optional[Any] = None,
+) -> dict:
+    root_key = find_component_root_key(doc)
+    if not root_key:
+        raise ValueError("no component root group found")
+    grp = doc[root_key]
+    ext = grp.setdefault("$extensions", {})
+    if not isinstance(ext, dict):
+        raise ValueError("$extensions must be a JSON object")
+    lc = ext.get(namespace)
+    new_lc = dict(lc) if isinstance(lc, dict) else {}
+    new_lc["version"] = version
+    new_lc["status"] = status
+    new_lc["updated"] = updated
+    ext[namespace] = new_lc
+
+    if status == "deprecated":
+        if deprecated_reason is not None:
+            grp["$deprecated"] = deprecated_reason
+        elif "$deprecated" not in grp:
+            grp["$deprecated"] = True
+    elif deprecated_reason is False:
+        grp.pop("$deprecated", None)
+    return doc
+
+
+def _git_root(start: Path) -> Optional[Path]:
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=str(start),
+            capture_output=True,
+            text=True,
+        )
+        if r.returncode == 0:
+            return Path(r.stdout.strip())
+    except OSError:
+        pass
+    return None
+
+
+def _resolve_base_ref(repo_root: Path, base: str) -> Optional[str]:
+    if base != "auto":
+        r = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", base],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+        )
+        return base if r.returncode == 0 else None
+
+    for candidate in ("origin/main", "main", "origin/master", "master", "HEAD"):
+        r = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", candidate],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+        )
+        if r.returncode == 0:
+            return candidate
+    return None
+
+
+def _read_git_json(repo_root: Path, ref: str, file_path: Path) -> Optional[dict]:
+    try:
+        rel = file_path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return None
+    r = subprocess.run(
+        ["git", "show", f"{ref}:{rel}"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode != 0:
+        return None
+    try:
+        data = json.loads(r.stdout)
+        return data if isinstance(data, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
+def _write_json(path: Path, data: dict) -> None:
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _evaluate_file(
+    file_path: Path,
+    repo_root: Optional[Path],
+    base_ref: Optional[str],
+    namespace: str,
+) -> Tuple[dict, str, str, Optional[str], bool]:
+    """Return (doc, target_version, target_status, change_kind, needs_update)."""
+    doc = json.loads(file_path.read_text(encoding="utf-8"))
+    if not isinstance(doc, dict):
+        raise ValueError(f"{file_path}: top-level must be a JSON object")
+    root_key = find_component_root_key(doc)
+    if not root_key:
+        raise ValueError(f"{file_path}: no component root group found")
+
+    cur_lc = get_lifecycle(doc, namespace)
+    cur_ver = str(cur_lc.get("version", "")) if cur_lc else ""
+    cur_status = str(cur_lc.get("status", "")) if cur_lc else ""
+    if cur_status not in VALID_STATUSES:
+        cur_status = "deprecated" if doc[root_key].get("$deprecated") else "draft"
+
+    base_doc = _read_git_json(repo_root, base_ref, file_path) if (repo_root and base_ref) else None
+    base_lc = get_lifecycle(base_doc, namespace) if base_doc else None
+
+    if base_doc is None:
+        # New file (or no git base)
+        change_kind = "init" if not cur_lc else None
+        if not cur_lc:
+            target_ver = "1.0.0" if cur_status == "stable" else "0.1.0"
+        else:
+            try:
+                parse_semver(cur_ver)
+                target_ver = "1.0.0" if (cur_status == "stable" and parse_semver(cur_ver)[0] == 0) else cur_ver
+            except ValueError:
+                target_ver = "1.0.0" if cur_status == "stable" else "0.1.0"
+        needs_update = (cur_lc is None) or (cur_ver != target_ver) or (cur_lc.get("status") != cur_status)
+        return doc, target_ver, cur_status, change_kind, needs_update
+
+    change_kind = classify_change(base_doc, doc, namespace)
+    base_ver = str(base_lc.get("version", "0.1.0")) if base_lc else "0.1.0"
+    try:
+        parse_semver(base_ver)
+    except ValueError:
+        base_ver = "0.1.0"
+
+    target_ver = compute_next_version(base_ver, cur_status, change_kind)
+
+    # Idempotency: if current version is already >= target_ver, keep current version
+    try:
+        cur_tuple = parse_semver(cur_ver)
+        tgt_tuple = parse_semver(target_ver)
+        if cur_tuple >= tgt_tuple:
+            target_ver = cur_ver
+    except ValueError:
+        pass
+
+    needs_update = (
+        cur_lc is None
+        or cur_ver != target_ver
+        or cur_lc.get("status") != cur_status
+        or not cur_lc.get("updated")
+    )
+    return doc, target_ver, cur_status, change_kind, needs_update
+
+
+def cmd_auto_or_check(args: argparse.Namespace, check_only: bool) -> int:
+    tokens_dir = Path(args.tokens)
+    files = find_component_files(tokens_dir)
+    if not files:
+        if check_only:
+            print("check: no component token files found; ok")
+        else:
+            print("auto: no component token files found")
+        return 0
+
+    repo_root = _git_root(tokens_dir.resolve())
+    base_ref = _resolve_base_ref(repo_root, args.base) if repo_root else None
+
+    updated_paths: List[Path] = []
+    out_of_date: List[str] = []
+
+    for f in files:
+        doc, target_ver, target_status, change_kind, needs_update = _evaluate_file(
+            f, repo_root, base_ref, args.namespace
+        )
+        if not needs_update:
+            continue
+        if check_only:
+            out_of_date.append(f"{f.name}: expected v{target_ver} · {target_status} (change={change_kind})")
+        else:
+            set_lifecycle(doc, target_ver, target_status, today_iso(), args.namespace)
+            _write_json(f, doc)
+            updated_paths.append(f)
+            print(f"updated: {f.name} -> v{target_ver} · {target_status} ({change_kind or 'metadata'})")
+
+    if check_only:
+        if out_of_date:
+            for msg in out_of_date:
+                print(f"stale: {msg}", file=sys.stderr)
+            return 1
+        print(f"check: {len(files)} component token file(s) up to date")
+        return 0
+
+    if args.stage and updated_paths and repo_root:
+        rel_paths = [str(p.resolve().relative_to(repo_root.resolve())) for p in updated_paths]
+        subprocess.run(["git", "add", "--", *rel_paths], cwd=str(repo_root), check=True)
+        print(f"staged: {len(rel_paths)} file(s)")
+    elif not updated_paths:
+        print(f"auto: {len(files)} component token file(s) already up to date")
+    return 0
+
+
+def cmd_set_status(args: argparse.Namespace) -> int:
+    comp_name, new_status = args.set_status
+    if new_status not in VALID_STATUSES:
+        print(f"error: status must be one of {', '.join(VALID_STATUSES)}", file=sys.stderr)
+        return 2
+
+    tokens_dir = Path(args.tokens)
+    candidates = [
+        tokens_dir / "components" / f"{comp_name}.tokens.json",
+        tokens_dir / "components" / f"{comp_name}.json",
+    ]
+    target = next((p for p in candidates if p.is_file()), None)
+    if target is None:
+        print(f"error: component token file not found for '{comp_name}' in {tokens_dir / 'components'}", file=sys.stderr)
+        return 1
+
+    doc = json.loads(target.read_text(encoding="utf-8"))
+    cur_lc = get_lifecycle(doc, args.namespace) or {}
+    cur_ver = str(cur_lc.get("version", "0.1.0"))
+    cur_status = str(cur_lc.get("status", "draft"))
+    try:
+        maj, min_, pat = parse_semver(cur_ver)
+    except ValueError:
+        maj, min_, pat = 0, 1, 0
+
+    if cur_status == "stable" and new_status == "draft" and not args.force:
+        print("error: cannot demote 'stable' directly to 'draft' without --force", file=sys.stderr)
+        return 2
+
+    next_ver = f"{maj}.{min_}.{pat}"
+    if new_status == "stable" and maj == 0:
+        next_ver = "1.0.0"
+
+    dep_arg: Optional[Any] = None
+    if new_status == "deprecated":
+        dep_arg = args.reason if args.reason else True
+    elif cur_status == "deprecated" and new_status != "deprecated":
+        dep_arg = False
+
+    set_lifecycle(doc, next_ver, new_status, today_iso(), args.namespace, deprecated_reason=dep_arg)
+    _write_json(target, doc)
+    print(f"status: {target.name} -> v{next_ver} · {new_status}")
+    return 0
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    tokens_dir = Path(args.tokens)
+    files = find_component_files(tokens_dir)
+    rows = []
+    for f in files:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        root_key = find_component_root_key(doc) or f.stem.split(".")[0]
+        lc = get_lifecycle(doc, args.namespace) or {}
+        rows.append({
+            "component": root_key,
+            "file": f.name,
+            "version": lc.get("version", "—"),
+            "status": lc.get("status", "—"),
+            "updated": lc.get("updated", "—"),
+        })
+    if args.format == "json":
+        print(json.dumps(rows, indent=2))
+        return 0
+    print("| Component | File | Version | Status | Updated |")
+    print("|---|---|---|---|---|")
+    for r in rows:
+        print(f"| {r['component']} | `{r['file']}` | `{r['version']}` | {r['status']} | {r['updated']} |")
+    return 0
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tokens", default="tokens", help="Path to tokens/ directory.")
+    parser.add_argument("--namespace", default=DEFAULT_NAMESPACE, help="$extensions lifecycle namespace key.")
+    parser.add_argument("--base", default="auto", help="Git ref to diff against (default: auto).")
+
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--auto", action="store_true", help="Initialize and bump changed component token files.")
+    mode.add_argument("--check", action="store_true", help="Fail if any component token file needs a version bump.")
+    mode.add_argument("--set-status", nargs=2, metavar=("COMPONENT", "STATUS"), help="Set lifecycle status.")
+    mode.add_argument("--summary", action="store_true", help="Print component lifecycle summary.")
+
+    parser.add_argument("--stage", action="store_true", help="With --auto, git add updated files.")
+    parser.add_argument("--reason", help="With --set-status deprecated, set group $deprecated message.")
+    parser.add_argument("--force", action="store_true", help="Allow demoting stable -> draft.")
+    parser.add_argument("--format", choices=["table", "json"], default="table", help="With --summary, output format.")
+
+    args = parser.parse_args(argv)
+    if args.auto:
+        return cmd_auto_or_check(args, check_only=False)
+    if args.check:
+        return cmd_auto_or_check(args, check_only=True)
+    if args.set_status:
+        return cmd_set_status(args)
+    return cmd_summary(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

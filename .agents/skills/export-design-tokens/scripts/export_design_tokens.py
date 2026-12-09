@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -52,6 +53,7 @@ MANIFEST_NAME = ".design-tokens-export.json"
 ALIAS_RE = re.compile(r"^\{([^{}]+)\}$")
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
 MAX_ALIAS_DEPTH = 10
+LIFECYCLE_NS = os.environ.get("DTOKENS_LIFECYCLE_NS", "com.design-system.lifecycle")
 
 
 @dataclass
@@ -71,6 +73,7 @@ class Index:
     tokens: List[Token] = field(default_factory=list)
     lookup: Dict[str, Token] = field(default_factory=dict)
     groups: Dict[Tuple[str, str], str] = field(default_factory=dict)
+    lifecycle: Dict[Tuple[str, str], Dict[str, str]] = field(default_factory=dict)
     warnings: List[str] = field(default_factory=list)
 
 
@@ -134,6 +137,15 @@ def load_index(tokens_dir: Path) -> Index:
                 continue
             if "$value" not in node:
                 index.groups.setdefault((part, key), str(node.get("$description", "")))
+                ext = node.get("$extensions")
+                if isinstance(ext, dict) and isinstance(ext.get(LIFECYCLE_NS), dict):
+                    lc = ext[LIFECYCLE_NS]
+                    if lc.get("version") or lc.get("status"):
+                        index.lifecycle[(part, key)] = {
+                            "version": str(lc.get("version", "0.1.0")),
+                            "status": str(lc.get("status", "draft")),
+                            "updated": str(lc.get("updated", "")),
+                        }
             walk(node, [key], None, part, file.name, index)
     return index
 
@@ -235,18 +247,37 @@ def build_docs(index: Index, parts: List[str]) -> Dict[str, str]:
 
     for part in parts:
         categories = group_by_category(index, part)
-        lines = [f"# {PART_TITLES[part]}", "", "| Category | Tokens | File |", "|---|---|---|"]
+        has_lc = any((part, cat) in index.lifecycle for cat in categories)
+        if has_lc:
+            lines = [f"# {PART_TITLES[part]}", "", "| Category | Tokens | Version | Status | File |", "|---|---|---|---|---|"]
+        else:
+            lines = [f"# {PART_TITLES[part]}", "", "| Category | Tokens | File |", "|---|---|---|"]
         for category, tokens in categories.items():
-            lines.append(f"| {category} | {len(tokens)} | [{category}.md]({category}.md) |")
+            if has_lc:
+                lc = index.lifecycle.get((part, category), {})
+                ver = f"`{lc['version']}`" if lc.get("version") else "-"
+                st = lc.get("status") or "-"
+                lines.append(f"| {category} | {len(tokens)} | {ver} | {st} | [{category}.md]({category}.md) |")
+            else:
+                lines.append(f"| {category} | {len(tokens)} | [{category}.md]({category}.md) |")
         files[f"{part}/README.md"] = "\n".join(lines) + "\n"
 
         use_col = part in USE_PARTS
         for category, tokens in categories.items():
             desc = index.groups.get((part, category), "") or "-"
+            lc = index.lifecycle.get((part, category))
+            lc_line = ""
+            if lc:
+                upd = f" (updated {lc['updated']})" if lc.get("updated") else ""
+                lc_line = f"Status: `v{lc['version']} · {lc['status']}`{upd}"
             lines = [
                 f"# {category.replace('-', ' ').title()}",
                 "",
                 f"Part: {PART_TITLES[part]}",
+            ]
+            if lc_line:
+                lines.append(lc_line)
+            lines.extend([
                 "",
                 "## Definition",
                 "",
@@ -256,7 +287,7 @@ def build_docs(index: Index, parts: List[str]) -> Dict[str, str]:
                 "",
                 "| Token | Value | Meaning | Use |" if use_col else "| Token | Value | Meaning |",
                 "|---|---|---|---|" if use_col else "|---|---|---|",
-            ]
+            ])
             for token in tokens:
                 row = f"| `{md_cell(token.path)}` | `{md_cell(display_value(token, index))}` | {md_cell(meaning_of(token))} |"
                 if use_col:
@@ -287,7 +318,14 @@ HTML_STYLE = (
     ".overline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle);margin:0 0 8px}"
     "h1{font-size:40px;line-height:1.2;margin:48px 24px 8px}"
     "h2.part{font-size:32px;line-height:1.2;margin:64px 0 0;padding:0 0 0;color:var(--fg)}"
+    ".title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}"
     "h3{font-size:40px;line-height:1.2;margin:0}"
+    ".status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;"
+    "border:1px solid var(--border-default);background:var(--surface-raised);"
+    "font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--text-subtle)}"
+    '.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}'
+    '.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}'
+    '.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}'
     "article.page{padding:0 0 64px}"
     ".def{padding:48px 0}"
     "p.lead{font-size:18px;color:var(--fg);margin:0 0 16px}p{margin:0 0 16px}"
@@ -376,8 +414,17 @@ def build_html(index: Index, parts: List[str]) -> Dict[str, str]:
         for category, tokens in group_by_category(index, part).items():
             title = esc(category.replace("-", " ").title())
             desc = index.groups.get((part, category), "")
+            lc = index.lifecycle.get((part, category))
+            if lc:
+                ver, st = esc(lc["version"]), esc(lc["status"])
+                heading = (
+                    f'<div class="title-row"><h3>{title}</h3>'
+                    f'<span class="status" data-version="{ver}" data-status="{st}">v{ver} · {st}</span></div>'
+                )
+            else:
+                heading = f"<h3>{title}</h3>"
             out.append('<article class="page">')
-            out.append(f'<header class="band"><p class="overline">{PART_OVERLINE[part]}</p><h3>{title}</h3></header>')
+            out.append(f'<header class="band"><p class="overline">{PART_OVERLINE[part]}</p>{heading}</header>')
             out.append(f'<div class="def"><p class="overline">Definition</p>{definition_html(desc)}</div>')
             out.append('<div class="tokens"><p class="overline">Tokens</p>')
             out.append("<table><thead><tr><th>Token</th><th>Value</th><th>Meaning</th></tr></thead><tbody>")

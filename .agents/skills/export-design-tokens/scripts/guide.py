@@ -162,7 +162,7 @@ def content_html(name):
     return f'<p class="note">{GUIDE[name]["content"]}</p>'
 
 def related_links(name):
-    return ', '.join(f'<code>{r}</code>' for r in GUIDE[name]['related'])
+    return ', '.join(f'<a href="component-{r}.html"><code>{r}</code></a>' for r in GUIDE[name]['related'])
 
 def checks_html(name):
     t = TARGET.get(name, 'Not interactive: no target size rule.')

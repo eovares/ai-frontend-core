@@ -23,12 +23,11 @@
 html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .frame{width:100%;max-width:1280px;margin:0 auto}
 .col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
-.band{background:var(--surface-sunken);padding:64px 0 56px}
+.band{background:var(--surface-sunken);padding:64px 0}
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
-.block{padding:56px 0}
-.block.tight{padding-top:0}
+.block{padding:32px 0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -36,8 +35,8 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
 .card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
 .panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
-.panel.light{background:#FFFFFF;color:#1A1E26}
-.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
+.panel.light{--s-trk:#E3E6EA;--s-arc:#285A8D;background:#FFFFFF;color:#1A1E26}
+.panel.dark{--s-trk:#4B5260;--s-arc:#A8CBF2;background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
 .panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
 .btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
 .panel.light .btn{background:var(--sea-brand);color:#FFFFFF}
@@ -52,9 +51,12 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .tbl-scroll{overflow-x:auto;max-width:100%}
 .tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
+th{padding:16px}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
+table.tokens{table-layout:fixed}
+.tokens th{width:16.66%}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -157,8 +159,10 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-lnk.s-disabled{color:var(--s-dis-fg);text-decoration:none}
 .sp-ico{color:var(--s-fg)}
 .sp-ico.s-disabled{color:var(--s-dis-fg)}
-.sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-fill-p);border-top-color:var(--s-brand)}
+.sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-trk);border-top-color:var(--s-arc)}
 .sp-spin-l.s-loading{animation:sp-rot .9s linear infinite}
+/* Reduced motion: no rotation; the arc stays still and the label carries the status. */
+@media (prefers-reduced-motion:reduce){.sp-spin-l.s-loading{animation:none}}
 .sp-cap{margin-left:8px;font:400 14px/20px var(--font-sans);color:var(--s-sub)}
 .sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:6px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
@@ -256,7 +260,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
-.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
+.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 .anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
@@ -283,6 +287,8 @@ td code{font-family:var(--font-mono);font-size:12px}
 .sw-v{font:400 12px/18px "Geist Mono",monospace;vertical-align:middle}
 .sw-chip{display:inline-flex;align-items:center;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:middle}
 .sw-chip .sw-aa,.sw-chip .sw-bg{margin-right:0}
+.sp-row.sp-col{display:flex;flex-direction:column;align-items:center;gap:24px}
+.sp-stage .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -291,8 +297,8 @@ td code{font-family:var(--font-mono);font-size:12px}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline">Components / L0</p>
-      <h1 class="title">Spinner<span class="tag-status">Illustrative</span></h1>
+      <p class="overline"><a href="#">Design tokens</a> / <a href="#">Components</a> / Spinner</p>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0"><h1 class="title">Spinner</h1><span class="status" data-version="0.1.0" data-status="draft" style="display:inline-block;margin-left:16px;padding:3px 10px;border:1px solid #E3E6EA;border-radius:999px;background:#fff;font:500 12px/16px var(--font-sans);color:#4A4F5C;vertical-align:middle">v0.1.0 · draft</span></div>
       <p class="summary">An indicator of ongoing work. Used alone or inside a button in its loading state.</p>
     </div>
   </header>
@@ -312,7 +318,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Used by button in its loading state.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default · role="status"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l "></span></div><div class="panel dark sp-stage"><span class="sp-spin-l "></span></div></div></div><div class="srow"><p class="scap">loading · role="status", aria-busy on the region</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l s-loading"></span></div><div class="panel dark sp-stage"><span class="sp-spin-l s-loading"></span></div></div></div><div class="srow"><p class="scap">reduced motion · role="status", label stays</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span></div><div class="panel dark sp-stage"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span></div></div></div><div class="srow"><p class="scap">sizes · default state · role="status"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Sizes</p><div class="sp-row"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Sizes</p><div class="sp-row"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div></div></div><div class="srow"><p class="scap">loading · visible label · role="status", aria-busy on the region</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><span class="rw-sw"><span class="sp-spin-l"></span><span>Loading results</span></span><span class="sp-icap">role="status" · the label names what is loading</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><span class="rw-sw"><span class="sp-spin-l"></span><span>Loading results</span></span><span class="sp-icap">role="status" · the label names what is loading</span></div></div></div></div><p class="note">Put aria-busy="true" on the region that loads, not on the spinner.</p></div>
+      <div class="srow"><p class="scap">default · role="status"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-spin-l "></span><span class="sp-icap">default · role="status"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-spin-l "></span><span class="sp-icap">default · role="status"</span></div></div></div></div><div class="srow"><p class="scap">loading · role="status", aria-busy on the region</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-spin-l s-loading"></span><span class="sp-icap">loading · role="status" · aria-busy on the region</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-spin-l s-loading"></span><span class="sp-icap">loading · role="status" · aria-busy on the region</span></div></div></div></div><div class="srow"><p class="scap">reduced motion · static arc, no rotation · role="status", label stays</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span><span class="sp-icap">reduced motion · static arc, no rotation · role="status", label stays</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-spin-l"></span><span class="sp-cap">Loading</span><span class="sp-icap">reduced motion · static arc, no rotation · role="status", label stays</span></div></div></div></div><div class="srow"><p class="scap">sizes · default state · role="status"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Sizes</p><div class="sp-row sp-col"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #E3E6EA;border-top-color:#4B5260"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Sizes</p><div class="sp-row sp-col"><div class="sp-icell"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">medium · size.icon.medium · arc icon.default · track spinner.track.color</span></div><div class="sp-icell"><span style="width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:3px solid #4B5260;border-top-color:#CED3DA"></span><span class="sp-icap">large · size.icon.large · arc icon.default · track spinner.track.color</span></div></div></div></div></div><div class="srow"><p class="scap">loading · visible label · role="status", aria-busy on the region</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><span class="rw-sw"><span class="sp-spin-l"></span><span>Loading results</span></span><span class="sp-icap">loading · visible label · role="status" · the label names what is loading</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><span class="rw-sw"><span class="sp-spin-l"></span><span>Loading results</span></span><span class="sp-icap">loading · visible label · role="status" · the label names what is loading</span></div></div></div></div><p class="note">Put aria-busy="true" on the region that loads, not on the spinner.</p></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -322,9 +328,21 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table class="tokens">
         <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
-        <tbody><tr class="grp"><td colspan="6">icon</td></tr><tr><td class="code">Arc</td><td class="code"><code>icon.default</code> (neutral); <code>icon.brand</code> (on a surface); <code>icon.inverse</code> (on a bold fill)</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span><br><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span><br><span class="sw-chip" style="background:#1A1E26"><span class="sw-bg" style="background:#FFFFFF"></span></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#CED3DA"></span><span class="sw-v">#CED3DA</span><br><span class="sw-bg" style="background:#A8CBF2"></span><span class="sw-v">#A8CBF2</span><br><span class="sw-chip" style="background:#F1F3F5"><span class="sw-bg" style="background:#0E1117"></span></span><span class="sw-v">#0E1117</span></td><td>Spinner color; on a bold fill the spinner has no track, only the arc</td></tr><tr class="grp"><td colspan="6">spinner</td></tr><tr><td class="code">Track</td><td class="code"><code>spinner.track.color</code> (= <code>border.default</code>)</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span><br><span class="sw-bd" style="border-color:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span><br><span class="sw-bd" style="border-color:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Accepted G1; the arc keeps <code>icon.default</code></td></tr><tr class="grp"><td colspan="6">size</td></tr><tr><td class="code">Size</td><td class="code"><code>size.icon.medium</code>, <code>size.icon.large</code></td><td>default</td><td class="l-cell"><span class="sw-v">24 px</span><br><span class="sw-v">32 px</span></td><td class="d-cell"><span class="sw-v">24 px</span><br><span class="sw-v">32 px</span></td><td>Default and large</td></tr><tr class="grp"><td colspan="6">motion</td></tr><tr><td class="code">Rotation timing</td><td class="code"><code>motion.progress.easing</code></td><td>loading</td><td class="l-cell"><span class="sw-v">[0, 0, 1, 1]</span></td><td class="d-cell"><span class="sw-v">[0, 0, 1, 1]</span></td><td>Duration is set by the component (<code>motion.progress</code> has no duration)</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Still indicator</td><td class="code">— (component rule)</td><td>reduced motion</td><td class="l-cell">—</td><td class="d-cell">—</td><td>Pulsing or still arc; replaces rotation</td></tr></tbody>
+        <tbody>
+        <tr class="grp"><td colspan="6">icon</td></tr>
+        <tr><td class="code">Arc</td><td class="code"><code>icon.default</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-bg" style="background:#CED3DA"></span><span class="sw-v">#CED3DA</span></td><td>Spinner color on a neutral surface</td></tr>
+        <tr><td class="code">Arc, on a surface</td><td class="code"><code>icon.brand</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span></td><td class="d-cell"><span class="sw-bg" style="background:#A8CBF2"></span><span class="sw-v">#A8CBF2</span></td><td>Spinner color on a brand surface</td></tr>
+        <tr class="grp"><td colspan="6">spinner</td></tr>
+        <tr><td class="code">Track</td><td class="code"><code>spinner.track.color</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Track equals border.default; the arc keeps icon.default</td></tr>
+        <tr class="grp"><td colspan="6">size</td></tr>
+        <tr><td class="code">Size</td><td class="code"><code>size.icon.medium</code></td><td>default</td><td class="l-cell"><span class="sw-v">24 px</span></td><td class="d-cell"><span class="sw-v">24 px</span></td><td>Default size</td></tr>
+        <tr><td class="code">Size</td><td class="code"><code>size.icon.large</code></td><td>default</td><td class="l-cell"><span class="sw-v">32 px</span></td><td class="d-cell"><span class="sw-v">32 px</span></td><td>Large size</td></tr>
+        <tr class="grp"><td colspan="6">motion</td></tr>
+        <tr><td class="code">Rotation timing</td><td class="code"><code>motion.progress.easing</code></td><td>loading</td><td class="l-cell"><span class="sw-v">[0, 0, 1, 1]</span></td><td class="d-cell"><span class="sw-v">[0, 0, 1, 1]</span></td><td>Duration is set by the component (motion.progress has no duration)</td></tr>
+        <tr><td class="code">Still indicator</td><td class="code"><code>—</code></td><td>reduced motion</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Pulsing or still arc; replaces rotation (component rule)</td></tr>
+        </tbody>
       </table></div>
       <p class="note">Rules without a value (no sample): Still indicator</p>
     </div>
@@ -364,7 +382,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Arc</li><li>Track</li><li>Size</li><li>Rotation timing</li><li>Still indicator</li></ol></div></section>
 <section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Keep a visible text label or a live status text.</li><li>Put <code>aria-busy</code> on the region being loaded.</li></ul></td><td><ul><li>Do not remove the label of the control that is loading.</li><li>Do not keep the rotation under reduced motion; use a still or pulsing indicator.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Name what is loading: "Loading results", not "Loading".</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Uses <code>currentColor</code>; the label stays.</td></tr><tr><td>Target size (2.5.8)</td><td>Not interactive: no target size rule.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Uses <code>currentColor</code>; the label stays.</td></tr><tr><td>Target size (2.5.8)</td><td>Not interactive: no target size rule.</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
@@ -388,8 +406,8 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Related</p>
       <div class="links">
         <span class="note">Related components: <code>button</code>, <code>form</code>, <code>alert</code></span>
-        <a href="#">Components divider: — Components —</a>
-        <a href="#">Semantic divider</a>
+        <a href="#">Cover</a>
+        <a href="#">Components</a>
       </div>
     </div>
   </footer>

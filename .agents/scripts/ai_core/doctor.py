@@ -144,7 +144,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     # 6. Security & Leaks
     leak_patterns = [
         (r"AIza[0-9A-Za-z-_]{35}", "Google API Key"),
-        (r"sk-[a-zA-Z0-9_-]{20,}", "OpenAI/Anthropic API Key"),
+        (r"(?<![A-Za-z0-9])sk-[a-zA-Z0-9_-]{20,}", "OpenAI/Anthropic API Key"),
         (r"ghp_[a-zA-Z0-9]{36}", "GitHub Personal Access Token"),
     ]
     leaks_found = 0

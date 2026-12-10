@@ -67,6 +67,20 @@
         "test_*.py"
       ],
       "optional": false
+    },
+    {
+      "name": "local-ci-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".agents/skills/local-ci/scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "optional": false
     }
   ]
 }

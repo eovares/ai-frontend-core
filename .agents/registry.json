@@ -4072,6 +4072,39 @@
       "created_at": "2026-12-10T20:09:15.345255+00:00",
       "updated_at": "2026-12-10T20:09:15.345255+00:00",
       "description": "Reads from and sends requests to a paired repository through GitHub (gh): get issues, files and OpenSpec specs; create token-request, token-available, spec-change and feedback issues; comment; deprecate tokens. Generic: pairs come from .github/repo-bridge.json. Writes are a dry run without --yes; never adds the accepted label. Script: repo_bridge.py (with unit tests)."
+    },
+    "merge-pull-request": {
+      "name": "merge-pull-request",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/merge-pull-request",
+      "created_at": "2026-12-10T21:07:04.048818+00:00",
+      "updated_at": "2026-12-10T21:07:04.048818+00:00",
+      "description": "Merges a named pull request on the owner request after green CI, resolves conflicts, deletes the branch locally and remotely and checks the default branch. Never approves or bypasses protection."
+    },
+    "local-ci": {
+      "name": "local-ci",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/local-ci",
+      "created_at": "2026-12-10T21:07:04.048818+00:00",
+      "updated_at": "2026-12-10T21:07:04.048818+00:00",
+      "description": "Runs the run: steps of the CI workflow locally in order (dry run by default), skipping steps that need secrets, install system software, publish or push. Script local_ci.py with unit tests."
+    },
+    "create-pull-request": {
+      "name": "create-pull-request",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/create-pull-request",
+      "created_at": "2026-12-10T21:07:04.048818+00:00",
+      "updated_at": "2026-12-10T21:07:04.048818+00:00",
+      "description": "Opens one pull request per repository from committed work: feature branch, push, body with linked Issue, spec change, checks and breaking changes; reports CI. Never pushes to the default branch."
     }
   }
 }

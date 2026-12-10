@@ -61,6 +61,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: repo-bridge: get, create, update, deprecate and feedback between paired repositories through GitHub issues (dry run by default)
 - **docs**: Branch protection guide (docs/branch-protection-guide.md): settings for main with one owner, required CI, no required approval
 - **docs**: Delivery workflow agents: inventory, gaps, options and recommendation (docs/agent-delivery-workflow-options.md)
+- **skills**: create-pull-request, local-ci and merge-pull-request in the minimal profile
 
 ### Changed
 - **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).

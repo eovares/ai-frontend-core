@@ -25,7 +25,10 @@
         "context-sync",
         "auto-commit",
         "session-commit",
-        "commit-message-storyteller"
+        "commit-message-storyteller",
+        "create-pull-request",
+        "local-ci",
+        "merge-pull-request"
       ],
       "agents": [
         "agents-manager",

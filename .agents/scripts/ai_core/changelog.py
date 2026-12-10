@@ -132,6 +132,8 @@ def _parse_sections(body: str) -> Dict[str, List[str]]:
             target_sec = current_section or "Changed"
             sections.setdefault(target_sec, [])
             sections[target_sec].append(f"- {line[2:].strip()}")
+        elif sections.get(current_section or "Changed"):
+            sections[current_section or "Changed"][-1] += f"\n  {line}"
     return sections
 
 
@@ -194,17 +196,70 @@ def add_changelog_entry(
         content = changelog_path.read_text(encoding="utf-8")
 
     before, unrel_body, rest = _split_unreleased_block(content)
-    sections = _parse_sections(unrel_body)
-    existing = sections.setdefault(canonical_section, [])
-
-    bullet_norm = bullet.lower()
-    if any(item.lower() == bullet_norm for item in existing):
+    new_body = _insert_bullet(unrel_body, canonical_section, bullet)
+    if new_body is None:
         return False
-
-    existing.append(bullet)
-    rendered = _render_sections(sections)
-    _write_unreleased(changelog_path, before, rendered, rest)
+    _write_unreleased_raw(changelog_path, before, new_body, rest)
     return True
+
+
+def _insert_bullet(body: str, section: str, bullet: str) -> Optional[str]:
+    """Inserts `bullet` into `section` of the raw Unreleased body, keeping every other line as written.
+
+    Returns None when the same bullet already exists in that section. Unknown or
+    wrapped lines, blank lines and the order of existing sections are left unchanged.
+    """
+    lines = body.split("\n")
+    heading_at: Dict[str, int] = {}
+    for index, raw in enumerate(lines):
+        stripped = raw.strip()
+        if stripped.startswith("### "):
+            name = SECTION_ALIASES.get(stripped[4:].strip().lower(), stripped[4:].strip())
+            heading_at.setdefault(name, index)
+
+    if section in heading_at:
+        start = heading_at[section]
+        end = len(lines)
+        for index in range(start + 1, len(lines)):
+            if lines[index].strip().startswith("### "):
+                end = index
+                break
+        if any(line.strip().lower() == bullet.lower() for line in lines[start + 1:end]):
+            return None
+        insert_at = start
+        for index in range(start, end):
+            if lines[index].strip():
+                insert_at = index
+        lines.insert(insert_at + 1, bullet)
+        return "\n".join(lines)
+
+    later = [
+        heading_at[name]
+        for name in CHANGELOG_SECTIONS[CHANGELOG_SECTIONS.index(section) + 1:]
+        if name in heading_at
+    ]
+    if later:
+        position = min(later)
+        lines[position:position] = [f"### {section}", bullet, ""]
+    else:
+        while lines and not lines[-1].strip():
+            lines.pop()
+        lines += ["", f"### {section}", bullet]
+    return "\n".join(lines)
+
+
+def _write_unreleased_raw(changelog_path: Path, before: str, body: str, rest: str) -> None:
+    """Writes the Unreleased block back, trimming only the blank lines around it."""
+    parts = [before]
+    trimmed = body.strip("\n")
+    if trimmed:
+        parts.append("\n" + trimmed + "\n")
+    if rest:
+        parts.append("\n" + rest.lstrip("\n"))
+    final_text = "".join(parts)
+    if not final_text.endswith("\n"):
+        final_text += "\n"
+    changelog_path.write_text(final_text, encoding="utf-8")
 
 
 def sync_changelog_from_git(

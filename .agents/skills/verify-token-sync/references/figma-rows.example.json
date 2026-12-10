@@ -1,0 +1,4 @@
+[
+  {"component": "Button", "token": "background.brand", "light": "#285A8D", "dark": "#84AFDD"},
+  {"component": "Button", "token": "radius.control", "light": "6 px", "dark": "6 px"}
+]

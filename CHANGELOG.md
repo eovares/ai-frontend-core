@@ -83,6 +83,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: SDD spec tracks guide: workflow commands, diagrams and skills involved for OpenSpec and SDD lite
 
 ### Fixed
+- **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.
 - **doctor**: Doctor secret scan no longer flags task-name filename templates (sk- matched inside 'task-desc'); requires a non-alphanumeric boundary before sk-
 - **skills**: Removed a stale link to a generated snapshot from playwright-cli example output

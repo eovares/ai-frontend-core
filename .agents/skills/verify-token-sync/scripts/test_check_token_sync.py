@@ -94,6 +94,23 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(rows[0]["component"], "menu-item")
 
 
+class DimensionTests(unittest.TestCase):
+    def test_norm_text_reads_dimensions(self):
+        self.assertEqual(cts.norm_text("2 px"), "2px")
+        self.assertEqual(cts.norm_text("200 ms"), "200ms")
+
+    def test_norm_source_reads_dimension_json(self):
+        self.assertEqual(cts.norm_source('{"value": 6, "unit": "px"}'), "6px")
+
+    def test_dimension_difference_is_reported(self):
+        light = {"radius.control": '{"value": 6, "unit": "px"}'}
+        rows = [{"component": "button", "token": "radius.control", "light": "8px", "dark": ""}]
+        src, _ = cts.attach_source(rows, light, {})
+        diffs = []
+        cts.compare_rows("template vs source", rows, src, diffs)
+        self.assertEqual(len(diffs), 1)
+
+
 class CliTests(unittest.TestCase):
     def _setup(self, tmp, figma_light):
         root = Path(tmp)

@@ -27,11 +27,8 @@ The script `scripts/check_token_sync.py` compares hex values. Row names are matc
    python3 <skill>/scripts/check_token_sync.py --dist-dir dist/json --light <light>.json --dark <dark>.json --templates .agents/templates/components
    ```
    Exit `0` means no differences. Exit `1` lists each difference as `<source> <component> <token> <side>: <found> != <expected>`. Exit `2` means bad input (missing build or folder).
-3. **Check Figma (optional, read-only).** Read every Components page with `use_figma` (read only, never write). For each row of the `Tokens table` frame, collect the token name and the Light and Dark text. Save them as a JSON list:
-   ```json
-   [{"component": "Button", "token": "background.brand", "light": "#285A8D", "dark": "#84AFDD"}]
-   ```
-   Then run step 2 with `--figma <file.json>`. Save the JSON in a scratch folder, not in the repository.
+3. **Check Figma (optional, read-only).** Run `references/figma-read-tokens.js` with `use_figma` (read only, never write; load the `figma-use` skill first). It returns one object per Tokens row: `{"component", "token", "light", "dark"}`. Save the returned array as JSON in a scratch folder, not in the repository (format: `references/figma-rows.example.json`). Then run step 2 with `--figma <file.json>`.
+   A future option is the Figma REST API with a personal token from an environment variable. It is not set up, and tokens expire after 90 days, so it stays optional.
 4. **Report.** Give the summary: rows per source, rows checked against the build, group rows not checked, and the number of differences. Quote each difference line. Do not describe a result you did not run.
 5. **Fix only after approval.** If differences exist, list them and ask which source to correct. Token values change only in `tokens/` (use `design-tokens-workflow`). Template and Figma changes follow the project rules for component tables.
 
@@ -40,7 +37,7 @@ The script `scripts/check_token_sync.py` compares hex values. Row names are matc
 - The script output is JSON followed by one line per difference. Report both.
 - A difference means a hex value differs between two sources for the same component and token. Empty values are not compared.
 - Group rows and rows without a template match are reported as counts, not as failures. A count above zero is a reason to review, not an automatic failure.
-- Non-colour rows (px, font, motion) are not checked by this script. Say so in the report.
+- Dimension rows (px and ms) are checked when the value is a plain number with a unit. Font, motion curve and other composite rows are not checked. Say so in the report.
 - Output is in English.
 
 ## Verify the skill

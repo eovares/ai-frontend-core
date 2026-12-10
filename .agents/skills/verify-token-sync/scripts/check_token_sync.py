@@ -57,15 +57,40 @@ def load_source(path: Path) -> Dict[str, str]:
     return flatten(json.loads(path.read_text(encoding="utf-8")))
 
 
+DIM = re.compile(r"(\d+(?:\.\d+)?)\s*(px|ms)\b")
+
+
 def hexes(text: str) -> List[str]:
     return [h.upper() for h in HEX.findall(text)]
 
 
-def cell_hex(cell_html: str) -> str:
-    """Hex of a value cell: the sw-v label when present, otherwise any hex in the cell."""
+def norm_text(text: str) -> str:
+    """Normalise a template or Figma value: hex list or dimension list, '' when neither."""
+    found = hexes(text)
+    if found:
+        return ",".join(found)
+    dims = [f"{float(n):g}{unit}" for n, unit in DIM.findall(text)]
+    return ",".join(dims)
+
+
+def norm_source(value: str) -> str:
+    """Normalise a built token value: hex, or {value, unit} written as JSON by flatten()."""
+    if value.startswith("#"):
+        return value.upper()
+    try:
+        parsed = json.loads(value)
+    except (TypeError, ValueError):
+        return ""
+    if isinstance(parsed, dict) and "unit" in parsed and "value" in parsed:
+        return f"{float(parsed['value']):g}{parsed['unit']}"
+    return ""
+
+
+def cell_value(cell_html: str) -> str:
+    """Value of a cell: the sw-v label when present, otherwise the cell text."""
     labels = re.findall(r'sw-v[^>]*>([^<]+)<', cell_html)
-    found = hexes(" ".join(labels)) or hexes(cell_html)
-    return ",".join(found)
+    source = " ".join(labels) if labels else TAG.sub(" ", cell_html)
+    return norm_text(source)
 
 
 def parse_templates(folder: Path) -> List[dict]:
@@ -87,8 +112,8 @@ def parse_templates(folder: Path) -> List[dict]:
             rows.append({
                 "component": component,
                 "token": token,
-                "light": cell_hex(cells[1]),
-                "dark": cell_hex(cells[2]),
+                "light": cell_value(cells[1]),
+                "dark": cell_value(cells[2]),
                 "meaning": TAG.sub("", cells[3]).strip(),
             })
     return rows
@@ -110,8 +135,8 @@ def load_figma(path: Path) -> List[dict]:
         rows.append({
             "component": norm_component(item["component"]),
             "token": base_token(item["token"]),
-            "light": ",".join(hexes(item.get("light", ""))),
-            "dark": ",".join(hexes(item.get("dark", ""))),
+            "light": norm_text(item.get("light", "")),
+            "dark": norm_text(item.get("dark", "")),
         })
     return rows
 
@@ -143,8 +168,8 @@ def attach_source(rows: List[dict], light: Dict[str, str], dark: Dict[str, str])
         out.append({
             "component": row["component"],
             "token": name,
-            "light": light.get(name, "").upper(),
-            "dark": dark.get(name, "").upper(),
+            "light": norm_source(light.get(name, "")),
+            "dark": norm_source(dark.get(name, "")),
         })
     return out, groups
 

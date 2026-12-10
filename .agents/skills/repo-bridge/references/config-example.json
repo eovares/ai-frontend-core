@@ -1,0 +1,4 @@
+{
+  "role": "components",
+  "pairs": [{ "repo": "<owner>/<tokens-repo>", "role": "tokens" }]
+}

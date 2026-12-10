@@ -58,6 +58,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Import 13 OpenSpec skills from Fission-AI/OpenSpec (remote) into the sdd profile
 - **docs**: OpenSpec usage guide (docs/openspec-usage-guide.md): setup, daily loop, example and process options
 - **docs**: Cross-repository SDD plan (docs/cross-repo-sdd-plan.md): research, options and phased plan for tokens and web components
+- **skills**: repo-bridge: get, create, update, deprecate and feedback between paired repositories through GitHub issues (dry run by default)
 
 ### Changed
 - **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).

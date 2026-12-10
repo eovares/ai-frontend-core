@@ -53,6 +53,20 @@
         "test_*.py"
       ],
       "optional": false
+    },
+    {
+      "name": "repo-bridge-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".agents/skills/repo-bridge/scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "optional": false
     }
   ]
 }

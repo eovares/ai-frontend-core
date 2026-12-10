@@ -4061,6 +4061,17 @@
       "created_at": "2026-12-10T19:44:55.932330+00:00",
       "updated_at": "2026-12-10T19:44:55.932330+00:00",
       "description": ""
+    },
+    "repo-bridge": {
+      "name": "repo-bridge",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/repo-bridge",
+      "created_at": "2026-12-10T20:09:15.345255+00:00",
+      "updated_at": "2026-12-10T20:09:15.345255+00:00",
+      "description": "Reads from and sends requests to a paired repository through GitHub (gh): get issues, files and OpenSpec specs; create token-request, token-available, spec-change and feedback issues; comment; deprecate tokens. Generic: pairs come from .github/repo-bridge.json. Writes are a dry run without --yes; never adds the accepted label. Script: repo_bridge.py (with unit tests)."
     }
   }
 }

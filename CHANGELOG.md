@@ -59,6 +59,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: OpenSpec usage guide (docs/openspec-usage-guide.md): setup, daily loop, example and process options
 - **docs**: Cross-repository SDD plan (docs/cross-repo-sdd-plan.md): research, options and phased plan for tokens and web components
 - **skills**: repo-bridge: get, create, update, deprecate and feedback between paired repositories through GitHub issues (dry run by default)
+- **docs**: Branch protection guide (docs/branch-protection-guide.md): settings for main with one owner, required CI, no required approval
 
 ### Changed
 - **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).

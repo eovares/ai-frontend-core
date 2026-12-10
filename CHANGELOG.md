@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Changed
+- **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).
 - **skills**: Renamed `export-design-tokens` to `generate-design-token-docs`, since the skill generates design-token documentation (Markdown or HTML) and updates it when tokens change. The folder, registry key, catalog row, `profiles.json` and `core.json` test target (`generate-design-token-docs-tests`) follow the new name. The exporter script keeps its file name `export_design_tokens.py`. Earlier entries keep the old name.
 - **skills**: `generate-design-token-docs` now ends with a user-invoked pointer to `/sync-figma-token` for any Figma write, and does not call that skill itself.
 

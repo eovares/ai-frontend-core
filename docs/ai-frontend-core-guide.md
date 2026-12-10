@@ -289,14 +289,14 @@ ai-core changelog sync
 
 ---
 
-### D. Automatic Downstream Sync (macOS hub machine)
+### D. Automatic Downstream Sync
 
-Attached repos can follow the hub without manual `ai-core pull`:
+Attached repos follow local hub changes automatically:
 
-- **Hub hooks:** `.husky/post-commit` and `.husky/post-merge` run `auto_pull.py --quiet` in the background after each local hub commit or merge.
-- **Scheduler:** a LaunchAgent `com.ai-core.auto-pull` runs `auto_pull.py --git-pull --quiet` every 900 seconds. It fast-forwards the hub only when the hub is clean and behind its upstream, then pulls the attached repos that are behind.
+- **Hub hooks (always on):** `.husky/post-commit` and `.husky/post-merge` run `auto_pull.py --quiet` in the background after each local hub commit or merge. They need only git and python3.
+- **Remote changes (optional):** git cannot see a push from another machine until something runs `git pull`. To check on a timer, add the cron line that `auto_pull.py --print-cron` prints (macOS and Linux). The hub does not install it. Windows has no generator yet.
 
-The LaunchAgent is installed on the machine, not by the repository. Setup, verification and removal commands are in [.agents/skills/auto-core-pull/SKILL.md](../.agents/skills/auto-core-pull/SKILL.md#scheduler-setup-macos). Logs: `/tmp/ai-core-auto-pull.log`.
+Details and commands are in [.agents/skills/auto-core-pull/SKILL.md](../.agents/skills/auto-core-pull/SKILL.md).
 
 ## 6. Remote / Agent-Only Machine Bootstrap
 

@@ -138,6 +138,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `react19-source-patterns` | `.agents/skills/react19-source-patterns/SKILL.md` | React 19 source-file migration patterns (APIs, refs, context updates). |
 | **Skill** | `react19-test-patterns` | `.agents/skills/react19-test-patterns/SKILL.md` | React 19 test migration patterns (`act()` imports, `Simulate` removal, StrictMode). |
 | **Skill** | `react-container-presentation-component` | `.agents/skills/react-container-presentation-component/SKILL.md` | Scaffolds React components using the Container/Presentation pattern with TypeScript, Storybook, and SCSS. |
+| **Skill** | `building-components` | `.agents/skills/building-components/SKILL.md` | Vercel `components.build` upstream: guide for accessible, composable UI components (APIs, design tokens, styling, state, docs, npm/registry publishing). Includes 14 reference files loaded on demand. |
 | **Skill** | `react-audit-grep-patterns` | `.agents/skills/react-audit-grep-patterns/SKILL.md` | Verified grep scan command library for auditing React codebases before React 18/19 upgrades. |
 | **Skill** | `react18-lifecycle-patterns` | `.agents/skills/react18-lifecycle-patterns/SKILL.md` | Migration patterns for unsafe React class component lifecycle methods. |
 | **Skill** | `react18-enzyme-to-rtl` | `.agents/skills/react18-enzyme-to-rtl/SKILL.md` | Behavior-driven Enzyme-to-React Testing Library migration patterns for React 18+. |

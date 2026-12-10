@@ -3294,6 +3294,20 @@
       "created_at": "2026-12-10T09:13:09.879906+00:00",
       "updated_at": "2026-12-10T09:13:09.879906+00:00",
       "description": ""
+    },
+    "building-components": {
+      "name": "building-components",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "remote",
+      "source_url": "https://github.com/vercel/components.build.git",
+      "source_subpath": "skills/building-components",
+      "ref": "main",
+      "commit": "0861fbcfe4f78c50eaafc202f5fb7661d641ddff",
+      "target_path": ".agents/skills/building-components",
+      "created_at": "2026-12-10T09:14:59.732635+00:00",
+      "updated_at": "2026-12-10T09:14:59.732635+00:00",
+      "description": ""
     }
   }
 }

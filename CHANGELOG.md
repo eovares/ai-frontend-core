@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **skills**: Added `building-components` from `vercel/components.build` (`skills/building-components`, upstream content kept, 14 reference files). Its scripts and hook in that repo are not imported.
 - **skills**: Added `vercel-sandbox` from `vercel/sandbox` (`skills/sandbox`, upstream content kept). Its frontmatter `name` is `vercel-sandbox` instead of `sandbox`, to match the directory and avoid the existing `sandbox` instruction name.
 - **skills**: Added nine Vercel skills from `vercel-labs/agent-skills` as remote resources (unchanged upstream content): `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `writing-guidelines`. Registry provenance and catalog entries added; `vercel-composition-patterns` and `vercel-react-native-skills` have their multi-line frontmatter `description` collapsed to one line so the hub parser reads it, and the `vercel-optimize` scripts are marked executable.
 - **skills**: Added `export-design-tokens` skill to export the DTCG tokens in `tokens/` as docs (`docs/design-system/design-tokens/`) or as one HTML file in `dist/`, with update and prune modes, the `export_design_tokens.py` exporter and its unit tests, registry provenance and catalog entry.

@@ -8,6 +8,10 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 
 ## [Unreleased]
 
+### Changed
+- **skills**: Renamed `export-design-tokens` to `generate-design-token-docs`, since the skill generates design-token documentation (Markdown or HTML) and updates it when tokens change. The folder, registry key, catalog row, `profiles.json` and `core.json` test target (`generate-design-token-docs-tests`) follow the new name. The exporter script keeps its file name `export_design_tokens.py`. Earlier entries keep the old name.
+- **skills**: `generate-design-token-docs` now ends with a user-invoked pointer to `/sync-figma-token` for any Figma write, and does not call that skill itself.
+
 ### Added
 - **skills**: Added 14 skills from `vercel/vercel` (`vercel-cli`, `cli-ux`, two `.vc` automation skills), `vercel-labs/autoship`, `vercel-labs/agentic-commerce-skills` (`ucp`), `vercel/workflow` (8 skills) and 13 from `vercel/ai/skills` as remote resources, upstream content unchanged. Known audit items kept for review: hardcoded example model IDs in `capture-api-response-test-fixture`, `develop-ai-functions-example`, `update-provider-models` and `workflow`; assistant-coupled wording in `internal-dev-workbench`.
 - **skills**: Added 13 skills from `vercel-labs/agent-browser` (`skills/agent-browser`, `skill-data/*`, `.agents/skills/technical-writer`) with upstream content kept. Names prefixed `agent-browser-` (except the main `agent-browser`) to avoid clashes with the `vercel-sandbox`, `modern-web-guidance`, `vercel` MCP and `core` schema entries; frontmatter `name` set to match each folder.

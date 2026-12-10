@@ -83,7 +83,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: spec/ and openspec/ are a rule in every target repository: versioned, never ignored
 - **docs**: SDD spec tracks guide: workflow commands, diagrams and skills involved for OpenSpec and SDD lite
 - **docs**: SDD, OpenSpec and cross-repo guides are generic: placeholders instead of project names, no per-project status
-- **skills**: Hub resources are project-neutral: generate-design-token-docs reads the default brand from the resolver, neutral CSS names; generic fixtures, instruction and prompt
+- **skills**: Hub resources are project-neutral: generic `tokens` instruction and `new-web-component` prompt. The scripts of `generate-design-token-docs` and `create-token-themes` are an exception and stay project-specific
 
 ### Fixed
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).

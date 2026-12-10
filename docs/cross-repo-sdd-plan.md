@@ -81,7 +81,7 @@ Why: it uses the published package as the contract the research points to, keeps
 | Phase | Deliverable | Done when |
 | :--- | :--- | :--- |
 | 0. Done | `spec/`, `openspec/`, `docs/adr/` in both repositories; ADR 0002; OpenSpec skills in the hub; `peerDependency` on tokens in components | Committed |
-| 1. Channel | Issue templates in both repositories (`token-request`, `token-available`, `feedback`, `spec-change`) with fields: Atomic level, operation, reason, acceptance criteria, consumer. Labels: those four plus `accepted`, `breaking` | A test Issue in each repository has every field |
+| 1. Channel (done 2026-12-10) | Issue forms in `.github/ISSUE_TEMPLATE/` (tokens: `token-request`, `spec-change`, `feedback`; components: `token-available`, `spec-change`, `feedback`) and the six labels in both repositories. Planned: in both repositories (`token-request`, `token-available`, `feedback`, `spec-change`) with fields: Atomic level, operation, reason, acceptance criteria, consumer. Labels: those four plus `accepted`, `breaking` | A test Issue in each repository has every field |
 | 2. Skill | Hub skill `repo-bridge`: `get`, `create`, `update`, `deprecate`, `feedback` over `gh`, with the target repository from a config file and no hard-coded owner; never writes to the other repository's files | The skill opens and reads an Issue in the other repository from an agent session |
 | 3. First pilot | The `warning` pressed token: `token-request` from components, OpenSpec change in tokens (`/openspec-ff-change`), publish, bump in components | Issue closed with a version and a PR in each repository |
 | 4. Drift checks | CI in components: every `var(--ds-…)` exists in the installed tokens; `openspec validate --all --strict` in both | A missing token fails CI |

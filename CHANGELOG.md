@@ -47,6 +47,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **sync**: Add auto-commit skill, auto-commit-runner agent (in minimal profile), and deterministic sync_context.py script for context-sync
 - **skills**: Add session-commit skill: commit this session's edits in logical batches, immediately, vendor-neutral
 - **hooks**: Per-session scoped auto-commit: `session-ledger` (records edited files, commits only those) and `ai-hook-adapter` (Claude Code, Gemini CLI, Cursor payloads)
+- **sync**: Documented the macOS LaunchAgent that runs auto-core-pull every 15 minutes (setup, verification and removal) in the auto-core-pull skill and the hub guide
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.

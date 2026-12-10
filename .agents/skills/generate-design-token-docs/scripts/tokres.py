@@ -1,7 +1,18 @@
 import json, os, re, glob
-# DESIGN_TOKENS_REPO: root of the design-tokens repo (default: current directory). DTOKENS_BRAND: brand file (default: sea).
+# DESIGN_TOKENS_REPO: root of the tokens repo (default: current directory). DTOKENS_BRAND: brand file name in tokens/themes/brands/ (default: the resolver's brand default, else the first brand file).
 ROOT = os.path.join(os.path.abspath(os.environ.get('DESIGN_TOKENS_REPO', os.getcwd())), 'tokens')
-BRAND = os.environ.get('DTOKENS_BRAND', 'sea')
+def _default_brand():
+    # The DTCG resolver's brand modifier default, else the first brand file in alphabetical order.
+    for p in sorted(glob.glob(os.path.join(os.path.dirname(ROOT), '*.resolver.json'))):
+        try:
+            d = json.load(open(p)).get('modifiers', {}).get('brand', {}).get('default')
+        except (OSError, ValueError):
+            d = None
+        if d:
+            return d
+    files = sorted(glob.glob(os.path.join(ROOT, 'themes', 'brands', '*.tokens.json')))
+    return os.path.basename(files[0])[:-len('.tokens.json')] if files else ''
+BRAND = os.environ.get('DTOKENS_BRAND') or _default_brand()
 def walk(d, prefix, out):
     if isinstance(d, dict):
         if '$value' in d:

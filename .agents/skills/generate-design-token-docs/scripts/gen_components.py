@@ -121,8 +121,8 @@ def esc_code(s):
 
 CSS = open(os.path.join(SKILL_ASSETS,'themes.html'), encoding='utf-8').read()
 CSS = CSS[CSS.index('<style>')+len('<style>'):CSS.index('</style>')]
-CSS = CSS.replace('#285A8D','var(--sea-brand)').replace('#84AFDD','var(--sea-brand-dark)').replace('#A8CBF2','var(--sea-link-dark)')
-CSS = ':root{--sea-brand:#285A8D;--sea-brand-dark:#84AFDD;--sea-link-dark:#A8CBF2}\n' + CSS
+CSS = CSS.replace('#285A8D','var(--doc-brand)').replace('#84AFDD','var(--doc-brand-dark)').replace('#A8CBF2','var(--doc-link-dark)')
+CSS = ':root{--doc-brand:#285A8D;--doc-brand-dark:#84AFDD;--doc-link-dark:#A8CBF2}\n' + CSS
 CSS += specimens.CSS
 CSS += instances.CSS
 CSS += _rows.CSS
@@ -136,7 +136,7 @@ CSS += '''
 .chip.s-pressed{background:#E3E6EA}
 .chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
 .chip.s-disabled{color:#8A909C;background:#F6F7F9}
-.chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
+.chip.s-selected{border-color:var(--doc-brand);color:var(--doc-brand)}
 .chip.s-error{border-color:#B42318;color:#B42318}
 .band{background:var(--surface-sunken);padding:64px 0}
 .block{padding:40px 0}
@@ -164,14 +164,14 @@ td code{font-family:var(--font-mono);font-size:12px}
 .anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
-.panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
+.panel.light .sx{background:var(--doc-brand);color:#FFFFFF}
 .panel.light .sx.s-hover{background:#1A446E;color:#FFFFFF}
 .panel.light .sx.s-pressed{background:#0D2F50;color:#FFFFFF}
-.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:3px}
+.panel.light .sx.s-focus{outline:2px solid var(--doc-brand);outline-offset:3px}
 .panel.light .sx.s-disabled{background:#F6F7F9;color:#8A909C;border-color:#E3E6EA}
-.panel.light .sx.s-selected{background:#FFFFFF;color:var(--sea-brand);border-color:var(--sea-brand)}
+.panel.light .sx.s-selected{background:#FFFFFF;color:var(--doc-brand);border-color:var(--doc-brand)}
 .panel.light .sx.s-error{background:#FFFFFF;color:#B42318;border-color:#B42318}
-.panel.dark .sx{background:var(--sea-brand-dark);color:#0E1117}
+.panel.dark .sx{background:var(--doc-brand-dark);color:#0E1117}
 .panel.dark .sx.s-hover{background:#A8CBF2;color:#0E1117}
 .panel.dark .sx.s-pressed{background:#C6E1FF;color:#0E1117}
 .panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:3px}
@@ -611,7 +611,7 @@ Rules that apply to every page:
 - Hover and pressed change the background only; text, icon and border never change on hover.
 - Every token name in a table is a semantic name checked against `tokens/semantic/`. A dash (—) means no token: a rule, an open question or a behavior.
 - The page text is English. The values come from `tokens/`; the HTML colors are visual proxies.
-- The Light and Dark columns show the sea brand. The brand roles (`background.brand` with its hover and pressed states, `text.brand`, `icon.brand`, `border.selected`, `border.focus`) and every token that points to them change with orchid and jungle; read those values from the brand files in `dist/`.
+- The Light and Dark columns show the default brand (`DTOKENS_BRAND`, else the resolver's brand default). The brand roles (`background.brand` with its hover and pressed states, `text.brand`, `icon.brand`, `border.selected`, `border.focus`) and every token that points to them change with the other brands; read those values from the brand files in `dist/`.
 
 Source: the components definitions markdown (`SRC` in `gen_components.py`): definitions, token tables and behaviors.
 

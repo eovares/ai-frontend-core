@@ -74,7 +74,7 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 
 - `DESIGN_TOKENS_REPO`: root of the repo that has `tokens/`. Default: the current directory.
 - `DTOKENS_COMPONENTS_SRC`: components definitions markdown. Default: `<repo>/.agents/context/design-tokens-components.md`.
-- `DTOKENS_BRAND`: brand file read from `tokens/themes/brands/` for the component values. Default: `sea`.
+- `DTOKENS_BRAND`: brand file read from `tokens/themes/brands/` for the component values. Default: the `default` of the resolver's `brand` modifier, else the first brand file.
 
 `gen_components.py` writes the 20 component pages and the divider into `assets/examples/`, and `overview.md` into `<repo>/docs/design-system/design-tokens/components/`. It does not write `figma-page-templates.md`: that file is maintained by hand in the repo, and the run prints `figma-page-templates.md not written`. `check_specimen_pairs.py` runs the generator and fails on a contrast below 4.5:1 for text or 3:1 for non-text, or on a token that the page needs and the tokens do not have.
 
@@ -82,15 +82,15 @@ DESIGN_TOKENS_REPO=<repo> python3 <skill>/scripts/check_specimen_pairs.py
 
 - `scripts/export_design_tokens.py`: the exporter (Markdown and HTML, dry run, update, prune), rendering per-module `v<version> · <status>` lifecycle badges and leaf-token lifecycle notes across all 4 tiers (`foundations`, `semantics`, `themes`, `components`) from `$extensions["com.design-system.lifecycle"]`.
 - `scripts/test_export_design_tokens.py`: unit tests for the exporter.
-- `scripts/gen_components.py`: generator of the 20 `component-*.html` pages and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `overview.md` in `docs/design-system/design-tokens/components/` of the tokens repo. It does not write `figma-page-templates.md` (maintained by hand, CMP-93). Importing it runs the whole generation.
+- `scripts/gen_components.py`: generator of one `component-*.html` page per component and `divider-components.html` (Specimen, tokens table, notes). It reads `.agents/context/design-tokens-components.md` and `tokens/`, writes the pages to `assets/examples/`, and also writes `overview.md` in `docs/design-system/design-tokens/components/` of the tokens repo. It does not write `figma-page-templates.md` (maintained by hand, CMP-93). Importing it runs the whole generation.
 - `scripts/a11y.py`: the Accessibility block, the ARIA attribute in each state caption, dropped rows, rules without a token and the TBD list, and the Component tokens table. `scripts/rows.py`: extra Specimen rows (roles, groups, placements, error summary).
-- `scripts/instances.py`, `scripts/specimens.py`, `scripts/tokres.py`: real instances, Specimen blocks and token resolution (light and dark, brand sea by default) used by the generator.
+- `scripts/instances.py`, `scripts/specimens.py`, `scripts/tokres.py`: real instances, Specimen blocks and token resolution (light and dark, the default brand) used by the generator.
 - `scripts/check_examples_fresh.py`: fails when the saved pages in `assets/examples/` differ from what `gen_components.py` produces now, printing a short diff per stale page. It restores every file afterwards; `--update` keeps the regenerated pages (read the diff first). The generator output is deterministic, so the check does not flap.
 - `scripts/check_specimen_pairs.py`: contrast check of every Specimen cell (4.5:1 text, 3:1 non-text, disabled exempt) and missing-token check. It runs the generator first, so it rewrites the pages; exit status 1 on any failure.
 
 ## Regenerating the component pages
 
-Environment variables: `DESIGN_TOKENS_REPO` (root of the tokens repo, default the current directory), `DTOKENS_COMPONENTS_SRC` (definitions markdown) and `DTOKENS_BRAND` (default `sea`). Back up `assets/examples/component-*.html` and the two files in `docs/design-system/design-tokens/components/` first, because they are overwritten. Run `python3 scripts/check_specimen_pairs.py` from the tokens repo; expect `failures: 0`.
+Environment variables: `DESIGN_TOKENS_REPO` (root of the tokens repo, default the current directory), `DTOKENS_COMPONENTS_SRC` (definitions markdown) and `DTOKENS_BRAND` (default: the resolver's brand default). Back up `assets/examples/component-*.html` and the two files in `docs/design-system/design-tokens/components/` first, because they are overwritten. Run `python3 scripts/check_specimen_pairs.py` from the tokens repo; expect `failures: 0`.
 - `assets/examples/`: example pages from one brand (Sea); not part of the export.
 - `scripts/gen_components.py`: generates the component pages and their markdown templates.
 - `scripts/instances.py`, `scripts/specimens.py`: build the example instances and specimen cells used by the generator.
@@ -105,4 +105,4 @@ Environment variables: `DESIGN_TOKENS_REPO` (root of the tokens repo, default th
 - The dark-mode colours of the HTML are approximations. They are not read from `tokens/`.
 - The component pages use the brand colours of the Sea theme as CSS variables, so they are not yet regenerated for other brands.
 - The Definition texts come from the token files, so they must be written there first. A `$description` with no blank line shows as one lead paragraph.
-- Exporting `themes` keeps the first definition of a repeated name and reports the rest as warnings. The brand files (sea, orchid, jungle) repeat the same contract slot names, so those warnings are expected. The exporter cannot load one brand at a time yet. Every run reads all the token folders, so these warnings also appear when only Foundations is exported.
+- Exporting `themes` keeps the first definition of a repeated name and reports the rest as warnings. The brand files repeat the same contract slot names, so those warnings are expected. The exporter cannot load one brand at a time yet. Every run reads all the token folders, so these warnings also appear when only Foundations is exported.

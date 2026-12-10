@@ -125,7 +125,7 @@ Every token module across all 4 tiers (`foundations`, `semantics`, `themes`, `co
 | :--- | :--- | :--- | :--- | :--- |
 | **Foundations** | `tokens/base/` | Single root group (or document root) | Internal scale revisions (`draft`/`stable`) | Capped at global `minor` / `patch` (private layer) |
 | **Semantics** | `tokens/semantic/` | Document root (multi-group files) or single root group | Public role API contract | Drives global `major` on `stable` breaking changes |
-| **Themes** | `tokens/themes/` | Document root (avoids colliding on shared `brand` root) | Independent mode/brand maturity (`sea`, `orchid`, `jungle`) | Drives global `major` on `stable` breaking changes |
+| **Themes** | `tokens/themes/` | Document root (avoids colliding on shared `brand` root) | Independent mode and brand maturity (one file per brand) | Drives global `major` on `stable` breaking changes |
 | **Components** | `tokens/components/` | Component root group | Independent per-component contract | Drives global `major` on `stable` breaking changes |
 
 - **Allowed `status` values**: `draft` (`0.y.z`), `beta` (`0.y.z` or `>=1.0.0`), `stable` (`>=1.0.0`), `deprecated` (paired with native DTCG `$deprecated`).

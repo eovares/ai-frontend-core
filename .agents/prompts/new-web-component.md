@@ -4,9 +4,9 @@
 Design and implement a production-ready Lit 3 Web Component in TypeScript with Shadow DOM accessibility, design token styling, and unit/E2E test coverage.
 
 ## Inputs
-- `component_tag`: Custom element tag name (must include a hyphen, e.g., `ds-button`).
+- `component_tag`: Custom element tag name (must include a hyphen, e.g., `<prefix>-button`).
 - `requirements`: Functional props, slots, events, and visual states.
-- `tokens_prefix`: CSS custom property prefix (e.g., `--ds-`).
+- `tokens_prefix`: CSS custom property prefix (e.g., `--<prefix>-`).
 - `interactive_pattern`: Applicable ARIA pattern (button, dialog, combobox, tabs, etc.).
 
 ## Checklist / Execution Steps

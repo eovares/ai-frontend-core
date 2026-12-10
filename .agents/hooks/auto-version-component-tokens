@@ -30,6 +30,6 @@ if [ -f "$VERSION_SCRIPT" ]; then
   python3 "$VERSION_SCRIPT" --tokens "$ROOT/tokens" --tier all --auto --stage
 fi
 
-if [ -f "$VALIDATE_SCRIPT" ] && [ -d "$ROOT/tokens" ]; then
-  python3 "$VALIDATE_SCRIPT" "$ROOT/tokens"
+if [ -f "$VALIDATE_SCRIPT" ] && [ -f "$ROOT/tokens.resolver.json" ]; then
+  python3 "$VALIDATE_SCRIPT" "$ROOT/tokens.resolver.json"
 fi

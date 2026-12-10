@@ -139,6 +139,19 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `react19-test-patterns` | `.agents/skills/react19-test-patterns/SKILL.md` | React 19 test migration patterns (`act()` imports, `Simulate` removal, StrictMode). |
 | **Skill** | `react-container-presentation-component` | `.agents/skills/react-container-presentation-component/SKILL.md` | Scaffolds React components using the Container/Presentation pattern with TypeScript, Storybook, and SCSS. |
 | **Skill** | `building-components` | `.agents/skills/building-components/SKILL.md` | Vercel `components.build` upstream: guide for accessible, composable UI components (APIs, design tokens, styling, state, docs, npm/registry publishing). Includes 14 reference files loaded on demand. |
+| **Skill** | `agent-browser` | `.agents/skills/agent-browser/SKILL.md` | Browser automation CLI for AI agents: navigate, fill forms, click, screenshot, extract data and test web apps. agent-browser upstream. |
+| **Skill** | `agent-browser-core` | `.agents/skills/agent-browser-core/SKILL.md` | agent-browser upstream: core usage guide (snapshot-and-ref workflow, interaction, extraction, tabs, auth, parallel sessions). Heavy: long reference. |
+| **Skill** | `agent-browser-vercel` | `.agents/skills/agent-browser-vercel/SKILL.md` | agent-browser upstream: testing Vercel deployments behind Deployment Protection or feature-flag variants. |
+| **Skill** | `agent-browser-vercel-sandbox` | `.agents/skills/agent-browser-vercel-sandbox/SKILL.md` | agent-browser upstream: agent-browser and Chrome inside Vercel Sandbox microVMs. Distinct from `vercel-sandbox` (vercel/sandbox). |
+| **Skill** | `agent-browser-webmcp-gen` | `.agents/skills/agent-browser-webmcp-gen/SKILL.md` | agent-browser upstream: builds and validates experimental WebMCP page tools (`webmcp.init.js`). |
+| **Skill** | `agent-browser-agentcore` | `.agents/skills/agent-browser-agentcore/SKILL.md` | agent-browser upstream: running agent-browser on AWS Bedrock AgentCore cloud browsers. |
+| **Skill** | `agent-browser-poppy` | `.agents/skills/agent-browser-poppy/SKILL.md` | agent-browser upstream: joining a controlled browser to a Personal Agent Protocol session (`poppy join`). |
+| **Skill** | `agent-browser-slack` | `.agents/skills/agent-browser-slack/SKILL.md` | agent-browser upstream: Slack unreads, messages and conversation search through the browser. |
+| **Skill** | `agent-browser-electron` | `.agents/skills/agent-browser-electron/SKILL.md` | agent-browser upstream: automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify). |
+| **Skill** | `agent-browser-derive-client` | `.agents/skills/agent-browser-derive-client/SKILL.md` | agent-browser upstream: deriving a client from browser automation runs. |
+| **Skill** | `agent-browser-dogfood` | `.agents/skills/agent-browser-dogfood/SKILL.md` | agent-browser upstream: exploratory testing, QA and bug hunts on web apps. |
+| **Skill** | `agent-browser-modern-web-guidance` | `.agents/skills/agent-browser-modern-web-guidance/SKILL.md` | agent-browser upstream: modern web guidance variant. Distinct from `modern-web-guidance` (GoogleChrome). |
+| **Skill** | `agent-browser-technical-writer` | `.agents/skills/agent-browser-technical-writer/SKILL.md` | agent-browser upstream: technical writing skill from the repo's own `.agents/skills`. |
 | **Skill** | `react-audit-grep-patterns` | `.agents/skills/react-audit-grep-patterns/SKILL.md` | Verified grep scan command library for auditing React codebases before React 18/19 upgrades. |
 | **Skill** | `react18-lifecycle-patterns` | `.agents/skills/react18-lifecycle-patterns/SKILL.md` | Migration patterns for unsafe React class component lifecycle methods. |
 | **Skill** | `react18-enzyme-to-rtl` | `.agents/skills/react18-enzyme-to-rtl/SKILL.md` | Behavior-driven Enzyme-to-React Testing Library migration patterns for React 18+. |

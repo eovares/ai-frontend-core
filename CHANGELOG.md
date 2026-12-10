@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **skills**: Added 13 skills from `vercel-labs/agent-browser` (`skills/agent-browser`, `skill-data/*`, `.agents/skills/technical-writer`) with upstream content kept. Names prefixed `agent-browser-` (except the main `agent-browser`) to avoid clashes with the `vercel-sandbox`, `modern-web-guidance`, `vercel` MCP and `core` schema entries; frontmatter `name` set to match each folder.
 - **skills**: Added `building-components` from `vercel/components.build` (`skills/building-components`, upstream content kept, 14 reference files). Its scripts and hook in that repo are not imported.
 - **skills**: Added `vercel-sandbox` from `vercel/sandbox` (`skills/sandbox`, upstream content kept). Its frontmatter `name` is `vercel-sandbox` instead of `sandbox`, to match the directory and avoid the existing `sandbox` instruction name.
 - **skills**: Added nine Vercel skills from `vercel-labs/agent-skills` as remote resources (unchanged upstream content): `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `writing-guidelines`. Registry provenance and catalog entries added; `vercel-composition-patterns` and `vercel-react-native-skills` have their multi-line frontmatter `description` collapsed to one line so the hub parser reads it, and the `vercel-optimize` scripts are marked executable.

@@ -174,6 +174,11 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `forms-specialist` | `.agents/skills/forms-specialist/SKILL.md` | Form labels, validation, accessible error announcements, multi-step wizards, and autocomplete. |
 | **Skill** | `tables-data-specialist` | `.agents/skills/tables-data-specialist/SKILL.md` | Data tables and grids: semantic headers, scope, captions, column sorting, and responsive tables. |
 | **Skill** | `data-visualization-accessibility` | `.agents/skills/data-visualization-accessibility/SKILL.md` | Charts, graphs, and dashboards: SVG ARIA, table alternatives, CVD-safe palettes, and keyboard navigation. |
+| **Skill** | `vercel-react-best-practices` | `.agents/skills/vercel-react-best-practices/SKILL.md` | Vercel upstream: React and Next.js performance guidelines for writing, reviewing and refactoring components, data fetching and bundles. Heavy: large context footprint. |
+| **Skill** | `vercel-composition-patterns` | `.agents/skills/vercel-composition-patterns/SKILL.md` | Vercel upstream: React composition patterns (compound components, context, avoiding boolean prop proliferation) for scalable component APIs. |
+| **Skill** | `vercel-react-view-transitions` | `.agents/skills/vercel-react-view-transitions/SKILL.md` | Vercel upstream: React View Transition API guidance (`ViewTransition`, transition types, shared-element and route animations). Heavy: large context footprint. |
+| **Skill** | `vercel-react-native-skills` | `.agents/skills/vercel-react-native-skills/SKILL.md` | Vercel upstream: React Native and Expo best practices for performant lists, animations and native modules. Heavy: large context footprint. |
+| **Skill** | `web-design-guidelines` | `.agents/skills/web-design-guidelines/SKILL.md` | Vercel upstream: reviews UI code against Web Interface Guidelines (accessibility, UX, best practices). |
 | **Skill** | `ci-accessibility` | `.agents/skills/ci-accessibility/SKILL.md` | CI/CD automated accessibility pipelines: axe-core baselines, SARIF reports, and regression PR gating. |
 
 ---
@@ -230,6 +235,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `documentation-writer` | `.agents/skills/documentation-writer/SKILL.md` | Diátaxis documentation authoring framework (Tutorials, How-Tos, Technical References, Concept Explanations). |
 | **Skill** | `docs-sync-audit` | `.agents/skills/docs-sync-audit/SKILL.md` | Read-only documentation drift auditor checking code implementation vs. documentation claims. |
 | **Skill** | `create-readme` | `.agents/skills/create-readme/SKILL.md` | Scaffolds comprehensive, standardized project `README.md` documents. |
+| **Skill** | `writing-guidelines` | `.agents/skills/writing-guidelines/SKILL.md` | Vercel upstream: reviews docs and prose against the Writing Guidelines (style, voice and tone). |
 | **Skill** | `create-architectural-decision-record` | `.agents/skills/create-architectural-decision-record/SKILL.md` | Creates Architectural Decision Record (ADR) documents for AI-optimized architecture decision documentation. |
 | **Skill** | `acquire-codebase-knowledge` | `.agents/skills/acquire-codebase-knowledge/SKILL.md` | Maps, documents, and onboards into an existing codebase with multi-language scanner (`scripts/scan.py`) and templates. |
 
@@ -404,6 +410,9 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `github-release` | `.agents/skills/github-release/SKILL.md` | Guides end-to-end releases of GitHub libraries with SemVer versioning and Keep a Changelog. |
 | **Skill** | `npm-trusted-publishing` | `.agents/skills/npm-trusted-publishing/SKILL.md` | Configures and troubleshoots npm trusted publishing (OIDC) in GitHub Actions without long-lived tokens. |
 | **Skill** | `vercel-deploy` | `.agents/skills/vercel-deploy/SKILL.md` | Deploys web applications and preview/production builds to Vercel. |
+| **Skill** | `deploy-to-vercel` | `.agents/skills/deploy-to-vercel/SKILL.md` | Vercel upstream: deploys apps and websites to Vercel and returns the link (production or preview). |
+| **Skill** | `vercel-cli-with-tokens` | `.agents/skills/vercel-cli-with-tokens/SKILL.md` | Vercel upstream: manages projects with the Vercel CLI using access tokens (no interactive login), including environment variables. |
+| **Skill** | `vercel-optimize` | `.agents/skills/vercel-optimize/SKILL.md` | Vercel upstream: cost and performance optimization for deployed Next.js, SvelteKit, Nuxt and Astro apps, grounded in metrics and code scans. Heavy: large context footprint. |
 
 #### 6.2. Dependency Automation & Supply Chain (Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |

@@ -13,7 +13,7 @@ Rules for both tracks:
 
 1. **One truth per capability.** If a capability exists in `openspec/specs/`, a lite spec refers to it and does not redefine it.
 2. **Promotion.** A lite spec that turns out to describe durable behaviour is rewritten as an OpenSpec change. Both use numbered requirements (`R1`) and acceptance criteria (`AC1`).
-3. **Shared gates.** The owner accepts the Issue, a test fails before the change, the verification suite passes, and the pull request links the Issue.
+3. **Shared gates.** The owner accepts the Issue, a test fails before the change, the verification suite passes, and the change reaches `main` through one pull request per repository that links the Issue (no direct push; see `AGENTS.md`, rule 11).
 4. **A fix with no behaviour change** (a typo, a build script) needs no spec: Issue and PR.
 5. **A lasting reason** is an ADR in `docs/adr/`.
 6. A spec is never copied into the other repository. The other repository reads it through its Issue or its published package.

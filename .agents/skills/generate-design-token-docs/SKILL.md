@@ -1,5 +1,5 @@
 ---
-name: export-design-tokens
+name: generate-design-token-docs
 description: Exports the design tokens in tokens/ (W3C DTCG JSON) as documentation, either Markdown files under docs/design-system/design-tokens/ or one self-contained HTML file under dist/, and updates existing exports when the tokens change. Asks first whether to export as docs or HTML; HTML exports Foundations by default and asks whether to add Semantics, Components or Themes. Use when asked to document, export, render, show or update the design tokens as docs or HTML. Do not use to edit token JSON (use design-tokens-workflow), to validate token files (use design-tokens), or to sync Figma variables (use sync-figma-token or cc-figma-tokens).
 compatibility: Python 3.9+ (standard library only). Reads a tokens/ folder with the parts base or foundations, semantic or semantics, components and themes.
 metadata:

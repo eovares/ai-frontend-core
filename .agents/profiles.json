@@ -54,7 +54,7 @@
       "skills": [
         "design-tokens",
         "design-tokens-workflow",
-        "export-design-tokens",
+        "generate-design-token-docs",
         "brand-palette-from-images",
         "atomic-and-subatomic-design",
         "cc-figma-tokens",
@@ -90,7 +90,7 @@
         "atomic-and-subatomic-design",
         "design-tokens",
         "design-tokens-workflow",
-        "export-design-tokens",
+        "generate-design-token-docs",
         "aria-specialist",
         "wai-aria-apg",
         "keyboard-navigator",
@@ -135,7 +135,7 @@
       "skills": [
         "cc-figma-component",
         "cc-figma-tokens",
-        "export-design-tokens",
+        "generate-design-token-docs",
         "sync-figma-token",
         "figma-use",
         "rad-spacing",

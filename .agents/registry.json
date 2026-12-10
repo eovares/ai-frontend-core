@@ -1891,13 +1891,13 @@
       "updated_at": "2026-12-03T22:46:57.443493+00:00",
       "description": "-"
     },
-    "export-design-tokens": {
-      "name": "export-design-tokens",
+    "generate-design-token-docs": {
+      "name": "generate-design-token-docs",
       "type": "skill",
       "layer": "domain",
       "origin": "user",
       "author": "Edward Ovares",
-      "target_path": ".agents/skills/export-design-tokens",
+      "target_path": ".agents/skills/generate-design-token-docs",
       "created_at": "2026-12-04T02:55:36.425910+00:00",
       "updated_at": "2026-12-04T02:55:36.425910+00:00",
       "description": "Exports the DTCG design tokens in tokens/ to docs/design-system/design-tokens/ (Markdown tree) or to one HTML file in dist/ (Foundations by default; Semantics, Components and Themes on request), and updates existing exports from the tokens. Script: export_design_tokens.py (with unit tests)."

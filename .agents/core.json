@@ -27,14 +27,14 @@
       "optional": false
     },
     {
-      "name": "export-design-tokens-tests",
+      "name": "generate-design-token-docs-tests",
       "command": [
         "python3",
         "-m",
         "unittest",
         "discover",
         "-s",
-        ".agents/skills/export-design-tokens/scripts",
+        ".agents/skills/generate-design-token-docs/scripts",
         "-p",
         "test_*.py"
       ],

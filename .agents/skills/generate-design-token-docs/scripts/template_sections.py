@@ -7,7 +7,7 @@ import os
 import re
 from html.parser import HTMLParser
 
-EXAMPLE_REPO_DIR = 'ai-frontend-core/.agents/skills/export-design-tokens/assets/examples/'
+EXAMPLE_REPO_DIR = 'ai-frontend-core/.agents/skills/generate-design-token-docs/assets/examples/'
 WANT = ['Overview', "Do and don't", 'Content', 'Accessibility', 'Rules without a token', 'Cross-cutting checks', 'Not drawn']
 
 # CMP-88: which template section is drawn in Figma, pending, or documentation only.

@@ -89,6 +89,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: SDD, OpenSpec and cross-repo guides are generic: placeholders instead of project names, no per-project status
 - **skills**: Hub resources are project-neutral: generic `tokens` instruction and `new-web-component` prompt. The scripts of `generate-design-token-docs` and `create-token-themes` are an exception and stay project-specific
 - **rules**: Target repositories integrate to main through one PR per repository (branch, CI, owner merges, branch deleted); no direct push
+- **docs**: ADR-0002 accepted: skills for procedures, few agents, no approval agent
 
 ### Fixed
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).

@@ -57,7 +57,7 @@ Commit: keep `session-commit` as the default and `auto-commit` for runners; do n
 
 Merge and publish are never started by an agent on its own: both need the owner's request.
 
-Status: steps 1 to 3 are built (skills `create-pull-request`, `local-ci`, `merge-pull-request`, in the `minimal` profile). Steps 4 to 6 are not.
+Status: option B is **accepted** (2026-12-10, [ADR-0002](./adr/0002-skills-for-procedures-few-agents.md)). Steps 1 to 3 are built (skills `create-pull-request`, `local-ci`, `merge-pull-request`, in the `minimal` profile). Steps 4 to 6 are not.
 
 ## 5. Decisions for the owner
 

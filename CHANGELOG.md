@@ -92,6 +92,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: ADR-0002 accepted: skills for procedures, few agents, no approval agent
 - **docs**: Branch protection guide rewritten as a basic, generic guide with optional code coverage
 - **docs**: Branch protection guide covers rulesets, private package access in CI and blocked merges
+- **docs**: Branch protection guide lists the repository pull request settings
 
 ### Fixed
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).

@@ -32,7 +32,20 @@ The names below are the classic ones. In a ruleset, "Allow force pushes: Off" is
 
 **Status checks:** search for the job name shown in a pull request, not the workflow file name. A job without `name:` is listed by its id.
 
-Also in Settings → General → Pull Requests: turn on **Automatically delete head branches**.
+### Repository pull request settings
+
+Settings → General → Pull Requests:
+
+| Setting                                       | Value | Why                                                 |
+| :-------------------------------------------- | :---- | :-------------------------------------------------- |
+| Allow squash merging                          | On    | One commit per pull request on `main`               |
+| Allow merge commits                           | Off   | Leaves squash as the only way to merge              |
+| Allow rebase merging                          | Off   | Leaves squash as the only way to merge              |
+| Always suggest updating pull request branches | On    | Shows **Update branch** when `main` has moved ahead |
+| Automatically delete head branches            | On    | Deletes the remote branch after the merge           |
+| Allow auto-merge                              | Off   | A person decides each merge                         |
+
+**Update branch** only suggests: pressing it adds `main` to the branch and runs CI again, so pull before you keep working locally. GitHub does not delete your local branch; delete it yourself or with the `merge-pull-request` skill.
 
 ## 3. Private packages in CI
 

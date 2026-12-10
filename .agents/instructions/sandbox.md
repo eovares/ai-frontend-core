@@ -46,14 +46,16 @@ Untrusted by default: model output, web and file content, imported skills and th
 - Keep sandboxes ephemeral; destroy them when the task ends.
 
 ## 6. Verification
-Run `bash .agents/scripts/verify-sandbox.sh` inside any sandboxed environment. It checks that `~/.ssh`, `~/.aws`, and the Docker socket are not reachable, that writing outside the project fails, and that the Git workspace works.
+Run `bash .agents/scripts/verify-sandbox.sh` inside any sandboxed environment. It checks that:
+- `~/.ssh`, `~/.aws`, and the Docker socket are absent or unreadable.
+- Writing outside the project fails.
+- No environment variable name looks like a key, token, secret, password, or credential (values are never printed).
+- An allowlisted host is reachable, an unlisted host is blocked, and `169.254.169.254` does not answer.
+- The Git workspace works.
 
-The script does **not** check these, so verify them by hand:
-- A request to a host outside the allowlist fails.
-- A request to `169.254.169.254` fails.
-- No unexpected API keys or tokens are present in the environment (inspect names, never print values).
+Adjust it with `SANDBOX_ALLOWED_URL`, `SANDBOX_DENIED_URL`, and `SANDBOX_ALLOWED_ENV` (space-separated names that are expected, such as a scoped gateway key). Run it with Bash from inside the project.
 
-Record what a hijacked agent could still do in the chosen setup.
+A pass covers only these probes. Record what a hijacked agent could still do in the chosen setup.
 
 ## 7. Hybrid `ai-core` Distribution
 - **Local workstation**: `ai-core attach <target> --profile sandbox --mode symlink`

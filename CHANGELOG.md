@@ -60,6 +60,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Added explicit Use when / Do not use for triggers to five skills; audit no longer reports vendor metadata as a warning (kept for upstream sync)
 - **skills**: Neutralized assistant-specific wording in four remote skills (audit-design-system, dependabot, secret-scanning, figma-use-slides); audit now reports 0 warnings
 - **sandbox**: Expanded the sandbox instruction with a threat model, isolation tiers, third-party code rules and manual verification checks, and added it and verify-sandbox.sh to the catalog.
+- **sandbox**: verify-sandbox.sh now checks network egress, the cloud metadata endpoint and secret-like environment variable names, and removes its outside-write probe file.
 
 ### Fixed
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.

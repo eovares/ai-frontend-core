@@ -307,7 +307,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `boost-prompt` | `.agents/skills/boost-prompt/SKILL.md` | Interactive prompt refinement workflow clarifying scope, deliverables, and constraints. |
 | **Skill** | `sandbox-npm-install` | `.agents/skills/sandbox-npm-install/SKILL.md` | Installs npm packages safely on local ext4 inside virtiofs Docker sandboxes. |
 | **Instruction** | `sandbox` | `.agents/instructions/sandbox.md` | Containment rules for AI agents: threat model, isolation tiers, filesystem, egress, secrets, third-party code, and verification. |
-| **Script** | `verify-sandbox.sh` | `.agents/scripts/verify-sandbox.sh` | Containment checks for host secrets, Docker socket, outside writes, and Git workspace access. |
+| **Script** | `verify-sandbox.sh` | `.agents/scripts/verify-sandbox.sh` | Containment checks for host secrets, Docker socket, outside writes, secret-like variables, network egress, metadata endpoint, and Git access. |
 | **Agent** | `prompt-builder.md` | `.agents/agents/prompt-builder.md` | Specialist agent for structuring, refining, and validating reusable prompts. |
 | **Agent** | `meta-agentic-project-scaffold.md` | `.agents/agents/meta-agentic-project-scaffold.md` | Bootstraps and validates agentic project folder hierarchies, instructions, skills, and prompts. |
 | **Agent** | `janitor.md` | `.agents/agents/janitor.md` | Universal codebase janitor for cleanup, dead-code removal, and tech-debt remediation. |

@@ -45,6 +45,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **design-tokens**: Extend automatic DTCG lifecycle and tier-aware SemVer rollup across Foundations, Semantics, Themes, and Components
 - **sync**: Add auto-core-pull skill, core-sync-runner agent, and husky post-commit/post-merge hooks to run ai-core pull automatically when the hub changes
 - **sync**: Add auto-commit skill, auto-commit-runner agent (in minimal profile), and deterministic sync_context.py script for context-sync
+- **skills**: Add session-commit skill: commit this session's edits in logical batches, immediately, vendor-neutral
 - **hooks**: Per-session scoped auto-commit: `session-ledger` (records edited files, commits only those) and `ai-hook-adapter` (Claude Code, Gemini CLI, Cursor payloads)
 
 ### Changed

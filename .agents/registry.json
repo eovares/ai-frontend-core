@@ -3143,6 +3143,17 @@
       "created_at": "2026-12-10T00:00:00+00:00",
       "updated_at": "2026-12-10T00:00:00+00:00",
       "description": "Normalizes vendor hook payloads (Claude Code, Gemini CLI, Cursor) into session-ledger record/commit calls. Fail-safe: unknown fields exit 0."
+    },
+    "session-commit": {
+      "name": "session-commit",
+      "type": "skill",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/session-commit",
+      "created_at": "2026-12-10T00:00:00+00:00",
+      "updated_at": "2026-12-10T00:00:00+00:00",
+      "description": "Commit, in logical batches and immediately, only the files edited in the current session. Vendor-neutral; never pushes."
     }
   }
 }

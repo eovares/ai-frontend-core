@@ -90,7 +90,8 @@ Configuration is `openspec/config.yaml`: `context` and `rules` per artifact (`pr
 ## 5. What is not settled
 
 - **Installing OpenSpec.** It is not installed yet. The `openspec/` folders and `config.yaml` were written by hand from the documentation, so run `openspec validate --all` after installing and fix what it reports.
-- **Where its skills come from.** `openspec init` writes them to `.agents/skills/` (project scope) or to the home folder (global scope), and `openspec update` replaces each built-in skill folder whole. In this workspace `.agents/` is managed by the hub, so decide whether to import the OpenSpec skills into the hub as remote resources or let the CLI install them. Use `--tools none` to write no tool folders.
+- **Where its skills come from.** The 13 OpenSpec skills (`openspec`, `openspec-explore`, `openspec-propose`, `openspec-apply-change`, `openspec-archive-change` and the rest) are imported into the hub from `Fission-AI/OpenSpec` (`skills/`, commit 4c2da48) as remote resources and belong to the `sdd` profile. Mount them with `ai-core attach --profile sdd`. Do not run `openspec init` for skills, and do not run `openspec update`: it would write its own copies. The OpenSpec repository has no agents or hooks to import; its `scripts/` and `.agents/skills/` are maintainer tooling. Refresh with `agents-manager.py update`.
+- **The CLI is still needed.** The skills call the `openspec` command (`allowed-tools: Bash(openspec:*)`), so install it per developer machine with a pinned version.
 - **Pin the version.** OpenSpec releases about weekly and had breaking changes in 1.16, 2.0 and 2.1. Pin an exact version and disable telemetry with `OPENSPEC_TELEMETRY=0`.
 - **Whether `openspec-verify-change` blocks archive** is not stated in the documentation. Treat the CI as the gate.
 - **Stores** (a shared specs repository) are beta. They are not used.

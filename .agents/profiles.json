@@ -227,7 +227,20 @@
         "update-implementation-plan",
         "breakdown-plan",
         "architecture-blueprint-generator",
-        "build-evidence-map"
+        "build-evidence-map",
+        "openspec",
+        "openspec-explore",
+        "openspec-propose",
+        "openspec-new-change",
+        "openspec-continue-change",
+        "openspec-ff-change",
+        "openspec-apply-change",
+        "openspec-update-change",
+        "openspec-sync-specs",
+        "openspec-verify-change",
+        "openspec-archive-change",
+        "openspec-bulk-archive-change",
+        "openspec-onboard"
       ],
       "agents": [
         "spec-miner",

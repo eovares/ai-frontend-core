@@ -452,6 +452,19 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `github-release` | `.agents/skills/github-release/SKILL.md` | Guides end-to-end releases of GitHub libraries with SemVer versioning and Keep a Changelog. |
 | **Skill** | `npm-trusted-publishing` | `.agents/skills/npm-trusted-publishing/SKILL.md` | Configures and troubleshoots npm trusted publishing (OIDC) in GitHub Actions without long-lived tokens. |
 | **Skill** | `vercel-deploy` | `.agents/skills/vercel-deploy/SKILL.md` | Deploys web applications and preview/production builds to Vercel. |
+| **Skill** | `openspec` | `.agents/skills/openspec/SKILL.md` | The starting point for anything OpenSpec. |
+| **Skill** | `openspec-explore` | `.agents/skills/openspec-explore/SKILL.md` | Enter OpenSpec explore mode - a thinking partner for exploring ideas, investigating problems, and clarifying requirements in a project that uses OpenSpec. |
+| **Skill** | `openspec-propose` | `.agents/skills/openspec-propose/SKILL.md` | Propose a new OpenSpec change with all artifacts generated in one step. |
+| **Skill** | `openspec-new-change` | `.agents/skills/openspec-new-change/SKILL.md` | Start a new OpenSpec change using the experimental artifact workflow. |
+| **Skill** | `openspec-continue-change` | `.agents/skills/openspec-continue-change/SKILL.md` | Continue working on an OpenSpec change by creating the next artifact. |
+| **Skill** | `openspec-ff-change` | `.agents/skills/openspec-ff-change/SKILL.md` | Fast-forward through OpenSpec artifact creation. |
+| **Skill** | `openspec-apply-change` | `.agents/skills/openspec-apply-change/SKILL.md` | Implement tasks from an OpenSpec change. |
+| **Skill** | `openspec-update-change` | `.agents/skills/openspec-update-change/SKILL.md` | Update an OpenSpec change by revising its existing planning artifacts and keeping them coherent with one another. |
+| **Skill** | `openspec-sync-specs` | `.agents/skills/openspec-sync-specs/SKILL.md` | Sync delta specs from an OpenSpec change to main specs. |
+| **Skill** | `openspec-verify-change` | `.agents/skills/openspec-verify-change/SKILL.md` | Verify implementation matches OpenSpec change artifacts. |
+| **Skill** | `openspec-archive-change` | `.agents/skills/openspec-archive-change/SKILL.md` | Archive a completed OpenSpec change in the experimental workflow. |
+| **Skill** | `openspec-bulk-archive-change` | `.agents/skills/openspec-bulk-archive-change/SKILL.md` | Archive multiple completed OpenSpec changes at once. |
+| **Skill** | `openspec-onboard` | `.agents/skills/openspec-onboard/SKILL.md` | Guided onboarding for OpenSpec - walk through a complete workflow cycle with narration and real codebase work. |
 | **Skill** | `deploy-to-vercel` | `.agents/skills/deploy-to-vercel/SKILL.md` | Vercel upstream: deploys apps and websites to Vercel and returns the link (production or preview). |
 | **Skill** | `vercel-cli-with-tokens` | `.agents/skills/vercel-cli-with-tokens/SKILL.md` | Vercel upstream: manages projects with the Vercel CLI using access tokens (no interactive login), including environment variables. |
 | **Skill** | `vercel-sandbox` | `.agents/skills/vercel-sandbox/SKILL.md` | Vercel upstream: creates isolated Linux MicroVMs with the Vercel Sandbox SDK for untrusted code, dev servers and computer-use desktops. Single 1,423-line `SKILL.md`, kept upstream (over the 500-line audit guideline). |

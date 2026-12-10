@@ -44,7 +44,7 @@ This skill is read-only. When the user wants a write action afterward, downstrea
    If search results are noisy or ambiguous, omit the candidate instead of guessing.
 
 5. Present findings in the appropriate format based on the environment.
-   Use JSON for Codex Desktop and machine-consumed review surfaces, markdown for Claude Code CLI and other chat-style environments (see Output Format Selection above).
+   Use JSON for Codex Desktop and machine-consumed review surfaces, markdown for CLI and other chat-style environments (see Output Format Selection above).
 
 6. When the user wants a fix, route to the right downstream skill.
    Prefer [fix-design-system-finding](../fix-design-system-finding/SKILL.md) when one specific offending node should be repaired.

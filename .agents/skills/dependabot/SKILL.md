@@ -433,10 +433,7 @@ Install the **Advanced Security plugin** which provides dedicated dependency sca
 copilot --add-github-mcp-toolset dependabot
 ```
 
-**GitHub Copilot CLI (inside `copilot`):**
-```text
-> /plugin install advanced-security@copilot-plugins
-```
+**Plugin install (any assistant with a plugin marketplace):** install the `advanced-security` plugin from your assistant's plugin catalog.
 
 **Visual Studio Code:**
 - Add `"X-MCP-Toolsets": "dependabot"` to your GitHub MCP Server headers, or pick **Dependabot** from the toolset selector in Copilot Chat

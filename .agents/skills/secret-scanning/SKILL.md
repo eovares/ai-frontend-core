@@ -217,10 +217,7 @@ Dismiss with a documented reason:
 
 For scanning code changes for secrets inside an AI coding agent before committing, install the **Advanced Security plugin** which provides the `run_secret_scanning` MCP tool and a dedicated scanning skill.
 
-**GitHub Copilot CLI:**
-```bash
-/plugin install advanced-security@copilot-plugins
-```
+**Plugin install (any assistant with a plugin marketplace):** install the `advanced-security` plugin from your assistant's plugin catalog.
 
 **Visual Studio Code:**
 - In Copilot Chat, open **Chat: Plugins** (or use `@agentPlugins`) and install the `advanced-security` plugin

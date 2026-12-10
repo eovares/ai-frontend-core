@@ -146,7 +146,7 @@ table.tokens{table-layout:fixed}
 .sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-bdr);border-radius:8px;background:var(--s-ov);padding:4px;box-shadow:var(--s-shd)}
 .sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg)}
 .sp-opt-row.sp-on{background:var(--s-fill-h);font-weight:600}
-.sp-mi{width:220px;height:48px;box-sizing:border-box;display:flex;align-items:center;padding:0 16px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
+.sp-mi+.sp-icap{display:block;width:220px;text-align:left}.sp-mi{width:220px;height:48px;box-sizing:border-box;display:flex;align-items:center;padding:0 16px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
 .sp-mi.s-hover{background:var(--s-fill-h)}
 .sp-mi.s-pressed{background:var(--s-fill-p)}
 .sp-mi.s-selected{color:var(--s-fg);background:var(--s-sel)}
@@ -174,10 +174,10 @@ table.tokens{table-layout:fixed}
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}.sp-row.sp-col{grid-template-columns:1fr;gap:24px;justify-items:center}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}.sp-row.sp-col{display:flex;flex-direction:column;align-items:center;gap:24px}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
-.sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
+.sp-sizelbl{font:500 13px/18px var(--font-sans);color:var(--s-fg);margin:16px 0 8px;text-align:center;width:100%}
 .sp-pill{display:inline-flex}
 
 .rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}

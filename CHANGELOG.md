@@ -8,11 +8,6 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 
 ## [Unreleased]
 
-### Changed
-- **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).
-- **skills**: Renamed `export-design-tokens` to `generate-design-token-docs`, since the skill generates design-token documentation (Markdown or HTML) and updates it when tokens change. The folder, registry key, catalog row, `profiles.json` and `core.json` test target (`generate-design-token-docs-tests`) follow the new name. The exporter script keeps its file name `export_design_tokens.py`. Earlier entries keep the old name.
-- **skills**: `generate-design-token-docs` now ends with a user-invoked pointer to `/sync-figma-token` for any Figma write, and does not call that skill itself.
-
 ### Added
 - **skills**: Added `verify-token-sync` skill with `check_token_sync.py` (read-only check of component Tokens tables in templates and Figma against the built token values in dist/json, with unit tests); added to the design-tokens profile.
 - **skills**: Added 14 skills from `vercel/vercel` (`vercel-cli`, `cli-ux`, two `.vc` automation skills), `vercel-labs/autoship`, `vercel-labs/agentic-commerce-skills` (`ucp`), `vercel/workflow` (8 skills) and 13 from `vercel/ai/skills` as remote resources, upstream content unchanged. Known audit items kept for review: hardcoded example model IDs in `capture-api-response-test-fixture`, `develop-ai-functions-example`, `update-provider-models` and `workflow`; assistant-coupled wording in `internal-dev-workbench`.
@@ -59,8 +54,12 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Add session-commit skill: commit this session's edits in logical batches, immediately, vendor-neutral
 - **hooks**: Per-session scoped auto-commit: `session-ledger` (records edited files, commits only those) and `ai-hook-adapter` (Claude Code, Gemini CLI, Cursor payloads)
 - **sync**: Documented the macOS LaunchAgent that runs auto-core-pull every 15 minutes (setup, verification and removal) in the auto-core-pull skill and the hub guide
+- **docs**: SDD spec tracks guide (docs/sdd-spec-tracks.md): when to use SDD lite or OpenSpec, skills per step and workflow
 
 ### Changed
+- **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).
+- **skills**: Renamed `export-design-tokens` to `generate-design-token-docs`, since the skill generates design-token documentation (Markdown or HTML) and updates it when tokens change. The folder, registry key, catalog row, `profiles.json` and `core.json` test target (`generate-design-token-docs-tests`) follow the new name. The exporter script keeps its file name `export_design_tokens.py`. Earlier entries keep the old name.
+- **skills**: `generate-design-token-docs` now ends with a user-invoked pointer to `/sync-figma-token` for any Figma write, and does not call that skill itself.
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.
 - **Skill Auditing & Docs**: Updated `audit-skill`, CI workflows (`verify --run-core-hooks`), Mermaid architecture diagrams, and living documentation in lockstep.
 - **tokens**: Promoted W3C DTCG 2025.10 Final Report as the default specification and demoted Working Draft to supporting preview reference across tokens.md, design-tokens, and design-tokens-workflow.

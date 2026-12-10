@@ -10,7 +10,12 @@ How to protect the default branch (`main`) of any GitHub repository, so that cod
 
 ## 2. Settings
 
-Settings → Branches → Add branch protection rule. Branch name pattern: `main`.
+Use one of the two mechanisms, not both:
+
+- **Ruleset** (recommended): Settings → Rules → Rulesets → New branch ruleset. Set Enforcement to Active, target the default branch and leave the bypass list empty.
+- **Classic rule**: Settings → Branches → Add branch protection rule. Branch name pattern: `main`.
+
+The names below are the classic ones. In a ruleset, "Allow force pushes: Off" is **Block force pushes**, "Allow deletions: Off" is **Restrict deletions**, and an empty bypass list replaces "Do not allow bypassing".
 
 | Setting                               | Value        |
 | :------------------------------------ | :----------- |
@@ -29,7 +34,18 @@ Settings → Branches → Add branch protection rule. Branch name pattern: `main
 
 Also in Settings → General → Pull Requests: turn on **Automatically delete head branches**.
 
-## 3. Optional: require code coverage
+## 3. Private packages in CI
+
+Skip this if the repository installs only public packages.
+
+A workflow that installs a private GitHub Packages dependency from another repository fails with `403 permission_denied: read_package` until the package grants it access:
+
+1. Open the package's page → Package settings → **Manage Actions access**.
+2. **Add Repository**, choose the repository that consumes the package, role **Read**.
+3. Give the job `packages: read` and pass `GITHUB_TOKEN` to the install step.
+4. In the blocked pull request, choose **Re-run failed jobs**.
+
+## 4. Optional: require code coverage
 
 GitHub has no coverage setting here. Make the test command fail below a minimum (80% is a reasonable start) and run it in a CI job. Once that job is a required check, a pull request below the minimum cannot be merged.
 
@@ -39,7 +55,7 @@ GitHub has no coverage setting here. Make the test command fail below a minimum 
 | Jest             | `coverageThreshold` in the config                              |
 | Node test runner | `--experimental-test-coverage` with `--test-coverage-lines=80` |
 
-## 4. Daily workflow
+## 5. Daily workflow
 
 ```bash
 git switch -c feat/<topic>
@@ -49,14 +65,16 @@ gh pr create --fill
 
 Wait for the checks, merge, and the branch is deleted.
 
-## 5. Verify the protection
+## 6. Verify the protection
 
 1. Open a pull request: the checks appear as **Required**.
 2. Make a check fail: the merge button is blocked.
 3. Push a commit straight to `main`: GitHub rejects it.
 
-## 6. Keep it working
+## 7. Troubleshooting
 
+- **Blocked with "review required" and one maintainer:** set Required approvals to `0`. If it still asks for a review, turn off the extra approval for unattributed changes in the same pull request rule.
+- **A failing check does not block the merge:** the status checks rule is off, or the job was not added to it.
 - If you rename a CI job, update the required checks, or merges wait forever for the old name.
 - If CI itself breaks, fix it in a pull request instead of turning protection off.
 

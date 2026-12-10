@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""session-ledger - vendor-neutral, per-session change ledger for scoped auto-commits.
+
+Records the files an AI session edits, then commits ONLY those files. Other
+sessions' pending changes in the same working tree are left alone.
+
+Ledgers live outside the repository (never committed):
+  ${AI_CORE_STATE_DIR:-~/.local/state/ai-core}/ledgers/<repo-hash>/<session-hash>.txt
+
+Usage:
+  session-ledger record --session SID --file PATH [--root REPO]
+  session-ledger list   --session SID [--root REPO]
+  session-ledger commit --session SID [--root REPO] [--message MSG] [--dry-run]
+
+commit is opt-in: it does nothing unless AI_CORE_HUB_AUTOCOMMIT=1. It never
+pushes. Exit code is always 0 for commit so it can never block an agent.
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+HERE = Path(__file__).resolve().parent
+RUNNER = HERE.parent / "skills" / "auto-commit" / "scripts" / "auto_commit.py"
+
+
+def state_root() -> Path:
+    base = os.environ.get("AI_CORE_STATE_DIR") or str(Path.home() / ".local/state/ai-core")
+    return Path(base).expanduser() / "ledgers"
+
+
+def digest(text: str, n: int = 16) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:n]
+
+
+def repo_top(start: Optional[str]) -> Optional[Path]:
+    cwd = Path(start).expanduser() if start else Path.cwd()
+    r = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=str(cwd),
+                       capture_output=True, text=True)
+    return Path(r.stdout.strip()).resolve() if r.returncode == 0 and r.stdout.strip() else None
+
+
+def ledger_path(root: Path, session: str) -> Path:
+    return state_root() / digest(str(root)) / f"{digest(session)}.txt"
+
+
+def rel_inside(root: Path, raw: str) -> Optional[str]:
+    path = Path(raw).expanduser()
+    if not path.is_absolute():
+        path = root / path
+    try:
+        rel = path.resolve().relative_to(root.resolve())
+    except ValueError:
+        return None
+    if rel.parts and rel.parts[0] == ".git":
+        return None
+    return rel.as_posix()
+
+
+def read_entries(lp: Path) -> List[str]:
+    if not lp.is_file():
+        return []
+    seen, out = set(), []
+    for line in lp.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and line not in seen:
+            seen.add(line)
+            out.append(line)
+    return out
+
+
+def cmd_record(args) -> int:
+    root = repo_top(args.root)
+    if root is None:
+        return 0
+    rel = rel_inside(root, args.file)
+    if not rel:
+        return 0
+    lp = ledger_path(root, args.session)
+    lp.parent.mkdir(parents=True, exist_ok=True)
+    if rel not in read_entries(lp):
+        with lp.open("a", encoding="utf-8") as fh:
+            fh.write(rel + "\n")
+    return 0
+
+
+def cmd_list(args) -> int:
+    root = repo_top(args.root)
+    if root is None:
+        return 0
+    for entry in read_entries(ledger_path(root, args.session)):
+        print(entry)
+    return 0
+
+
+def cmd_commit(args) -> int:
+    if os.environ.get("AI_CORE_HUB_AUTOCOMMIT", "0") != "1":
+        print("session-ledger: commit disabled (set AI_CORE_HUB_AUTOCOMMIT=1).", file=sys.stderr)
+        return 0
+    root = repo_top(args.root)
+    if root is None:
+        return 0
+    lp = ledger_path(root, args.session)
+    entries = read_entries(lp)
+    if not entries:
+        return 0
+    if not RUNNER.is_file():
+        print(f"session-ledger: runner missing at {RUNNER}; keeping ledger.", file=sys.stderr)
+        return 0
+
+    cmd = [sys.executable, str(RUNNER), "--repo", str(root)]
+    if args.message:
+        cmd += ["--message", args.message]
+    if args.dry_run:
+        cmd += ["--dry-run"]
+    for entry in entries:
+        cmd += ["--only", entry]
+
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    if out:
+        print(out, file=sys.stderr)
+    if args.dry_run:
+        return 0
+    # Committed, or nothing pending for this session's files: ledger is done.
+    if r.returncode == 0 or out.startswith("clean:"):
+        lp.unlink(missing_ok=True)
+    else:
+        print("session-ledger: commit failed; ledger kept for retry.", file=sys.stderr)
+    return 0
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    rec = sub.add_parser("record")
+    rec.add_argument("--session", required=True)
+    rec.add_argument("--file", required=True)
+    rec.add_argument("--root")
+    rec.set_defaults(fn=cmd_record)
+
+    ls = sub.add_parser("list")
+    ls.add_argument("--session", required=True)
+    ls.add_argument("--root")
+    ls.set_defaults(fn=cmd_list)
+
+    com = sub.add_parser("commit")
+    com.add_argument("--session", required=True)
+    com.add_argument("--root")
+    com.add_argument("--message", "-m")
+    com.add_argument("--dry-run", action="store_true")
+    com.set_defaults(fn=cmd_commit)
+
+    args = p.parse_args(argv)
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

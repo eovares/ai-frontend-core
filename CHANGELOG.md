@@ -90,6 +90,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **skills**: Hub resources are project-neutral: generic `tokens` instruction and `new-web-component` prompt. The scripts of `generate-design-token-docs` and `create-token-themes` are an exception and stay project-specific
 - **rules**: Target repositories integrate to main through one PR per repository (branch, CI, owner merges, branch deleted); no direct push
 - **docs**: ADR-0002 accepted: skills for procedures, few agents, no approval agent
+- **docs**: Branch protection guide rewritten as a basic, generic guide with optional code coverage
 
 ### Fixed
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).

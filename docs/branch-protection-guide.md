@@ -1,77 +1,65 @@
-# Branch protection for `main`
+# Basic branch protection
 
-How to protect `main` in a repository that uses this hub, so that changes reach `main` only through a pull request that has passed CI. It applies to each target repository (for example a tokens repository and a components repository) and to the hub itself.
+How to protect the default branch (`main`) of any GitHub repository, so that code reaches it only through a pull request that passed its checks.
 
-This guide replaces a generic checklist that recommended one required approval. For a repository with one owner that setting blocks every merge, so the checklist below differs from it where the reason is given.
+## 1. Before you start
 
-Rule it implements: `AGENTS.md`, rule 11, "Integration to `main` in target repositories". Decision: one pull request per repository, CI before merge, the owner merges, no required approval.
+- A CI workflow that runs on `pull_request`. It must have run at least once, so GitHub can list its checks.
+- Admin access to the repository.
+- A plan that includes protection: it is free on public repositories; private repositories need a paid plan.
 
-## 1. Settings to apply
+## 2. Settings
 
-Settings → Branches → Add branch protection rule (or a ruleset with the same settings). Branch name pattern: `main`.
+Settings → Branches → Add branch protection rule. Branch name pattern: `main`.
 
-| Setting                                                            | Value                     | Why                                                                                                                                                           |
-| :----------------------------------------------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Require a pull request before merging                              | On                        | No direct push to `main`.                                                                                                                                     |
-| Required approvals                                                 | **0**                     | GitHub does not let an author approve their own pull request, so 1 would block every merge. Raise it to 1 when a second person reviews.                       |
-| Require status checks to pass before merging                       | On, with the CI job names | CI must pass before merge. Add each job name exactly as it appears in the workflow, for example `Lint, Typecheck, Build & Test` in the components repository. |
-| Require branches to be up to date before merging                   | On                        | The branch contains the current `main` when its CI ran.                                                                                                       |
-| Require conversation resolution before merging                     | On                        | Open review comments block the merge.                                                                                                                         |
-| Block force pushes                                                 | On                        | Protects the history of `main`.                                                                                                                               |
-| Restrict deletions                                                 | On                        | `main` cannot be deleted by accident.                                                                                                                         |
-| Do not allow bypassing the above settings (include administrators) | On                        | The owner also goes through a pull request. Needed because an agent that runs with the owner's credentials would otherwise push directly.                     |
+| Setting                               | Value        |
+| :------------------------------------ | :----------- |
+| Require a pull request before merging | On           |
+| Required approvals                    | See below    |
+| Require status checks to pass         | Your CI jobs |
+| Require branches to be up to date     | On           |
+| Require conversation resolution       | On           |
+| Do not allow bypassing these settings | On           |
+| Allow force pushes                    | Off          |
+| Allow deletions                       | Off          |
 
-Repository settings (General → Pull Requests):
+**Required approvals:** one maintainer, `0`; two or more, `1`. You cannot approve your own pull request, so with a single maintainer `1` blocks every merge.
 
-- Allow squash merging. Turn off the other merge styles if you want one commit per change.
-- Automatically delete head branches. This implements the branch deletion in rule 11.
+**Status checks:** search for the job name shown in a pull request, not the workflow file name. A job without `name:` is listed by its id.
 
-## 2. What this gives you
+Also in Settings → General → Pull Requests: turn on **Automatically delete head branches**.
 
-- No one pushes directly to `main`, including the owner and automated tools.
-- Each change arrives as one pull request that links its Issue and its spec change, with the CI result attached.
-- Merging closes the Issue when the pull request says `Closes #n`.
-- Force pushes and deleting `main` are blocked.
+## 3. Optional: require code coverage
 
-## 3. Workflow
+GitHub has no coverage setting here. Make the test command fail below a minimum (80% is a reasonable start) and run it in a CI job. Once that job is a required check, a pull request below the minimum cannot be merged.
 
-```
-feat/<topic>  →  push branch  →  pull request (links the Issue)
-                                      │
-                                      ▼
-                             CI passes (required)
-                                      │
-                                      ▼
-                    owner merges (squash) → branch deleted
-```
+| Test runner      | How to set the minimum                                         |
+| :--------------- | :------------------------------------------------------------- |
+| Vitest           | `coverage.thresholds` in the config                            |
+| Jest             | `coverageThreshold` in the config                              |
+| Node test runner | `--experimental-test-coverage` with `--test-coverage-lines=80` |
 
-Commands for the author (no approval is needed):
+## 4. Daily workflow
 
 ```bash
 git switch -c feat/<topic>
 git push -u origin feat/<topic>
-gh pr create --fill --body "Closes #<issue>"
+gh pr create --fill
 ```
 
-## 4. Emergency: a bypass is needed
+Wait for the checks, merge, and the branch is deleted.
 
-With "do not allow bypassing" on, a broken `main` can only be fixed through a pull request. If CI itself is broken, fix the workflow in a pull request; do not turn protection off. If protection must be disabled, do it in the settings, record the reason in the pull request that restores it, and turn it back on the same day.
+## 5. Verify the protection
 
-## 5. Checklist after applying it
+1. Open a pull request: the checks appear as **Required**.
+2. Make a check fail: the merge button is blocked.
+3. Push a commit straight to `main`: GitHub rejects it.
 
-1. Push a trivial change to a branch and open a pull request. Confirm CI appears as a required check.
-2. Try `git push origin main` from the terminal. It must be rejected.
-3. Confirm that a merged branch is deleted automatically.
-4. Confirm that the agent workflow (branch, pull request) still works with `gh`.
+## 6. Keep it working
 
-## 6. When to change the settings
+- If you rename a CI job, update the required checks, or merges wait forever for the old name.
+- If CI itself breaks, fix it in a pull request instead of turning protection off.
 
-- A second person joins: set required approvals to 1 and keep the rest.
-- CI job names change: update the required checks, or the merge will wait forever on a check that no longer runs.
-- A release process needs a tag on `main` only: add a ruleset for tags; do not relax `main`.
+## Source
 
-## 7. Sources
-
-- GitHub documentation, about protected branches: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
-- GitHub documentation, about rulesets: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
-- Settings reviewed against the checklist provided in chat (2026-12-10); corrections in sections 1 and 2 are ours.
+[About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) (GitHub documentation).

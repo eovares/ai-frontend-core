@@ -1,0 +1,38 @@
+#!/bin/sh
+# auto-commit-on-stop - Vendor-neutral end-of-turn auto-commit for the ai-frontend-core hub.
+#
+# Runs the deterministic auto-commit runner (.agents/skills/auto-commit) once a turn ends.
+# Safe by default:
+#   - Opt-in only: does nothing unless AI_CORE_HUB_AUTOCOMMIT=1 is set by the caller.
+#   - Never pushes, never uses `git add .` / `git add -A` (the runner stages explicitly).
+#   - Never blocks the agent: always exits 0, reports the outcome on stderr.
+#
+# Usage (from any AI assistant hook that fires at end of turn):
+#   AI_CORE_HUB_AUTOCOMMIT=1 sh .agents/hooks/auto-commit-on-stop [repo-root]
+set -u
+
+if [ "${AI_CORE_HUB_AUTOCOMMIT:-0}" != "1" ]; then
+  echo "auto-commit-on-stop: disabled (set AI_CORE_HUB_AUTOCOMMIT=1 to enable)." >&2
+  exit 0
+fi
+
+ROOT="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
+RUNNER="$ROOT/.agents/skills/auto-commit/scripts/auto_commit.py"
+
+if [ ! -f "$RUNNER" ]; then
+  echo "auto-commit-on-stop: runner not found at $RUNNER; skipping." >&2
+  exit 0
+fi
+
+cd "$ROOT" || exit 0
+
+if [ -z "$(git status --porcelain -uall 2>/dev/null)" ]; then
+  exit 0
+fi
+
+if python3 "$RUNNER"; then
+  echo "auto-commit-on-stop: commit created locally (no push)." >&2
+else
+  echo "auto-commit-on-stop: runner did not commit (checks failed or nothing staged); changes left in the working tree." >&2
+fi
+exit 0

@@ -27,7 +27,7 @@ This directory serves as the centralized, human-readable catalog and domain taxo
  │  4 Skills (4 assets)                    │  12 Skills, 1 Agent (13 assets)                        │
  │                                         │                                                        │
  │  🔌 Extensibility Points                │                                                        │
- │  1 Hook, 5 Prompts, Plugins (.gitkeep)  │                                                        │
+ │  2 Hooks, 5 Prompts, Plugins (.gitkeep) │                                                        │
  │                                                                                                  │
  └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -500,6 +500,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Hook** | `.husky/post-commit`, `.husky/post-merge` | `.husky/` | Hub-local hooks that run `auto-core-pull` silently in the background so attached repos follow the hub after every commit or merge. |
 | **Hook** | `prevent-ai-ip-leak` | `.agents/hooks/prevent-ai-ip-leak` | Git `pre-commit` guardrail installed into attached target repositories to block staging or committing private AI orchestration files. |
 | **Hook** | `auto-version-component-tokens` | `.agents/hooks/auto-version-component-tokens` | Git `pre-commit` hook that auto-versions and validates staged 4-tier DTCG token files (`foundations`, `semantics`, `themes`, `components`) via `version_tokens.py` and `validate_tokens.py`. |
+| **Hook** | `auto-commit-on-stop` | `.agents/hooks/auto-commit-on-stop` | Vendor-neutral end-of-turn hook that runs the `auto-commit` runner locally (no push, never blocks). Opt-in via `AI_CORE_HUB_AUTOCOMMIT=1`. |
 
 #### 9.2. Namespaced Multi-Resource Bundles (Plugins)
 | Type | Location | Purpose & Extension Protocol |
@@ -532,7 +533,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
 8. **📐 8. Spec-Driven Development (SDD), Specifications & Architecture** — 4 Subcategories (12 Skills, 1 Agent)
-9. **🔌 9. Extensibility Points** — 3 Subcategories (1 Hook, 5 Prompts, Plugins)
+9. **🔌 9. Extensibility Points** — 3 Subcategories (2 Hooks, 5 Prompts, Plugins)
 
 ---
 

@@ -30,6 +30,7 @@ The four parts of the design tokens are **Foundations**, **Semantics**, **Compon
 6. **Run the export** without `--dry-run`. In `docs` mode, pass `--out docs/design-system/design-tokens` (the default). In `html` mode, pass `--out dist` (the default), which writes `dist/design-tokens.html`.
 7. **Update mode.** Re-running the export rewrites only the files whose content changed, so it is also how exports are updated after token edits. Files that are no longer generated are reported as `stale` and kept. Add `--prune` only after the user confirms that the stale files can be deleted.
 8. **Verify.** Run `python3 -m unittest discover -s <skill>/scripts -p 'test_*.py'`. Open at least one generated file and check that its tokens and aliases look right. Report the summary: counts per part, new, updated, unchanged and stale files, and warnings.
+9. **Next step (Figma).** This skill never writes to Figma. If the user wants the tokens in Figma as well, tell them to run `/sync-figma-token` themselves. That skill is user-invoked only and stops for approval before it applies any change, so do not start it from here.
 
 ## Output rules
 

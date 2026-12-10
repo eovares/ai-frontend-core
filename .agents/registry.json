@@ -3009,8 +3009,8 @@
       "author": "Edward Ovares",
       "target_path": ".agents/instructions/sandbox.md",
       "created_at": "2026-12-06T16:49:39.463332+00:00",
-      "updated_at": "2026-12-06T16:49:39.463332+00:00",
-      "description": "Custom instruction in workspace"
+      "updated_at": "2026-12-10T05:48:26.927989+00:00",
+      "description": "Containment rules for AI agents: threat model, isolation tiers, hard rules, and verification."
     },
     "quality-iso25010": {
       "name": "quality-iso25010",
@@ -3121,6 +3121,39 @@
       "created_at": "2026-12-09T22:20:19.499672+00:00",
       "updated_at": "2026-12-09T22:20:19.499672+00:00",
       "description": "-"
+    },
+    "session-ledger": {
+      "name": "session-ledger",
+      "type": "hook",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/hooks/session-ledger",
+      "created_at": "2026-12-10T00:00:00+00:00",
+      "updated_at": "2026-12-10T00:00:00+00:00",
+      "description": "Vendor-neutral per-session change ledger. Records files an AI session edits (outside the repo) and commits only those files. Opt-in commit via AI_CORE_HUB_AUTOCOMMIT=1; never pushes."
+    },
+    "ai-hook-adapter": {
+      "name": "ai-hook-adapter",
+      "type": "hook",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/hooks/ai-hook-adapter",
+      "created_at": "2026-12-10T00:00:00+00:00",
+      "updated_at": "2026-12-10T00:00:00+00:00",
+      "description": "Normalizes vendor hook payloads (Claude Code, Gemini CLI, Cursor) into session-ledger record/commit calls. Fail-safe: unknown fields exit 0."
+    },
+    "session-commit": {
+      "name": "session-commit",
+      "type": "skill",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/session-commit",
+      "created_at": "2026-12-10T00:00:00+00:00",
+      "updated_at": "2026-12-10T00:00:00+00:00",
+      "description": "Commit, in logical batches and immediately, only the files edited in the current session. Vendor-neutral; never pushes."
     }
   }
 }

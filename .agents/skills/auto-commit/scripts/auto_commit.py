@@ -10,6 +10,7 @@ Usage:
   auto_commit.py --dry-run                 preview staged files and commit message
   auto_commit.py [--message MSG]           stage and commit locally
   auto_commit.py --skip-checks             skip project test/lint auto-detection
+  auto_commit.py --only PATH [--only ...]  restrict to these repo-relative paths
 
 Standard library only. Python 3.9+.
 """
@@ -34,13 +35,26 @@ def repo_root(start: Path) -> Optional[Path]:
     return Path(out) if rc == 0 and out else None
 
 
+def normalize_rel(root: Path, raw: str) -> str:
+    """Return a repo-relative POSIX path; absolute paths are made relative to root."""
+    path = Path(raw)
+    if path.is_absolute():
+        try:
+            path = path.resolve().relative_to(root.resolve())
+        except ValueError:
+            return ""
+    return Path(*path.parts).as_posix()
+
+
 def pending_files(root: Path) -> List[str]:
     """Return relative paths of modified/untracked files visible to git status."""
-    rc, out = git(root, "status", "--porcelain", "-uall")
-    if rc != 0 or not out:
+    # Read raw stdout: git()'s strip() would eat the leading space of " M path" lines.
+    r = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=str(root),
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout:
         return []
     files: List[str] = []
-    for line in out.splitlines():
+    for line in r.stdout.splitlines():
         if len(line) < 4:
             continue
         path = line[3:].strip()
@@ -102,6 +116,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--message", "-m", help="Explicit Conventional Commit message.")
     p.add_argument("--skip-checks", action="store_true", help="Skip running project test checks.")
     p.add_argument("--repo", help="Target repository path (defaults to cwd).")
+    p.add_argument("--only", action="append", default=[], metavar="PATH",
+                   help="Limit staging to this repo-relative path (repeatable).")
     args = p.parse_args(argv)
 
     start = Path(args.repo).expanduser().resolve() if args.repo else Path.cwd().resolve()
@@ -111,6 +127,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
 
     files = pending_files(root)
+    if args.only:
+        wanted = {normalize_rel(root, p) for p in args.only}
+        files = [f for f in files if f in wanted]
     if not files:
         print("clean: nothing to commit")
         return 0

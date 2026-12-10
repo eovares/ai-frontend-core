@@ -417,7 +417,9 @@ def _estimate_profile_tokens(resolved_profile: Dict[str, Any]) -> Dict[str, Any]
                     candidates.append((name, target))
 
         for name, target in candidates:
-            _, _, tokens = _estimate_path_metrics(target)
+            # Skills load SKILL.md into context; references and scripts are read on demand.
+            measured = target / "SKILL.md" if is_dir else target
+            _, _, tokens = _estimate_path_metrics(measured)
             cat_tokens += tokens
             items.append((name, singular, tokens))
 

@@ -27,7 +27,7 @@ This directory serves as the centralized, human-readable catalog and domain taxo
  │  4 Skills (4 assets)                    │  12 Skills, 1 Agent (13 assets)                        │
  │                                         │                                                        │
  │  🔌 Extensibility Points                │                                                        │
- │  1 Hook, 5 Prompts, Plugins (.gitkeep)  │                                                        │
+ │  3 Hooks, 5 Prompts, Plugins (.gitkeep) │                                                        │
  │                                                                                                  │
  └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -280,8 +280,9 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Agent** | `core-sync-runner.md` | `.agents/agents/core-sync-runner.md` | Minimal runner for `auto-core-pull`: executes one script and reports; intended for the lowest-cost model tier. |
 | **Agent** | `auto-commit-runner.md` | `.agents/agents/auto-commit-runner.md` | Minimal runner for `auto-commit`: checks, verifies, stages surgically, and commits locally on the lowest-cost model tier. |
 | **Agent** | `context-sync-agent.md` | `.agents/agents/context-sync-agent.md` | Proactive bidirectional context synchronization agent keeping `docs/adr/`, `.agents/context/`, local `AGENTS.md`, and assistant memory/context stores synchronized across all AI tools. |
-| **Skill** | `auto-core-pull` | `.agents/skills/auto-core-pull/SKILL.md` | Hub-only, deterministic (LLM-free) drift detector that runs `ai-core pull` on attached repos whose recorded `hub_commit` is behind the hub HEAD; optional `--git-pull` (ff-only), launchd/cron generators, and lock file. Triggered by `.husky/post-commit` and `.husky/post-merge`. |
+| **Skill** | `auto-core-pull` | `.agents/skills/auto-core-pull/SKILL.md` | Hub-only, deterministic (LLM-free) drift detector that runs `ai-core pull` on attached repos whose recorded `hub_commit` is behind the hub HEAD; optional `--git-pull` (ff-only), launchd/cron generators, and lock file. Triggered by `.husky/post-commit` and `.husky/post-merge` (git and python3 only). An optional cron timer (`--print-cron`, macOS and Linux) covers remote changes. |
 | **Skill** | `auto-commit` | `.agents/skills/auto-commit/SKILL.md` | Deterministic, IP-safe Conventional Commit workflow (`scripts/auto_commit.py`) for any repository; supports `--check`, `--dry-run`, surgical staging, and project test checks. |
+| **Skill** | `session-commit` | `.agents/skills/session-commit/SKILL.md` | Commits, in logical batches and immediately, only the files edited in the current session (via `auto-commit --only`). Vendor-neutral; never pushes. |
 | **Skill** | `context-sync` | `.agents/skills/context-sync/SKILL.md` | Bidirectionally synchronizes project decisions (`docs/adr/`), local AI context (`.agents/context/`), local `AGENTS.md` links, and vendor memory/context files across all AI assistants. |
 | **Skill** | `manage-agent-resources` | `.agents/skills/manage-agent-resources/SKILL.md` | Universal toolkit for discovering, scaffolding, verifying, updating, and exporting `.agents/` assets. |
 | **Skill** | `audit-skill` | `.agents/skills/audit-skill/SKILL.md` | Audits existing and new AI Agent Skills against agentskills.io specification, description quality, and Cross-Agent Neutrality. |
@@ -306,6 +307,8 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `ai-prompt-engineering-safety-review` | `.agents/skills/ai-prompt-engineering-safety-review/SKILL.md` | Analyzes AI prompts for safety, bias, injection vulnerabilities, and clarity. |
 | **Skill** | `boost-prompt` | `.agents/skills/boost-prompt/SKILL.md` | Interactive prompt refinement workflow clarifying scope, deliverables, and constraints. |
 | **Skill** | `sandbox-npm-install` | `.agents/skills/sandbox-npm-install/SKILL.md` | Installs npm packages safely on local ext4 inside virtiofs Docker sandboxes. |
+| **Instruction** | `sandbox` | `.agents/instructions/sandbox.md` | Containment rules for AI agents: threat model, isolation tiers, filesystem, egress, secrets, third-party code, and verification. |
+| **Script** | `verify-sandbox.sh` | `.agents/scripts/verify-sandbox.sh` | Containment checks for host secrets, Docker socket, outside writes, secret-like variables, network egress, metadata endpoint, and Git access. |
 | **Agent** | `prompt-builder.md` | `.agents/agents/prompt-builder.md` | Specialist agent for structuring, refining, and validating reusable prompts. |
 | **Agent** | `meta-agentic-project-scaffold.md` | `.agents/agents/meta-agentic-project-scaffold.md` | Bootstraps and validates agentic project folder hierarchies, instructions, skills, and prompts. |
 | **Agent** | `janitor.md` | `.agents/agents/janitor.md` | Universal codebase janitor for cleanup, dead-code removal, and tech-debt remediation. |
@@ -498,6 +501,8 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Hook** | `.husky/post-commit`, `.husky/post-merge` | `.husky/` | Hub-local hooks that run `auto-core-pull` silently in the background so attached repos follow the hub after every commit or merge. |
 | **Hook** | `prevent-ai-ip-leak` | `.agents/hooks/prevent-ai-ip-leak` | Git `pre-commit` guardrail installed into attached target repositories to block staging or committing private AI orchestration files. |
 | **Hook** | `auto-version-component-tokens` | `.agents/hooks/auto-version-component-tokens` | Git `pre-commit` hook that auto-versions and validates staged 4-tier DTCG token files (`foundations`, `semantics`, `themes`, `components`) via `version_tokens.py` and `validate_tokens.py`. |
+| **Hook** | `session-ledger` | `.agents/hooks/session-ledger` | Vendor-neutral per-session change ledger (state kept outside the repo). Records files an AI session edits and commits only those, opt-in via `AI_CORE_HUB_AUTOCOMMIT=1`, never pushes. |
+| **Hook** | `ai-hook-adapter` | `.agents/hooks/ai-hook-adapter` | Normalizes vendor hook payloads (Claude Code, Gemini CLI, Cursor) into `session-ledger` calls. Fail-safe. |
 
 #### 9.2. Namespaced Multi-Resource Bundles (Plugins)
 | Type | Location | Purpose & Extension Protocol |
@@ -530,7 +535,7 @@ The workspace uses a **two-tier hierarchical taxonomy** to organize agent capabi
 6. **☁️ 6. CI/CD, GitHub Actions & Release Automation** — 3 Subcategories (7 Skills)
 7. **🛡️ 7. Security, SAST & Vulnerability Management** — 2 Subcategories (4 Skills)
 8. **📐 8. Spec-Driven Development (SDD), Specifications & Architecture** — 4 Subcategories (12 Skills, 1 Agent)
-9. **🔌 9. Extensibility Points** — 3 Subcategories (1 Hook, 5 Prompts, Plugins)
+9. **🔌 9. Extensibility Points** — 3 Subcategories (3 Hooks, 5 Prompts, Plugins)
 
 ---
 

@@ -45,6 +45,9 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **design-tokens**: Extend automatic DTCG lifecycle and tier-aware SemVer rollup across Foundations, Semantics, Themes, and Components
 - **sync**: Add auto-core-pull skill, core-sync-runner agent, and husky post-commit/post-merge hooks to run ai-core pull automatically when the hub changes
 - **sync**: Add auto-commit skill, auto-commit-runner agent (in minimal profile), and deterministic sync_context.py script for context-sync
+- **skills**: Add session-commit skill: commit this session's edits in logical batches, immediately, vendor-neutral
+- **hooks**: Per-session scoped auto-commit: `session-ledger` (records edited files, commits only those) and `ai-hook-adapter` (Claude Code, Gemini CLI, Cursor payloads)
+- **sync**: Documented the macOS LaunchAgent that runs auto-core-pull every 15 minutes (setup, verification and removal) in the auto-core-pull skill and the hub guide
 
 ### Changed
 - **Registry Provenance**: Normalized all 29 legacy `repo_url`/`subpath` fields in `.agents/registry.json` to canonical `source_url`/`source_subpath` and enforced strict schema validation.
@@ -59,11 +62,17 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: Expand hybrid-hierarchical-ai-platform-blueprint.md into an expert-level technical architecture reference covering context engineering, OWASP agentic security, OTel observability, control API, and Engineering Department subgraph
 - **skills**: Added explicit Use when / Do not use for triggers to five skills; audit no longer reports vendor metadata as a warning (kept for upstream sync)
 - **skills**: Neutralized assistant-specific wording in four remote skills (audit-design-system, dependabot, secret-scanning, figma-use-slides); audit now reports 0 warnings
+- **sandbox**: Expanded the sandbox instruction with a threat model, isolation tiers, third-party code rules and manual verification checks, and added it and verify-sandbox.sh to the catalog.
+- **sandbox**: verify-sandbox.sh now checks network egress, the cloud metadata endpoint and secret-like environment variable names, and removes its outside-write probe file.
+- **profiles**: Token budget estimator counts only SKILL.md for skills (references and scripts load on demand); 'all' profile drops from ~3.1M to ~0.48M tokens
+- **sync**: auto-core-pull: git hooks are the base trigger (git and python3 only); the timer is optional, generated with --print-cron for macOS and Linux, and the macOS LaunchAgent is no longer documented
+- **skills**: session-commit no longer asks for assistant Co-Authored-By trailers
 
 ### Fixed
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.
 - **doctor**: Doctor secret scan no longer flags task-name filename templates (sk- matched inside 'task-desc'); requires a non-alphanumeric boundary before sk-
 - **skills**: Removed a stale link to a generated snapshot from playwright-cli example output
+- **agents**: Added missing frontmatter (name, description) to the agents-manager agent, matching the other 29 agents
 
 ## [1.0.0] - 2026-12-01
 

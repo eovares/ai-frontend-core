@@ -66,6 +66,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **sandbox**: verify-sandbox.sh now checks network egress, the cloud metadata endpoint and secret-like environment variable names, and removes its outside-write probe file.
 - **profiles**: Token budget estimator counts only SKILL.md for skills (references and scripts load on demand); 'all' profile drops from ~3.1M to ~0.48M tokens
 - **sync**: auto-core-pull: git hooks are the base trigger (git and python3 only); the timer is optional, generated with --print-cron for macOS and Linux, and the macOS LaunchAgent is no longer documented
+- **skills**: session-commit no longer asks for assistant Co-Authored-By trailers
 
 ### Fixed
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.

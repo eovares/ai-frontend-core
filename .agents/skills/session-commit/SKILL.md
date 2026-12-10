@@ -43,7 +43,7 @@ Commits the changes made in the current conversation, grouped into logical batch
 - Never run `git push`.
 - Never run `git add .` or `git add -A`.
 - Never bypass hooks (`--no-verify`).
-- Commit message in English, Conventional Commits, with the Co-Authored-By line your environment requires.
+- Commit message in English, Conventional Commits. Do not add `Co-Authored-By` or other assistant attribution trailers.
 
 ## Limits of this method
 

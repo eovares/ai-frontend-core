@@ -12,6 +12,12 @@ description: >-
 
 Commits the changes made in the current conversation, grouped into logical batches, right away. Other pending changes in the working tree are not touched.
 
+## Target repositories (attached via `ai-core attach`)
+
+- Commit only when the user explicitly asked for a commit in this request.
+- Otherwise, present the session files, the proposed batches and their Conventional Commit messages, and wait for confirmation.
+- The hub's opt-in environment variable (`AI_CORE_HUB_AUTOCOMMIT`) is not used here.
+
 ## Scope
 
 - Files = files this session created or edited (from your own edit history in this conversation), not everything in `git status`.

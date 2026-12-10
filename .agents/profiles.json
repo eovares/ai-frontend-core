@@ -24,6 +24,7 @@
         "changelog-manager",
         "context-sync",
         "auto-commit",
+        "session-commit",
         "commit-message-storyteller"
       ],
       "agents": [

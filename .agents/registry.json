@@ -3868,6 +3868,17 @@
       "created_at": "2026-12-10T09:24:13.990457+00:00",
       "updated_at": "2026-12-10T09:24:13.990457+00:00",
       "description": ""
+    },
+    "verify-token-sync": {
+      "name": "verify-token-sync",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/verify-token-sync",
+      "created_at": "2026-12-10T18:08:26.050219+00:00",
+      "updated_at": "2026-12-10T18:08:26.050219+00:00",
+      "description": "Checks that component Tokens tables in templates and Figma match the built token values in tokens/ (dist/json). Read-only; reports hex differences and rows without a source. Script: check_token_sync.py (with unit tests)."
     }
   }
 }

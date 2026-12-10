@@ -55,6 +55,7 @@
         "design-tokens",
         "design-tokens-workflow",
         "generate-design-token-docs",
+        "verify-token-sync",
         "brand-palette-from-images",
         "atomic-and-subatomic-design",
         "cc-figma-tokens",

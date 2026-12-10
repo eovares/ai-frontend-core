@@ -4,7 +4,8 @@ description: >-
   Commit, in logical batches and immediately, only the files this session edited.
   Vendor-neutral: works in any AI assistant that can run shell commands. Use when
   asked to commit the work of this session, to "commit por lotes", or after a
-  verified change in the ai-frontend-core hub. Never pushes, never uses git add -A.
+  verified change in the ai-frontend-core hub. Do not use to push, rebase, amend,
+  or commit files this session did not edit. Never pushes, never uses git add -A.
 ---
 
 # Session Commit (`session-commit`)

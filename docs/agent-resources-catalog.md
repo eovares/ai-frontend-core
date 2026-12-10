@@ -412,6 +412,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `vercel-deploy` | `.agents/skills/vercel-deploy/SKILL.md` | Deploys web applications and preview/production builds to Vercel. |
 | **Skill** | `deploy-to-vercel` | `.agents/skills/deploy-to-vercel/SKILL.md` | Vercel upstream: deploys apps and websites to Vercel and returns the link (production or preview). |
 | **Skill** | `vercel-cli-with-tokens` | `.agents/skills/vercel-cli-with-tokens/SKILL.md` | Vercel upstream: manages projects with the Vercel CLI using access tokens (no interactive login), including environment variables. |
+| **Skill** | `vercel-sandbox` | `.agents/skills/vercel-sandbox/SKILL.md` | Vercel upstream: creates isolated Linux MicroVMs with the Vercel Sandbox SDK for untrusted code, dev servers and computer-use desktops. Single 1,423-line `SKILL.md`, kept upstream (over the 500-line audit guideline). |
 | **Skill** | `vercel-optimize` | `.agents/skills/vercel-optimize/SKILL.md` | Vercel upstream: cost and performance optimization for deployed Next.js, SvelteKit, Nuxt and Astro apps, grounded in metrics and code scans. Heavy: large context footprint. |
 
 #### 6.2. Dependency Automation & Supply Chain (Skills)

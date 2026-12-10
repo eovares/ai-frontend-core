@@ -3280,6 +3280,20 @@
       "created_at": "2026-12-10T09:10:12.599894+00:00",
       "updated_at": "2026-12-10T09:10:12.599894+00:00",
       "description": ""
+    },
+    "vercel-sandbox": {
+      "name": "vercel-sandbox",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "remote",
+      "source_url": "https://github.com/vercel/sandbox.git",
+      "source_subpath": "skills/sandbox",
+      "ref": "main",
+      "commit": "c5a61f02715e299a5c742f49050ce35cb560b529",
+      "target_path": ".agents/skills/vercel-sandbox",
+      "created_at": "2026-12-10T09:13:09.879906+00:00",
+      "updated_at": "2026-12-10T09:13:09.879906+00:00",
+      "description": ""
     }
   }
 }

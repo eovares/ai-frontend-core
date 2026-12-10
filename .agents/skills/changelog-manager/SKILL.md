@@ -2,7 +2,7 @@
 name: changelog-manager
 description: >-
   Maintains CHANGELOG.md in Keep a Changelog 1.1.0 format via the ai-core changelog
-  CLI and Conventional Commit synchronization. Use after completing repository additions,
+  CLI and Conventional Commit synchronization. Use when completing repository additions,
   modifications, removals, bug fixes, security patches, or SemVer releases. Do not use
   for low-level git commit formatting alone (use git-commit instead).
 ---

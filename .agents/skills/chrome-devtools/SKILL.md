@@ -1,6 +1,6 @@
 ---
 name: chrome-devtools
-description: 'Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance.'
+description: 'Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use when interacting with web pages, capturing screenshots, analyzing network traffic, or profiling performance. Do not use for plain HTTP/API calls or for writing Playwright test suites.'
 license: MIT
 ---
 

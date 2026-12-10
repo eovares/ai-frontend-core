@@ -590,7 +590,7 @@
       "target_path": ".agents/skills/playwright-cli",
       "created_at": "2026-11-24T20:05:00.354912+00:00",
       "updated_at": "2026-11-24T20:05:00.354912+00:00",
-      "description": "Automate browser interactions, test web pages and work with Playwright tests."
+      "description": "Automate browser interactions, test web pages and work with Playwright tests. Use when automating a browser or running Playwright tests from the command line. Do not use for unit tests or non-browser code."
     },
     "playwright-typescript": {
       "name": "playwright-typescript",
@@ -1194,7 +1194,7 @@
       "target_path": ".agents/skills/chrome-devtools",
       "created_at": "2026-11-25T05:52:34.136498+00:00",
       "updated_at": "2026-11-25T05:52:34.136498+00:00",
-      "description": "'Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance.'"
+      "description": "'Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use when interacting with web pages, capturing screenshots, analyzing network traffic, or profiling performance. Do not use for plain HTTP/API calls or for writing Playwright test suites.'"
     },
     "remember": {
       "name": "remember",
@@ -1933,7 +1933,7 @@
       "target_path": ".agents/skills/figma-token-structure",
       "created_at": "2026-12-04T21:12:28.843840+00:00",
       "updated_at": "2026-12-04T21:12:28.843840+00:00",
-      "description": "Defines and generates a Figma file structure (pages, variable collections, modes, styles and a per-page template) for a design token system. Use when organizing a design system in Figma from DTCG tokens."
+      "description": "Defines and generates a Figma file structure (pages, variable collections, modes, styles and a per-page template) for a design token system. Use when organizing a design system in Figma from DTCG tokens. Do not use for general Figma layout work or for generating token values."
     },
     "playwright-tester": {
       "name": "playwright-tester",

@@ -12,7 +12,7 @@ Enforces on ALL skills ('remote' and 'user'):
 Origin-Specific Directory & Authoring Policy:
 - 'remote' (imported skills): Preserves upstream directory structure intact (guides/,
   templates/, tools/, etc.) for clean upstream Git sync ('agents-manager.py update');
-  flags vendor metadata folders (e.g., agents/openai.yaml) as a non-blocking [WARN].
+  leaves vendor metadata folders (e.g., agents/openai.yaml) untouched and unreported.
 - 'user' (local skills, or --strict-all): Strictly enforces Standard Directory Anatomy
   at root (SKILL.md + optional {scripts/, references/, assets/}), 1-hop reference links
   from SKILL.md, < 500 lines, and description trigger optimization.
@@ -255,9 +255,9 @@ def audit_skill(
                         f"(move to scripts/, references/, or assets/)"
                     )
     else:
-        # On 'remote' skills, preserve upstream layout intact; only surface vendor metadata dir as informational warning
-        if (skill_dir / "agents" / "openai.yaml").exists():
-            warnings.append("Upstream contains vendor metadata 'agents/openai.yaml' (kept intact for upstream sync)")
+        # On 'remote' skills, preserve upstream layout intact. Vendor metadata is expected upstream
+        # and must stay for sync, so it is not a finding and is not reported.
+        pass
 
     # Check executable permissions & home paths on scripts (ALL skills)
     for fpath in sorted(skill_dir.rglob("*"), key=lambda p: p.as_posix()):

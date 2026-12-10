@@ -1,6 +1,6 @@
 ---
 name: figma-token-structure
-description: Defines and generates a Figma file structure (pages, variable collections, modes, styles and a per-page template) for a design token system. Use when organizing a design system in Figma from DTCG tokens.
+description: Defines and generates a Figma file structure (pages, variable collections, modes, styles and a per-page template) for a design token system. Use when organizing a design system in Figma from DTCG tokens. Do not use for general Figma layout work or for generating token values.
 ---
 
 # Figma token structure

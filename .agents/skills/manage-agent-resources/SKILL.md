@@ -5,7 +5,9 @@ description: >-
   manage agent resources and configure MCP servers inside .agents/ (skills, agents,
   instructions, plugins, prompts, scripts, hooks, mcp). Supports cross-agent compatibility
   (Claude Code, Antigravity, Copilot, Cursor, Windsurf, Codex, Gemini CLI, OpenCode,
-  Qwen Code, Kimi Code CLI, Hermes Agent, and Grok via host adapters).
+  Qwen Code, Kimi Code CLI, Hermes Agent, and Grok via host adapters). Use when discovering,
+  creating, verifying or configuring agent resources in .agents/. Do not use for application
+  code or for tooling that does not touch AI resources.
 ---
 
 # Manage Agent Resources Skill

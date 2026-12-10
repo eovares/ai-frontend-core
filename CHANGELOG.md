@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **skills**: Added 14 skills from `vercel/vercel` (`vercel-cli`, `cli-ux`, two `.vc` automation skills), `vercel-labs/autoship`, `vercel-labs/agentic-commerce-skills` (`ucp`), `vercel/workflow` (8 skills) and 13 from `vercel/ai/skills` as remote resources, upstream content unchanged. Known audit items kept for review: hardcoded example model IDs in `capture-api-response-test-fixture`, `develop-ai-functions-example`, `update-provider-models` and `workflow`; assistant-coupled wording in `internal-dev-workbench`.
 - **skills**: Added 13 skills from `vercel-labs/agent-browser` (`skills/agent-browser`, `skill-data/*`, `.agents/skills/technical-writer`) with upstream content kept. Names prefixed `agent-browser-` (except the main `agent-browser`) to avoid clashes with the `vercel-sandbox`, `modern-web-guidance`, `vercel` MCP and `core` schema entries; frontmatter `name` set to match each folder.
 - **skills**: Added `building-components` from `vercel/components.build` (`skills/building-components`, upstream content kept, 14 reference files). Its scripts and hook in that repo are not imported.
 - **skills**: Added `vercel-sandbox` from `vercel/sandbox` (`skills/sandbox`, upstream content kept). Its frontmatter `name` is `vercel-sandbox` instead of `sandbox`, to match the directory and avoid the existing `sandbox` instruction name.

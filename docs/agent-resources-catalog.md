@@ -139,10 +139,37 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Skill** | `react19-test-patterns` | `.agents/skills/react19-test-patterns/SKILL.md` | React 19 test migration patterns (`act()` imports, `Simulate` removal, StrictMode). |
 | **Skill** | `react-container-presentation-component` | `.agents/skills/react-container-presentation-component/SKILL.md` | Scaffolds React components using the Container/Presentation pattern with TypeScript, Storybook, and SCSS. |
 | **Skill** | `building-components` | `.agents/skills/building-components/SKILL.md` | Vercel `components.build` upstream: guide for accessible, composable UI components (APIs, design tokens, styling, state, docs, npm/registry publishing). Includes 14 reference files loaded on demand. |
+| **Skill** | `autoship` | `.agents/skills/autoship/SKILL.md` | Upstream `vercel-labs/autoship`: changeset-based releases with AI-generated descriptions, version bumps and npm publishing. |
+| **Skill** | `ucp` | `.agents/skills/ucp/SKILL.md` | Upstream `vercel-labs/agentic-commerce-skills` (`ucp`): Universal Commerce Protocol skill. |
+| **Skill** | `workflow` | `.agents/skills/workflow/SKILL.md` | Upstream `vercel/workflow`: creates durable, resumable workflows with the Workflow SDK. |
+| **Skill** | `workflow-init` | `.agents/skills/workflow-init/SKILL.md` | Upstream `vercel/workflow`: installs and configures the Workflow SDK in Next.js, Express and similar apps. |
+| **Skill** | `migrating-to-workflow-sdk` | `.agents/skills/migrating-to-workflow-sdk/SKILL.md` | Upstream `vercel/workflow`: migrates Temporal, Inngest, Trigger.dev and AWS Step Functions workflows to the Workflow SDK. |
+| **Skill** | `migrating-workflow-v4-to-v5` | `.agents/skills/migrating-workflow-v4-to-v5/SKILL.md` | Upstream `vercel/workflow`: migrates Workflow SDK v4 code to v5. |
+| **Skill** | `migrating-world-v4-to-v5` | `.agents/skills/migrating-world-v4-to-v5/SKILL.md` | Upstream `vercel/workflow`: migrates Workflow SDK World v4 setups to v5. |
+| **Skill** | `internal-dev-workbench` | `.agents/skills/internal-dev-workbench/SKILL.md` | Upstream `vercel/workflow`: portless + tmux dev sessions with isolated per-worktree URLs. Internal to that repo. |
+| **Skill** | `web-guidelines` | `.agents/skills/web-guidelines/SKILL.md` | Upstream `vercel/workflow`: rules for the observability UI in `packages/web` and `packages/web-shared`. Internal to that repo. |
+| **Skill** | `lat-md` | `.agents/skills/lat-md/SKILL.md` | Upstream `vercel/workflow`: repo-internal `.agents` skill. Internal to that repo. |
+| **Skill** | `add-function-examples` | `.agents/skills/add-function-examples/SKILL.md` | Upstream `vercel/ai`: guide for adding AI function examples that test features against real provider APIs. |
+| **Skill** | `add-guideline` | `.agents/skills/add-guideline/SKILL.md` | Upstream `vercel/ai`: adding or changing repository guidelines and verifiers under `.agents`. |
+| **Skill** | `add-harness-package` | `.agents/skills/add-harness-package/SKILL.md` | Upstream `vercel/ai`: adding `@ai-sdk/harness-<name>` packages that adapt a coding-agent runtime to HarnessV1. |
+| **Skill** | `add-provider-package` | `.agents/skills/add-provider-package/SKILL.md` | Upstream `vercel/ai`: adding first-party AI provider packages under `packages/`. |
+| **Skill** | `adr-skill` | `.agents/skills/adr-skill/SKILL.md` | Upstream `vercel/ai`: creates, updates and consults Architecture Decision Records. |
+| **Skill** | `ai-sdk` | `.agents/skills/ai-sdk/SKILL.md` | Upstream `vercel/ai`: answers AI SDK questions and helps build AI-powered features. |
+| **Skill** | `capture-api-response-test-fixture` | `.agents/skills/capture-api-response-test-fixture/SKILL.md` | Upstream `vercel/ai`: captures API responses as test fixtures. Contains hardcoded example model IDs (neutrality audit error). |
+| **Skill** | `develop-ai-functions-example` | `.agents/skills/develop-ai-functions-example/SKILL.md` | Upstream `vercel/ai`: develops and runs AI function examples under `examples/ai-functions/src`. Contains a hardcoded example model ID (neutrality audit error). |
+| **Skill** | `list-npm-package-content` | `.agents/skills/list-npm-package-content/SKILL.md` | Upstream `vercel/ai`: lists the contents of an npm tarball before publishing. |
+| **Skill** | `major-version-mode` | `.agents/skills/major-version-mode/SKILL.md` | Upstream `vercel/ai`: context for the next AI SDK major release. Only when explicitly invoked. |
+| **Skill** | `migrate-ai-sdk-v6-to-v7` | `.agents/skills/migrate-ai-sdk-v6-to-v7/SKILL.md` | Upstream `vercel/ai`: migrates applications from AI SDK 6.x to 7.0. |
+| **Skill** | `update-harness-dependencies` | `.agents/skills/update-harness-dependencies/SKILL.md` | Upstream `vercel/ai`: updates the primary SDK dependencies of harness packages. |
+| **Skill** | `update-provider-models` | `.agents/skills/update-provider-models/SKILL.md` | Upstream `vercel/ai`: adds or removes model IDs for AI SDK providers. Contains hardcoded example model IDs (neutrality audit error). |
 | **Skill** | `agent-browser` | `.agents/skills/agent-browser/SKILL.md` | Browser automation CLI for AI agents: navigate, fill forms, click, screenshot, extract data and test web apps. agent-browser upstream. |
 | **Skill** | `agent-browser-core` | `.agents/skills/agent-browser-core/SKILL.md` | agent-browser upstream: core usage guide (snapshot-and-ref workflow, interaction, extraction, tabs, auth, parallel sessions). Heavy: long reference. |
 | **Skill** | `agent-browser-vercel` | `.agents/skills/agent-browser-vercel/SKILL.md` | agent-browser upstream: testing Vercel deployments behind Deployment Protection or feature-flag variants. |
 | **Skill** | `agent-browser-vercel-sandbox` | `.agents/skills/agent-browser-vercel-sandbox/SKILL.md` | agent-browser upstream: agent-browser and Chrome inside Vercel Sandbox microVMs. Distinct from `vercel-sandbox` (vercel/sandbox). |
+| **Skill** | `vercel-cli` | `.agents/skills/vercel-cli/SKILL.md` | Vercel upstream (`vercel/vercel`): guides deployments, configuration and troubleshooting with the Vercel CLI. |
+| **Skill** | `cli-ux` | `.agents/skills/cli-ux/SKILL.md` | Vercel upstream (`vercel/vercel`, `packages/cli`): CLI design standard for commands, prompts, output, errors and agent/CI behavior. |
+| **Skill** | `fix-vi-flaky-test` | `.agents/skills/fix-vi-flaky-test/SKILL.md` | Vercel upstream (`vercel/vercel`): sets up the sandbox for internal tests and fixes one flaky test. Internal to that repo's automations. |
+| **Skill** | `author-labels` | `.agents/skills/author-labels/SKILL.md` | Vercel upstream (`vercel/vercel`): decides which author label a pull request gets. Internal to that repo's automations. |
 | **Skill** | `agent-browser-webmcp-gen` | `.agents/skills/agent-browser-webmcp-gen/SKILL.md` | agent-browser upstream: builds and validates experimental WebMCP page tools (`webmcp.init.js`). |
 | **Skill** | `agent-browser-agentcore` | `.agents/skills/agent-browser-agentcore/SKILL.md` | agent-browser upstream: running agent-browser on AWS Bedrock AgentCore cloud browsers. |
 | **Skill** | `agent-browser-poppy` | `.agents/skills/agent-browser-poppy/SKILL.md` | agent-browser upstream: joining a controlled browser to a Personal Agent Protocol session (`poppy join`). |

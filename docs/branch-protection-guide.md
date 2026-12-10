@@ -10,18 +10,19 @@ Rule it implements: `AGENTS.md`, rule 11, "Integration to `main` in target repos
 
 Settings → Branches → Add branch protection rule (or a ruleset with the same settings). Branch name pattern: `main`.
 
-| Setting | Value | Why |
-| :--- | :--- | :--- |
-| Require a pull request before merging | On | No direct push to `main`. |
-| Required approvals | **0** | GitHub does not let an author approve their own pull request, so 1 would block every merge. Raise it to 1 when a second person reviews. |
-| Require status checks to pass before merging | On, with the CI job names | CI must pass before merge. Add each job name exactly as it appears in the workflow, for example `Lint, Typecheck, Build & Test` in the components repository. |
-| Require branches to be up to date before merging | On | The branch contains the current `main` when its CI ran. |
-| Require conversation resolution before merging | On | Open review comments block the merge. |
-| Block force pushes | On | Protects the history of `main`. |
-| Restrict deletions | On | `main` cannot be deleted by accident. |
-| Do not allow bypassing the above settings (include administrators) | On | The owner also goes through a pull request. Needed because an agent that runs with the owner's credentials would otherwise push directly. |
+| Setting                                                            | Value                     | Why                                                                                                                                                           |
+| :----------------------------------------------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Require a pull request before merging                              | On                        | No direct push to `main`.                                                                                                                                     |
+| Required approvals                                                 | **0**                     | GitHub does not let an author approve their own pull request, so 1 would block every merge. Raise it to 1 when a second person reviews.                       |
+| Require status checks to pass before merging                       | On, with the CI job names | CI must pass before merge. Add each job name exactly as it appears in the workflow, for example `Lint, Typecheck, Build & Test` in the components repository. |
+| Require branches to be up to date before merging                   | On                        | The branch contains the current `main` when its CI ran.                                                                                                       |
+| Require conversation resolution before merging                     | On                        | Open review comments block the merge.                                                                                                                         |
+| Block force pushes                                                 | On                        | Protects the history of `main`.                                                                                                                               |
+| Restrict deletions                                                 | On                        | `main` cannot be deleted by accident.                                                                                                                         |
+| Do not allow bypassing the above settings (include administrators) | On                        | The owner also goes through a pull request. Needed because an agent that runs with the owner's credentials would otherwise push directly.                     |
 
 Repository settings (General → Pull Requests):
+
 - Allow squash merging. Turn off the other merge styles if you want one commit per change.
 - Automatically delete head branches. This implements the branch deletion in rule 11.
 

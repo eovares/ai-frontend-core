@@ -56,6 +56,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **sync**: Documented the macOS LaunchAgent that runs auto-core-pull every 15 minutes (setup, verification and removal) in the auto-core-pull skill and the hub guide
 - **docs**: SDD spec tracks guide (docs/sdd-spec-tracks.md): when to use SDD lite or OpenSpec, skills per step and workflow
 - **skills**: Import 13 OpenSpec skills from Fission-AI/OpenSpec (remote) into the sdd profile
+- **docs**: OpenSpec usage guide (docs/openspec-usage-guide.md): setup, daily loop, example and process options
 
 ### Changed
 - **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).

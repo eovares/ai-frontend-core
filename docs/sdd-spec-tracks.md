@@ -32,7 +32,7 @@ Examples: the fix for `data-mode` on any element changes the CSS contract, so it
 
 `spec/` and `openspec/` are a rule: they exist at the root of every repository that uses this utility, are versioned, and are never in `.gitignore` or `.git/info/exclude`. Only `.agents/` stays local. None of these ships in the published packages (`files` in `package.json`).
 
-## 3. Choosing the track
+## 3. Decision flow
 
 ```mermaid
 flowchart TD

@@ -1,6 +1,6 @@
 # SDD spec tracks: SDD lite and OpenSpec
 
-Accepted 2026-12-10 for `design-tokens` and `design-system-web-components` (ADR 0002 in each repository, decision A21 in the tokens register). This guide is the hub reference: which track a change uses, which skills run in each step, and the workflow.
+Hub reference for any repository that uses this utility, and for pairs such as a tokens repository and a components repository. It says which track a change uses, which skills run in each step, and the workflow. Each repository adopts it with its own ADR.
 
 ## 1. Choose the track by what the change does
 
@@ -18,7 +18,7 @@ Rules for both tracks:
 5. **A lasting reason** is an ADR in `docs/adr/`.
 6. A spec is never copied into the other repository. The other repository reads it through its Issue or its published package.
 
-Examples: the fix for `data-mode` on any element changes the CSS contract, so it is OpenSpec. The Figma page specs are lite. A new component is OpenSpec.
+Examples: a change to how a theme or mode attribute applies changes the CSS contract, so it is OpenSpec. A spec for Figma page layout is lite. A new component is OpenSpec.
 
 ## 2. Where things live
 
@@ -147,17 +147,17 @@ A lasting reason for a decision goes to `docs/adr/` with `architecture-decision-
 
 ```mermaid
 sequenceDiagram
-    participant W as web-components
+    participant W as components repo
     participant GH as GitHub Issues
     participant O as Owner
-    participant T as design-tokens
+    participant T as tokens repo
     W->>GH: Issue in tokens: token missing (level, reason, criteria)
     O->>GH: label accepted
     GH->>T: agent picks it up
     T->>T: OpenSpec or SDD lite track
     T->>T: tests, build, changeset, publish version
     T->>GH: PR closes the Issue
-    W->>W: bump @eovares/design-tokens, run tests
+    W->>W: bump the tokens package, run tests
     W->>GH: close the Issue with the version
 ```
 
@@ -171,7 +171,7 @@ A spec is never copied across. The other repository reads the Issue and the publ
 | Specs and planning | `intent-driven-development`, `product-capability`, `create-specification`, `update-specification`, `create-implementation-plan`, `update-implementation-plan`, `breakdown-plan`, `story-lifecycle`, `contract-first`, `build-evidence-map`; agents `spec-miner`, `prd`, `task-researcher` |
 | Decisions and impact | `architecture-decision-records`, `change-impact`, `living-docs-governance`; agents `repo-architect`, `se-system-architecture-reviewer` |
 | Tests and verification | `tdd-workflow`, `verification-loop`, `test-gap-audit`, `ci-accessibility`, `playwright-generate-test`, `security-review`; agents `playwright-tester`, `accessibility-runtime-tester`, `se-security-reviewer` |
-| Components | `lit-web-components`, `web-component-specialist` |
+| Components (Lit example) | `lit-web-components`, `web-component-specialist`; use the equivalent skills for another framework |
 | Tokens and Figma | `design-tokens`, `design-tokens-workflow`, `create-token-foundations`, `create-token-semantics`, `create-token-themes`, `verify-token-sync`, `generate-design-token-docs`, `sync-figma-token` (user-invoked only) |
 | Closing | `git-commit`, `session-commit` |
 

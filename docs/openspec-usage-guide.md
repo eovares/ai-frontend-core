@@ -1,6 +1,6 @@
 # How to use OpenSpec
 
-Practical guide for `design-tokens` and `design-system-web-components`. It covers setup, the daily loop, a worked example and the options for how much process to apply. For which changes go through OpenSpec and which use SDD lite, see [sdd-spec-tracks.md](./sdd-spec-tracks.md).
+Practical guide for any repository that uses this utility, including a tokens repository and a components repository that consume each other. It covers setup, the daily loop, a worked example and the options for how much process to apply. For which changes go through OpenSpec and which use SDD lite, see [sdd-spec-tracks.md](./sdd-spec-tracks.md).
 
 Facts about OpenSpec come from its documentation (https://openspec.dev/docs) and the CLI at version 2.3.0. Anything not confirmed is marked **unverified**.
 
@@ -26,12 +26,12 @@ Specs describe **deltas** (ADDED, MODIFIED, REMOVED), so it suits an existing co
 2. **Mount the skills** from the hub. They are already imported, so attach the `sdd` profile to each repository:
 
    ```bash
-   ai-core attach <repo-path> --profile sdd --add-profile design-tokens
+   ai-core attach <repo-path> --profile sdd --add-profile <domain-profile>
    ```
 
-   Use `--add-profile web-components` for the components repository. Do not run `openspec update`: it replaces skill folders with its own copies.
+   `<domain-profile>` is the repository's domain, for example `design-tokens` or `web-components` (`ai-core profiles` lists them). Do not run `openspec update`: it replaces skill folders with its own copies.
 
-3. **Initialise without tool folders.** Both repositories already have `openspec/` written by hand. In a new repository run:
+3. **Initialise without tool folders.** If `openspec/` does not exist yet, run:
 
    ```bash
    openspec init --tools none
@@ -45,7 +45,7 @@ Specs describe **deltas** (ADDED, MODIFIED, REMOVED), so it suits an existing co
    openspec validate --all --strict
    ```
 
-   The `config.yaml` files and the `.gitkeep` layout were written by hand, so fix whatever it reports.
+   If `config.yaml` was written by hand, fix whatever it reports.
 
 5. **Add it to CI** as a job that runs the same command. A non-zero exit blocks the pull request.
 
@@ -73,18 +73,18 @@ Other skills: `/openspec-new-change` (empty scaffold), `/openspec-continue-chang
 
 ## 4. Writing the artifacts
 
-- **Name** the change in kebab-case after the outcome: `warning-button-pressed-state`.
+- **Name** the change in kebab-case after the outcome: `button-pressed-state`.
 - **proposal.md**: Why, What Changes, Capabilities (new and modified), Impact. Name the Atomic level and the consumers affected, as `config.yaml` asks.
 - **Delta spec** `specs/<capability>/spec.md`:
 
   ```markdown
   ## ADDED Requirements
 
-  ### Requirement: Warning button pressed state
-  The warning button SHALL render a distinct pressed state from design tokens.
+  ### Requirement: Button pressed state
+  The button SHALL render a distinct pressed state from design tokens.
 
   #### Scenario: Pressed while the pointer is down
-  - **WHEN** the user presses a warning button
+  - **WHEN** the user presses the button
   - **THEN** its container uses the pressed container token
   ```
 
@@ -93,15 +93,17 @@ Other skills: `/openspec-new-change` (empty scaffold), `/openspec-continue-chang
 - **tasks.md**: `## 1. Group` and `- [ ] 1.1 Task`. Put the failing test as the first task of each group.
 - **No spec-level change** (pure refactor, tooling, docs): set `skip_specs: true` in the change's `.openspec.yaml`, or use SDD lite. Never invent a requirement to satisfy validation.
 
-## 5. Worked example: `warning` button gets a pressed state
+## 5. Worked example: a missing pressed state
 
-1. Issue in `design-tokens`: "warning button lacks pressed token", Atomic level atom, accepted by the owner.
-2. `/openspec-explore`: the agent finds the other variants have a pressed token and warning has none.
-3. `/openspec-propose warning-button-pressed-state`: proposal, one MODIFIED delta on the `button-tokens` capability, no `design.md`, three tasks.
+A component variant has no pressed-state token, while the other variants do.
+
+1. Issue `token-request` in `<tokens-repo>`: Atomic level ion (state), acceptance criteria, consumers. The owner adds `accepted`.
+2. `/openspec-explore`: the agent confirms the other variants have a pressed token and this one has none.
+3. `/openspec-propose button-pressed-state`: proposal, one MODIFIED delta on the existing button tokens capability, no `design.md`, three tasks.
 4. You edit the delta and approve.
 5. `/openspec-apply-change`: task 1.1 adds a failing token test, 1.2 adds the token, 1.3 runs the build and token tests.
 6. `/openspec-verify-change`, then CI runs `openspec validate --all --strict` and the repository tests.
-7. `/openspec-archive-change`, then commit and open a PR that links the Issue. Publish a version so `design-system-web-components` can bump its dependency.
+7. `/openspec-archive-change`, then commit and open a PR that links the Issue. Publish a version so `<components-repo>` can bump its dependency.
 
 ## 6. Options for how much process to use
 

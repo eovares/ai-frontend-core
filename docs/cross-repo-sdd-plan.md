@@ -1,6 +1,6 @@
 # Cross-repository SDD: tokens and web components
 
-Research, options and plan for bidirectional, AI-mediated work between a design tokens repository and a web components repository, using the two spec tracks in [sdd-spec-tracks.md](./sdd-spec-tracks.md) and Atomic Design. Reference pair: `eovares/design-tokens` and `eovares/design-system-web-components`. Written 2026-12-10.
+Research, options and plan for bidirectional, AI-mediated work between a design tokens repository and a web components repository, using the two spec tracks in [sdd-spec-tracks.md](./sdd-spec-tracks.md) and Atomic Design. It applies to any pair where one repository publishes design tokens and another publishes UI components that consume them. Names in angle brackets are placeholders: `<tokens-repo>`, `<components-repo>`, `<prefix>` (CSS custom property prefix), `<scope>` (package scope). Each repository records its own progress in its `docs/adr/`, not here.
 
 ## 1. Goal
 
@@ -38,14 +38,14 @@ Consequence: the repository boundary is the boundary between **subatomic** (toke
 
 | Atomic level | Lives in | Example | Spec track |
 | :--- | :--- | :--- | :--- |
-| Subatomic (tokens) | `design-tokens` | `--ds-button-warning-container-background-pressed` | OpenSpec if consumers use it |
+| Subatomic (tokens) | `<tokens-repo>` | `--<prefix>-button-container-background-pressed` | OpenSpec if consumers use it |
 | Ions (states, statuses, variants) | Both: token names in tokens, behaviour in components | `pressed`, `disabled`, `invalid` | OpenSpec |
-| Atoms | `design-system-web-components` | `ds-button` | OpenSpec |
-| Molecules | `design-system-web-components` | `ds-text-field` (label, input, help) | OpenSpec |
-| Organisms | `design-system-web-components` | `ds-card` | OpenSpec |
+| Atoms | `<components-repo>` | `<prefix>-button` | OpenSpec |
+| Molecules | `<components-repo>` | `<prefix>-text-field` (label, input, help) | OpenSpec |
+| Organisms | `<components-repo>` | `<prefix>-card` | OpenSpec |
 | Templates and pages | Storybook compositions and consuming apps | A form page story | SDD lite; findings become Issues |
 
-The tokens repository's L0 to L3 are build-dependency layers (base, semantic, components), not Atomic levels.
+A tokens repository often has its own build layers (for example base, semantic, components). Those are build dependencies, not Atomic levels.
 
 ## 4. The operations as an API
 
@@ -65,7 +65,7 @@ Every write is an Issue in the **owning** repository. No agent edits the other r
 | Option | How | Gain | Cost |
 | :--- | :--- | :--- | :--- |
 | **A. GitHub-native contract** | Issues and labels as the channel, packages as the contract, a hub skill `repo-bridge` wrapping `gh` for the six operations, OpenSpec or SDD lite inside each repository | Uses tools you have; full history; owner gate is a label; works with any agent | Asynchronous; relies on Issue quality |
-| **B. A plus automation** | Option A, plus `repository_dispatch` from `publish.yml` in tokens to open a bump PR in components, and CI checks that every `var(--ds-…)` used exists in the published tokens | Closes the loop with no manual step; drift is caught in CI | A GitHub App or fine-grained token to manage |
+| **B. A plus automation** | Option A, plus `repository_dispatch` from the tokens publish workflow to open a bump PR in components, and CI checks that every `var(--<prefix>-…)` used exists in the published tokens | Closes the loop with no manual step; drift is caught in CI | A GitHub App or fine-grained token to manage |
 | **C. Custom MCP server** | A server exposing `get_token`, `find_component`, `request_token` over both repositories | Fast, typed queries from any agent | A service to build, host and secure; duplicates `gh` and the packages |
 | **D. A2A agents per repository** | One autonomous agent per repository delegating to the other | Real-time agent-to-agent work | Heavy; needs hosting and auth; nothing here needs real time |
 | **E. Shared specs store** | One repository or an OpenSpec Store for both repositories' specs | One place to read | OpenSpec Stores are beta; breaks "one truth per repository" |
@@ -78,17 +78,19 @@ Why: it uses the published package as the contract the research points to, keeps
 
 ## 7. Plan
 
+Apply the phases in order to each new pair of repositories. Record which phase a pair has reached in an ADR of each repository.
+
 | Phase | Deliverable | Done when |
 | :--- | :--- | :--- |
-| 0. Done | `spec/`, `openspec/`, `docs/adr/` in both repositories; ADR 0002; OpenSpec skills in the hub; `peerDependency` on tokens in components | Committed |
-| 1. Channel (done 2026-12-10) | Issue forms in `.github/ISSUE_TEMPLATE/` (tokens: `token-request`, `spec-change`, `feedback`; components: `token-available`, `spec-change`, `feedback`) and the six labels in both repositories. Planned: in both repositories (`token-request`, `token-available`, `feedback`, `spec-change`) with fields: Atomic level, operation, reason, acceptance criteria, consumer. Labels: those four plus `accepted`, `breaking` | A test Issue in each repository has every field |
-| 2. Skill | Hub skill `repo-bridge`: `get`, `create`, `update`, `deprecate`, `feedback` over `gh`, with the target repository from a config file and no hard-coded owner; never writes to the other repository's files | The skill opens and reads an Issue in the other repository from an agent session |
-| 3. First pilot | The `warning` pressed token: `token-request` from components, OpenSpec change in tokens (`/openspec-ff-change`), publish, bump in components | Issue closed with a version and a PR in each repository |
-| 4. Drift checks | CI in components: every `var(--ds-…)` exists in the installed tokens; `openspec validate --all --strict` in both | A missing token fails CI |
-| 5. Automation | `repository_dispatch` from tokens' `publish.yml` opening a bump PR in components, with a GitHub App token | A release in tokens opens a PR in components |
-| 6. Review | After three cross-repository changes, check lead time and what was skipped; decide on C | A short ADR with the decision |
+| 0. Foundations | `spec/`, `openspec/` and `docs/adr/` at the root of both repositories, versioned; an ADR that adopts the two spec tracks; the hub `sdd` profile attached; the components package declares the tokens package as a `peerDependency` | Committed in both repositories |
+| 1. Channel | Issue forms in `.github/ISSUE_TEMPLATE/`. Tokens repository: `token-request`, `spec-change`, `feedback`. Components repository: `token-available`, `spec-change`, `feedback`. Fields: Atomic level, operation, origin, token ids or capability, reason, acceptance criteria, consumers, proposed track, breaking. Labels in both: `token-request`, `token-available`, `feedback`, `spec-change`, `accepted`, `breaking` | A test Issue in each repository has every field |
+| 2. Skill | Hub skill `repo-bridge`: `get`, `create`, `update`, `deprecate`, `feedback` over `gh`. The paired repository comes from a per-repository config file; no owner or name is hard-coded. It never writes to the other repository's files | The skill opens and reads an Issue in the paired repository from an agent session |
+| 3. First pilot | One small missing token, for example a missing state of one variant: `token-request` from components, OpenSpec change in tokens (`/openspec-ff-change`), publish, bump in components | Issue closed with a version and a PR in each repository |
+| 4. Drift checks | CI in components: every `var(--<prefix>-…)` exists in the installed tokens package; `openspec validate --all --strict` in both | A missing token fails CI |
+| 5. Automation | `repository_dispatch` from the tokens publish workflow opening a bump PR in components, authenticated with a GitHub App or a fine-grained token | A release in tokens opens a PR in components |
+| 6. Review | After three cross-repository changes, check lead time and what was skipped; decide on option C | A short ADR with the decision |
 
-Not in scope: the MCP server, A2A, OpenSpec Stores and Figma automation, which stays user-invoked (`sync-figma-token`).
+Not in scope: the MCP server, A2A, OpenSpec Stores, and automated writes to Figma (keep those user-invoked).
 
 ## 8. Open decisions for the owner
 

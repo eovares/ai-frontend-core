@@ -7,7 +7,7 @@ Accepted 2026-12-10 for `design-tokens` and `design-system-web-components` (ADR 
 | Track | Use it when | Where the spec lives |
 | :--- | :--- | :--- |
 | **OpenSpec** | The change alters behaviour or a contract that must stay true: a token that consumers use, the CSS contract, a component API, its states, keyboard or accessibility behaviour, or anything that crosses the two repositories | `openspec/changes/<name>/` while in progress, then `openspec/specs/<capability>/` and `openspec/changes/archive/` |
-| **SDD lite** | Everything else: build or tooling work, Figma work, documentation, a one-off fix, an experiment | The Issue with its acceptance criteria, and a short spec in `spec/` where that folder exists. The PR and the CHANGELOG are the record |
+| **SDD lite** | Everything else: build or tooling work, Figma work, documentation, a one-off fix, an experiment | The Issue with its acceptance criteria, and a short spec in `spec/`. The PR and the CHANGELOG are the record |
 
 Rules for both tracks:
 
@@ -27,10 +27,10 @@ Examples: the fix for `data-mode` on any element changes the CSS contract, so it
 | `openspec/specs/` | Current behaviour, one folder per capability (`<capability>/spec.md`) | Yes |
 | `openspec/changes/` | Changes in progress; `archive/` for finished ones | Yes |
 | `docs/adr/` | Decisions and their reasons, numbered, never edited afterwards | Yes |
-| `spec/` (`design-tokens` only) | Lite specs and history | No (decision A16) |
+| `spec/` | SDD lite specs and history. Present in every repository | Yes |
 | `.agents/` | Skills, context, local overlay | No |
 
-None of these ships in the published packages (`files` in `package.json`).
+`spec/` and `openspec/` are a rule: they exist at the root of every repository that uses this utility, are versioned, and are never in `.gitignore` or `.git/info/exclude`. Only `.agents/` stays local. None of these ships in the published packages (`files` in `package.json`).
 
 ## 3. SDD lite workflow
 

@@ -77,6 +77,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **profiles**: Token budget estimator counts only SKILL.md for skills (references and scripts load on demand); 'all' profile drops from ~3.1M to ~0.48M tokens
 - **sync**: auto-core-pull: git hooks are the base trigger (git and python3 only); the timer is optional, generated with --print-cron for macOS and Linux, and the macOS LaunchAgent is no longer documented
 - **skills**: session-commit no longer asks for assistant Co-Authored-By trailers
+- **docs**: spec/ and openspec/ are a rule in every target repository: versioned, never ignored
 
 ### Fixed
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.

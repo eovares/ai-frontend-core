@@ -38,6 +38,7 @@ All architectures, specifications, and implementations in `ai-frontend-core` and
 - **Health & Invariant Verification**: `python3 .agents/scripts/agents-manager.py verify [--run-core-hooks]`, `python3 .agents/scripts/agents-manager.py doctor`, `python3 .agents/skills/audit-skill/scripts/audit_skills.py`, and `python3 -m unittest discover -s tests -p 'test_*.py'`
 - **Changelog & Releases**: `ai-core changelog add --type <added|changed|deprecated|removed|fixed|security> [--scope <scope>] "<entry>"`, `ai-core changelog sync`, `ai-core changelog release <version> --bump-core`, and `ai-core changelog show`
 - **Multi-Project Core Operations**: `ai-core install-cli`, `ai-core profiles [--tokens]`, `ai-core attach [target] --profile <name[,name2]|auto> [--add-profile <p>] [--remove-profile <p>] --mode symlink|copy`, `ai-core profile <add|remove|list> [names] [target]`, `ai-core status [--all]`, `ai-core pull [--all] [--profile <name[,name2]>]`, `ai-core promote <resource>`, `ai-core update --check`, `ai-core detach`
+- **Spec Folders (`spec/` and `openspec/`)**: Every target repository that uses this utility keeps `spec/` (SDD lite specs) and `openspec/` (OpenSpec specs and changes) at its root, versioned in Git. Never list them in `.gitignore` or `.git/info/exclude`, and never copy a spec into another repository. Track choice and workflow: `docs/sdd-spec-tracks.md`.
 - **Design Token Spec Validation**: `python3 .agents/skills/design-tokens/scripts/sync_spec.py --verify` and `python3 .agents/skills/design-tokens/scripts/validate_tokens.py`
 
 ---

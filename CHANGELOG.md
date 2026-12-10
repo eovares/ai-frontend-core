@@ -57,6 +57,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: SDD spec tracks guide (docs/sdd-spec-tracks.md): when to use SDD lite or OpenSpec, skills per step and workflow
 - **skills**: Import 13 OpenSpec skills from Fission-AI/OpenSpec (remote) into the sdd profile
 - **docs**: OpenSpec usage guide (docs/openspec-usage-guide.md): setup, daily loop, example and process options
+- **docs**: Cross-repository SDD plan (docs/cross-repo-sdd-plan.md): research, options and phased plan for tokens and web components
 
 ### Changed
 - **skills**: `generate-design-token-docs` component examples: swatches have a 1 px #858D98 outline so near-black and dark fills stay visible in the Dark column (matches the design-tokens templates, section 374).

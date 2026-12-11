@@ -30,4 +30,4 @@ Reviewers judge a UI change by looking at it. The preview link lets them try it;
 
 ## Related Guidance
 
-- [Validation](../validation/GUIDE.md) lists the states and themes to render while working.
+- [Validation](../validation/guide.md) lists the states and themes to render while working.

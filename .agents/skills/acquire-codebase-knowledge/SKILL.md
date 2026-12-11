@@ -75,13 +75,13 @@ If the stack is ambiguous (multiple manifest files, unfamiliar file types, no `p
 
 Copy each template from `assets/templates/` into `docs/codebase/`. Fill in this order:
 
-1. [STACK.md](assets/templates/STACK.md) — language, runtime, frameworks, all dependencies
-2. [STRUCTURE.md](assets/templates/STRUCTURE.md) — directory layout, entry points, key files
-3. [ARCHITECTURE.md](assets/templates/ARCHITECTURE.md) — layers, patterns, data flow
-4. [CONVENTIONS.md](assets/templates/CONVENTIONS.md) — naming, formatting, error handling, imports
-5. [INTEGRATIONS.md](assets/templates/INTEGRATIONS.md) — external APIs, databases, auth, monitoring
-6. [TESTING.md](assets/templates/TESTING.md) — frameworks, file organization, mocking strategy
-7. [CONCERNS.md](assets/templates/CONCERNS.md) — tech debt, bugs, security risks, perf bottlenecks
+1. [STACK.md](assets/templates/stack.md) — language, runtime, frameworks, all dependencies
+2. [STRUCTURE.md](assets/templates/structure.md) — directory layout, entry points, key files
+3. [ARCHITECTURE.md](assets/templates/architecture.md) — layers, patterns, data flow
+4. [CONVENTIONS.md](assets/templates/conventions.md) — naming, formatting, error handling, imports
+5. [INTEGRATIONS.md](assets/templates/integrations.md) — external APIs, databases, auth, monitoring
+6. [TESTING.md](assets/templates/testing.md) — frameworks, file organization, mocking strategy
+7. [CONCERNS.md](assets/templates/concerns.md) — tech debt, bugs, security risks, perf bottlenecks
 
 Use `[TODO]` for anything that cannot be determined from code. Use `[ASK USER]` where the right answer requires team intent.
 
@@ -159,13 +159,13 @@ Use these sections during Phase 2 to inform investigation questions and identify
 | [`scripts/scan.py`](scripts/scan.py) | Phase 1 — run first, before reading any code (Python 3.8+ required) |
 | [`references/inquiry-checkpoints.md`](references/inquiry-checkpoints.md) | Phase 2 — load for per-template investigation questions |
 | [`references/stack-detection.md`](references/stack-detection.md) | Phase 2 — only if stack is ambiguous |
-| [`assets/templates/STACK.md`](assets/templates/STACK.md) | Phase 3 step 1 |
-| [`assets/templates/STRUCTURE.md`](assets/templates/STRUCTURE.md) | Phase 3 step 2 |
-| [`assets/templates/ARCHITECTURE.md`](assets/templates/ARCHITECTURE.md) | Phase 3 step 3 |
-| [`assets/templates/CONVENTIONS.md`](assets/templates/CONVENTIONS.md) | Phase 3 step 4 |
-| [`assets/templates/INTEGRATIONS.md`](assets/templates/INTEGRATIONS.md) | Phase 3 step 5 |
-| [`assets/templates/TESTING.md`](assets/templates/TESTING.md) | Phase 3 step 6 |
-| [`assets/templates/CONCERNS.md`](assets/templates/CONCERNS.md) | Phase 3 step 7 |
+| [`assets/templates/stack.md`](assets/templates/stack.md) | Phase 3 step 1 |
+| [`assets/templates/structure.md`](assets/templates/structure.md) | Phase 3 step 2 |
+| [`assets/templates/architecture.md`](assets/templates/architecture.md) | Phase 3 step 3 |
+| [`assets/templates/conventions.md`](assets/templates/conventions.md) | Phase 3 step 4 |
+| [`assets/templates/integrations.md`](assets/templates/integrations.md) | Phase 3 step 5 |
+| [`assets/templates/testing.md`](assets/templates/testing.md) | Phase 3 step 6 |
+| [`assets/templates/concerns.md`](assets/templates/concerns.md) | Phase 3 step 7 |
 
 Template usage mode:
 

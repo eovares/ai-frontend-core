@@ -45,7 +45,7 @@ lifting state, and composing internals.
 
 ## Creating a New Rule
 
-1. Copy `rules/_template.md` to `rules/area-description.md`
+1. Copy `rules/template.md` to `rules/area-description.md`
 2. Choose the appropriate area prefix:
    - `architecture-` for Component Architecture
    - `state-` for State Management

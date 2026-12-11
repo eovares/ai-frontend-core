@@ -812,7 +812,7 @@ const AIDetector = (() => {
   // detector matched ("you're asking about", "the question of whether", "to answer
   // your question") are also how people open an ordinary reply and standard
   // analytical English. The tell is a restatement that adds nothing, which a
-  // regex cannot see. See detector/CATEGORIES.md §C.
+  // regex cannot see. See detector/categories.md §C.
 
   // ─── Significance inflation ────────────────────────────────────────
   const SIGNIFICANCE_INFLATION = [
@@ -3602,7 +3602,7 @@ const AIDetector = (() => {
     // knowing the text is conversational-reply register in the first
     // place, which the engine can't reliably infer from the bytes alone
     // (CONTRIBUTING.md: "a signal that fires on most normal prose is not
-    // worth adding"). Left as an LLM-judgment rule; see CATEGORIES.md §C.
+    // worth adding"). Left as an LLM-judgment rule; see categories.md §C.
 
     // ── Destination-aware hard wrap (#122) ────────────────────────
     // A run of prose lines hard-wrapped inside the 60-90 column band that

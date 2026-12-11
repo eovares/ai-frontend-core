@@ -36,7 +36,8 @@
         "context-sync-agent",
         "auto-commit-runner",
         "janitor",
-        "principal-software-engineer"
+        "principal-software-engineer",
+        "pr-reviewer"
       ],
       "instructions": [
         "taming",

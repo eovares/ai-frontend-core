@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **docs**: Added `docs/cross-repo-github-app-dispatch.md`, a generic guide to send `repository_dispatch` from one repository to another with a GitHub App token, with placeholders only.
 - **agents**: Added read-only `pr-reviewer` agent (ADR-0002 step 4): reads one PR, its diff and CI logs, and reports findings with severity; it never edits, approves, comments or merges. Added to the `minimal` profile.
 - **skills**: Added `verify-token-sync` skill with `check_token_sync.py` (read-only check of component Tokens tables in templates and Figma against the built token values in dist/json, with unit tests); added to the design-tokens profile.
 - **skills**: Added 14 skills from `vercel/vercel` (`vercel-cli`, `cli-ux`, two `.vc` automation skills), `vercel-labs/autoship`, `vercel-labs/agentic-commerce-skills` (`ucp`), `vercel/workflow` (8 skills) and 13 from `vercel/ai/skills` as remote resources, upstream content unchanged. Known audit items kept for review: hardcoded example model IDs in `capture-api-response-test-fixture`, `develop-ai-functions-example`, `update-provider-models` and `workflow`; assistant-coupled wording in `internal-dev-workbench`.

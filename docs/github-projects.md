@@ -12,6 +12,7 @@ Contents:
 - Part 3. Add and organize items
 - Part 4. Create a Project from the command line
 - Part 5. Troubleshooting
+- Part 6. Add request issues from a workflow
 - Checklist
 
 ## Concepts
@@ -93,6 +94,48 @@ Run `gh project --help` to see the other subcommands, such as field and item edi
 - **A repository is missing from the link list:** confirm the repository's owner matches the Project's owner, and that your account has access to it.
 - **An item does not appear in a view:** check the view's filter. A filter on a field value hides items that do not have that value.
 - **Issues from a repository are not visible:** the repository may not be linked, or the view may filter by another repository.
+- **`unknown owner type` from `gh project item-add` inside GitHub Actions:** the command cannot resolve the owner of a user Project in that environment, even when the same token works in a terminal. Call the GraphQL API directly instead (Part 6).
+
+## Part 6. Add request issues from a workflow
+
+Use this when the Project's built-in auto-add workflow is not available or does not filter the way you need. It adds issues that carry request labels to the Project, and sets their Status.
+
+1. **Create a token.** Use a classic personal access token from the account that owns the Project, with the `project` and `repo` scopes. Fine-grained tokens are not used here because they do not reliably cover user-owned Projects. Keep the token out of the repository.
+2. **Store it as a secret.** In each repository, go to **Settings → Secrets and variables → Actions → New repository secret** and name it `PROJECT_TOKEN`. From a terminal, `gh secret set PROJECT_TOKEN --repo OWNER/REPO` asks for the value without showing it.
+3. **Get the IDs.** Find the Project's node ID and the Status field and option IDs with GraphQL. Replace `OWNER` and `NUMBER`:
+
+   ```bash
+   gh api graphql -f query='query {
+     user(login: "OWNER") {
+       projectV2(number: NUMBER) {
+         id
+         field(name: "Status") { ... on ProjectV2SingleSelectField { id options { id name } } }
+       }
+     }
+   }'
+   ```
+
+   Use `organization(login: ...)` instead of `user(login: ...)` for an organization Project.
+4. **Write the workflow.** Trigger on `issues` with `types: [opened, reopened, labeled]`. Check the labels in a step, then call the API with the issue's node ID, which the event payload already provides as `github.event.issue.node_id`:
+
+   ```yaml
+   env:
+     GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+     ISSUE_NODE_ID: ${{ github.event.issue.node_id }}
+   run: |
+     item_id=$(gh api graphql -f query='
+       mutation($project: ID!, $content: ID!) {
+         addProjectV2ItemById(input: {projectId: $project, contentId: $content}) { item { id } }
+       }' -f project="$PROJECT_ID" -f content="$ISSUE_NODE_ID" \
+       --jq '.data.addProjectV2ItemById.item.id')
+     if [ -z "$item_id" ] || [ "$item_id" = "null" ]; then exit 1; fi
+   ```
+
+   Call `updateProjectV2ItemFieldValue` with `singleSelectOptionId` to set Status. Set it only when the issue is opened or reopened, so a labeled issue keeps its current Status.
+5. **Fail loudly.** Do not hide the result of the add behind a pipe. A failed mutation that looks like success means the issue is silently missing from the Project.
+6. **Verify.** Add a request label to a test issue, check the run log, and confirm the item and its Status in the Project. Remove the test issue afterwards.
+
+The add is idempotent: adding an item that is already in the Project returns the existing item.
 
 ## Checklist
 
@@ -103,3 +146,4 @@ Run `gh project --help` to see the other subcommands, such as field and item edi
 - [ ] Items added from issues or drafts
 - [ ] Built-in workflows reviewed
 - [ ] `gh` has the `project` scope, if the command line is used
+- [ ] If a workflow adds items: `PROJECT_TOKEN` set in each repository, IDs checked, and a test issue verified (Part 6)

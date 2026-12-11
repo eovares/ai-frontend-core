@@ -8,11 +8,23 @@ under spec/<feature>/). Exits 1 when anything is reported, so it can run in CI.
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
 
-ALLOWED_DIRS = ("docs/", "spec/", "openspec/", ".agents/", "sandbox/", "tests/", "templates/", ".github/")
+ALLOWED_DIRS = (
+    "docs/", "doc/", "spec/", "openspec/", ".agents/", ".github/", ".changeset/",
+    "sandbox/", "tests/", "templates/", "examples/", "samples/", "demo/",
+    "fixtures/", "testdata/", "benchmarks/", ".claude/", ".cursor/", "memory-bank/",
+)
+# Generated or third-party output: never reported.
+IGNORED_PREFIXES = (
+    "node_modules/", "vendor/", "dist/", "build/", "coverage/", "storybook-static/",
+    ".next/", ".turbo/", ".git/",
+)
+# Directory READMEs are allowed anywhere; PACKAGE_README is kept for monorepo roots.
+PACKAGE_README = re.compile(r"^(packages|apps|libs)/[^/]+/README\.md$")
 ALLOWED_ROOT_FILES = {
     "README.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "QWEN.md",
     "CHANGELOG.md", "LICENSE.md", "NOTICE.md",
@@ -33,6 +45,8 @@ def problems(root: Path) -> list[str]:
         if "/" not in path:
             if path not in ALLOWED_ROOT_FILES:
                 found.append(f"{path}: root Markdown file; move it to docs/ or use an allowed name")
+            continue
+        if path.startswith(IGNORED_PREFIXES) or path.endswith("/README.md") or PACKAGE_README.match(path):
             continue
         if not path.startswith(ALLOWED_DIRS):
             found.append(f"{path}: outside the allowed folders (see docs/document-locations.md)")

@@ -138,6 +138,46 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('truncated', err)
 
+    def test_get_tokens_lists_names_types_and_values(self):
+        self.gh.responses['git/trees'] = json.dumps({'truncated': False, 'tree': [
+            {'path': 'tokens/semantic/color.json', 'type': 'blob'}]})
+        self.gh.responses['contents/tokens/semantic/color.json'] = json.dumps({'color': {
+            '$type': 'color',
+            'text': {'default': {'$value': '#000000'}},
+            'link': {'$value': '{color.text.default}'}}})
+        code, out, _ = self.main('get', 'tokens')
+        self.assertEqual(code, 0)
+        self.assertEqual(out.splitlines(), [
+            'color.text.default\tcolor\t#000000',
+            'color.link\tcolor\t{color.text.default}'])
+
+    def test_get_tokens_reads_only_json_under_tokens(self):
+        self.gh.responses['git/trees'] = json.dumps({'truncated': False, 'tree': [
+            {'path': 'tokens/base/space.json', 'type': 'blob'},
+            {'path': 'tokens/base/README.md', 'type': 'blob'},
+            {'path': 'config/brands.json', 'type': 'blob'}]})
+        self.gh.responses['contents/tokens/base/space.json'] = json.dumps(
+            {'space': {'1': {'$type': 'dimension', '$value': {'value': 4, 'unit': 'px'}}}})
+        code, out, _ = self.main('get', 'tokens')
+        self.assertEqual(code, 0)
+        self.assertEqual(out.strip(), 'space.1\tdimension\t{"unit":"px","value":4}')
+        fetched = [' '.join(c) for c in self.gh.calls if 'contents/' in ' '.join(c)]
+        self.assertEqual(len(fetched), 1)
+        self.assertIn('contents/tokens/base/space.json?ref=HEAD', fetched[0])
+
+    def test_get_tokens_inherits_type_and_reads_root(self):
+        doc = {'size': {'$type': 'dimension', 'button': {
+            '$root': {'$value': '40px'}, 'small': {'$value': '32px'}}}}
+        self.assertEqual(rb.list_tokens(doc), [
+            'size.button\tdimension\t40px',
+            'size.button.small\tdimension\t32px'])
+
+    def test_get_tokens_warns_when_the_tree_is_truncated(self):
+        self.gh.responses['git/trees'] = json.dumps({'truncated': True, 'tree': []})
+        code, _, err = self.main('get', 'tokens')
+        self.assertEqual(code, 0)
+        self.assertIn('truncated', err)
+
     def test_get_issues_passes_labels(self):
         self.main('get', 'issues', '--label', 'token-request', '--state', 'all')
         cmd = self.gh.calls[-1]

@@ -64,6 +64,28 @@
       "updated_at": "2026-12-11T00:00:00+00:00",
       "description": "Orca bot role: triages request Issues, read-only, comments only; never accepts or edits the Project"
     },
+    "bot-business-analyst": {
+      "name": "bot-business-analyst",
+      "type": "agent",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/bot-business-analyst.md",
+      "created_at": "2026-12-11T00:00:00+00:00",
+      "updated_at": "2026-12-11T00:00:00+00:00",
+      "description": "Orca bot role: writes the spec for one accepted Issue under openspec/ or spec/ and stops at an open PR"
+    },
+    "bot-technical-writer": {
+      "name": "bot-technical-writer",
+      "type": "agent",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/bot-technical-writer.md",
+      "created_at": "2026-12-11T00:00:00+00:00",
+      "updated_at": "2026-12-11T00:00:00+00:00",
+      "description": "Orca bot role: keeps documentation in sync with a merged change; never edits accepted ADRs or code"
+    },
     "bot-software-engineer": {
       "name": "bot-software-engineer",
       "type": "agent",

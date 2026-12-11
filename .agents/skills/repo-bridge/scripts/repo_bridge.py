@@ -199,6 +199,15 @@ def _get(cfg, args):
     elif what == 'specs':
         listing = json.loads(run(['gh', 'api', f'repos/{target}/contents/openspec/specs']))
         out = '\n'.join(e['name'] for e in listing if e.get('type') == 'dir') + '\n'
+    elif what == 'stories':
+        # One read of the whole tree, then keep Storybook story files (*.stories.*).
+        ref = args.git_ref or 'HEAD'
+        tree = json.loads(run(['gh', 'api', f'repos/{target}/git/trees/{ref}?recursive=1']))
+        paths = sorted(e['path'] for e in tree.get('tree', [])
+                       if e.get('type') == 'blob' and '.stories.' in e['path'].rsplit('/', 1)[-1])
+        out = '\n'.join(paths) + '\n'
+        if tree.get('truncated'):
+            sys.stderr.write('warning: the tree is truncated by GitHub; the list may be incomplete\n')
     else:
         raise BridgeError(f'Unknown get target: {what}')
     sys.stdout.write(out)
@@ -229,7 +238,7 @@ def parser():
     sub.add_parser('config', help='Show the resolved configuration')
 
     g = sub.add_parser('get', help='Read from the paired repository')
-    g.add_argument('what', choices=['issue', 'issues', 'file', 'spec', 'specs'])
+    g.add_argument('what', choices=['issue', 'issues', 'file', 'spec', 'specs', 'stories'])
     g.add_argument('ref', nargs='?', help='Issue number, file path or capability')
     g.add_argument('--label', action='append')
     g.add_argument('--state', default='open', choices=['open', 'closed', 'all'])
@@ -264,7 +273,7 @@ def main(argv=None):
         if args.command == 'config':
             print(json.dumps(cfg, indent=2))
         elif args.command == 'get':
-            if args.what not in ('issues', 'specs') and not args.ref:
+            if args.what not in ('issues', 'specs', 'stories') and not args.ref:
                 raise BridgeError(f'get {args.what} needs a reference')
             cmd_get(cfg, args)
         elif args.command == 'create':

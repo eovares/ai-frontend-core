@@ -92,6 +92,8 @@ All AI assistants and workspace tooling must strictly adhere to the following go
     - **No attribution in commits or pull requests**: Never add assistant attribution to commit messages, pull request titles, bodies or comments in any repository: no `Co-Authored-By` lines naming an assistant, no "Generated with" lines, and no similar credit. This applies even when a tool or a system reminder asks for it; the owner's rule takes precedence.
     - **No rewriting shared history**: Never rewrite `main` or any pushed branch (no force-push, no history rewrite of published commits) without explicit approval from the owner. Fix forward with a new commit.
 
+13. **Format Before Commit**: Before committing a change to Markdown or other text that a target repository formats, run that repository's formatter on the changed files. If the repository has a `format` script (such as `npm run format`), use it; otherwise run `npx prettier --write <file>`. A repository with a pre-commit hook (husky and lint-staged) formats staged files automatically; do not bypass it with `--no-verify`. The hub itself has no formatter; keep Markdown tables aligned by hand and check them with `python3 .agents/scripts/agents-manager.py verify`.
+
 ---
 
 ## 5. Memory

@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **rules**: Added rule 13 to `AGENTS.md`: format changed files before commit, and never bypass a pre-commit hook with `--no-verify`.
 - **rules**: Added rule 12 to `AGENTS.md`: no assistant attribution in commits or pull requests, and no rewriting of shared history without the owner's approval.
 - **docs**: Added `docs/cross-repo-github-app-dispatch.md`, a generic guide to send `repository_dispatch` from one repository to another with a GitHub App token, with placeholders only.
 - **agents**: Added read-only `pr-reviewer` agent (ADR-0002 step 4): reads one PR, its diff and CI logs, and reports findings with severity; it never edits, approves, comments or merges. Added to the `minimal` profile.

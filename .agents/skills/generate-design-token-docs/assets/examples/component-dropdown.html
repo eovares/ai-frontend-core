@@ -23,11 +23,12 @@
 html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .frame{width:100%;max-width:1280px;margin:0 auto}
 .col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
-.band{background:var(--surface-sunken);padding:64px 0}
+.band{background:var(--surface-sunken);padding:64px 0 56px}
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
-.block{padding:32px 0}
+.block{padding:56px 0}
+.block.tight{padding-top:0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -51,12 +52,9 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .tbl-scroll{overflow-x:auto;max-width:100%}
 .tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
-th{padding:16px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
-table.tokens{table-layout:fixed}
-.tokens th{width:25%}.tokens tbody td+td{border-left:1px solid var(--border-default)}.tokens thead th{border-bottom:0}.tokens thead th{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.1em;color:#4B5260}.tokens td:nth-child(2),.tokens td:nth-child(3){text-align:center}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -64,9 +62,16 @@ table.tokens{table-layout:fixed}
   .title{font-size:36px;line-height:44px}
   .grid2{grid-template-columns:1fr}
 }
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row h1,.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
 
-.panel.light{--s-sel:#E3E6EA;--s-bdr:#E3E6EA;--s-trig-bg:#F1F3F5;--s-trig-bd:#858D98;--s-ok:#05893E;--s-oktxt:#026A2F;--s-bg:#FFFFFF;--s-fg:#1A1E26;--s-sub:#4B5260;--s-line:#8A909C;--s-soft:#E3E6EA;--s-brand:#285A8D;--s-brand-h:#1A446E;--s-brand-p:#0D2F50;--s-on:#FFFFFF;--s-link:#285A8D;--s-fill-h:#EEF1F4;--s-fill-p:#E3E6EA;--s-dis-fg:#8A909C;--s-dis-bg:#F6F7F9;--s-err:#B42318;--s-focus:#285A8D;--s-inv-bg:#1A1E26;--s-inv-fg:#F8F9FA}
-.panel.dark{--s-sel:#4B5260;--s-bdr:#4B5260;--s-trig-bg:#2F3542;--s-trig-bd:#858D98;--s-ok:#77BE87;--s-oktxt:#9FD8AA;--s-bg:#1A1E26;--s-fg:#F8F9FA;--s-sub:#AAB0BB;--s-line:#6B7280;--s-soft:#2F3542;--s-brand:#84AFDD;--s-brand-h:#A8CBF2;--s-brand-p:#C6E1FF;--s-on:#0E1117;--s-link:#A8CBF2;--s-fill-h:#2F3542;--s-fill-p:#0E1117;--s-dis-fg:#6B7280;--s-dis-bg:#2F3542;--s-err:#FFB0A6;--s-focus:#A8CBF2;--s-inv-bg:#F8F9FA;--s-inv-fg:#1A1E26}
+.panel.light{--s-ok:#05893E;--s-oktxt:#026A2F;--s-bg:#FFFFFF;--s-fg:#1A1E26;--s-sub:#4B5260;--s-line:#8A909C;--s-soft:#E3E6EA;--s-brand:#285A8D;--s-brand-h:#1A446E;--s-brand-p:#0D2F50;--s-on:#FFFFFF;--s-link:#285A8D;--s-fill-h:#EEF1F4;--s-fill-p:#E3E6EA;--s-dis-fg:#8A909C;--s-dis-bg:#F6F7F9;--s-err:#B42318;--s-focus:#285A8D;--s-inv-bg:#1A1E26;--s-inv-fg:#F8F9FA}
+.panel.dark{--s-ok:#77BE87;--s-oktxt:#9FD8AA;--s-bg:#1A1E26;--s-fg:#F8F9FA;--s-sub:#AAB0BB;--s-line:#6B7280;--s-soft:#2F3542;--s-brand:#84AFDD;--s-brand-h:#A8CBF2;--s-brand-p:#C6E1FF;--s-on:#0E1117;--s-link:#A8CBF2;--s-fill-h:#2F3542;--s-fill-p:#0E1117;--s-dis-fg:#6B7280;--s-dis-bg:#2F3542;--s-err:#FFB0A6;--s-focus:#A8CBF2;--s-inv-bg:#F8F9FA;--s-inv-fg:#1A1E26}
 .sp-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;text-align:center}
 .srow .grid2>*{min-width:0}
 .sp-stage>*{max-width:100%}
@@ -78,7 +83,7 @@ table.tokens{table-layout:fixed}
 .sp-btn.sp-sec.s-hover{background:var(--s-fill-h);color:var(--s-fg)}
 .sp-btn.s-pressed{background:var(--s-brand-p)}
 .sp-btn.sp-sec.s-pressed{background:var(--s-fill-p);color:var(--s-fg)}
-.sp-btn.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-btn.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-btn.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
 .sp-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp-rot .9s linear infinite}
 @keyframes sp-rot{to{transform:rotate(360deg)}}
@@ -91,7 +96,7 @@ table.tokens{table-layout:fixed}
 .sp-card b{font:600 16px/24px var(--font-sans)}
 .sp-card span{color:var(--s-sub)}
 .sp-card.s-hover{background:var(--s-fill-h)}
-.sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-opt{display:inline-flex;align-items:center;gap:10px;font:400 16px/24px var(--font-sans);color:var(--s-fg)}
 .sp-opt.s-disabled{color:var(--s-dis-fg)}
 .sp-box{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--s-line);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--s-on);background:var(--s-bg)}
@@ -100,7 +105,7 @@ table.tokens{table-layout:fixed}
 .sp-box.sp-round.s-selected::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--s-brand)}
 .sp-box.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
 .sp-box.s-hover{border-color:var(--s-brand)}
-.sp-box.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-box.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-box.s-disabled{border-color:var(--s-dis-fg);background:var(--s-dis-bg)}
 .sp-box.s-error{border-color:var(--s-err)}
 .sp-tg{position:relative;display:inline-block;width:40px;height:24px;box-sizing:border-box;border-radius:12px;background:var(--s-fill-p);border:2px solid var(--s-line)}
@@ -108,7 +113,7 @@ table.tokens{table-layout:fixed}
 .sp-tg.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
 .sp-tg.s-selected .sp-knob{left:18px;background:var(--s-on)}
 .sp-tg.s-hover{border-color:var(--s-brand)}
-.sp-tg.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-tg.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-tg.s-disabled{background:var(--s-dis-bg);border-color:var(--s-dis-bg)}
 .sp-tg.s-disabled .sp-knob{background:var(--s-dis-fg)}
 .sp-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--s-line);border-radius:999px;padding:4px 12px;font:500 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
@@ -116,7 +121,7 @@ table.tokens{table-layout:fixed}
 .sp-tag.s-hover{background:var(--s-fill-h)}
 .sp-tag.s-selected{border-color:var(--s-brand);color:var(--s-brand)}
 .sp-tag.s-disabled{color:var(--s-dis-fg);background:var(--s-dis-bg);border-color:transparent}
-.sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-lab{display:block;font:500 14px/20px var(--font-sans);color:var(--s-fg);margin-bottom:6px}
 .sp-in{width:240px;box-sizing:border-box;border:1px solid var(--s-line);border-radius:6px;padding:10px 12px;background:var(--s-bg);color:var(--s-sub);font:400 16px/24px var(--font-sans)}
 .sp-in.s-hover{border-color:var(--s-brand)}
@@ -125,9 +130,8 @@ table.tokens{table-layout:fixed}
 .sp-in.s-error{border-color:var(--s-err)}
 .sp-in.s-success{border-color:var(--s-ok)}
 .sp-help.sp-oktxt{color:var(--s-oktxt)}
-.sp-errrow{display:flex;align-items:center;gap:6px}
 .sp-in.s-inherited{border-style:dashed}
-.sp-help{font:400 14px/20px var(--font-sans);color:var(--s-sub);margin-top:4px;width:240px}
+.sp-help{font:400 12px/16px var(--font-sans);color:var(--s-sub);margin-top:4px;width:240px}
 .sp-errtxt{color:var(--s-err)}
 .sp-parts{margin-top:10px;border-top:1px dashed var(--s-line);padding-top:10px}
 .sp-aa{display:inline-block;font:600 16px/20px Inter,sans-serif}
@@ -143,12 +147,10 @@ table.tokens{table-layout:fixed}
 .sp-gcell{display:flex;flex-direction:column;align-items:center;gap:6px}
 .sp-pair{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .sp-trig{display:flex;justify-content:space-between;align-items:center;color:var(--s-fg)}
-.sp-in.sp-trig{background:var(--s-trig-bg);border-color:var(--s-trig-bd)}
 .sp-chev{color:var(--s-sub)}
-.sp-list{width:240px;box-sizing:border-box;margin-top:4px;text-align:left;border:1px solid var(--s-bdr);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 8px rgba(0,0,0,.2)}
-.panel.dark .sp-list{box-shadow:0 4px 8px rgba(0,0,0,.5)}
-.sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);text-align:left}
-.sp-opt-row.sp-on{background:var(--s-sel)}
+.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg)}
+.sp-opt-row.sp-on{background:var(--s-fill-h);font-weight:600}
 .sp-mi{width:220px;box-sizing:border-box;padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
 .sp-mi.s-hover{background:var(--s-fill-h)}
 .sp-mi.s-pressed{background:var(--s-fill-p)}
@@ -158,16 +160,16 @@ table.tokens{table-layout:fixed}
 .sp-lnk{font:400 16px/24px var(--font-sans);color:var(--s-link);text-decoration:underline;text-underline-offset:3px}
 .sp-lnk.s-hover{color:var(--s-brand-h)}
 .sp-lnk.s-pressed{color:var(--s-brand-p)}
-.sp-lnk.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-lnk.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-lnk.s-disabled{color:var(--s-dis-fg);text-decoration:none}
 .sp-ico{color:var(--s-fg)}
 .sp-ico.s-disabled{color:var(--s-dis-fg)}
 .sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-fill-p);border-top-color:var(--s-brand)}
 .sp-spin-l.s-loading{animation:sp-rot .9s linear infinite}
 .sp-cap{margin-left:8px;font:400 14px/20px var(--font-sans);color:var(--s-sub)}
-.sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 8px rgba(0,0,0,.2)}
-.sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:4px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
-.sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 16px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
+.sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:6px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
+.sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
 .sp-modal b{font:600 16px/24px var(--font-sans);display:block}
 .sp-modal p{margin:8px 0 16px;color:var(--s-sub)}
 .sp-acts{display:flex;gap:8px;justify-content:flex-end}
@@ -177,18 +179,19 @@ table.tokens{table-layout:fixed}
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}
+.sp-row.sp-col{grid-template-columns:1fr;gap:24px;justify-items:center}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
-.sp-sizelbl{font:500 13px/18px var(--font-sans);color:var(--s-fg);margin:16px 0 8px;text-align:center;width:100%}
+.sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
 .sp-pill{display:inline-flex}
 
-.rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-bdr);border-radius:8px;padding:4px 0;text-align:left}
+.rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}
 .rw-mi{display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 14px/20px var(--font-sans)}
 .rw-mi .rw-lead{width:16px;display:inline-flex;color:var(--s-fg)}
 .rw-mi .rw-txt{flex:1}
 .rw-mi .rw-trail{display:inline-flex;color:var(--s-sub)}
-.rw-mi.rw-sel{background:var(--s-sel)}
+.rw-mi.rw-sel{background:var(--s-fill-h)}
 .rw-mi.s-hover{background:var(--s-fill-h)}
 .rw-mi.rw-dis{color:var(--s-dis-fg)}
 .rw-sep{height:1px;margin:4px 0;background:var(--s-soft)}
@@ -200,7 +203,7 @@ table.tokens{table-layout:fixed}
 .rw-knob svg{width:10px;height:10px}
 .rw-click{cursor:pointer}
 .rw-a{text-decoration:underline;color:var(--s-link)}
-.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .rw-fs{display:flex;flex-direction:column;gap:2px;min-width:200px;text-align:left}
 .rw-leg{font:600 14px/20px var(--font-sans);margin-bottom:6px}
 .rw-rowopt{padding:8px;border-radius:6px}
@@ -227,7 +230,7 @@ table.tokens{table-layout:fixed}
 .sp-stage .rw-tbl th,.sp-stage .rw-tbl td{border:0;border-bottom:1px solid var(--s-soft);padding:6px 10px;background:transparent;color:var(--s-fg);text-transform:none;letter-spacing:0}
 .sp-stage .rw-tbl th{font-weight:600;color:var(--s-sub)}
 .rw-fix{color:var(--s-sub)}
-.rw-grp{padding:8px 12px 2px 36px;font:600 12px/16px var(--font-sans);color:var(--s-sub)}
+.rw-grp{padding:8px 12px 2px;font:600 12px/16px var(--font-sans);color:var(--s-sub)}
 .rw-ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
 .rw-li{margin:0}
 .rw-szrow{display:flex;gap:12px;align-items:flex-end}
@@ -245,45 +248,62 @@ table.tokens{table-layout:fixed}
 .rw-long{width:260px;padding-bottom:20px}
 .rw-scroll{max-height:70px;overflow:auto;text-align:left;margin:8px 0}
 .rw-scroll p{margin:0 0 6px}
-.rw-tagfocus{outline:2px solid var(--s-focus);outline-offset:2px}
+.rw-tagfocus{outline:2px solid var(--s-focus);outline-offset:3px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .chip{font:500 14px/20px var(--font-sans);border:1px solid var(--border-default);border-radius:999px;padding:8px 14px;background:var(--surface-raised);color:var(--text-default)}
 .chip.s-hover{background:#EEF1F4}
 .chip.s-pressed{background:#E3E6EA}
-.chip.s-focus{outline:2px solid #1A1E26;outline-offset:2px}
+.chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
 .chip.s-disabled{color:#8A909C;background:#F6F7F9}
 .chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
 .chip.s-error{border-color:#B42318;color:#B42318}
-.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+.band{background:var(--surface-sunken);padding:64px 0}
+.block{padding:40px 0}
+.block.tight{padding-top:0}
+.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
+table.tokens{table-layout:fixed}
+.tokens th:nth-child(1){width:14%}
+.tokens th:nth-child(2){width:24%}
+.tokens th:nth-child(3){width:11%}
+.tokens th:nth-child(4){width:14%}
+.tokens th:nth-child(5){width:14%}
+.tokens th:nth-child(6){width:23%}
 td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
-.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
 .anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
 .panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
 .panel.light .sx.s-hover{background:#1A446E;color:#FFFFFF}
 .panel.light .sx.s-pressed{background:#0D2F50;color:#FFFFFF}
-.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:2px}
+.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:3px}
 .panel.light .sx.s-disabled{background:#F6F7F9;color:#8A909C;border-color:#E3E6EA}
 .panel.light .sx.s-selected{background:#FFFFFF;color:var(--sea-brand);border-color:var(--sea-brand)}
 .panel.light .sx.s-error{background:#FFFFFF;color:#B42318;border-color:#B42318}
 .panel.dark .sx{background:var(--sea-brand-dark);color:#0E1117}
 .panel.dark .sx.s-hover{background:#A8CBF2;color:#0E1117}
 .panel.dark .sx.s-pressed{background:#C6E1FF;color:#0E1117}
-.panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:2px}
+.panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:3px}
 .panel.dark .sx.s-disabled{background:#2F3542;color:#6B7280}
 .panel.dark .sx.s-selected{background:transparent;color:#A8CBF2;border-color:#A8CBF2}
 .panel.dark .sx.s-error{background:transparent;color:#FFB0A6;border-color:#F5877B}
 
 .l-cell{background:#FFFFFF;color:#1A1E26}
 .d-cell{background:#1A1E26;color:#F8F9FA}
-.sw-bg{display:inline-block;width:28px;height:18px;border-radius:4px;border:1px solid #858D98;vertical-align:middle;margin-right:6px}
-.sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;box-shadow:0 0 0 1px #858D98;vertical-align:middle;margin-right:6px}
+.sw-bg{display:inline-block;width:28px;height:18px;border-radius:4px;border:1px solid rgba(128,128,128,.35);vertical-align:middle;margin-right:6px}
+.sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;vertical-align:middle;margin-right:6px}
 .sw-aa{display:inline-block;font:600 14px/18px Inter,sans-serif;vertical-align:middle;margin-right:6px}
 .sw-v{font:400 12px/18px "Geist Mono",monospace;vertical-align:middle}
 .sw-chip{display:inline-flex;align-items:center;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:middle}
@@ -296,8 +316,8 @@ td code{font-family:var(--font-mono);font-size:12px}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline"><a href="#">Design tokens</a> / <a href="#">Components</a> / Dropdown</p>
-      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0"><h1 class="title">Dropdown</h1><span class="status" data-version="0.2.1" data-status="draft" style="display:inline-block;margin-left:16px;padding:3px 10px;border:1px solid #E3E6EA;border-radius:999px;background:#fff;font:500 12px/16px var(--font-sans);color:#4A4F5C;vertical-align:middle">v0.2.1 · draft</span></div>
+      <p class="overline"><a href="cover.html">Design tokens</a> / <a href="divider-components.html">Components</a> / Dropdown</p>
+      <div class="title-row"><h1 class="title">Dropdown</h1><span class="status" data-version="0.2.1" data-status="per item">v0.2.1 · per item</span></div>
       <p class="summary">A button that opens a menu of actions, or a list of options that the user picks from as a menu.</p>
     </div>
   </header>
@@ -317,7 +337,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Uses popover, menu-item and button.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default · aria-haspopup="menu" aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">default · aria-haspopup="menu" aria-expanded="false"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">default · aria-haspopup="menu" aria-expanded="false"</span></div></div></div></div><div class="srow"><p class="scap">focus-visible · aria-haspopup="menu" aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-focus">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">focus-visible · aria-haspopup="menu" aria-expanded="false"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig s-focus">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="sp-icap">focus-visible · aria-haspopup="menu" aria-expanded="false"</span></div></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Option A<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div><span class="sp-icap">open · aria-expanded="true"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><div class="sp-in sp-trig ">Option A<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div><span class="sp-icap">open · aria-expanded="true"</span></div></div></div></div><div class="srow"><p class="scap">open · item roles · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-in sp-trig">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="rw-menu"><div class="rw-mi rw-sel"><span class="rw-lead"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;color:var(--s-brand)"><path d="M3.5 8.5L6.5 11.5L12.5 5"/></svg></span><span class="rw-txt">Show grid</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Show rulers</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi rw-sel"><span class="rw-lead"><span class="rw-dot"></span></span><span class="rw-txt">Small</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Large</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Share</span><span class="rw-trail"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy</span><span class="rw-trail"><span class="rw-kbd">Ctrl+C</span></span></div><div class="rw-mi rw-dis" data-wcag-exempt="inactive"><span class="rw-lead"></span><span class="rw-txt">Paste</span><span class="rw-trail"></span></div></div><span class="sp-icap">open · item roles · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-in sp-trig">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="rw-menu"><div class="rw-mi rw-sel"><span class="rw-lead"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none;color:var(--s-brand)"><path d="M3.5 8.5L6.5 11.5L12.5 5"/></svg></span><span class="rw-txt">Show grid</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Show rulers</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi rw-sel"><span class="rw-lead"><span class="rw-dot"></span></span><span class="rw-txt">Small</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Large</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Share</span><span class="rw-trail"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy</span><span class="rw-trail"><span class="rw-kbd">Ctrl+C</span></span></div><div class="rw-mi rw-dis" data-wcag-exempt="inactive"><span class="rw-lead"></span><span class="rw-txt">Paste</span><span class="rw-trail"></span></div></div><span class="sp-icap">open · item roles · aria-expanded="true"</span></div></div></div></div><p class="note">Uses the menu-item and popover tokens; the dropdown has no tokens of its own.</p></div><div class="srow"><p class="scap">open · group label and separator · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="rw-menu"><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Edit</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Duplicate</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-grp">Share</div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy link</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Send by email</span><span class="rw-trail"></span></div></div><span class="sp-icap">open · group label and separator · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="rw-menu"><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Edit</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Duplicate</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-grp">Share</div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy link</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Send by email</span><span class="rw-trail"></span></div></div><span class="sp-icap">open · group label and separator · aria-expanded="true"</span></div></div></div></div><p class="note">Item types: action, checkbox, radio, submenu; see the item roles row.</p></div><div class="srow"><p class="scap">error · aria-invalid="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell" style="align-items:flex-start"><div class="sp-in sp-trig s-error">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help sp-errtxt sp-errrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Choose an action.</span></div><span class="sp-icap">error · aria-invalid="true"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell" style="align-items:flex-start"><div class="sp-in sp-trig s-error">Actions<svg aria-hidden="true" focusable="false" class="sp-chev" width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-help sp-errtxt sp-errrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:block;flex:none"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Choose an action.</span></div><span class="sp-icap">error · aria-invalid="true"</span></div></div></div></div>
+      <div class="srow"><p class="scap">default · aria-haspopup="menu" aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div></div></div><div class="srow"><p class="scap">focus-visible · aria-haspopup="menu" aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig s-focus">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig s-focus">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div></div><div class="panel dark sp-stage"><div class="sp-in sp-trig ">Option A<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="sp-list"><div class="sp-opt-row sp-on">Option A</div><div class="sp-opt-row">Option B</div><div class="sp-opt-row">Option C</div></div></div></div></div><div class="srow"><p class="scap">open · item roles · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-in sp-trig">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="rw-menu"><div class="rw-mi rw-sel"><span class="rw-lead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none;color:currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="rw-txt">Show grid</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Show rulers</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi rw-sel"><span class="rw-lead"><span class="rw-dot"></span></span><span class="rw-txt">Small</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Large</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Share</span><span class="rw-trail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy</span><span class="rw-trail"><span class="rw-kbd">Ctrl+C</span></span></div><div class="rw-mi rw-dis" data-wcag-exempt="inactive"><span class="rw-lead"></span><span class="rw-txt">Paste</span><span class="rw-trail"></span></div></div><span class="sp-icap">trigger aria-haspopup="menu" aria-expanded="true" · items menuitem, menuitemcheckbox, menuitemradio</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-in sp-trig">Actions<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="rw-menu"><div class="rw-mi rw-sel"><span class="rw-lead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none;color:currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="rw-txt">Show grid</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Show rulers</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi rw-sel"><span class="rw-lead"><span class="rw-dot"></span></span><span class="rw-txt">Small</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Large</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Share</span><span class="rw-trail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy</span><span class="rw-trail"><span class="rw-kbd">Ctrl+C</span></span></div><div class="rw-mi rw-dis" data-wcag-exempt="inactive"><span class="rw-lead"></span><span class="rw-txt">Paste</span><span class="rw-trail"></span></div></div><span class="sp-icap">trigger aria-haspopup="menu" aria-expanded="true" · items menuitem, menuitemcheckbox, menuitemradio</span></div></div></div></div><p class="note">Uses the menu-item and popover tokens; the dropdown has no tokens of its own.</p></div><div class="srow"><p class="scap">open · group label and separator · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-menu"><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Edit</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Duplicate</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-grp">Share</div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy link</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Send by email</span><span class="rw-trail"></span></div></div><span class="sp-icap">role="group" aria-labelledby on the group · separator role="separator" (menu-item.separator)</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-menu"><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Edit</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Duplicate</span><span class="rw-trail"></span></div><div class="rw-sep"></div><div class="rw-grp">Share</div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Copy link</span><span class="rw-trail"></span></div><div class="rw-mi "><span class="rw-lead"></span><span class="rw-txt">Send by email</span><span class="rw-trail"></span></div></div><span class="sp-icap">role="group" aria-labelledby on the group · separator role="separator" (menu-item.separator)</span></div></div></div></div><p class="note">Item types: action, checkbox, radio, submenu; see the item roles row.</p></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -327,10 +347,10 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table class="tokens">
-        <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Meaning</th></tr></thead>
-        <tbody><tr class="grp"><td colspan="4">background</td></tr><tr><td class="code"><code>background.neutral</code></td><td class="l-cell"><span class="sw-bg" style="background:#F1F3F5"></span><span class="sw-v">#F1F3F5</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Same as the secondary button</td></tr><tr><td class="code"><code>background.brand</code></td><td class="l-cell"><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span></td><td class="d-cell"><span class="sw-bg" style="background:#84AFDD"></span><span class="sw-v">#84AFDD</span></td><td>Same as the primary button</td></tr><tr class="grp"><td colspan="4">border</td></tr><tr><td class="code"><code>border.control</code></td><td class="l-cell"><span class="sw-bg" style="background:#858D98"></span><span class="sw-v">#858D98</span></td><td class="d-cell"><span class="sw-bg" style="background:#858D98"></span><span class="sw-v">#858D98</span></td><td>Boundary</td></tr><tr><td class="code"><code>border.focus</code></td><td class="l-cell"><span class="sw-bg" style="background:#285A8D"></span><span class="sw-v">#285A8D</span></td><td class="d-cell"><span class="sw-bg" style="background:#A8CBF2"></span><span class="sw-v">#A8CBF2</span></td><td>Ring; width 2 px (border.width.focus)</td></tr><tr><td class="code"><code>border.default</code></td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Edge; width 1 px (border.width.default)</td></tr><tr><td class="code"><code>menu-item.separator.color</code></td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Line between menu groups (role="separator")</td></tr><tr class="grp"><td colspan="4">icon</td></tr><tr><td class="code"><code>icon.default</code></td><td class="l-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-bg" style="background:#CED3DA"></span><span class="sw-v">#CED3DA</span></td><td>Chevron; open indicator</td></tr><tr class="grp"><td colspan="4">surface</td></tr><tr><td class="code"><code>surface.overlay</code></td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating menu</td></tr><tr class="grp"><td colspan="4">elevation</td></tr><tr><td class="code"><code>elevation.overlay</code></td><td class="l-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.2)</span></td><td class="d-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.5)</span></td><td>Floats above the page</td></tr><tr class="grp"><td colspan="4">layer</td></tr><tr><td class="code"><code>layer.dropdown</code></td><td class="l-cell"><span class="sw-v">200</span></td><td class="d-cell"><span class="sw-v">200</span></td><td>Menu outside a modal</td></tr><tr><td class="code"><code>layer.popover</code></td><td class="l-cell"><span class="sw-v">500</span></td><td class="d-cell"><span class="sw-v">500</span></td><td>Menu inside a modal</td></tr><tr class="grp"><td colspan="4">radius</td></tr><tr><td class="code"><code>radius.container</code></td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container radius</td></tr><tr class="grp"><td colspan="4">space</td></tr><tr><td class="code"><code>space.inset.tight</code></td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Inside the menu</td></tr><tr><td class="code"><code>—</code></td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Each row uses the menu-item tokens; see Components - Menu item</td></tr><tr class="grp"><td colspan="4">motion</td></tr><tr><td class="code"><code>motion.reveal.enter</code></td><td class="l-cell"><span class="sw-v">duration 200 ms; easing [0, 0, 0.58, 1]</span></td><td class="d-cell"><span class="sw-v">duration 200 ms; easing [0, 0, 0.58, 1]</span></td><td>Open timing; 0 ms under reduced motion</td></tr><tr><td class="code"><code>motion.reveal.exit</code></td><td class="l-cell"><span class="sw-v">duration 150 ms; easing [0.42, 0, 1, 1]</span></td><td class="d-cell"><span class="sw-v">duration 150 ms; easing [0.42, 0, 1, 1]</span></td><td>Close timing; 0 ms under reduced motion</td></tr><tr><td class="code"><code>motion.reveal.enter.duration</code></td><td class="l-cell"><span class="sw-v">200 ms</span></td><td class="d-cell"><span class="sw-v">200 ms</span></td><td>Popover open time</td></tr><tr><td class="code"><code>motion.reveal.enter.easing</code></td><td class="l-cell"><span class="sw-v">cubic-bezier(0, 0, 0.58, 1)</span></td><td class="d-cell"><span class="sw-v">cubic-bezier(0, 0, 0.58, 1)</span></td><td>Popover open curve</td></tr><tr><td class="code"><code>motion.reveal.exit.duration</code></td><td class="l-cell"><span class="sw-v">150 ms</span></td><td class="d-cell"><span class="sw-v">150 ms</span></td><td>Popover close time</td></tr><tr><td class="code"><code>motion.reveal.exit.easing</code></td><td class="l-cell"><span class="sw-v">cubic-bezier(0.42, 0, 1, 1)</span></td><td class="d-cell"><span class="sw-v">cubic-bezier(0.42, 0, 1, 1)</span></td><td>Popover close curve</td></tr></tbody>
-      </table></div>
+      <table class="tokens">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr class="grp"><td colspan="6">background</td></tr><tr><td class="code">Trigger fill</td><td class="code"><code>background.neutral</code> (secondary) or <code>background.brand</code> (primary)</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#F1F3F5"></span><span class="sw-v">#F1F3F5</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Same as button</td></tr><tr class="grp"><td colspan="6">border</td></tr><tr><td class="code">Trigger outline</td><td class="code"><code>border.control</code></td><td>default</td><td class="l-cell"><span class="sw-bd" style="border-color:#858D98"></span><span class="sw-v">#858D98</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#858D98"></span><span class="sw-v">#858D98</span></td><td>Boundary</td></tr><tr class="grp"><td colspan="6">icon</td></tr><tr><td class="code">Trigger icon</td><td class="code"><code>icon.default</code>, chevron</td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td class="d-cell"><span class="sw-bg" style="background:#CED3DA"></span><span class="sw-v">#CED3DA</span></td><td>Open indicator</td></tr><tr class="grp"><td colspan="6">border</td></tr><tr><td class="code">Trigger focus</td><td class="code"><code>border.focus</code> (<code>border.width.focus</code>, <code>border.width.focus-offset</code>)</td><td>focus-visible</td><td class="l-cell"><span class="sw-bd" style="border-color:#285A8D"></span><span class="sw-v">#285A8D</span><br><span class="sw-v">2 px</span><br><span class="sw-v">2 px</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#A8CBF2"></span><span class="sw-v">#A8CBF2</span><br><span class="sw-v">2 px</span><br><span class="sw-v">2 px</span></td><td>Ring</td></tr><tr class="grp"><td colspan="6">surface</td></tr><tr><td class="code">Menu surface</td><td class="code"><code>surface.overlay</code></td><td>open</td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating menu</td></tr><tr class="grp"><td colspan="6">border</td></tr><tr><td class="code">Menu border</td><td class="code"><code>border.default</code></td><td>open</td><td class="l-cell"><span class="sw-bd" style="border-color:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Edge</td></tr><tr class="grp"><td colspan="6">elevation</td></tr><tr><td class="code">Menu shadow</td><td class="code"><code>elevation.overlay</code></td><td>open</td><td class="l-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.2)</span></td><td class="d-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.5)</span></td><td>Floats</td></tr><tr class="grp"><td colspan="6">layer</td></tr><tr><td class="code">Menu stacking</td><td class="code"><code>layer.dropdown</code>; <code>layer.popover</code> inside a modal</td><td>open</td><td class="l-cell"><span class="sw-v">200</span><br><span class="sw-v">500</span></td><td class="d-cell"><span class="sw-v">200</span><br><span class="sw-v">500</span></td><td>Stacking rule</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Menu size</td><td class="code">— (component rule)</td><td>open</td><td class="l-cell">—</td><td class="d-cell">—</td><td>Min width 160, max width 288, max height 312 (6.5 rows of <code>menu-item.row.height</code>) with scrolling, so the half row shows there is more</td></tr><tr class="grp"><td colspan="6">radius</td></tr><tr><td class="code">Menu corners</td><td class="code"><code>radius.container</code></td><td>open</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container</td></tr><tr class="grp"><td colspan="6">space</td></tr><tr><td class="code">Menu inset</td><td class="code"><code>space.inset.tight</code></td><td>open</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Inside the menu</td></tr><tr class="grp"><td colspan="6">other</td></tr><tr><td class="code">Items</td><td class="code"><code>menu-item</code></td><td>per item</td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Each row</td></tr><tr class="grp"><td colspan="6">motion</td></tr><tr><td class="code">Enter and exit</td><td class="code"><code>motion.reveal.enter</code>, <code>motion.reveal.exit</code></td><td>open, closed</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td>0 ms passes</td></tr></tbody>
+      </table>
       <p class="note">Rules without a value (no sample): Menu size</p>
     </div>
   </section>
@@ -339,7 +359,7 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Component tokens</p>
-      <p class="note">No component tokens yet: this component reuses the tokens of L0 and L1 components and the semantic roles.</p>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Component tokens"><table><thead><tr><th scope="col">Component token</th><th scope="col">Alias of (semantic role)</th></tr></thead><tbody><tr><td class="code"><code>dropdown.trigger.background.neutral</code></td><td class="code"><code>background.neutral.$root</code></td></tr><tr><td class="code"><code>dropdown.trigger.background.brand</code></td><td class="code"><code>background.brand.$root</code></td></tr><tr><td class="code"><code>dropdown.trigger.border</code></td><td class="code"><code>border.control</code></td></tr><tr><td class="code"><code>dropdown.trigger.icon</code></td><td class="code"><code>icon.default</code></td></tr><tr><td class="code"><code>dropdown.trigger.focus.border</code></td><td class="code"><code>border.focus</code></td></tr><tr><td class="code"><code>dropdown.trigger.focus.width</code></td><td class="code"><code>border.width.focus</code></td></tr><tr><td class="code"><code>dropdown.trigger.focus.offset</code></td><td class="code"><code>border.width.focus-offset</code></td></tr><tr><td class="code"><code>dropdown.menu.background</code></td><td class="code"><code>surface.overlay</code></td></tr><tr><td class="code"><code>dropdown.menu.border</code></td><td class="code"><code>border.default</code></td></tr><tr><td class="code"><code>dropdown.menu.elevation</code></td><td class="code"><code>elevation.overlay</code></td></tr><tr><td class="code"><code>dropdown.menu.layer.default</code></td><td class="code"><code>layer.dropdown</code></td></tr><tr><td class="code"><code>dropdown.menu.layer.in-modal</code></td><td class="code"><code>layer.popover</code></td></tr><tr><td class="code"><code>dropdown.menu.radius</code></td><td class="code"><code>radius.container</code></td></tr><tr><td class="code"><code>dropdown.menu.padding</code></td><td class="code"><code>space.inset.tight</code></td></tr><tr><td class="code"><code>dropdown.menu.motion.enter.duration</code></td><td class="code"><code>motion.reveal.enter.duration</code></td></tr><tr><td class="code"><code>dropdown.menu.motion.enter.easing</code></td><td class="code"><code>motion.reveal.enter.easing</code></td></tr><tr><td class="code"><code>dropdown.menu.motion.exit.duration</code></td><td class="code"><code>motion.reveal.exit.duration</code></td></tr><tr><td class="code"><code>dropdown.menu.motion.exit.easing</code></td><td class="code"><code>motion.reveal.exit.easing</code></td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -359,7 +379,7 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Accessibility</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Accessibility"><table><tbody><tr><td>Role and element</td><td>Menu button: a button with aria-haspopup="menu" that opens role="menu".</td></tr><tr><td>ARIA by state</td><td><ul><li>closed: aria-expanded="false"</li><li>open: aria-expanded="true", aria-controls</li><li>items: menuitem, menuitemcheckbox, menuitemradio</li></ul></td></tr><tr><td>Keyboard</td><td>Enter, Space or Down open; arrows move; Esc closes.</td></tr><tr><td>WCAG 2.2</td><td><ul><li>2.1.1 Keyboard</li><li>4.1.2 Name, role, value</li><li>2.4.3 Focus order</li></ul></td></tr><tr><td>Target size (2.5.8)</td><td>Trigger follows size.control; rows follow menu-item.row.height.</td></tr></tbody></table></div>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Accessibility"><table><tbody><tr><td>Role and element</td><td>A menu button: a button with <code>aria-haspopup="menu"</code> that opens a <code>role="menu"</code>.</td></tr><tr><td>ARIA by state</td><td><ul><li>closed: <code>aria-expanded="false"</code></li><li>open: <code>aria-expanded="true"</code> (<code>aria-controls</code> is optional; browsers barely expose it)</li><li>items: <code>menuitem</code>, <code>menuitemcheckbox</code>, <code>menuitemradio</code> with <code>aria-checked</code></li><li>a list of actions uses this component; a panel of content uses the popover</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Down</kbd> open on the first item; <kbd>Up</kbd> opens on the last item; <kbd>Up</kbd>/<kbd>Down</kbd> move; <kbd>Home</kbd>/<kbd>End</kbd>; <kbd>Esc</kbd> closes and returns focus; type-ahead.</td></tr><tr><td>WCAG 2.2</td><td>2.1.1 Keyboard, 4.1.2 Name, role, value, 2.4.3 Focus order.</td></tr><tr><td>APG pattern</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/">Menu button pattern</a></td></tr></tbody></table></div>
       <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Stacking: a native <code>dialog</code> or <code>popover</code> opens in the top layer, so a <code>z-index</code> token has no effect on it. Use z-index only for non-top-layer fallbacks.</p><p class="overline" style="margin-top:32px">Not drawn</p><p class="note">No dropdown tokens: it reuses <code>menu-item</code> and <code>popover</code> tokens.</p><p class="note">Menu size is a component rule: min width 160, max width 288, max height 312 with scrolling.</p>
     </div>
   </section>
@@ -369,7 +389,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Trigger fill</li><li>Trigger outline</li><li>Trigger icon</li><li>Trigger focus</li><li>Menu surface</li><li>Menu border</li><li>Menu shadow</li><li>Menu stacking</li><li>Menu size</li><li>Menu corners</li><li>Menu inset</li><li>Items</li><li>Enter and exit</li></ol></div></section>
 <section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Close on <kbd>Esc</kbd> and return focus to the button.</li><li>Keep items short and verb first.</li></ul></td><td><ul><li>Do not put a form inside a menu.</li><li>Do not use it for navigation between pages.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">The trigger names the group: "Actions", "More".</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>The list needs a real border; a box-shadow disappears.</td></tr><tr><td>Target size (2.5.8)</td><td>The trigger follows <code>size.control</code>; rows follow <code>menu-item.row.height</code>.</td></tr></tbody></table></div></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>The list needs a real border; a box-shadow disappears.</td></tr><tr><td>Target size (2.5.8)</td><td>The trigger follows <code>size.control</code>; rows follow <code>menu-item.row.height</code>.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
@@ -392,9 +412,9 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
-        <span class="note">Related components: <code>menu-item</code>, <code>popover</code>, <code>select</code></span>
-        <a href="#">Cover</a>
-        <a href="#">Components</a>
+        <span class="note">Related components: <a href="component-menu-item.html"><code>menu-item</code></a>, <a href="component-popover.html"><code>popover</code></a>, <a href="component-select.html"><code>select</code></a></span>
+        <a href="cover.html">Cover</a>
+        <a href="divider-components.html">Components</a>
       </div>
     </div>
   </footer>

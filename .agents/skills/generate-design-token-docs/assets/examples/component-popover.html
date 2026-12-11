@@ -23,11 +23,12 @@
 html,body{margin:0;background:var(--surface-default);color:var(--text-default);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .frame{width:100%;max-width:1280px;margin:0 auto}
 .col{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
-.band{background:var(--surface-sunken);padding:64px 0}
+.band{background:var(--surface-sunken);padding:64px 0 56px}
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);margin:0}
 .title{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0}
 .summary{font-size:20px;line-height:30px;color:var(--text-subtle);margin:12px 0 0;max-width:640px}
-.block{padding:32px 0}
+.block{padding:56px 0}
+.block.tight{padding-top:0}
 .lead{font-size:20px;line-height:30px;margin:16px 0 0}
 .para{font-size:16px;line-height:24px;margin:16px 0 0;max-width:680px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -35,8 +36,8 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .card h3{font-size:20px;line-height:28px;font-weight:600;margin:0}
 .card p{font-size:14px;line-height:20px;color:var(--text-subtle);margin:6px 0 0}
 .panel{border-radius:12px;padding:32px;border:1px solid var(--border-default)}
-.panel.light{--s-bdr:#E3E6EA;--s-ov:#FFFFFF;--s-shd:0 4px 8px rgba(0,0,0,.2);background:#FFFFFF;color:#1A1E26}
-.panel.dark{--s-bdr:#4B5260;--s-ov:#2F3542;--s-shd:0 4px 8px rgba(0,0,0,.5);background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
+.panel.light{background:#FFFFFF;color:#1A1E26}
+.panel.dark{background:#1A1E26;color:#F8F9FA;border-color:#4B5260}
 .panel .cap{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
 .btn{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:0}
 .panel.light .btn{background:var(--sea-brand);color:#FFFFFF}
@@ -51,12 +52,9 @@ html,body{margin:0;background:var(--surface-default);color:var(--text-default);f
 .tbl-scroll{overflow-x:auto;max-width:100%}
 .tbl-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
-th{padding:16px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-default);font-size:14px;line-height:20px;vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
 td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);overflow-wrap:anywhere}
-table.tokens{table-layout:fixed}
-.tokens th{width:25%}.tokens tbody td+td{border-left:1px solid var(--border-default)}.tokens thead th{border-bottom:0}.tokens thead th{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.1em;color:#4B5260}.tokens td:nth-child(2),.tokens td:nth-child(3){text-align:center}
 .related{border-top:1px solid var(--border-default);padding:40px 0 64px}
 .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:12px}
 .links a{font-size:16px;line-height:24px;color:var(--text-default);text-decoration:underline;text-underline-offset:3px}
@@ -64,6 +62,13 @@ table.tokens{table-layout:fixed}
   .title{font-size:36px;line-height:44px}
   .grid2{grid-template-columns:1fr}
 }
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row h1,.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
 
 .panel.light{--s-ok:#05893E;--s-oktxt:#026A2F;--s-bg:#FFFFFF;--s-fg:#1A1E26;--s-sub:#4B5260;--s-line:#8A909C;--s-soft:#E3E6EA;--s-brand:#285A8D;--s-brand-h:#1A446E;--s-brand-p:#0D2F50;--s-on:#FFFFFF;--s-link:#285A8D;--s-fill-h:#EEF1F4;--s-fill-p:#E3E6EA;--s-dis-fg:#8A909C;--s-dis-bg:#F6F7F9;--s-err:#B42318;--s-focus:#285A8D;--s-inv-bg:#1A1E26;--s-inv-fg:#F8F9FA}
 .panel.dark{--s-ok:#77BE87;--s-oktxt:#9FD8AA;--s-bg:#1A1E26;--s-fg:#F8F9FA;--s-sub:#AAB0BB;--s-line:#6B7280;--s-soft:#2F3542;--s-brand:#84AFDD;--s-brand-h:#A8CBF2;--s-brand-p:#C6E1FF;--s-on:#0E1117;--s-link:#A8CBF2;--s-fill-h:#2F3542;--s-fill-p:#0E1117;--s-dis-fg:#6B7280;--s-dis-bg:#2F3542;--s-err:#FFB0A6;--s-focus:#A8CBF2;--s-inv-bg:#F8F9FA;--s-inv-fg:#1A1E26}
@@ -78,7 +83,7 @@ table.tokens{table-layout:fixed}
 .sp-btn.sp-sec.s-hover{background:var(--s-fill-h);color:var(--s-fg)}
 .sp-btn.s-pressed{background:var(--s-brand-p)}
 .sp-btn.sp-sec.s-pressed{background:var(--s-fill-p);color:var(--s-fg)}
-.sp-btn.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-btn.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-btn.s-disabled{background:var(--s-dis-bg);color:var(--s-dis-fg);border-color:transparent}
 .sp-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp-rot .9s linear infinite}
 @keyframes sp-rot{to{transform:rotate(360deg)}}
@@ -91,7 +96,7 @@ table.tokens{table-layout:fixed}
 .sp-card b{font:600 16px/24px var(--font-sans)}
 .sp-card span{color:var(--s-sub)}
 .sp-card.s-hover{background:var(--s-fill-h)}
-.sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-card.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-opt{display:inline-flex;align-items:center;gap:10px;font:400 16px/24px var(--font-sans);color:var(--s-fg)}
 .sp-opt.s-disabled{color:var(--s-dis-fg)}
 .sp-box{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--s-line);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--s-on);background:var(--s-bg)}
@@ -100,7 +105,7 @@ table.tokens{table-layout:fixed}
 .sp-box.sp-round.s-selected::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--s-brand)}
 .sp-box.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
 .sp-box.s-hover{border-color:var(--s-brand)}
-.sp-box.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-box.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-box.s-disabled{border-color:var(--s-dis-fg);background:var(--s-dis-bg)}
 .sp-box.s-error{border-color:var(--s-err)}
 .sp-tg{position:relative;display:inline-block;width:40px;height:24px;box-sizing:border-box;border-radius:12px;background:var(--s-fill-p);border:2px solid var(--s-line)}
@@ -108,7 +113,7 @@ table.tokens{table-layout:fixed}
 .sp-tg.s-selected{background:var(--s-brand);border-color:var(--s-brand)}
 .sp-tg.s-selected .sp-knob{left:18px;background:var(--s-on)}
 .sp-tg.s-hover{border-color:var(--s-brand)}
-.sp-tg.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-tg.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-tg.s-disabled{background:var(--s-dis-bg);border-color:var(--s-dis-bg)}
 .sp-tg.s-disabled .sp-knob{background:var(--s-dis-fg)}
 .sp-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--s-line);border-radius:999px;padding:4px 12px;font:500 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
@@ -116,7 +121,7 @@ table.tokens{table-layout:fixed}
 .sp-tag.s-hover{background:var(--s-fill-h)}
 .sp-tag.s-selected{border-color:var(--s-brand);color:var(--s-brand)}
 .sp-tag.s-disabled{color:var(--s-dis-fg);background:var(--s-dis-bg);border-color:transparent}
-.sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-tag.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-lab{display:block;font:500 14px/20px var(--font-sans);color:var(--s-fg);margin-bottom:6px}
 .sp-in{width:240px;box-sizing:border-box;border:1px solid var(--s-line);border-radius:6px;padding:10px 12px;background:var(--s-bg);color:var(--s-sub);font:400 16px/24px var(--font-sans)}
 .sp-in.s-hover{border-color:var(--s-brand)}
@@ -143,7 +148,7 @@ table.tokens{table-layout:fixed}
 .sp-pair{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .sp-trig{display:flex;justify-content:space-between;align-items:center;color:var(--s-fg)}
 .sp-chev{color:var(--s-sub)}
-.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.sp-list{width:240px;box-sizing:border-box;margin-top:4px;border:1px solid var(--s-soft);border-radius:8px;background:var(--s-bg);padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .sp-opt-row{padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg)}
 .sp-opt-row.sp-on{background:var(--s-fill-h);font-weight:600}
 .sp-mi{width:220px;box-sizing:border-box;padding:8px 12px;border-radius:6px;font:400 14px/20px var(--font-sans);color:var(--s-fg);background:var(--s-bg)}
@@ -155,16 +160,16 @@ table.tokens{table-layout:fixed}
 .sp-lnk{font:400 16px/24px var(--font-sans);color:var(--s-link);text-decoration:underline;text-underline-offset:3px}
 .sp-lnk.s-hover{color:var(--s-brand-h)}
 .sp-lnk.s-pressed{color:var(--s-brand-p)}
-.sp-lnk.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.sp-lnk.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .sp-lnk.s-disabled{color:var(--s-dis-fg);text-decoration:none}
 .sp-ico{color:var(--s-fg)}
 .sp-ico.s-disabled{color:var(--s-dis-fg)}
 .sp-spin-l{display:inline-block;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--s-fill-p);border-top-color:var(--s-brand)}
 .sp-spin-l.s-loading{animation:sp-rot .9s linear infinite}
 .sp-cap{margin-left:8px;font:400 14px/20px var(--font-sans);color:var(--s-sub)}
-.sp-pop{margin-top:4px;width:220px;box-sizing:border-box;background:var(--s-ov);color:var(--s-fg);border:1px solid var(--s-bdr);border-radius:8px;padding:16px;font:400 14px/20px var(--font-sans);box-shadow:var(--s-shd)}
-.sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:4px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
-.sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 16px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
+.sp-pop{margin-top:8px;width:220px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:8px;padding:10px 12px;font:400 14px/20px var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sp-tip{margin-bottom:8px;width:max-content;background:var(--s-inv-bg);color:var(--s-inv-fg);border-radius:6px;padding:6px 10px;font:500 12px/16px var(--font-sans)}
+.sp-modal{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-soft);border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:400 14px/20px var(--font-sans)}
 .sp-modal b{font:600 16px/24px var(--font-sans);display:block}
 .sp-modal p{margin:8px 0 16px;color:var(--s-sub)}
 .sp-acts{display:flex;gap:8px;justify-content:flex-end}
@@ -174,10 +179,11 @@ table.tokens{table-layout:fixed}
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}.sp-row.sp-col{display:flex;flex-direction:column;align-items:center;gap:24px}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}
+.sp-row.sp-col{grid-template-columns:1fr;gap:24px;justify-items:center}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
-.sp-sizelbl{font:500 13px/18px var(--font-sans);color:var(--s-fg);margin:16px 0 8px;text-align:center;width:100%}
+.sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
 .sp-pill{display:inline-flex}
 
 .rw-menu{width:260px;box-sizing:border-box;background:var(--s-bg);color:var(--s-fg);border:1px solid var(--s-line);border-radius:8px;padding:4px 0;text-align:left}
@@ -197,7 +203,7 @@ table.tokens{table-layout:fixed}
 .rw-knob svg{width:10px;height:10px}
 .rw-click{cursor:pointer}
 .rw-a{text-decoration:underline;color:var(--s-link)}
-.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:2px}
+.rw-click.s-focus{outline:2px solid var(--s-focus);outline-offset:3px}
 .rw-fs{display:flex;flex-direction:column;gap:2px;min-width:200px;text-align:left}
 .rw-leg{font:600 14px/20px var(--font-sans);margin-bottom:6px}
 .rw-rowopt{padding:8px;border-radius:6px}
@@ -242,50 +248,67 @@ table.tokens{table-layout:fixed}
 .rw-long{width:260px;padding-bottom:20px}
 .rw-scroll{max-height:70px;overflow:auto;text-align:left;margin:8px 0}
 .rw-scroll p{margin:0 0 6px}
-.rw-tagfocus{outline:2px solid var(--s-focus);outline-offset:2px}
+.rw-tagfocus{outline:2px solid var(--s-focus);outline-offset:3px}
 .deep summary{cursor:pointer;font:600 14px/20px var(--font-sans);color:var(--text-subtle);margin:24px 0 8px}
 
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .chip{font:500 14px/20px var(--font-sans);border:1px solid var(--border-default);border-radius:999px;padding:8px 14px;background:var(--surface-raised);color:var(--text-default)}
 .chip.s-hover{background:#EEF1F4}
 .chip.s-pressed{background:#E3E6EA}
-.chip.s-focus{outline:2px solid #1A1E26;outline-offset:2px}
+.chip.s-focus{outline:2px solid #1A1E26;outline-offset:3px}
 .chip.s-disabled{color:#8A909C;background:#F6F7F9}
 .chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
 .chip.s-error{border-color:#B42318;color:#B42318}
-.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+.band{background:var(--surface-sunken);padding:64px 0}
+.block{padding:40px 0}
+.block.tight{padding-top:0}
+.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
+table.tokens{table-layout:fixed}
+.tokens th:nth-child(1){width:14%}
+.tokens th:nth-child(2){width:24%}
+.tokens th:nth-child(3){width:11%}
+.tokens th:nth-child(4){width:14%}
+.tokens th:nth-child(5){width:14%}
+.tokens th:nth-child(6){width:23%}
 td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}
 .srow{margin-top:24px}
-.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle);background:var(--surface-sunken)}
+.grp td{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);background:transparent;padding-top:20px}
 .anat{margin:0;padding-left:20px;columns:3;font-size:15px;line-height:24px}
 .scap{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px;color:var(--text-subtle)}
 .sx{display:inline-block;font:600 16px/24px var(--font-sans);border-radius:6px;padding:12px 16px;border:2px solid transparent}
 .panel.light .sx{background:var(--sea-brand);color:#FFFFFF}
 .panel.light .sx.s-hover{background:#1A446E;color:#FFFFFF}
 .panel.light .sx.s-pressed{background:#0D2F50;color:#FFFFFF}
-.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:2px}
+.panel.light .sx.s-focus{outline:2px solid var(--sea-brand);outline-offset:3px}
 .panel.light .sx.s-disabled{background:#F6F7F9;color:#8A909C;border-color:#E3E6EA}
 .panel.light .sx.s-selected{background:#FFFFFF;color:var(--sea-brand);border-color:var(--sea-brand)}
 .panel.light .sx.s-error{background:#FFFFFF;color:#B42318;border-color:#B42318}
 .panel.dark .sx{background:var(--sea-brand-dark);color:#0E1117}
 .panel.dark .sx.s-hover{background:#A8CBF2;color:#0E1117}
 .panel.dark .sx.s-pressed{background:#C6E1FF;color:#0E1117}
-.panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:2px}
+.panel.dark .sx.s-focus{outline:2px solid #A8CBF2;outline-offset:3px}
 .panel.dark .sx.s-disabled{background:#2F3542;color:#6B7280}
 .panel.dark .sx.s-selected{background:transparent;color:#A8CBF2;border-color:#A8CBF2}
 .panel.dark .sx.s-error{background:transparent;color:#FFB0A6;border-color:#F5877B}
 
 .l-cell{background:#FFFFFF;color:#1A1E26}
 .d-cell{background:#1A1E26;color:#F8F9FA}
-.sw-bg{display:inline-block;width:28px;height:18px;border-radius:4px;border:1px solid #858D98;vertical-align:middle;margin-right:6px}
-.sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;box-shadow:0 0 0 1px #858D98;vertical-align:middle;margin-right:6px}
+.sw-bg{display:inline-block;width:28px;height:18px;border-radius:4px;border:1px solid rgba(128,128,128,.35);vertical-align:middle;margin-right:6px}
+.sw-bd{display:inline-block;width:28px;height:18px;border-radius:4px;border:2px solid;box-sizing:border-box;vertical-align:middle;margin-right:6px}
 .sw-aa{display:inline-block;font:600 14px/18px Inter,sans-serif;vertical-align:middle;margin-right:6px}
 .sw-v{font:400 12px/18px "Geist Mono",monospace;vertical-align:middle}
 .sw-chip{display:inline-flex;align-items:center;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:middle}
 .sw-chip .sw-aa,.sw-chip .sw-bg{margin-right:0}
-.panel.dark .sp-list,.panel.dark .sp-pop,.panel.dark .sp-tip{box-shadow:0 4px 8px rgba(0,0,0,.5)}.panel.dark .sp-modal{box-shadow:0 8px 16px rgba(0,0,0,.5)}</style>
+</style>
 </head>
 <body>
 <main class="frame">
@@ -293,8 +316,8 @@ td code{font-family:var(--font-mono);font-size:12px}
   <!-- A. Header band -->
   <header class="band">
     <div class="col">
-      <p class="overline"><a href="#">Design tokens</a> / <a href="#">Components</a> / Popover</p>
-      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0"><h1 class="title">Popover</h1><span class="status" data-version="0.1.5" data-status="draft" style="display:inline-block;margin-left:16px;padding:3px 10px;border:1px solid #E3E6EA;border-radius:999px;background:#fff;font:500 12px/16px var(--font-sans);color:#4A4F5C;vertical-align:middle">v0.1.5 · draft</span></div>
+      <p class="overline"><a href="cover.html">Design tokens</a> / <a href="divider-components.html">Components</a> / Popover</p>
+      <div class="title-row"><h1 class="title">Popover</h1><span class="status" data-version="0.1.5" data-status="closed">v0.1.5 · closed</span></div>
       <p class="summary">A floating surface anchored to a trigger. Shows extra content or actions.</p>
     </div>
   </header>
@@ -314,8 +337,7 @@ td code{font-family:var(--font-mono);font-size:12px}
       <p class="overline">Uses</p>
       <p class="para" style="margin-top:12px">Used by dropdown and tooltip for positioning.</p>
       <p class="overline" style="margin-top:40px">Specimen: states</p>
-      <div class="srow"><p class="scap">default · aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><span class="sp-icap">default · aria-expanded="false"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><span class="sp-icap">default · aria-expanded="false"</span></div></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div><span class="sp-icap">open · aria-expanded="true"</span></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-icell"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div><span class="sp-icap">open · aria-expanded="true"</span></div></div></div></div><div class="srow"><p class="scap">open · placements · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div></div><p class="note">Placement and flip belong to the component; the panel is role="dialog" without aria-modal.</p></div><div class="srow"><p class="scap">open · left and right · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row sp-col"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div></div><p class="note">The browser flips or shifts the panel when it does not fit.</p></div><div class="srow"><p class="scap">open · heading, body and actions · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn">Got it</span></span></div><span class="sp-icap">open · heading, body and actions · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn">Got it</span></span></div><span class="sp-icap">open · heading, body and actions · aria-expanded="true"</span></div></div></div></div></div><div class="srow"><p class="scap">open · scrolling content · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">open · scrolling content · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><p class="sp-ghead">Variants</p><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">open · scrolling content · aria-expanded="true"</span></div></div></div></div></div>
-      <p class="note">Scroll area: max-height comes from the popover rule; tabindex="0" goes on the scroll area when it has no focusable child.</p>
+      <div class="srow"><p class="scap">default · aria-expanded="false"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span></div></div></div><div class="srow"><p class="scap">open · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><div class="panel dark sp-stage"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div></div></div><div class="srow"><p class="scap">open · placements · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-pl top"><div class="sp-pop">Popover content</div><span class="sp-btn sp-sec">Trigger</span></div><span class="sp-icap">top · trigger aria-expanded="true" aria-controls</span></div><div class="sp-icell"><div class="rw-pl bottom"><span class="sp-btn sp-sec">Trigger</span><div class="sp-pop">Popover content</div></div><span class="sp-icap">bottom · trigger aria-expanded="true" aria-controls</span></div></div></div></div><p class="note">Placement and flip belong to the component; the panel is role="dialog" without aria-modal.</p></div><div class="srow"><p class="scap">open · left and right · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="rw-plh left"><div class="sp-pop rw-popsm">Content</div><span class="sp-btn sp-sec">Open</span></div><span class="sp-icap">left · aria-expanded="true"</span></div><div class="sp-icell"><div class="rw-plh right"><span class="sp-btn sp-sec">Open</span><div class="sp-pop rw-popsm">Content</div></div><span class="sp-icap">right · aria-expanded="true"</span></div></div></div></div><p class="note">The browser flips or shifts the panel when it does not fit.</p></div><div class="srow"><p class="scap">open · heading, body and actions · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn sp-sec">Got it</span></span></div><span class="sp-icap">aria-labelledby on the heading · actions after the body</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-pophead"><b>Heading</b><span>Body text that explains one thing.</span><span class="rw-act"><span class="sp-btn sp-sec">Got it</span></span></div><span class="sp-icap">aria-labelledby on the heading · actions after the body</span></div></div></div></div></div><div class="srow"><p class="scap">open · scrolling content · aria-expanded="true"</p><div class="grid2"><div class="panel light sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child</span></div></div></div><div class="panel dark sp-stage"><div class="sp-row"><div class="sp-icell"><div class="sp-pop rw-popscroll" tabindex="0"><p>Long content scrolls inside the panel.</p><p>The panel keeps its max height.</p><p>The page behind does not move.</p><p>More text.</p><p>More text.</p></div><span class="sp-icap">max-height from the popover rule · tabindex="0" on the scroll area if it has no focusable child</span></div></div></div></div></div>
       <p class="note">States are a visual proxy. Values come from the Tokens table below.</p>
 
     </div>
@@ -325,10 +347,10 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Tokens</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Tokens"><table class="tokens">
-        <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Meaning</th></tr></thead>
-        <tbody><tr class="grp"><td colspan="4">surface</td></tr><tr><td class="code"><code>surface.overlay</code></td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating surface</td></tr><tr class="grp"><td colspan="4">border</td></tr><tr><td class="code"><code>border.default</code></td><td class="l-cell"><span class="sw-bg" style="background:#E3E6EA"></span><span class="sw-v">#E3E6EA</span></td><td class="d-cell"><span class="sw-bg" style="background:#4B5260"></span><span class="sw-v">#4B5260</span></td><td>Edge against the page; width 1 px (border.width.default)</td></tr><tr><td class="code"><code>border.width.default</code></td><td class="l-cell"><span class="sw-v">1 px</span></td><td class="d-cell"><span class="sw-v">1 px</span></td><td>Popover outline thickness</td></tr><tr class="grp"><td colspan="4">elevation</td></tr><tr><td class="code"><code>elevation.overlay</code></td><td class="l-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.2)</span></td><td class="d-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.5)</span></td><td>Floats above the page</td></tr><tr class="grp"><td colspan="4">space</td></tr><tr><td class="code"><code>space.inset.default</code></td><td class="l-cell"><span class="sw-v">16 px</span></td><td class="d-cell"><span class="sw-v">16 px</span></td><td>Content inset</td></tr><tr><td class="code"><code>space.gap.default</code></td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Space between popover items</td></tr><tr><td class="code"><code>space.gap.tight</code></td><td class="l-cell"><span class="sw-v">4 px</span></td><td class="d-cell"><span class="sw-v">4 px</span></td><td>Space between close items</td></tr><tr class="grp"><td colspan="4">radius</td></tr><tr><td class="code"><code>radius.container</code></td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container radius</td></tr><tr class="grp"><td colspan="4">text</td></tr><tr><td class="code"><code>text.default</code></td><td class="l-cell"><span class="sw-bg" style="background:#1A1E26"></span><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-bg" style="background:#F8F9FA"></span><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Body text</td></tr><tr class="grp"><td colspan="4">layer</td></tr><tr><td class="code"><code>layer.popover</code></td><td class="l-cell"><span class="sw-v">500</span></td><td class="d-cell"><span class="sw-v">500</span></td><td>Popover above a modal uses layer.popover</td></tr><tr><td class="code"><code>layer.dropdown</code></td><td class="l-cell"><span class="sw-v">200</span></td><td class="d-cell"><span class="sw-v">200</span></td><td>Used when the popover is not in a modal</td></tr><tr><td class="code"><code>—</code></td><td class="l-cell"><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span></td><td>Dimension without a token</td></tr><tr class="grp"><td colspan="4">motion</td></tr><tr><td class="code"><code>motion.reveal.enter</code></td><td class="l-cell"><span class="sw-v">duration 200 ms; easing [0, 0, 0.58, 1]</span></td><td class="d-cell"><span class="sw-v">duration 200 ms; easing [0, 0, 0.58, 1]</span></td><td>Open timing; 0 ms under reduced motion</td></tr><tr><td class="code"><code>motion.reveal.exit</code></td><td class="l-cell"><span class="sw-v">duration 150 ms; easing [0.42, 0, 1, 1]</span></td><td class="d-cell"><span class="sw-v">duration 150 ms; easing [0.42, 0, 1, 1]</span></td><td>Close timing; 0 ms under reduced motion</td></tr><tr><td class="code"><code>motion.reveal.enter.duration</code></td><td class="l-cell"><span class="sw-v">200 ms</span></td><td class="d-cell"><span class="sw-v">200 ms</span></td><td>Popover open time</td></tr><tr><td class="code"><code>motion.reveal.enter.easing</code></td><td class="l-cell"><span class="sw-v">cubic-bezier(0, 0, 0.58, 1)</span></td><td class="d-cell"><span class="sw-v">cubic-bezier(0, 0, 0.58, 1)</span></td><td>Popover open curve</td></tr><tr><td class="code"><code>motion.reveal.exit.duration</code></td><td class="l-cell"><span class="sw-v">150 ms</span></td><td class="d-cell"><span class="sw-v">150 ms</span></td><td>Popover close time</td></tr><tr><td class="code"><code>motion.reveal.exit.easing</code></td><td class="l-cell"><span class="sw-v">cubic-bezier(0.42, 0, 1, 1)</span></td><td class="d-cell"><span class="sw-v">cubic-bezier(0.42, 0, 1, 1)</span></td><td>Popover close curve</td></tr></tbody>
-      </table></div>
+      <table class="tokens">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">State</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr class="grp"><td colspan="6">surface</td></tr><tr><td class="code">Surface</td><td class="code"><code>surface.overlay</code></td><td>default</td><td class="l-cell"><span class="sw-bg" style="background:#FFFFFF"></span><span class="sw-v">#FFFFFF</span></td><td class="d-cell"><span class="sw-bg" style="background:#2F3542"></span><span class="sw-v">#2F3542</span></td><td>Floating surface</td></tr><tr class="grp"><td colspan="6">border</td></tr><tr><td class="code">Border</td><td class="code"><code>border.default</code> (<code>border.width.default</code>)</td><td>default</td><td class="l-cell"><span class="sw-bd" style="border-color:#E3E6EA"></span><span class="sw-v">#E3E6EA</span><br><span class="sw-v">1 px</span></td><td class="d-cell"><span class="sw-bd" style="border-color:#4B5260"></span><span class="sw-v">#4B5260</span><br><span class="sw-v">1 px</span></td><td>Edge against the page</td></tr><tr class="grp"><td colspan="6">elevation</td></tr><tr><td class="code">Shadow</td><td class="code"><code>elevation.overlay</code></td><td>default</td><td class="l-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.2)</span></td><td class="d-cell"><span class="sw-v">0 px 4 px 8 px 0 px rgba(0, 0, 0, 0.5)</span></td><td>Floats above the page</td></tr><tr class="grp"><td colspan="6">space</td></tr><tr><td class="code">Padding</td><td class="code"><code>space.inset.default</code></td><td>default</td><td class="l-cell"><span class="sw-v">16 px</span></td><td class="d-cell"><span class="sw-v">16 px</span></td><td>Content inset</td></tr><tr class="grp"><td colspan="6">radius</td></tr><tr><td class="code">Corners</td><td class="code"><code>radius.container</code></td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span></td><td class="d-cell"><span class="sw-v">8 px</span></td><td>Container radius</td></tr><tr class="grp"><td colspan="6">text</td></tr><tr><td class="code">Text</td><td class="code"><code>text.default</code></td><td>default</td><td class="l-cell"><span class="sw-aa" style="color:#1A1E26">Aa</span><span class="sw-v">#1A1E26</span></td><td class="d-cell"><span class="sw-aa" style="color:#F8F9FA">Aa</span><span class="sw-v">#F8F9FA</span></td><td>Body text</td></tr><tr class="grp"><td colspan="6">layer</td></tr><tr><td class="code">Stacking</td><td class="code"><code>layer.popover</code>; <code>layer.dropdown</code> when not in a modal</td><td>open</td><td class="l-cell"><span class="sw-v">500</span><br><span class="sw-v">200</span></td><td class="d-cell"><span class="sw-v">500</span><br><span class="sw-v">200</span></td><td>Popover above a modal uses <code>layer.popover</code></td></tr><tr class="grp"><td colspan="6">popover</td></tr><tr><td class="code">Arrow and offset</td><td class="code"><code>popover.arrow.size</code> (= <code>space.gap.default</code>, 8), <code>popover.offset</code> (= <code>space.gap.tight</code>, 4)</td><td>default</td><td class="l-cell"><span class="sw-v">8 px</span><br><span class="sw-v">8 px</span><br><span class="sw-v">4 px</span><br><span class="sw-v">4 px</span></td><td class="d-cell"><span class="sw-v">8 px</span><br><span class="sw-v">8 px</span><br><span class="sw-v">4 px</span><br><span class="sw-v">4 px</span></td><td>Caret size and gap from the trigger</td></tr><tr class="grp"><td colspan="6">motion</td></tr><tr><td class="code">Enter and exit</td><td class="code"><code>motion.reveal.enter</code>, <code>motion.reveal.exit</code></td><td>open, closed</td><td class="l-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td class="d-cell"><span class="sw-v">—</span><br><span class="sw-v">—</span></td><td>Open and close timing (0 ms passes, R-11)</td></tr></tbody>
+      </table>
 
     </div>
   </section>
@@ -357,7 +379,7 @@ td code{font-family:var(--font-mono);font-size:12px}
   <section class="block tight">
     <div class="col">
       <p class="overline">Accessibility</p>
-      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Accessibility"><table><tbody><tr><td>Role and element</td><td>Trigger is a button with disclosure attributes; panel is role="dialog", no aria-modal.</td></tr><tr><td>ARIA by state</td><td><ul><li>trigger: aria-expanded and aria-controls</li><li>panel: aria-labelledby</li><li>no focus trap</li></ul></td></tr><tr><td>Keyboard</td><td>Enter or Space toggles; Esc closes and returns focus; Tab moves through content.</td></tr><tr><td>WCAG 2.2</td><td><ul><li>1.4.13 Content on hover or focus</li><li>2.1.1 Keyboard</li><li>2.4.3 Focus order</li><li>4.1.2 Name, role, value</li></ul></td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr></tbody></table></div>
+      <div class="tbl-scroll" role="region" tabindex="0" aria-label="Accessibility"><table><tbody><tr><td>Role and element</td><td>Trigger is a button with the disclosure attributes; the panel is <code>role="dialog"</code> without <code>aria-modal</code>, labelled by its heading.</td></tr><tr><td>ARIA by state</td><td><ul><li>trigger closed: <code>aria-expanded="false"</code> and <code>aria-controls</code></li><li>trigger open: <code>aria-expanded="true"</code></li><li>panel: <code>role="dialog" aria-labelledby</code>, no <code>aria-modal</code>, no focus trap</li></ul></td></tr><tr><td>Keyboard</td><td><kbd>Enter</kbd> or <kbd>Space</kbd> toggles; <kbd>Esc</kbd> closes and returns focus to the trigger; <kbd>Tab</kbd> moves through the content.</td></tr><tr><td>WCAG 2.2</td><td>1.4.13 Content on hover or focus, 2.1.1 Keyboard, 2.4.3 Focus order, 4.1.2 Name, role, value.</td></tr><tr><td>APG pattern</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">Disclosure pattern</a></td></tr></tbody></table></div>
       <p class="overline" style="margin-top:32px">Rules without a token</p><p class="note">Width: <code>max-content</code> with <code>max-width: min(368px, 100% - 2 x space.inset.default)</code>; <code>max-height: 100dvh - 2 x margin</code>. A rule, not a token.</p><p class="note">Stacking: a native <code>dialog</code> or <code>popover</code> opens in the top layer, so a <code>z-index</code> token has no effect on it. Use z-index only for non-top-layer fallbacks.</p><p class="overline" style="margin-top:32px">Not drawn</p><p class="note">The <code>popover</code> attribute values <code>auto</code>, <code>hint</code> and <code>manual</code> differ in light dismiss and stacking; v1 uses <code>auto</code>. Focus moves in only when the content is interactive. Arrow and offset: <code>popover.arrow.size</code> and <code>popover.offset</code>.</p>
     </div>
   </section>
@@ -367,7 +389,7 @@ td code{font-family:var(--font-mono);font-size:12px}
 <section class="block tight"><div class="col"><p class="overline">Anatomy</p><ol class="anat"><li>Surface</li><li>Border</li><li>Shadow</li><li>Padding</li><li>Corners</li><li>Text</li><li>Stacking</li><li>Arrow and offset</li><li>Enter and exit</li></ol></div></section>
 <section class="block tight"><div class="col"><p class="overline">Do and don't</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Do and don't"><table><thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead><tbody><tr><td><ul><li>Return focus to the trigger on close.</li><li>Close on <kbd>Esc</kbd> and on an outside click.</li></ul></td><td><ul><li>Do not trap focus.</li><li>Do not open it on hover alone.</li></ul></td></tr></tbody></table></div></div></section>
 <section class="block tight"><div class="col"><p class="overline">Content</p><p class="note">Start with a heading that labels the panel; keep the body short.</p></div></section>
-<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Needs a real border; a box-shadow disappears.</td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr></tbody></table></div></div></section>
+<section class="block tight"><div class="col"><p class="overline">Cross-cutting checks</p><div class="tbl-scroll" role="region" tabindex="0" aria-label="Cross-cutting checks"><table><tbody><tr><td>Forced colors</td><td>Needs a real border; a box-shadow disappears.</td></tr><tr><td>Target size (2.5.8)</td><td>Controls inside follow their own component.</td></tr><tr><td>RTL</td><td>Use logical properties (<code>padding-inline</code>, <code>inset-inline-start</code>); an accent or an icon sits on the inline-start side.</td></tr><tr><td>Long text</td><td>Text wraps; the component grows in height and never clips or truncates a label without a title.</td></tr><tr><td>Text spacing (1.4.12)</td><td>No loss of content when line height is 1.5, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em.</td></tr><tr><td>Reduced motion</td><td>Any motion (spinner, enter and exit) has a still or opacity-only alternative under <code>prefers-reduced-motion</code>.</td></tr><tr><td>WCAG 2.2</td><td>2.4.11 Focus not obscured: a sticky header must not cover the focus ring. 2.5.8 Target size applies where the row above says so.</td></tr></tbody></table></div></div></section>
 
 
   <!-- F. Figma location -->
@@ -390,9 +412,9 @@ td code{font-family:var(--font-mono);font-size:12px}
     <div class="col">
       <p class="overline">Related</p>
       <div class="links">
-        <span class="note">Related components: <code>tooltip</code>, <code>dropdown</code>, <code>modal</code></span>
-        <a href="#">Cover</a>
-        <a href="#">Components</a>
+        <span class="note">Related components: <a href="component-tooltip.html"><code>tooltip</code></a>, <a href="component-dropdown.html"><code>dropdown</code></a>, <a href="component-modal.html"><code>modal</code></a></span>
+        <a href="cover.html">Cover</a>
+        <a href="divider-components.html">Components</a>
       </div>
     </div>
   </footer>

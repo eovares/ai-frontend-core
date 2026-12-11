@@ -62,6 +62,13 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
   .title{font-size:36px;line-height:44px}
   .grid2{grid-template-columns:1fr}
 }
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row h1,.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
 
 .panel.light{--s-ok:#05893E;--s-oktxt:#026A2F;--s-bg:#FFFFFF;--s-fg:#1A1E26;--s-sub:#4B5260;--s-line:#8A909C;--s-soft:#E3E6EA;--s-brand:#285A8D;--s-brand-h:#1A446E;--s-brand-p:#0D2F50;--s-on:#FFFFFF;--s-link:#285A8D;--s-fill-h:#EEF1F4;--s-fill-p:#E3E6EA;--s-dis-fg:#8A909C;--s-dis-bg:#F6F7F9;--s-err:#B42318;--s-focus:#285A8D;--s-inv-bg:#1A1E26;--s-inv-fg:#F8F9FA}
 .panel.dark{--s-ok:#77BE87;--s-oktxt:#9FD8AA;--s-bg:#1A1E26;--s-fg:#F8F9FA;--s-sub:#AAB0BB;--s-line:#6B7280;--s-soft:#2F3542;--s-brand:#84AFDD;--s-brand-h:#A8CBF2;--s-brand-p:#C6E1FF;--s-on:#0E1117;--s-link:#A8CBF2;--s-fill-h:#2F3542;--s-fill-p:#0E1117;--s-dis-fg:#6B7280;--s-dis-bg:#2F3542;--s-err:#FFB0A6;--s-focus:#A8CBF2;--s-inv-bg:#F8F9FA;--s-inv-fg:#1A1E26}
@@ -172,7 +179,8 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .sp-variants{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .sp-var{display:inline-flex;align-items:center;padding:10px 14px;border-radius:6px;font:600 14px/20px var(--font-sans)}
 
-.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 14px;justify-items:center;align-items:end;width:100%}
+.sp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px 12px;justify-items:center;align-items:end;width:100%}
+.sp-row.sp-col{grid-template-columns:1fr;gap:24px;justify-items:center}
 .sp-icell{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;min-width:0}
 .sp-icap{font:400 12px/16px var(--font-sans);color:var(--s-sub);text-align:center;overflow-wrap:anywhere}
 .sp-sizelbl{font:600 13px/18px var(--font-sans);color:var(--s-sub);margin:0 0 8px;text-align:center;width:100%}
@@ -251,7 +259,24 @@ td.code{font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);ove
 .chip.s-disabled{color:#8A909C;background:#F6F7F9}
 .chip.s-selected{border-color:var(--sea-brand);color:var(--sea-brand)}
 .chip.s-error{border-color:#B42318;color:#B42318}
-.tag-status{display:inline-block;font-size:12px;line-height:16px;font-weight:500;color:var(--text-subtle);border:1px solid var(--border-default);border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+.band{background:var(--surface-sunken);padding:64px 0}
+.block{padding:40px 0}
+.block.tight{padding-top:0}
+.overline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:12px}
+.title-row .title{margin:0}
+.status{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-raised);font:600 12px/16px var(--font-sans);letter-spacing:.02em;color:var(--text-subtle)}
+.status[data-status="draft"]{background:var(--surface-raised);border-color:var(--border-default);color:var(--text-subtle)}
+.status[data-status="beta"]{background:#EAF2FB;border-color:#9DC0E6;color:#1A446E}
+.status[data-status="stable"]{background:#E8F6EE;border-color:#86CFA3;color:#026A2F}
+.status[data-status="deprecated"]{background:#FEF0EE;border-color:#F3A69E;color:#A01F1E}
+table.tokens{table-layout:fixed}
+.tokens th:nth-child(1){width:14%}
+.tokens th:nth-child(2){width:24%}
+.tokens th:nth-child(3){width:11%}
+.tokens th:nth-child(4){width:14%}
+.tokens th:nth-child(5){width:14%}
+.tokens th:nth-child(6){width:23%}
 td code{font-family:var(--font-mono);font-size:12px}
 .def dt{font-weight:600;font-size:14px;margin-top:16px}
 .def dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text-subtle)}

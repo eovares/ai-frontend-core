@@ -16,7 +16,7 @@ Treating multi-agent systems as unstructured group chats leads to infinite loops
 2. **Bounded Collaboration Over Free-Form Chat**: Agents communicate through structured handoffs (`.agents/schemas/handoff.schema.json`) and explicit iteration caps rather than open-ended conversational loops.
 3. **Zero Host Privilege & Defense in Depth**: No agent ever holds administrative permissions on the host machine. Code execution is isolated in ephemeral, non-privileged sandboxes.
 4. **Cross-Agent & `ai-core` Alignment**:
-   - Specification: [spec-architecture-multi-model-sandbox-orchestration.md](../spec/spec-architecture-multi-model-sandbox-orchestration.md)
+   - Specification: [spec-architecture-multi-model-sandbox-orchestration.md](../spec/architecture-multi-model-sandbox-orchestration/spec.md)
    - Decision Record: [ADR-0001: Hybrid-Hierarchical Sandbox Orchestration](./adr/0001-hybrid-hierarchical-sandbox-orchestration.md)
    - Quality Standard: [quality-iso25010.md](../.agents/instructions/quality-iso25010.md)
    - Sandbox Rules: [sandbox.md](../.agents/instructions/sandbox.md)

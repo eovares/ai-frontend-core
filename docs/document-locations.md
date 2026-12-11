@@ -11,7 +11,7 @@ Where documents, specs, plans and AI context files belong in this repository. Ag
 | SDD lite specs | `spec/<name>.md` | Yes | `create-specification` |
 | OpenSpec capabilities | `openspec/specs/<capability>/spec.md` | Yes | OpenSpec skills |
 | OpenSpec changes | `openspec/changes/<change>/` (archive in `openspec/changes/archive/`) | Yes | OpenSpec skills |
-| Implementation plans | `docs/plans/plan-<topic>.md` | Yes | `create-implementation-plan`, `update-implementation-plan`, `breakdown-plan` |
+| Implementation plans | `spec/<feature>/plan.md`, next to its `spec.md` | Yes | `create-implementation-plan`, `update-implementation-plan`, `breakdown-plan` |
 | Product notes | `docs/product/<name>.md` | Yes | `product-capability` |
 | Codebase maps and AI context | `.agents/context/<topic>.md` | No (local, excluded from Git) | `acquire-codebase-knowledge` |
 
@@ -21,7 +21,7 @@ Where documents, specs, plans and AI context files belong in this repository. Ag
 
 1. **Only these top-level folders may hold project documents:** `docs/`, `spec/`, `openspec/`, `.agents/`, plus the source folders of the project itself. Any other new top-level folder needs a reason recorded in an ADR.
 2. **Guides are flat in `docs/`** unless a folder above applies. Do not create `docs/codebase/`, `docs/ways-of-work/` or `plan/` at the root.
-3. **Plans are not specs.** A plan says how and in what order; a spec says what must hold. Plans go to `docs/plans/`, specs to `spec/`.
+3. **One folder per feature in `spec/`.** A feature's `spec.md` (what must hold) and `plan.md` (how and in what order) live together in `spec/<feature>/`. When the feature is done, move the whole folder to `spec/archive/`.
 4. **Local AI context stays local.** Codebase maps and operational notes go to `.agents/context/`, which is excluded from Git. Anything the team must read goes to `docs/`.
 5. **Names are lowercase kebab-case.** `name-for-document.md`, with the fixed names from `AGENTS.md` rule 12 (`README.md`, `CHANGELOG.md`, `SKILL.md`, and so on).
 6. **Do not create output folders for temporary work.** Use the scratchpad or `.agents/context/`.

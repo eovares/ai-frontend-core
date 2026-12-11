@@ -3,7 +3,7 @@
 - **Status**: Accepted
 - **Date**: 2026-12-06
 - **Deciders**: `ai-frontend-core`
-- **Related Spec**: [spec-architecture-multi-model-sandbox-orchestration.md](../../spec/spec-architecture-multi-model-sandbox-orchestration.md)
+- **Related Spec**: [spec-architecture-multi-model-sandbox-orchestration.md](../../spec/architecture-multi-model-sandbox-orchestration/spec.md)
 
 ## Context
 

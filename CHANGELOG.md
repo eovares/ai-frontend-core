@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **agents**: Added `bot-business-analyst` (writes the spec for one `accepted` Issue under `openspec/` or `spec/`) and `bot-technical-writer` (keeps documentation in sync with a merged change, never edits accepted ADRs). Registered in `registry.json`; not in any profile.
 - **agents**: Added `bot-product-owner` (triage, read-only) and `bot-software-engineer` (implements one `accepted` Issue and stops at an open PR) as role definitions for the Orca bot team. Registered in `registry.json`; not added to any profile, so `attach` does not inject them into other repositories.
 - **repo-bridge**: `get tokens` lists the DTCG tokens of the paired repository (`tokens/**/*.json`), one `name<TAB>type<TAB>value` line per token, read-only, from one tree call and one read per file. Aliases are shown as written.
 - **repo-bridge**: `get stories` lists Storybook story files of the paired repository, read-only, from one tree call.

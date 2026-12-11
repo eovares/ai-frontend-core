@@ -2,7 +2,7 @@
 title: Implementation Plan — Level 2 Hybrid Multi-Model Sandbox & Orchestration
 version: 1.0
 date_created: 2026-12-06
-spec: spec/spec-architecture-multi-model-sandbox-orchestration.md
+spec: spec/architecture-multi-model-sandbox-orchestration/spec.md
 adr: docs/adr/0001-hybrid-hierarchical-sandbox-orchestration.md
 ---
 

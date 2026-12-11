@@ -3,7 +3,7 @@
 
 Reports Markdown files tracked by Git outside the allowed folders, and top-level
 folders with names that break the rules (spaces, or planning folders that belong
-under docs/plans/). Exits 1 when anything is reported, so it can run in CI.
+under spec/<feature>/). Exits 1 when anything is reported, so it can run in CI.
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ def problems(root: Path) -> list[str]:
         if " " in entry.name:
             found.append(f"{entry.name}/: folder name contains spaces")
         if entry.is_dir() and entry.name in FORBIDDEN_TOP_LEVEL:
-            found.append(f"{entry.name}/: not an allowed location; use docs/plans/, docs/ or .agents/context/")
+            found.append(f"{entry.name}/: not an allowed location; use spec/<feature>/, docs/ or .agents/context/")
     return found
 
 

@@ -15,23 +15,23 @@ Before migrating any lifecycle method, identify the **semantic category** of wha
 
 | What it does | Correct migration | Reference |
 |---|---|---|
-| Sets initial state (`this.setState(...)`) | Move to `constructor` | [→ componentWillMount.md](references/componentwillmount.md#case-a) |
-| Runs a side effect (fetch, subscription, DOM) | Move to `componentDidMount` | [→ componentWillMount.md](references/componentwillmount.md#case-b) |
-| Derives initial state from props | Move to `constructor` with props | [→ componentWillMount.md](references/componentwillmount.md#case-c) |
+| Sets initial state (`this.setState(...)`) | Move to `constructor` | [→ componentWillMount.md](references/componentWillMount.md#case-a) |
+| Runs a side effect (fetch, subscription, DOM) | Move to `componentDidMount` | [→ componentWillMount.md](references/componentWillMount.md#case-b) |
+| Derives initial state from props | Move to `constructor` with props | [→ componentWillMount.md](references/componentWillMount.md#case-c) |
 
 ### componentWillReceiveProps - what does it do?
 
 | What it does | Correct migration | Reference |
 |---|---|---|
-| Async side effect triggered by prop change (fetch, cancel) | `componentDidUpdate` | [→ componentWillReceiveProps.md](references/componentwillreceiveprops.md#case-a) |
-| Pure state derivation from new props (no side effects) | `getDerivedStateFromProps` | [→ componentWillReceiveProps.md](references/componentwillreceiveprops.md#case-b) |
+| Async side effect triggered by prop change (fetch, cancel) | `componentDidUpdate` | [→ componentWillReceiveProps.md](references/componentWillReceiveProps.md#case-a) |
+| Pure state derivation from new props (no side effects) | `getDerivedStateFromProps` | [→ componentWillReceiveProps.md](references/componentWillReceiveProps.md#case-b) |
 
 ### componentWillUpdate - what does it do?
 
 | What it does | Correct migration | Reference |
 |---|---|---|
-| Reads the DOM before update (scroll, size, position) | `getSnapshotBeforeUpdate` | [→ componentWillUpdate.md](references/componentwillupdate.md#case-a) |
-| Cancels requests / runs effects before update | `componentDidUpdate` with prev comparison | [→ componentWillUpdate.md](references/componentwillupdate.md#case-b) |
+| Reads the DOM before update (scroll, size, position) | `getSnapshotBeforeUpdate` | [→ componentWillUpdate.md](references/componentWillUpdate.md#case-a) |
+| Cancels requests / runs effects before update | `componentDidUpdate` with prev comparison | [→ componentWillUpdate.md](references/componentWillUpdate.md#case-b) |
 
 ---
 
@@ -56,8 +56,8 @@ The UNSAFE_ prefix is only appropriate as a temporary hold while scheduling the 
 
 Read the full reference file for the lifecycle method you are migrating:
 
-- **`references/componentwillmount.md`** - 3 cases with full before/after code
-- **`references/componentwillreceiveprops.md`** - getDerivedStateFromProps trap warnings, full examples
-- **`references/componentwillupdate.md`** - getSnapshotBeforeUpdate + componentDidUpdate pairing
+- **`references/componentWillMount.md`** - 3 cases with full before/after code
+- **`references/componentWillReceiveProps.md`** - getDerivedStateFromProps trap warnings, full examples
+- **`references/componentWillUpdate.md`** - getSnapshotBeforeUpdate + componentDidUpdate pairing
 
 Read the relevant file before writing any migration code.

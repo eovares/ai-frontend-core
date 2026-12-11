@@ -37,7 +37,7 @@ A structured repository for creating and maintaining React Best Practices optimi
 
 ## Creating a New Rule
 
-1. Copy `rules/template.md` to `rules/area-description.md`
+1. Copy `rules/_template.md` to `rules/area-description.md`
 2. Choose the appropriate area prefix:
    - `async-` for Eliminating Waterfalls (Section 1)
    - `bundle-` for Bundle Size Optimization (Section 2)

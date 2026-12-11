@@ -9,12 +9,12 @@ Before finalizing a review or implementation, inspect the rendering tree of the 
 
 | Task or code involves                                                                                 | Required guides                                                                 |
 | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Existing guideline violations, `BROKEN-WINDOWS.md` records, or UI debt                                | [Broken Windows](./broken-windows/guide.md)                                     |
-| Skeletons, loading indicators, list fallbacks, or data that arrives after first render                | [Loading States](./loading-states/guide.md)                                     |
-| Sheets, alert dialogs, or modals, including their dynamic content, scrolling, sizing, or footer actions | [Dialogs](./dialogs/guide.md)                                                   |
+| Existing guideline violations, `BROKEN-WINDOWS.md` records, or UI debt                                | [Broken Windows](./broken-windows/GUIDE.md)                                     |
+| Skeletons, loading indicators, list fallbacks, or data that arrives after first render                | [Loading States](./loading-states/GUIDE.md)                                     |
+| Sheets, alert dialogs, or modals, including their dynamic content, scrolling, sizing, or footer actions | [Dialogs](./dialogs/GUIDE.md)                                                   |
 | Text colour, typography, or other Geist tokens                                                        | [`packages/web-shared/AGENTS.md`](../../../packages/web-shared/AGENTS.md)       |
-| Any change to code in either package, including logic, styles, layout, and loading states             | [Validation](./validation/guide.md)                                             |
-| A change to what the UI looks like, or opening or updating a PR that changes either package           | [Pull Requests](./pull-requests/guide.md)                                       |
+| Any change to code in either package, including logic, styles, layout, and loading states             | [Validation](./validation/GUIDE.md)                                             |
+| A change to what the UI looks like, or opening or updating a PR that changes either package           | [Pull Requests](./pull-requests/GUIDE.md)                                       |
 
 ## Guide Structure
 
@@ -26,28 +26,28 @@ Only explicitly documented exceptions are permitted. A guide with no listed exce
 
 New code must follow all of the guidelines. Existing code that violates them is recorded in a co-located `BROKEN-WINDOWS.md` file.
 
-[Guide](./broken-windows/guide.md)
+[Guide](./broken-windows/GUIDE.md)
 
 ## Loading States
 
 Every region that waits for data shows a skeleton with the geometry of its settled content. The only acceptable CLS is 0.
 
-[Guide](./loading-states/guide.md)
+[Guide](./loading-states/GUIDE.md)
 
 ## Dialogs
 
 Choose between a Sheet and a modal by how stable and how large the content is.
 
-[Guide](./dialogs/guide.md)
+[Guide](./dialogs/GUIDE.md)
 
 ## Validation
 
 Check every change before calling it done. Add unit tests for logic, not for constants or types. Render visual changes.
 
-[Guide](./validation/guide.md)
+[Guide](./validation/GUIDE.md)
 
 ## Pull Requests
 
 Link the change on the preview deployment, and attach before and after screenshots when you can. Capture the before state before changing the code.
 
-[Guide](./pull-requests/guide.md)
+[Guide](./pull-requests/GUIDE.md)

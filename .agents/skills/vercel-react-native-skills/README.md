@@ -6,7 +6,7 @@ optimized for agents and LLMs.
 ## Structure
 
 - `rules/` - Individual rule files (one per rule)
-  - `sections.md` - Section metadata (titles, impacts, descriptions)
+  - `_sections.md` - Section metadata (titles, impacts, descriptions)
   - `_template.md` - Template for creating new rules
   - `area-description.md` - Individual rule files
 - `metadata.json` - Document metadata (version, organization, abstract)
@@ -97,7 +97,7 @@ optimized for agents and LLMs.
 
 ## Creating a New Rule
 
-1. Copy `rules/template.md` to `rules/area-description.md`
+1. Copy `rules/_template.md` to `rules/area-description.md`
 2. Choose the appropriate area prefix:
    - `rendering-` for Core Rendering
    - `list-performance-` for List Performance

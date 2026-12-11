@@ -55,7 +55,7 @@ Key pages to review:
 
 **Load framework documentation:**
 
-- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp-best-practices.md) - Core guidelines
+- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
 
 **For TypeScript (recommended):**
 
@@ -68,12 +68,12 @@ If the project already uses v1, tell the user once, in a sentence or two, that v
 Don't mix the two in one project: v1 code samples (imports from `@modelcontextprotocol/sdk/...`) don't apply to v2.
 
 - **TypeScript SDK (v2)**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`; the full docs index is `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`
-- [⚡ TypeScript Guide (v2)](./reference/node-mcp-server-v2.md) - TypeScript patterns and examples
-- For v1 projects only: `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md` and the [TypeScript Guide (v1)](./reference/node-mcp-server.md)
+- [⚡ TypeScript Guide (v2)](./reference/node_mcp_server_v2.md) - TypeScript patterns and examples
+- For v1 projects only: `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md` and the [TypeScript Guide (v1)](./reference/node_mcp_server.md)
 
 **For Python:**
 - **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- [🐍 Python Guide](./reference/python-mcp-server.md) - Python patterns and examples
+- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
 
 #### 1.4 Plan Your Implementation
 
@@ -90,8 +90,8 @@ Prioritize comprehensive API coverage. List endpoints to implement, starting wit
 #### 2.1 Set Up Project Structure
 
 See language-specific guides for project setup:
-- [⚡ TypeScript Guide (v2)](./reference/node-mcp-server-v2.md) - Project structure, package.json, tsconfig.json ([v1](./reference/node-mcp-server.md) for existing v1 projects)
-- [🐍 Python Guide](./reference/python-mcp-server.md) - Module organization, dependencies
+- [⚡ TypeScript Guide (v2)](./reference/node_mcp_server_v2.md) - Project structure, package.json, tsconfig.json ([v1](./reference/node_mcp_server.md) for existing v1 projects)
+- [🐍 Python Guide](./reference/python_mcp_server.md) - Module organization, dependencies
 
 #### 2.2 Implement Core Infrastructure
 
@@ -148,7 +148,7 @@ Review for:
 
 **TypeScript:**
 - Run `npm run build` to verify compilation
-- v2 projects: run the self-check script from the [v2 guide](./reference/node-mcp-server-v2.md#verify-your-server) against the built server
+- v2 projects: run the self-check script from the [v2 guide](./reference/node_mcp_server_v2.md#verify-your-server) against the built server
 - Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
 
 **Python:**
@@ -212,7 +212,7 @@ Load these resources as needed during development:
 
 ### Core MCP Documentation (Load First)
 - **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
-- [📋 MCP Best Practices](./reference/mcp-best-practices.md) - Universal MCP guidelines including:
+- [📋 MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:
   - Server and tool naming conventions
   - Response format guidelines (JSON vs Markdown)
   - Pagination best practices
@@ -225,14 +225,14 @@ Load these resources as needed during development:
 - **TypeScript SDK (v1, existing v1 projects only)**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md`
 
 ### Language-Specific Implementation Guides (Load During Phase 2)
-- [🐍 Python Implementation Guide](./reference/python-mcp-server.md) - Complete Python/FastMCP guide with:
+- [🐍 Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
   - Server initialization patterns
   - Pydantic model examples
   - Tool registration with `@mcp.tool`
   - Complete working examples
   - Quality checklist
 
-- [⚡ TypeScript Implementation Guide (SDK v2)](./reference/node-mcp-server-v2.md) - Complete TypeScript guide for `@modelcontextprotocol/server` with:
+- [⚡ TypeScript Implementation Guide (SDK v2)](./reference/node_mcp_server_v2.md) - Complete TypeScript guide for `@modelcontextprotocol/server` with:
   - Project setup and the server factory
   - Tool design: Zod 4 schemas, output formats, pagination, errors
   - A complete example serving stdio and Streamable HTTP, plus bearer auth
@@ -241,7 +241,7 @@ Load these resources as needed during development:
   - Links to SDK examples for advanced features
   - A v1 → v2 translation table, migration steps, and a quality checklist
 
-- [⚡ TypeScript Implementation Guide (SDK v1)](./reference/node-mcp-server.md) - The equivalent guide for existing `@modelcontextprotocol/sdk` projects
+- [⚡ TypeScript Implementation Guide (SDK v1)](./reference/node_mcp_server.md) - The equivalent guide for existing `@modelcontextprotocol/sdk` projects
 
 ### Evaluation Guide (Load During Phase 4)
 - [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:

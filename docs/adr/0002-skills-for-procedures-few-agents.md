@@ -21,4 +21,5 @@ The delivery workflow (commit, tests, lint, local CI, pull request, review, merg
 
 - The user calls skills; there is no single agent that does the whole delivery.
 - Built: `create-pull-request`, `local-ci`, `merge-pull-request` (`minimal` profile).
-- Planned: a read-only `pr-reviewer` agent, an optional `release-manager` agent, and a coverage script per target repository.
+- Built: a read-only `pr-reviewer` agent (`.agents/agents/pr-reviewer.md`, ADR-0002 step 4).
+- Not built: an optional `release-manager` agent (step 5), and a coverage script per target repository (the coverage rule is set per repository; see `docs/branch-protection-guide.md`).

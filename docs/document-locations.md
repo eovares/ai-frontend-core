@@ -15,6 +15,8 @@ Where documents, specs, plans and AI context files belong in this repository. Ag
 | Product notes | `docs/product/<name>.md` | Yes | `product-capability` |
 | Codebase maps and AI context | `.agents/context/<topic>.md` | No (local, excluded from Git) | `acquire-codebase-knowledge` |
 
+> **Note:** the planning and codebase skills (`create-implementation-plan`, `update-implementation-plan`, `breakdown-plan`, `acquire-codebase-knowledge`) are remote-origin and still write to their upstream paths. Their files are not edited here because `ai-core pull` would overwrite them. Until the upstream changes, the paths above apply to new documents written by hand or by user-origin skills.
+
 ## Rules
 
 1. **Only these top-level folders may hold project documents:** `docs/`, `spec/`, `openspec/`, `.agents/`, plus the source folders of the project itself. Any other new top-level folder needs a reason recorded in an ADR.

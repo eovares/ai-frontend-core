@@ -28,7 +28,8 @@
         "commit-message-storyteller",
         "create-pull-request",
         "local-ci",
-        "merge-pull-request"
+        "merge-pull-request",
+        "prune-merged-branches"
       ],
       "agents": [
         "agents-manager",

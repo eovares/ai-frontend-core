@@ -4116,6 +4116,17 @@
       "created_at": "2026-12-10T21:07:04.048818+00:00",
       "updated_at": "2026-12-10T21:07:04.048818+00:00",
       "description": "Opens one pull request per repository from committed work: feature branch, push, body with linked Issue, spec change, checks and breaking changes; reports CI. Never pushes to the default branch."
+    },
+    "prune-merged-branches": {
+      "name": "prune-merged-branches",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/skills/prune-merged-branches",
+      "created_at": "2026-12-11T07:22:45.282989+00:00",
+      "updated_at": "2026-12-11T07:22:45.282989+00:00",
+      "description": "Finds local branches already merged into the default branch (ancestry or merged pull request) and deletes them after owner confirmation. Dry run by default."
     }
   }
 }

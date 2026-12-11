@@ -372,6 +372,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Script** | `agents-manager.py` | `.agents/scripts/agents-manager.py` | Backward-compatible CLI entrypoint delegating to `.agents/scripts/ai_core/` for registry provenance, MCP sync, health audits, and multi-project core distribution (`attach`, `detach`, `pull`, `promote`, `status`). |
+| **Script** | `check-document-locations.py` | `.agents/scripts/check-document-locations.py` | Reports Markdown files and folder names outside the locations defined in `docs/document-locations.md`. Exits 1 on findings. |
 | **Script** | `ai_core` | `.agents/scripts/ai_core/` | Modular stdlib Python package (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `cli`) powering the core orchestration engine. |
 | **Script** | `ai-core` | `.agents/scripts/ai-core` | Global `PATH` CLI launcher for `ai-frontend-core` resolving `AI_CORE_HOME` or `~/.config/ai-core/config.json` while preserving target repository `cwd`. |
 | **Script** | `bootstrap-core.sh` | `.agents/scripts/bootstrap-core.sh` | Multi-machine and remote-agent bootstrapper that clones/updates the private core hub, installs `ai-core`, and optionally attaches to a target repository. |

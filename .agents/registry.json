@@ -4127,6 +4127,17 @@
       "created_at": "2026-12-11T07:22:45.282989+00:00",
       "updated_at": "2026-12-11T07:22:45.282989+00:00",
       "description": "Finds local branches already merged into the default branch (ancestry or merged pull request) and deletes them after owner confirmation. Dry run by default."
+    },
+    "check-document-locations": {
+      "name": "check-document-locations",
+      "type": "script",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/scripts/check-document-locations.py",
+      "created_at": "2026-12-11T13:32:43.513950+00:00",
+      "updated_at": "2026-12-11T13:32:43.513950+00:00",
+      "description": "Reports Markdown files and folder names outside the locations in docs/document-locations.md."
     }
   }
 }

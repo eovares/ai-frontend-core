@@ -208,10 +208,50 @@ def _get(cfg, args):
         out = '\n'.join(paths) + '\n'
         if tree.get('truncated'):
             sys.stderr.write('warning: the tree is truncated by GitHub; the list may be incomplete\n')
+    elif what == 'tokens':
+        # Read the token sources (tokens/**/*.json) at one ref. Names, $type and $value
+        # come straight from the DTCG files; aliases are shown as written, not resolved.
+        ref = args.git_ref or 'HEAD'
+        tree = json.loads(run(['gh', 'api', f'repos/{target}/git/trees/{ref}?recursive=1']))
+        paths = sorted(e['path'] for e in tree.get('tree', [])
+                       if e.get('type') == 'blob' and e['path'].startswith('tokens/')
+                       and e['path'].endswith('.json'))
+        lines = []
+        for path in paths:
+            doc = json.loads(run(['gh', 'api', '-H', 'Accept: application/vnd.github.raw',
+                                  f'repos/{target}/contents/{path}?ref={ref}']))
+            lines.extend(list_tokens(doc))
+        out = '\n'.join(lines) + '\n' if lines else ''
+        if tree.get('truncated'):
+            sys.stderr.write('warning: the tree is truncated by GitHub; the list may be incomplete\n')
     else:
         raise BridgeError(f'Unknown get target: {what}')
     sys.stdout.write(out)
     return out
+
+
+def list_tokens(doc, path=(), inherited_type=None):
+    """Return one `name<TAB>type<TAB>value` line per DTCG token in `doc`.
+
+    `$type` is inherited from the nearest group that sets it. `$root` is the token of
+    its own group. Other `$` keys are metadata and are skipped.
+    """
+    lines = []
+    if not isinstance(doc, dict):
+        return lines
+    if '$value' in doc:
+        value = doc['$value']
+        if not isinstance(value, str):
+            value = json.dumps(value, separators=(',', ':'), sort_keys=True)
+        lines.append(f"{'.'.join(path)}\t{doc.get('$type', inherited_type) or '-'}\t{value}")
+        return lines
+    own_type = doc.get('$type', inherited_type)
+    for key, child in doc.items():
+        if key == '$root':
+            lines.extend(list_tokens(child, path, own_type))
+        elif not key.startswith('$'):
+            lines.extend(list_tokens(child, path + (key,), own_type))
+    return lines
 
 
 def add_fields(p, kind_fields=True):
@@ -238,7 +278,7 @@ def parser():
     sub.add_parser('config', help='Show the resolved configuration')
 
     g = sub.add_parser('get', help='Read from the paired repository')
-    g.add_argument('what', choices=['issue', 'issues', 'file', 'spec', 'specs', 'stories'])
+    g.add_argument('what', choices=['issue', 'issues', 'file', 'spec', 'specs', 'stories', 'tokens'])
     g.add_argument('ref', nargs='?', help='Issue number, file path or capability')
     g.add_argument('--label', action='append')
     g.add_argument('--state', default='open', choices=['open', 'closed', 'all'])
@@ -273,7 +313,7 @@ def main(argv=None):
         if args.command == 'config':
             print(json.dumps(cfg, indent=2))
         elif args.command == 'get':
-            if args.what not in ('issues', 'specs', 'stories') and not args.ref:
+            if args.what not in ('issues', 'specs', 'stories', 'tokens') and not args.ref:
                 raise BridgeError(f'get {args.what} needs a reference')
             cmd_get(cfg, args)
         elif args.command == 'create':

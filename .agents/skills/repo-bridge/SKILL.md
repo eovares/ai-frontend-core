@@ -27,7 +27,7 @@ Script: `python3 .agents/skills/repo-bridge/scripts/repo_bridge.py [--pair <repo
 
 | Operation | Command | Goes to |
 | :--- | :--- | :--- |
-| GET | `get issue <n>`, `get issues [--label L] [--state all]`, `get file <path> [--git-ref main]`, `get spec <capability>`, `get specs`, `get stories [--git-ref main]` (Storybook story files) | The paired repository |
+| GET | `get issue <n>`, `get issues [--label L] [--state all]`, `get file <path> [--git-ref main]`, `get spec <capability>`, `get specs`, `get stories [--git-ref main]` (Storybook story files), `get tokens [--git-ref main]` (one `name<TAB>type<TAB>value` line per DTCG token in `tokens/`; aliases are shown, not resolved) | The paired repository |
 | CREATE | `create token-request`, `create token-available`, `create spec-change`, `create feedback` with the fields below | The repository that owns that kind: tokens for `token-request`, components for `token-available`, `--pair` for the rest |
 | UPDATE | `update <n> --comment "..."` | An issue in the paired repository |
 | DELETE | `deprecate --tokens ... --reason ... --migration ...` | The tokens repository, labelled `token-request` and `breaking` |

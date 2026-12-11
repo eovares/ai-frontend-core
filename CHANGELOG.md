@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **repo-bridge**: `get tokens` lists the DTCG tokens of the paired repository (`tokens/**/*.json`), one `name<TAB>type<TAB>value` line per token, read-only, from one tree call and one read per file. Aliases are shown as written.
 - **repo-bridge**: `get stories` lists Storybook story files of the paired repository, read-only, from one tree call.
 - **ai-core**: `ai-core pull` recognizes a husky pre-commit hook that already calls the anti-leak guard, and stops warning about it. Added tests in `tests/test_attach_hooks.py`.
 - **rules**: Added rule 13 to `AGENTS.md`: format changed files before commit, and never bypass a pre-commit hook with `--no-verify`.

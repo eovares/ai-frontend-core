@@ -120,6 +120,24 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out.strip(), 'button-tokens')
 
+    def test_get_stories_lists_story_files_from_the_tree(self):
+        tree = {'truncated': False, 'tree': [
+            {'path': 'src/button/button.stories.ts', 'type': 'blob'},
+            {'path': 'src/button/button.ts', 'type': 'blob'},
+            {'path': 'src/card/card.stories.ts', 'type': 'blob'},
+            {'path': 'src/card.stories.ts', 'type': 'tree'}]}
+        self.gh.responses['git/trees'] = json.dumps(tree)
+        code, out, _ = self.main('get', 'stories')
+        self.assertEqual(code, 0)
+        self.assertEqual(out.split(), ['src/button/button.stories.ts', 'src/card/card.stories.ts'])
+        self.assertTrue(any('git/trees/HEAD?recursive=1' in ' '.join(c) for c in self.gh.calls))
+
+    def test_get_stories_warns_when_the_tree_is_truncated(self):
+        self.gh.responses['git/trees'] = json.dumps({'truncated': True, 'tree': []})
+        code, _, err = self.main('get', 'stories')
+        self.assertEqual(code, 0)
+        self.assertIn('truncated', err)
+
     def test_get_issues_passes_labels(self):
         self.main('get', 'issues', '--label', 'token-request', '--state', 'all')
         cmd = self.gh.calls[-1]

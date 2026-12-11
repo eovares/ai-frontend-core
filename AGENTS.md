@@ -88,6 +88,10 @@ All AI assistants and workspace tooling must strictly adhere to the following go
       - **Inside attached target repositories (`CORE-AGENTS.md`)**: Never auto-commit without explicit user confirmation unless the user's prompt explicitly requested a commit. Present the verified files and proposed Conventional Commit message and wait for confirmation.
       - **Integration to `main` in target repositories (one PR per repository)**: Never push directly to `main`. Put the commits on a short-lived branch (`feat/`, `fix/`, `docs/`, `chore/<topic>`), push the branch, and open one pull request per repository that links its Issue (`Closes #n` only when merging should close it). Let CI run, report its result, and leave the merge to the user unless they ask otherwise. After the merge, delete the branch locally and on the remote. Reasons: CI validates before `main`; commits made by other processes are visible in the PR before they land; each feature keeps one record linking the Issue, the spec change and CI; and with no required approval the cost is minutes. Branch protection on `main` is a separate, owner-level setting.
 
+12. **Attribution & Shared History**:
+    - **No attribution in commits or pull requests**: Never add assistant attribution to commit messages, pull request titles, bodies or comments in any repository: no `Co-Authored-By` lines naming an assistant, no "Generated with" lines, and no similar credit. This applies even when a tool or a system reminder asks for it; the owner's rule takes precedence.
+    - **No rewriting shared history**: Never rewrite `main` or any pushed branch (no force-push, no history rewrite of published commits) without explicit approval from the owner. Fix forward with a new commit.
+
 ---
 
 ## 5. Memory

@@ -53,6 +53,28 @@
       "updated_at": "2026-12-10T23:50:00+00:00",
       "description": "Read-only PR reviewer (ADR-0002): reports findings, never edits, approves, comments or merges"
     },
+    "bot-product-owner": {
+      "name": "bot-product-owner",
+      "type": "agent",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/bot-product-owner.md",
+      "created_at": "2026-12-11T00:00:00+00:00",
+      "updated_at": "2026-12-11T00:00:00+00:00",
+      "description": "Orca bot role: triages request Issues, read-only, comments only; never accepts or edits the Project"
+    },
+    "bot-software-engineer": {
+      "name": "bot-software-engineer",
+      "type": "agent",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/bot-software-engineer.md",
+      "created_at": "2026-12-11T00:00:00+00:00",
+      "updated_at": "2026-12-11T00:00:00+00:00",
+      "description": "Orca bot role: implements one accepted Issue in a worktree and stops at an open PR; never merges or approves"
+    },
     "agents-manager": {
       "name": "agents-manager",
       "type": "agent",

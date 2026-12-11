@@ -220,16 +220,27 @@ def _write_target_mcp_and_ignore(
                 managed_paths.append(rel)
 
 
+GUARD_CALL_MARKER = "prevent-ai-ip-leak"
+
+
 def _install_ip_guard_hook(target: Path, git_dir: Optional[Path]) -> Tuple[bool, str]:
     if git_dir is None:
         return False, "Target is not a Git repository; pre-commit IP guard skipped."
 
     rc, hooks_path, _ = _run_git(target, ["config", "--get", "core.hooksPath"])
     if rc == 0 and hooks_path:
+        # A hook manager such as husky sets core.hooksPath to a generated folder ('.husky/_')
+        # whose shim calls the user's hook file one level up ('.husky/pre-commit').
+        # If that user hook already calls the guard, nothing is missing.
+        hooks_dir = Path(hooks_path) if Path(hooks_path).is_absolute() else target / hooks_path
+        for candidate in (hooks_dir / "pre-commit", hooks_dir.parent / "pre-commit"):
+            if candidate.is_file() and GUARD_CALL_MARKER in candidate.read_text(encoding="utf-8"):
+                return True, f"Anti-leak guard already runs from {candidate} (core.hooksPath is '{hooks_path}')."
         return (
             False,
             f"Target uses custom core.hooksPath ('{hooks_path}'). Skipped modifying tracked hooks; "
-            ".git/info/exclude still protects unstaged IP, and you can invoke .agents/hooks/prevent-ai-ip-leak manually.",
+            ".git/info/exclude still protects unstaged IP. Add a guarded call to .agents/hooks/prevent-ai-ip-leak "
+            "in the hook file that the hook manager runs.",
         )
 
     pre_commit = git_dir / "hooks" / "pre-commit"

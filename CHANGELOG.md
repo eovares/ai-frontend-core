@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **ai-core**: `ai-core pull` recognizes a husky pre-commit hook that already calls the anti-leak guard, and stops warning about it. Added tests in `tests/test_attach_hooks.py`.
 - **rules**: Added rule 13 to `AGENTS.md`: format changed files before commit, and never bypass a pre-commit hook with `--no-verify`.
 - **rules**: Added rule 12 to `AGENTS.md`: no assistant attribution in commits or pull requests, and no rewriting of shared history without the owner's approval.
 - **docs**: Added `docs/cross-repo-github-app-dispatch.md`, a generic guide to send `repository_dispatch` from one repository to another with a GitHub App token, with placeholders only.

@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **agents**: Added read-only `pr-reviewer` agent (ADR-0002 step 4): reads one PR, its diff and CI logs, and reports findings with severity; it never edits, approves, comments or merges. Added to the `minimal` profile.
 - **skills**: Added `verify-token-sync` skill with `check_token_sync.py` (read-only check of component Tokens tables in templates and Figma against the built token values in dist/json, with unit tests); added to the design-tokens profile.
 - **skills**: Added 14 skills from `vercel/vercel` (`vercel-cli`, `cli-ux`, two `.vc` automation skills), `vercel-labs/autoship`, `vercel-labs/agentic-commerce-skills` (`ucp`), `vercel/workflow` (8 skills) and 13 from `vercel/ai/skills` as remote resources, upstream content unchanged. Known audit items kept for review: hardcoded example model IDs in `capture-api-response-test-fixture`, `develop-ai-functions-example`, `update-provider-models` and `workflow`; assistant-coupled wording in `internal-dev-workbench`.
 - **skills**: Added 13 skills from `vercel-labs/agent-browser` (`skills/agent-browser`, `skill-data/*`, `.agents/skills/technical-writer`) with upstream content kept. Names prefixed `agent-browser-` (except the main `agent-browser`) to avoid clashes with the `vercel-sandbox`, `modern-web-guidance`, `vercel` MCP and `core` schema entries; frontmatter `name` set to match each folder.

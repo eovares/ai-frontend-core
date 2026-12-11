@@ -327,6 +327,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 5.1. Resource Architecture & Lifecycle Custodians (Agents & Skills)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
+| **Agent** | `pr-reviewer.md` | `.agents/agents/pr-reviewer.md` | Read-only reviewer for one pull request: reads the diff, CI logs and repo rules and reports findings by severity. Never edits, approves, comments or merges (ADR-0002). |
 | **Agent** | `agents-manager.md` | `.agents/agents/agents-manager.md` | Custodian agent for resource lifecycle: discovery, import, neutralization, verification, and MCP management. |
 | **Agent** | `repo-sync-watchdog.md` | `.agents/agents/repo-sync-watchdog.md` | Proactive drift, profile-gap, and IP-safety watchdog operating agentically with confirmation (or manual fallback) for `ai-core pull` and `profile add\|remove`. |
 | **Agent** | `core-sync-runner.md` | `.agents/agents/core-sync-runner.md` | Minimal runner for `auto-core-pull`: executes one script and reports; intended for the lowest-cost model tier. |

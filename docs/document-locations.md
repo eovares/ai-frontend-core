@@ -26,6 +26,6 @@ Where documents, specs, plans and AI context files belong in this repository. Ag
 5. **Names are lowercase kebab-case.** `name-for-document.md`, with the fixed names from `AGENTS.md` rule 12 (`README.md`, `CHANGELOG.md`, `SKILL.md`, and so on).
 6. **Do not create output folders for temporary work.** Use the scratchpad or `.agents/context/`.
 
-The check `python3 .agents/scripts/check-document-locations.py` lists top-level folders and Markdown files outside these rules.
+The check `python3 .agents/scripts/check-document-locations.py` lists top-level folders and Markdown files outside these rules. CI runs it on every push and pull request in warning mode, so findings appear as annotations without failing the build. After one week it becomes blocking.
 
 See also [SDD spec tracks](./sdd-spec-tracks.md) for when to use `spec/` or `openspec/`.

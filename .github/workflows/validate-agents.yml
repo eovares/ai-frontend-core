@@ -42,6 +42,10 @@ jobs:
           python3 .agents/skills/design-tokens/scripts/validate_tokens.py
           python3 -m unittest discover -s .agents/skills/design-tokens/scripts -p 'test_*.py'
 
+      - name: Check Document Locations (warning mode)
+        run: |
+          python3 .agents/scripts/check-document-locations.py || echo "::warning title=Document locations::Markdown files outside docs/document-locations.md rules. Warning mode: this will block after one week."
+
       - name: Run Environment & Architecture Doctor
         run: |
           python3 .agents/scripts/agents-manager.py doctor

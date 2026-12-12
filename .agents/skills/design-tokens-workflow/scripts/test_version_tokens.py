@@ -49,6 +49,36 @@ class VersionTokensTests(unittest.TestCase):
         data = json.loads(self.btn_file.read_text(encoding="utf-8"))
         return data["button"]["$extensions"][vt.DEFAULT_NAMESPACE]
 
+    def test_component_block_version_follows_lifecycle(self):
+        doc = _button_doc(lc={"version": "0.2.0", "status": "draft", "updated": "2026-01-01"})
+        doc["button"]["$extensions"]["org.example.component"] = {"name": "button", "version": "0.1.0"}
+        self._write_btn(doc)
+        args = ["--tokens", str(self.tokens)]
+
+        self.assertEqual(vt.main(args + ["--check"]), 1)
+        self.assertEqual(vt.main(args + ["--auto"]), 0)
+        ext = json.loads(self.btn_file.read_text(encoding="utf-8"))["button"]["$extensions"]
+        self.assertEqual(ext["org.example.component"], {"name": "button", "version": "0.2.0"})
+        self.assertEqual(vt.main(args + ["--check"]), 0)
+
+        # A bump against the base ref and a status change both carry over
+        _git(self.tmp, "add", ".")
+        _git(self.tmp, "commit", "-m", "base")
+        data = json.loads(self.btn_file.read_text(encoding="utf-8"))
+        data["button"]["background"]["default"]["$value"] = "{background.other}"
+        self._write_btn(data)
+        for extra, expected in ((["--auto"], "0.2.1"), (["--set-status", "button", "stable"], "1.0.0")):
+            self.assertEqual(vt.main(args + extra), 0)
+            ext = json.loads(self.btn_file.read_text(encoding="utf-8"))["button"]["$extensions"]
+            self.assertEqual(ext[vt.DEFAULT_NAMESPACE]["version"], expected)
+            self.assertEqual(ext["org.example.component"]["version"], expected)
+
+    def test_component_block_is_never_created(self):
+        self._write_btn(_button_doc())
+        self.assertEqual(vt.main(["--tokens", str(self.tokens), "--auto"]), 0)
+        ext = json.loads(self.btn_file.read_text(encoding="utf-8"))["button"]["$extensions"]
+        self.assertEqual(list(ext), [vt.DEFAULT_NAMESPACE])
+
     def test_initializes_new_component_at_0_1_0_draft(self):
         self._write_btn(_button_doc())
         rc = vt.main(["--tokens", str(self.tokens), "--auto"])

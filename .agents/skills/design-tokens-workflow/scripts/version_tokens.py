@@ -8,6 +8,10 @@ inside `$extensions["com.design-system.lifecycle"]` across all 4 tiers:
   - themes      (tokens/themes/)
   - components  (tokens/components/)
 
+A `$extensions["<reverse-domain>.component"]` block that already carries a
+`version` on the same node is kept equal to the lifecycle version, which is the
+source of truth. The block is never created.
+
 Also supports `--rollup` for tier-aware global package SemVer calculation.
 Standard library only. Python 3.9+.
 """
@@ -224,6 +228,18 @@ def get_lifecycle(
     return lc if isinstance(lc, dict) else None
 
 
+def component_blocks(holder: dict) -> List[dict]:
+    """Return the `*.component` extension blocks of a node that carry a version."""
+    ext = holder.get("$extensions")
+    if not isinstance(ext, dict):
+        return []
+    return [
+        block
+        for key, block in ext.items()
+        if key.endswith(".component") and isinstance(block, dict) and "version" in block
+    ]
+
+
 def set_lifecycle(
     doc: dict,
     version: str,
@@ -243,6 +259,8 @@ def set_lifecycle(
     new_lc["status"] = status
     new_lc["updated"] = updated
     ext[namespace] = new_lc
+    for block in component_blocks(holder):
+        block["version"] = version
 
     if status == "deprecated":
         if deprecated_reason is not None:
@@ -328,6 +346,10 @@ def _module_name(tier: str, file_path: Path, tokens_dir: Path) -> str:
     return stem
 
 
+def _component_drift(holder: dict, version: str) -> bool:
+    return any(block["version"] != version for block in component_blocks(holder))
+
+
 def _evaluate_file(
     tier: str,
     file_path: Path,
@@ -362,6 +384,7 @@ def _evaluate_file(
             except ValueError:
                 target_ver = "1.0.0" if cur_status == "stable" else "0.1.0"
         needs_update = (cur_lc is None) or (cur_ver != target_ver) or (cur_lc.get("status") != cur_status)
+        needs_update = needs_update or _component_drift(holder, target_ver)
         return doc, target_ver, cur_status, change_kind, needs_update, base_status
 
     change_kind = classify_change(base_doc, doc, namespace, tier)
@@ -386,6 +409,7 @@ def _evaluate_file(
         or cur_ver != target_ver
         or cur_lc.get("status") != cur_status
         or not cur_lc.get("updated")
+        or _component_drift(holder, target_ver)
     )
     return doc, target_ver, cur_status, change_kind, needs_update, base_status
 

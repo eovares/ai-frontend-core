@@ -184,6 +184,8 @@ Procedure for a change that starts in Figma. Nothing is written to the main bran
 
 Every token module across `foundations`, `semantics`, `themes`, and `components` stores `{ "version", "status", "updated" }` under `$extensions["com.design-system.lifecycle"]` (on the single root group, or at the document root for multi-group semantic/mode/brand files; individual tokens may also carry `status`, `since`, `replacement`).
 
+The lifecycle block is the source of the version. When the same node also has a `$extensions["<reverse-domain>.component"]` block with a `version` (for example `org.example.component`), `--auto` and `--set-status` set it to the lifecycle version, and `--check` fails if the two differ. The script never creates that block and changes no other field in it.
+
 - **Auto-version on edit/commit**: Run `python3 .agents/skills/design-tokens-workflow/scripts/version_tokens.py --tokens tokens --tier all --auto` after editing tokens (also triggered automatically on staged `tokens/` files by `.agents/hooks/auto-version-component-tokens`). It diffs against `main` idempotently so multiple commits in one branch do not double-bump.
 - **Change status**: `python3 .agents/skills/design-tokens-workflow/scripts/version_tokens.py --tokens tokens --set-status <target> <draft|beta|stable|deprecated> [--reason "<replacement>"]` (use `<tier>/<name>` when disambiguating, e.g. `semantics/color`, `themes/jungle`, `components/button`).
 - **Global package rollup**: `python3 .agents/skills/design-tokens-workflow/scripts/version_tokens.py --tokens tokens --rollup` computes the tier-aware global SemVer bump (`foundations` capped at `minor`/`patch`; `semantics`/`themes`/`components` can drive `major` once `stable`).

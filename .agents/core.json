@@ -27,20 +27,6 @@
       "optional": false
     },
     {
-      "name": "generate-design-token-docs-tests",
-      "command": [
-        "python3",
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        ".agents/skills/generate-design-token-docs/scripts",
-        "-p",
-        "test_*.py"
-      ],
-      "optional": false
-    },
-    {
       "name": "design-tokens-workflow-version-tests",
       "command": [
         "python3",

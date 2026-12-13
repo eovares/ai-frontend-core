@@ -49,8 +49,7 @@
         "release-checklist"
       ],
       "mcp_servers": [
-        "filesystem",
-        "typescript-lsp"
+        "filesystem"
       ]
     },
     "design-tokens": {

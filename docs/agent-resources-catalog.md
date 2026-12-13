@@ -208,7 +208,6 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 2.5. Model Context Protocol Language Intelligence (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **MCP** | `typescript-lsp` | `.agents/mcp.json` (`typescript-language-server` bridge) | Universal TypeScript/JavaScript Language Server Protocol (LSP) bridge for code intelligence, definitions, and diagnostics. Guide: [typescript-mcp-guide.md](../docs/typescript-mcp-guide.md). |
 | **MCP** | `storybook` | `.agents/mcp.json` (`http://localhost:6006/mcp`) | Official Storybook MCP server (`@storybook/addon-mcp`) exposing local component APIs, stories, docs, and Vitest/a11y testing. |
 
 #### 2.6. Specialized Web Accessibility Engineering (Skills)

@@ -53,19 +53,6 @@
         "chrome-devtools-mcp@latest"
       ],
       "enabled": true
-    },
-    "typescript-lsp": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "mcp-language-server",
-        "--workspace",
-        ".",
-        "--lsp",
-        "typescript-language-server --stdio"
-      ],
-      "enabled": true
     }
   }
 }

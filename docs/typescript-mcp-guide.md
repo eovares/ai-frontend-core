@@ -1,5 +1,8 @@
 # TypeScript Language Server (LSP) MCP Server Guide
 
+> [!WARNING]
+> The `typescript-lsp` server is no longer configured in this repository. npm reports `mcp-language-server` as unpublished (2026-10-28). Do not add it back with `npx`; a republished package under that name would run without review. The rest of this guide is kept for reference.
+
 This document outlines the architecture, configuration, core tools, and usage workflows for the **TypeScript Language Server Model Context Protocol (MCP) Server** (`typescript-lsp`). It serves as a comprehensive reference for frontend engineers and AI coding assistants (**Antigravity**, **Cursor**, **Claude Code**, **VS Code / GitHub Copilot**, and **Windsurf**) working in this repository.
 
 ---

@@ -47,19 +47,6 @@
       ],
       "env": {},
       "description": "Official Chrome DevTools MCP server for live Chrome browser inspection, debugging, console/network analysis, and performance profiling via CDP"
-    },
-    "typescript-lsp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-language-server",
-        "--workspace",
-        ".",
-        "--lsp",
-        "typescript-language-server --stdio"
-      ],
-      "env": {},
-      "description": "Universal TypeScript and JavaScript Language Server (LSP) bridge for semantic code intelligence, definitions, references, and diagnostics"
     }
   }
 }

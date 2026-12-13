@@ -70,8 +70,29 @@ Orca keeps its own MCP server list (**Settings > MCP servers**) and shows the re
 - Delete the worktree from Orca. Orca removes the folder and the branch after confirmation, and keeps branches with unmerged commits for review.
 - Run the `prune-merged-branches` skill to find other local branches that are already merged. It never deletes a branch checked out in a worktree.
 
-## 8. Not verified yet
+## 8. Bot team configuration
 
+Settings of the Orca bots as of 2026-12-13. Role definitions are in `.agents/agents/`.
+
+| Bot | Agent and model | Effort | Bound project | State |
+|---|---|---|---|---|
+| Bot Product Owner | Claude Code, Haiku 5.5 | Low | None (standalone) | Active |
+| Bot Reviewer | Claude Code, Haiku 5.5 | Medium | None (standalone) | Active |
+| Bot Design Systems Engineer | Antigravity, Gemini 4 Hydrogen | Low | `design-tokens` | Active |
+| Bot UI Engineer | Antigravity, Gemini 4 Hydrogen | Low | `design-system-web-components` | Active |
+| Bot Analyst | Claude Code, Haiku 5.5 | Medium | `design-tokens` | Paused |
+| Bot Tech Writer | Claude Code, Haiku 5.5 | Low | `design-tokens` | Paused |
+
+All bots use **Ask for approval** permissions and have **Look around** off.
+
+- The engineers write code with Gemini and the reviewer checks it with Claude, so one model does not review its own work.
+- After changing a bot's agent, check the effort in the chat bar. Switching to Antigravity set it to High.
+- Start a new chat for each task. Haiku 5.5 costs five times more on prompts over 100,000 tokens ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
+- Claude and Antigravity have separate quotas. Google publishes no numbers for Antigravity; check it in Orca's usage bar or with `agy usage`.
+
+## 9. Not verified yet
+
+- Whether the Antigravity engineer bots complete an Issue at Low effort, and whether Memory upkeep runs for them.
 - Whether Orca's `worktree.sharedDirectories` and `.worktreeinclude` accept paths ignored only through `.git/info/exclude`. The setup script does not depend on them.
 - Orca's skills registry, hooks and memory pages were not reviewed. Orca's own skills (`orca-cli`, `orchestration`, `orca-computer-use`) are installed per user in `~/.agents/skills/` and are not part of this hub.
 

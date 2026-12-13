@@ -113,6 +113,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **governance**: SDD lite specs go in spec/<feature>/spec.md; changelog, changeset and archive go in the implementation pull request; spec and implementation use separate pull requests.
 
 ### Fixed
+- **docs**: Corrected how Orca chooses the worktree command source in `docs/orca-guide.md`, and the settings path in the setup script comment.
 - **docs**: Corrected where the Orca worktree setup script and bot permissions are set in `docs/orca-guide.md`.
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.

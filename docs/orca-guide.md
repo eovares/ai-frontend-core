@@ -17,15 +17,16 @@ The setup script below restores all of this in each new worktree.
 
 Use the hub script `.agents/scripts/orca-worktree-setup.sh` as the repository's Orca setup command.
 
-1. In Orca, open **Settings > Repository** for the project.
-2. Set the command source to **Local only**, so the hub is not mentioned in the project's committed files (`orca.yaml`).
-3. Set the setup command to:
+1. In Orca, open **Settings > Project Settings**, choose the project, then **Hooks & cleanup**.
+2. Set **Setup script** to:
 
    ```bash
    "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"
    ```
 
-4. Set the setup policy to run (or ask) and the agent startup policy to wait for setup, so agents start with the rules loaded.
+3. Set **When to run** to **Run by default** (or **Ask every time**).
+4. Turn on **Wait for setup to complete before starting agent**, so agents start with the rules loaded.
+5. Open **Advanced > Command source** and choose **Local only**, so the hub is not mentioned in the project's committed files (`orca.yaml`). With the default, **orca.yaml only**, Orca ignores the local script.
 
 The script reads the primary checkout's `.agents/.core-state.json` and attaches the same profiles and mode. It needs `ai-core` on `PATH` (`python3 .agents/scripts/agents-manager.py install-cli`). It does nothing when the primary checkout is not attached, and running it twice gives the same result.
 
@@ -83,7 +84,7 @@ Settings of the Orca bots as of 2026-12-13. Role definitions are in `.agents/age
 | Bot Analyst | Claude Code, Haiku 5.5 | Medium | `design-tokens` | Paused |
 | Bot Tech Writer | Claude Code, Haiku 5.5 | Low | `design-tokens` | Paused |
 
-All bots use **Ask for approval** permissions and have **Look around** off.
+All bots use **Ask for approval** permissions and have **Look around** off. Set permissions in **Settings > Bots**, choose the bot, then **Permissions**.
 
 - The engineers write code with Gemini and the reviewer checks it with Claude, so one model does not review its own work.
 - After changing a bot's agent, check the effort in the chat bar. Switching to Antigravity set it to High.

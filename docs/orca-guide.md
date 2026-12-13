@@ -91,8 +91,11 @@ Settings of the Orca bots as of 2026-12-13. Role definitions are in `.agents/age
 | Bot Reviewer | Claude Code, Haiku 5.5 | Medium | None (standalone) | Active |
 | Bot Design Systems Engineer | Antigravity, Gemini 4 Hydrogen | Low | `design-tokens` | Active |
 | Bot UI Engineer | Antigravity, Gemini 4 Hydrogen | Low | `design-system-web-components` | Active |
+| Bot AI Tooling Engineer | Antigravity, Gemini 4 Hydrogen | Low | `ai-frontend-core` | Active |
 | Bot Analyst | Claude Code, Haiku 5.5 | Medium | `design-tokens` | Paused |
 | Bot Tech Writer | Claude Code, Haiku 5.5 | Low | `design-tokens` | Paused |
+
+The Product Owner and the Reviewer cover `design-tokens`, `design-system-web-components` and `ai-frontend-core`. The three engineer bots run Memory upkeep every 7 days.
 
 All bots use **Ask for approval** permissions and have **Look around** off. Set permissions in **Settings > Bots**, choose the bot, then **Permissions**.
 
@@ -107,7 +110,7 @@ All bots use **Ask for approval** permissions and have **Look around** off. Set 
 |---|---|---|
 | Planning and triage | Product Owner | Claude |
 | Analysis and specs | Analyst (paused) | Claude |
-| Code implementation | Design Systems Engineer and UI Engineer | Antigravity |
+| Code implementation | Design Systems Engineer, UI Engineer and AI Tooling Engineer | Antigravity |
 | Pull request review | Reviewer | Claude |
 | Documentation | Tech Writer (paused) | Claude |
 

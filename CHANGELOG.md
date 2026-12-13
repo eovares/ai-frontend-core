@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **docs**: Recorded the `Bot AI Tooling Engineer` Orca bot for the hub in `docs/orca-guide.md`.
 - **docs**: Added `docs/ai-tooling-project.md`, describing the AI Tooling GitHub Project: statuses, views, automations and the Issue to merge flow.
 - **docs**: Recorded the Orca app settings and their reasons in `docs/orca-guide.md`, and updated the agent permission setting.
 - **docs**: Recorded the result of testing the Orca worktree setup in `docs/orca-guide.md`.

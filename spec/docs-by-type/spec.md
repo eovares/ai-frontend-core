@@ -23,10 +23,10 @@ plan: spec/docs-by-type/plan.md
 
 Rewriting document content.
 
-## Open decisions for the owner
+## Owner decisions (2026-12-13)
 
-- `agent-delivery-workflow-options.md`: link it from ADR-0002, or archive it.
-- `typescript-mcp-guide.md`: archive or delete it.
+- `agent-delivery-workflow-options.md`: keep it and link it from ADR-0002.
+- `typescript-mcp-guide.md`: archive it; do not delete it.
 
 ## Acceptance criteria
 

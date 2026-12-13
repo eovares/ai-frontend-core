@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **docs**: Added the Orca daily workflow and bot configuration guides, and made the delivery-workflow link in `AGENTS.md` a plain path so it resolves in attached repositories.
 - **instructions**: Added the `delivery-workflow` instruction (plan, specify, implement, review, merge), made it rule 14 in `AGENTS.md`, and added it to the `minimal` profile.
 - **agents**: `bot-software-engineer` stops when a change needs a spec that is not merged yet, and `pr-reviewer` checks the diff against the linked spec.
 - **docs**: Added the Orca bot team configuration (model, effort, bound project and state) to `docs/orca-guide.md`.

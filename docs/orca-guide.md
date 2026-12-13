@@ -90,6 +90,18 @@ All bots use **Ask for approval** permissions and have **Look around** off.
 - Start a new chat for each task. Haiku 5.5 costs five times more on prompts over 100,000 tokens ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
 - Claude and Antigravity have separate quotas. Google publishes no numbers for Antigravity; check it in Orca's usage bar or with `agy usage`.
 
+### Who does what
+
+| Work | Bot | Engine |
+|---|---|---|
+| Planning and triage | Product Owner | Claude |
+| Analysis and specs | Analyst (paused) | Claude |
+| Code implementation | Design Systems Engineer and UI Engineer | Antigravity |
+| Pull request review | Reviewer | Claude |
+| Documentation | Tech Writer (paused) | Claude |
+
+The flow is: **Claude plans → Gemini implements → Claude reviews → the owner merges**. Which changes need a spec first is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md).
+
 ## 9. Not verified yet
 
 - Whether the Antigravity engineer bots complete an Issue at Low effort, and whether Memory upkeep runs for them.

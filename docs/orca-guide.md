@@ -26,7 +26,7 @@ Use the hub script `.agents/scripts/orca-worktree-setup.sh` as the repository's 
 
 3. Set **When to run** to **Run by default** (or **Ask every time**).
 4. Turn on **Wait for setup to complete before starting agent**, so agents start with the rules loaded.
-5. Open **Advanced > Command source** and choose **Local only**, so the hub is not mentioned in the project's committed files (`orca.yaml`). With the default, **orca.yaml only**, Orca ignores the local script.
+5. Open **Advanced > Command source** and choose **Local only**, so the hub is not mentioned in the project's committed files (`orca.yaml`). If **orca.yaml only** is selected, Orca ignores the local script. According to [Orca's documentation](https://github.com/stablyai/orca/blob/main/docs/site/content/docs/model/orca-yaml.mdx), when no source has been chosen, a non-empty local script selects **Local only** by itself; check the value anyway.
 
 Settings of the three projects, checked in Orca on 2026-12-13:
 

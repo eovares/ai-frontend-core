@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Prepares a new Orca worktree of a project that uses ai-frontend-core.
 #
-# Run it as the Orca setup command for the repository (Settings > Repository,
-# command source "Local only"), so nothing about the hub is committed:
+# Run it as the Orca setup command for the repository (Settings > Project Settings >
+# project > Hooks & cleanup, command source "Local only"), so nothing about the hub is committed:
 #
 #   "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"
 #

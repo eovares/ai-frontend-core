@@ -62,7 +62,7 @@ The script links the worktree's `.agents/context/` to the primary checkout's `.a
 
 Orca starts new agents with each CLI's permission-bypass flag pre-filled (for example `--dangerously-skip-permissions` for Claude Code). Orca's documentation states that a worktree is an isolated checkout, not a security sandbox.
 
-- Set **Settings > Agents > Agent Permissions** to **Manual**.
+- Set **Settings > Agents > Permissions** to **Ask for approval**, and check that no agent's **Arguments** skip permissions.
 - Use bypass only for a task you have reviewed, and never for a task that moves, renames or deletes files outside its own worktree.
 
 ## 5. MCP servers
@@ -113,7 +113,29 @@ All bots use **Ask for approval** permissions and have **Look around** off. Set 
 
 The flow is: **Claude plans → Gemini implements → Claude reviews → the owner merges**. Which changes need a spec first is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md).
 
-## 9. Not verified yet
+## 9. App settings
+
+Settings chosen for this setup, checked in Orca 1.4.309 on 2026-12-13. Orca had no settings export in this version, so restore them by hand from this table.
+
+| Section | Setting | Value | Reason |
+|---|---|---|---|
+| Agents | Permissions | Ask for approval | No agent skips permission prompts |
+| Agents | Open agents as | Chat | Current preference |
+| Agents | Default agent | Claude | Current preference |
+| Artifacts | Allow publishing public artifact links | Off | Avoid publishing private files |
+| Browser | Agent browser use | Off | The bots do not need it; turn it on for a task that verifies pages |
+| Git & Source Control | Keep local main up to date | On | New workspaces compare against a current `main` |
+| Orchestration | Nested worker depth | 1 | Workers do not start more workers, which saves tokens |
+| Orchestration | Let coordinators approve worker permission prompts | Off | The owner answers the prompts |
+| Stats & Usage | Claude usage analytics | On | See where tokens go |
+| Privacy & Telemetry | Share anonymous usage data | Off | Privacy |
+| Workspace Cleanup | The five deletion rules on the page | Off | Workspaces are deleted by hand |
+
+- **Chats:** Workspace Cleanup reports chats deleted from deleted workspaces, and no switch for this was found on that page. Save what you need from a chat before deleting its workspace.
+- **Bot workspaces:** "Keep workspaces with ignored files" does not apply to the rule that deletes finished bot workspaces, and the local AI resources are ignored files.
+- **Backup:** the settings live in Orca's own data folder under `~/Library/Application Support/orca`, which also holds sessions and accounts. Never commit it; back it up with Time Machine. Keyboard shortcuts can be edited in `~/.orca/keybindings.json`.
+
+## 10. Not verified yet
 
 - Whether the Antigravity engineer bots complete an Issue at Low effort, and whether Memory upkeep runs for them.
 - Whether Orca's `worktree.sharedDirectories` and `.worktreeinclude` accept paths ignored only through `.git/info/exclude`. The setup script does not depend on them.

@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **docs**: Recorded the Orca app settings and their reasons in `docs/orca-guide.md`, and updated the agent permission setting.
 - **docs**: Recorded the result of testing the Orca worktree setup in `docs/orca-guide.md`.
 - **docs**: Recorded the Orca worktree setup settings of the three projects in `docs/orca-guide.md`.
 - **docs**: Added the Orca daily workflow and bot configuration guides, and made the delivery-workflow link in `AGENTS.md` a plain path so it resolves in attached repositories.

@@ -36,7 +36,7 @@ Settings of the three projects, checked in Orca on 2026-12-13:
 | `design-tokens` | `npm install && "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"` | Run by default | On | Local only |
 | `design-system-web-components` | `npm install && "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"` | Run by default | On | Local only |
 
-In a repository that uses npm, put `npm install &&` before the script, so the new worktree can run its tests. No worktree has been created with these settings yet.
+In a repository that uses npm, put `npm install &&` before the script, so the new worktree can run its tests. Tested on 2026-12-13 with a `design-tokens` worktree: the script ran after `npm install`, `.agents/` was linked to the hub and `context/` to the primary checkout, the tree stayed clean, and `npm test`, `test:tokens`, `lint` and `build` passed. npm blocked the install scripts of `@parcel/watcher`, `esbuild` and `fsevents` without breaking those commands (`npm install-scripts ls` lists them). `design-system-web-components` has not been tested.
 
 The script reads the primary checkout's `.agents/.core-state.json` and attaches the same profiles and mode. It needs `ai-core` on `PATH` (`python3 .agents/scripts/agents-manager.py install-cli`). It does nothing when the primary checkout is not attached, and running it twice gives the same result.
 

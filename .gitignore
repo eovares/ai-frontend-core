@@ -43,3 +43,5 @@ __pycache__/
 !.gitkeep
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+# Local AI context: only .gitkeep is tracked; Orca worktrees link this folder to the primary checkout
+/.agents/context

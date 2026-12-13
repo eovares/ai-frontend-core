@@ -29,6 +29,16 @@ Use the hub script `.agents/scripts/orca-worktree-setup.sh` as the repository's 
 
 The script reads the primary checkout's `.agents/.core-state.json` and attaches the same profiles and mode. It needs `ai-core` on `PATH` (`python3 .agents/scripts/agents-manager.py install-cli`). It does nothing when the primary checkout is not attached, and running it twice gives the same result.
 
+`$ORCA_ROOT_PATH` and `$ORCA_WORKTREE_PATH` exist only when Orca runs the command. To run it by hand from a worktree, write the paths out:
+
+```bash
+ORCA_ROOT_PATH=/path/to/primary ORCA_WORKTREE_PATH="$PWD" /path/to/primary/.agents/scripts/orca-worktree-setup.sh
+```
+
+### In the `ai-frontend-core` hub
+
+Use the same setup command in the hub. Its rules and resources are tracked by Git, so the script only links `.agents/context/` to the primary checkout. The hub's `.gitignore` ignores `/.agents/context` (only its `.gitkeep` is tracked), so the link never shows in `git status`. Worktrees created from commits before this rule show the link as untracked until they are updated.
+
 ## 3. Shared local context
 
 The script links the worktree's `.agents/context/` to the primary checkout's `.agents/context/`. Every worktree of a project then reads and writes the same local context, including the session hand-off notes.

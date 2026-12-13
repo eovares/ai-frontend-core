@@ -59,5 +59,5 @@ python3 .agents/scripts/agents-manager.py changelog release 1.1.0 --bump-core
 1. Complete and verify the task (`verify --run-core-hooks`, `audit_skills.py`, `unittest` in the hub; project checks in attached repos).
 2. Update `CHANGELOG.md` via `changelog add` or `changelog sync`.
 3. Stage `CHANGELOG.md` surgically alongside only the files modified by the current task:
-   - Inside `ai-frontend-core`: create the local Conventional Commit automatically (never `git push` without explicit user approval).
+   - Inside `ai-frontend-core`: create the local Conventional Commit automatically. Push only as `AGENTS.md`, rule 11, Push Approval allows.
    - Inside attached target repos: propose the staged file list and commit message and wait for user confirmation before committing.

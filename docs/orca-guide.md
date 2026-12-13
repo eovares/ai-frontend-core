@@ -1,0 +1,74 @@
+# Orca guide
+
+How to use [Orca](https://orca.dev/) with projects attached to `ai-frontend-core`. Orca runs coding agents (Claude Code, Codex, Gemini CLI, Copilot CLI, Qwen Code and others) side by side, each task in its own git worktree.
+
+## 1. What changes with worktrees
+
+A new worktree only contains files tracked by Git. Everything that `ai-core attach` adds is excluded from Git, so a new Orca worktree starts without:
+
+- `.agents/` (skills, agents, instructions, prompts, MCP source)
+- the local `AGENTS.md` and the adapters (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`)
+- `.mcp.json`, `opencode.json`, `.qwen/settings.json`, `.vscode/mcp.json` and the AI ignore files
+- `.agents/context/` (local AI context)
+
+The setup script below restores all of this in each new worktree.
+
+## 2. Set up each new worktree
+
+Use the hub script `.agents/scripts/orca-worktree-setup.sh` as the repository's Orca setup command.
+
+1. In Orca, open **Settings > Repository** for the project.
+2. Set the command source to **Local only**, so the hub is not mentioned in the project's committed files (`orca.yaml`).
+3. Set the setup command to:
+
+   ```bash
+   "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"
+   ```
+
+4. Set the setup policy to run (or ask) and the agent startup policy to wait for setup, so agents start with the rules loaded.
+
+The script reads the primary checkout's `.agents/.core-state.json` and attaches the same profiles and mode. It needs `ai-core` on `PATH` (`python3 .agents/scripts/agents-manager.py install-cli`). It does nothing when the primary checkout is not attached, and running it twice gives the same result.
+
+## 3. Shared local context
+
+The script links the worktree's `.agents/context/` to the primary checkout's `.agents/context/`. Every worktree of a project then reads and writes the same local context, including the session hand-off notes.
+
+- Work in the folder or file of your task's topic, and write the worktree name next to your entry in a shared hand-off note, so parallel agents do not overwrite each other.
+- `ai-core detach` and `detach --purge` in a worktree remove only the link, never the shared files.
+- If a worktree already has its own `.agents/context/` folder, the script leaves it as it is and prints a warning: that worktree does not share context.
+
+## 4. Permissions
+
+Orca starts new agents with each CLI's permission-bypass flag pre-filled (for example `--dangerously-skip-permissions` for Claude Code). Orca's documentation states that a worktree is an isolated checkout, not a security sandbox.
+
+- Set **Settings > Agents > Agent Permissions** to **Manual**.
+- Use bypass only for a task you have reviewed, and never for a task that moves, renames or deletes files outside its own worktree.
+
+## 5. MCP servers
+
+Orca keeps its own MCP server list (**Settings > MCP servers**) and shows the repository's `.mcp.json` read-only. `.agents/mcp.json` stays the single source. Add a server to Orca only when an agent needs it and cannot read the project's MCP file.
+
+## 6. Parallel work
+
+- One worktree is one task, with its spec in `spec/<feature>/` or `openspec/changes/<change>/`, or a topic in `.agents/context/`.
+- Do not run repository-wide moves, renames or clean-ups while other worktrees of the same project are active. Check with `git worktree list`.
+- Each worktree reaches `main` through its own pull request (see `AGENTS.md`, rule 11).
+
+## 7. Closing a worktree
+
+- Merge or close its pull request first.
+- Delete the worktree from Orca. Orca removes the folder and the branch after confirmation, and keeps branches with unmerged commits for review.
+- Run the `prune-merged-branches` skill to find other local branches that are already merged. It never deletes a branch checked out in a worktree.
+
+## 8. Not verified yet
+
+- Whether Orca's `worktree.sharedDirectories` and `.worktreeinclude` accept paths ignored only through `.git/info/exclude`. The setup script does not depend on them.
+- Orca's skills registry, hooks and memory pages were not reviewed. Orca's own skills (`orca-cli`, `orchestration`, `orca-computer-use`) are installed per user in `~/.agents/skills/` and are not part of this hub.
+
+## Sources
+
+- [Orca documentation](https://orca.dev/docs)
+- [Worktrees](https://orca.dev/docs/model/worktrees)
+- [`orca.yaml`](https://orca.dev/docs/model/orca-yaml)
+- [Supported agents](https://orca.dev/docs/agents/supported)
+- [MCP servers](https://orca.dev/docs/agents/mcp-servers)

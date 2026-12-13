@@ -21,7 +21,7 @@ Only on the owner's request, for the pull request they named. Never `--admin`, n
 1. Work on the pull request branch, with a clean working tree. Use `rebase-current-branch` to rebase onto the default branch.
 2. Resolve by intent: read both sides and the commits that made them. Do not take one side for a whole file.
 3. Generated files (build outputs, lockfiles, manifests, changelog indexes): do not merge by hand. Take the default branch's version and regenerate with the repository's command.
-4. Run `local-ci`. Then push with `git push --force-with-lease` (this branch only) and wait for CI again.
+4. Run `local-ci`. Then ask the owner to approve the force-push (`AGENTS.md`, rule 11, Push Approval), push with `git push --force-with-lease` (this branch only) and wait for CI again.
 5. If a conflict needs a product or design decision, stop and ask.
 
 ## Merge and clean up

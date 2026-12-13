@@ -2,7 +2,7 @@
 title: Multi-Model AI Sandbox and Agent Orchestration Architecture
 version: 1.0
 date_created: 2026-12-06
-last_updated: 2026-12-06
+last_updated: 2026-12-13
 owner: ai-frontend-core
 tags:
   - architecture
@@ -38,7 +38,7 @@ This specification defines the architecture, requirements, and operational bound
 
 ### Functional Requirements
 - **REQ-001 (5-Role Orchestration)**: The system shall define five distinct agent roles—**Supervisor**, **Researcher**, **Developer**, **Critic**, and **Validator**—coordinated via a hub-and-spoke pattern led by the Supervisor.
-- **REQ-002 (Structured Handoffs & Loop Prevention)**: Agents shall exchange structured task results rather than unbounded free-form chat, enforcing `max_iterations` (default: 2 Developer–Critic cycles), per-task timeouts, and human approval before destructive actions (`git push`, file deletion, deployment).
+- **REQ-002 (Structured Handoffs & Loop Prevention)**: Agents shall exchange structured task results rather than unbounded free-form chat, enforcing `max_iterations` (default: 2 Developer–Critic cycles), per-task timeouts, and human approval before sensitive actions (merging, force-push, pushing to `main`, file or remote branch deletion, deployment). Pushing a new branch of an accepted task and opening its pull request needs no approval (`AGENTS.md`, rule 11, Push Approval).
 - **REQ-003 (Provider-Agnostic Model Gateway)**: All agents and CLI tools shall connect to an OpenAI-compatible endpoint (e.g., LiteLLM Proxy) capable of routing to local models (`ollama_chat/<model>`) and optional free-tier cloud providers (e.g., Gemini, Groq, OpenRouter) with fallback policies.
 - **REQ-004 (Hybrid Deployment)**: The architecture shall operate in three modes: local workstation (`ai-core attach --mode symlink`), containerized/Devcontainer (`--mode copy`), and remote/cloud runners (`--mode copy`).
 - **REQ-005 (Composable `ai-core` Profile)**: Sandbox and orchestration assets shall be packaged as a composable profile (e.g., `sandbox`) in `.agents/profiles.json` so target repositories can attach them selectively.

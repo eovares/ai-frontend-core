@@ -20,7 +20,7 @@ One pull request per repository. The work reaches the default branch only throug
 2. **Look for an existing pull request.** `gh pr list --head <branch>`. If one is open, push to it and update its body instead.
 3. **Branch.** If you are on the default branch, create `feat/`, `fix/`, `docs/` or `chore/<topic>` (kebab-case) at `HEAD`, switch to it, and set the local default branch back to `origin/<default>` with `git branch -f <default> origin/<default>`. This loses nothing: the commits are on the new branch.
 4. **Run the checks first** with `local-ci`. If a check fails, report it and ask before opening the pull request.
-5. **Push:** `git push -u origin <branch>`. Pushing publishes the code, so confirm with the user unless they already asked for the pull request.
+5. **Push:** `git push -u origin <branch>`. Pushing publishes the code. No confirmation is needed for a new branch of an accepted task (`AGENTS.md`, rule 11, Push Approval); otherwise ask the user.
 6. **Write the body** from the diff and the commits, not from memory:
 
    ```markdown

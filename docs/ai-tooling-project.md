@@ -17,7 +17,7 @@ The repository is public: put no private data in Issues or pull requests, and tr
 | Todo | In the Project, not started | Automatically, when the item is added |
 | In Progress | Someone is working on it | By hand |
 | In Review | A pull request is linked to the Issue | Automatically |
-| Done | The Issue is closed or the pull request is merged | Automatically |
+| Done | The Issue is closed, which a merge with `Closes #N` does | Automatically |
 
 ## Views
 
@@ -39,7 +39,7 @@ Built-in GitHub workflows. No repository workflow and no token are needed.
 | Item added to project | On | Sets Todo |
 | Pull request linked to issue | On | Sets In Review |
 | Item closed | On | Sets Done |
-| Pull request merged | On | Sets Done |
+| Pull request merged | On | Sets Done on a pull request that is in the Project |
 | Auto-close issue | Off | Moving a card to Done does not close the Issue |
 
 Auto-add only picks up items created or updated after it was turned on. Add older items by hand. GitHub Free allows one auto-add workflow per Project.
@@ -60,7 +60,9 @@ The full rules are in [`delivery-workflow.md`](../.agents/instructions/delivery-
 
 Tested on 2026-12-13 with a temporary Issue and pull request: the Issue entered Todo, moved to In Review when the pull request was linked, and to Done when it was closed.
 
-Not tested yet:
+The merge of the pull request that added this document closed its two Issues through `Closes #N`, and both moved to Done.
+
+Not tested:
 
 - **Auto-add sub-issues to project**: for Issues of this repository it cannot be told apart from **Auto-add to project**, which adds them too.
-- **Pull request merged**: merging the pull request that adds this document is its first run.
+- **Pull request merged**: it acts on pull requests that are items of the Project. Auto-add only adds Issues, so it has not run. In the usual flow an Issue reaches Done because the merge closes it.

@@ -31,7 +31,7 @@ Untrusted by default: model output, web and file content, imported skills and th
 2. **Network Egress**: Deny outbound traffic by default; allowlist only the Model Gateway (`localhost:4000` or configured proxy), package registries, and git hosts. Block link-local/metadata IPs (`169.254.169.254`).
 3. **Secrets**: Never store real API keys in `.agents/mcp.json`, `Dockerfile`, or `litellm` configs. Use `.agents/mcp.local.json` or host-injected environment variables.
 4. **Concurrency & Capacity**: Target **5–10 active agents** per project (5 core roles + up to 5 specialists) with bounded iteration cycles (`max_iterations: 2`) to protect local RAM/VRAM and free-tier quotas.
-5. **Human Approval Gate**: Require explicit human approval before `git push`, destructive file deletions, or deployments.
+5. **Human Approval Gate**: Require explicit human approval before merging, force-push, pushing to `main` or to another remote, deleting remote branches, destructive file deletions, or deployments. Pushing a new branch of an accepted task needs no approval (`AGENTS.md`, rule 11).
 
 ## 4. Third-Party Skills, Scripts, and MCP Servers
 - Read bundled scripts before their first run, and run unreviewed ones at tier 3.

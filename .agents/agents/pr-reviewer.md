@@ -27,6 +27,7 @@ Never run: `gh pr review`, `gh pr comment`, `gh pr merge`, `gh pr edit`, `gh iss
 1. Read the PR: title, body, base and head, state, check results, merge state.
 2. Read the diff. For each changed file, check:
    - Scope: does the change do only what the title and body say?
+   - Spec: if the PR links a spec (`openspec/` or `spec/`), check each requirement and acceptance criterion against the diff and its tests. If the change alters behaviour or a contract and no merged spec covers it, report a `blocker`.
    - Repo rules: `AGENTS.md` in the repo (for the hub: one PR per repository, no direct push to `main`, no co-author trailers in commits).
    - Tests: do the changed behaviours have tests? Does the coverage rule still hold?
    - Secrets and generated files: no tokens, no `.env`, no edited generated output without its source.
@@ -42,6 +43,7 @@ Return one report in this shape:
 PR: <repo>#<n> — <title>
 Verdict: ready to merge | changes needed | blocked by CI
 Checks: <name>: pass|fail|pending (…)
+Spec: <path and unmet R/AC items | none needed | missing>
 Findings:
 - [blocker|should-fix|nit] <file:line> — <what is wrong> — <why it matters>
 Not checked: <what you could not verify and why>

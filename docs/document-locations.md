@@ -8,7 +8,7 @@ Where documents, specs, plans and AI context files belong in this repository. Ag
 | :--- | :--- | :-------- | :--------- |
 | Reference and user guides | `docs/<name>.md` | Yes | `documentation-writer`, `create-readme` |
 | Decisions (ADR) | `docs/adr/NNNN-<title>.md` | Yes, never edited afterwards | `architecture-decision-records` |
-| SDD lite specs | `spec/<name>.md` | Yes | `create-specification` |
+| SDD lite specs | `spec/<feature>/spec.md` | Yes | `create-specification` |
 | OpenSpec capabilities | `openspec/specs/<capability>/spec.md` | Yes | OpenSpec skills |
 | OpenSpec changes | `openspec/changes/<change>/` (archive in `openspec/changes/archive/`) | Yes | OpenSpec skills |
 | Implementation plans | `spec/<feature>/plan.md`, next to its `spec.md` | Yes | `create-implementation-plan`, `update-implementation-plan`, `breakdown-plan` |

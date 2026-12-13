@@ -7,13 +7,13 @@ Hub reference for any repository that uses this utility, and for pairs such as a
 | Track | Use it when | Where the spec lives |
 | :--- | :--- | :--- |
 | **OpenSpec** | The change alters behaviour or a contract that must stay true: a token that consumers use, the CSS contract, a component API, its states, keyboard or accessibility behaviour, or anything that crosses the two repositories | `openspec/changes/<name>/` while in progress, then `openspec/specs/<capability>/` and `openspec/changes/archive/` |
-| **SDD lite** | Everything else: build or tooling work, Figma work, documentation, a one-off fix, an experiment | The Issue with its acceptance criteria, and a short spec in `spec/`. The PR and the CHANGELOG are the record |
+| **SDD lite** | Everything else: build or tooling work, Figma work, documentation, a one-off fix, an experiment | The Issue with its acceptance criteria, and a short spec in `spec/<feature>/spec.md`. The PR and the CHANGELOG are the record |
 
 Rules for both tracks:
 
 1. **One truth per capability.** If a capability exists in `openspec/specs/`, a lite spec refers to it and does not redefine it.
 2. **Promotion.** A lite spec that turns out to describe durable behaviour is rewritten as an OpenSpec change. Both use numbered requirements (`R1`) and acceptance criteria (`AC1`).
-3. **Shared gates.** The owner accepts the Issue, a test fails before the change, the verification suite passes, and the change reaches `main` through one pull request per repository that links the Issue (no direct push; see `AGENTS.md`, rule 11).
+3. **Shared gates.** The owner accepts the Issue, a test fails before the change, the verification suite passes, and the change reaches `main` through one pull request per repository and per stage (the spec, then the implementation) that links the Issue (no direct push; see `AGENTS.md`, rule 11).
 4. **A fix with no behaviour change** (a typo, a build script) needs no spec: Issue and PR.
 5. **A lasting reason** is an ADR in `docs/adr/`.
 6. A spec is never copied into the other repository. The other repository reads it through its Issue or its published package.
@@ -115,10 +115,12 @@ Configuration is `openspec/config.yaml`: `context` and `rules` per artifact. The
 
 SDD lite has no commands of its own. It is the same loop with plain files and the hub skills.
 
+New specs go in `spec/<feature>/spec.md`, with `plan.md` next to it. This path overrides the `spec-<name>.md` naming that the `create-specification` and `update-specification` skills suggest. Existing `spec/spec-*.md` files stay where they are until they are migrated.
+
 ```mermaid
 flowchart LR
     I([Issue accepted]) --> CL["intent-driven-development<br/>only if ambiguous"]
-    CL --> SP["create-specification<br/>spec/spec-topic.md, status In progress"]
+    CL --> SP["create-specification<br/>spec/feature/spec.md, status In progress"]
     SP --> IM["change-impact"]
     IM --> RV{Owner review}
     RV -- approve --> RD["tdd-workflow<br/>one failing test per AC"]
@@ -133,7 +135,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | 1 | Request and accept | Accepted Issue with the Atomic level, reason and criteria | none |
 | 2 | Clarify (only if ambiguous or risky) | Scoped, testable criteria | `intent-driven-development`, `product-capability` |
-| 3 | Spec | `spec/spec-<topic>.md`: Problem, `R1..`, Non-goals, Design, Risk, `AC1..`, Plan; status `In progress` | `create-specification` (trimmed to these sections), `update-specification` |
+| 3 | Spec | `spec/<feature>/spec.md`: Problem, `R1..`, Non-goals, Design, Risk, `AC1..`; the plan goes in `plan.md` next to it; status `In progress` | `create-specification` (trimmed to these sections), `update-specification` |
 | 4 | Impact | What breaks if a token or API changes | `change-impact` |
 | 5 | Plan (large work only) | Steps and dependencies | `create-implementation-plan`, `breakdown-plan`, `story-lifecycle` |
 | 6 | Failing tests | One test per `AC`, failing for the right reason | `tdd-workflow`, `playwright-generate-test` |
@@ -177,7 +179,7 @@ A spec is never copied across. The other repository reads the Issue and the publ
 
 ## 5. What is not settled
 
-- **Installing OpenSpec.** It is not installed yet. The `openspec/` folders and `config.yaml` were written by hand from the documentation, so run `openspec validate --all` after installing and fix what it reports.
+- **Installing OpenSpec.** The CLI is installed per developer machine; see [the usage guide](./openspec-usage-guide.md). The `openspec/` folders and `config.yaml` were written by hand from the documentation, so run `openspec validate --all` and fix what it reports.
 - **Where its skills come from.** The 13 OpenSpec skills (`openspec`, `openspec-explore`, `openspec-propose`, `openspec-apply-change`, `openspec-archive-change` and the rest) are imported into the hub from `Fission-AI/OpenSpec` (`skills/`, commit 4c2da48) as remote resources and belong to the `sdd` profile. Mount them with `ai-core attach --profile sdd`. Do not run `openspec init` for skills, and do not run `openspec update`: it would write its own copies. The OpenSpec repository has no agents or hooks to import; its `scripts/` and `.agents/skills/` are maintainer tooling. Refresh with `agents-manager.py update`.
 - **The CLI is still needed.** The skills call the `openspec` command (`allowed-tools: Bash(openspec:*)`), so install it per developer machine with a pinned version.
 - **Pin the version.** OpenSpec releases about weekly and had breaking changes in 1.16, 2.0 and 2.1. Pin an exact version and disable telemetry with `OPENSPEC_TELEMETRY=0`.

@@ -202,10 +202,19 @@ def save_registry(data: Dict[str, Any]) -> None:
         f.write("\n")
 
 
-def run_cmd(cmd: list, cwd: Optional[Path] = None) -> Tuple[int, str, str]:
+def env_without_git_repo_vars() -> Dict[str, str]:
+    """Environment without the repository variables Git exports to hooks (GIT_DIR, GIT_INDEX_FILE, ...)."""
+    names = subprocess.run(
+        ["git", "rev-parse", "--local-env-vars"], capture_output=True, text=True, check=True
+    ).stdout.split()
+    return {key: value for key, value in os.environ.items() if key not in names}
+
+
+def run_cmd(cmd: list, cwd: Optional[Path] = None, env: Optional[Dict[str, str]] = None) -> Tuple[int, str, str]:
     proc = subprocess.run(
         cmd,
         cwd=cwd,
+        env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,

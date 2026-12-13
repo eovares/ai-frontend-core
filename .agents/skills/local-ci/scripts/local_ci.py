@@ -67,8 +67,12 @@ def skip_reason(command):
 
 def execute(command, cwd):
     """Run one step. Replaced in tests."""
+    # Steps must not inherit the repository variables Git exports to hooks (GIT_DIR, ...).
+    git_vars = subprocess.run(['git', 'rev-parse', '--local-env-vars'],
+                              capture_output=True, text=True, check=True).stdout.split()
+    env = {k: v for k, v in os.environ.items() if k not in git_vars}
     return subprocess.run(['bash', '-eo', 'pipefail', '-c', command], cwd=cwd,
-                          env={**os.environ, 'CI': 'true'}).returncode
+                          env={**env, 'CI': 'true'}).returncode
 
 
 def main(argv=None):

@@ -6,11 +6,16 @@ husky sets core.hooksPath to '.husky/_' and runs the user's hook file '.husky/pr
 The installer must not warn when that user hook already calls the guard.
 """
 
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+# Git exports GIT_DIR / GIT_INDEX_FILE to hooks; fixtures must not inherit them.
+for _name in subprocess.run(["git", "rev-parse", "--local-env-vars"], capture_output=True, text=True, check=True).stdout.split():
+    os.environ.pop(_name, None)
 
 HUB_SCRIPTS = Path(__file__).resolve().parent.parent / ".agents" / "scripts"
 sys.path.insert(0, str(HUB_SCRIPTS))

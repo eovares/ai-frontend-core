@@ -4171,6 +4171,17 @@
       "created_at": "2026-12-11T13:32:43.513950+00:00",
       "updated_at": "2026-12-11T13:32:43.513950+00:00",
       "description": "Reports Markdown files and folder names outside the locations in docs/document-locations.md."
+    },
+    "orca-worktree-setup": {
+      "name": "orca-worktree-setup",
+      "type": "script",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/scripts/orca-worktree-setup.sh",
+      "created_at": "2026-12-13T18:10:06.687413+00:00",
+      "updated_at": "2026-12-13T18:10:06.687413+00:00",
+      "description": "Orca setup command: shares .agents/context/ with the primary checkout and attaches the same profiles in a new worktree."
     }
   }
 }

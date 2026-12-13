@@ -9,6 +9,8 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- Bot developers may edit CI workflows when the accepted Issue asks for it, without weakening checks.
+||||||| d1d8a45
 - Recorded that the Orca bots use Approve for me permissions.
 - Rewrote the Orca daily workflow guide: the bot team, handoffs, worktrees and GitHub Projects.
 - **docs**: Recorded the `Bot AI Tooling Engineer` Orca bot for the hub in `docs/orca-guide.md`.

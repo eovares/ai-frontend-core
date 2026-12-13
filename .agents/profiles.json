@@ -42,7 +42,8 @@
       ],
       "instructions": [
         "taming",
-        "code-review-generic"
+        "code-review-generic",
+        "delivery-workflow"
       ],
       "prompts": [
         "frontend-pr-review",

@@ -4182,6 +4182,17 @@
       "created_at": "2026-12-13T18:10:06.687413+00:00",
       "updated_at": "2026-12-13T18:10:06.687413+00:00",
       "description": "Orca setup command: shares .agents/context/ with the primary checkout and attaches the same profiles in a new worktree."
+    },
+    "delivery-workflow": {
+      "name": "delivery-workflow",
+      "type": "instruction",
+      "layer": "domain",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/instructions/delivery-workflow.md",
+      "created_at": "2026-12-13T20:00:23.356632+00:00",
+      "updated_at": "2026-12-13T20:00:23.356632+00:00",
+      "description": "The plan, specify, implement, review and merge flow that every change follows"
     }
   }
 }

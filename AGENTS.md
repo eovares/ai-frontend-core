@@ -95,6 +95,8 @@ All AI assistants and workspace tooling must strictly adhere to the following go
 
 13. **Format Before Commit**: Before committing a change to Markdown or other text that a target repository formats, run that repository's formatter on the changed files. If the repository has a `format` script (such as `npm run format`), use it; otherwise run `npx prettier --write <file>`. A repository with a pre-commit hook (husky and lint-staged) formats staged files automatically; do not bypass it with `--no-verify`. The hub itself has no formatter; keep Markdown tables aligned by hand and check them with `python3 .agents/scripts/agents-manager.py verify`.
 
+14. **Delivery Workflow**: Every change follows [delivery-workflow.md](./.agents/instructions/delivery-workflow.md): plan, specify when required, implement, review, merge. Read it before starting a change. Do not skip a step unless the owner says so for that change.
+
 ---
 
 ## 5. Memory

@@ -1,8 +1,11 @@
+---
+description: 'The plan, specify, implement, review and merge flow that every change follows'
+applyTo: '**'
+---
+
 # Delivery workflow
 
-Status: draft, not yet a rule in `AGENTS.md`.
-
-How a change goes from an idea to `main`. It applies to any repository and does not depend on who or what does each step. Which changes need a spec, and how to write one, is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md).
+How a change goes from an idea to `main`. It applies to any repository and does not depend on who or what does each step. Which changes need a spec, and how to write one, is defined in the hub document `docs/sdd-spec-tracks.md`.
 
 ## 1. The flow
 

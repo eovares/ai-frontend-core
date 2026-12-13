@@ -415,6 +415,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Instruction** | `code-review-generic.md` | `.agents/instructions/code-review-generic.md` | Generic code review instructions for AI coding assistants that can be customized for any project. |
+| **Instruction** | `delivery-workflow` | `.agents/instructions/delivery-workflow.md` | The plan, specify, implement, review and merge flow that every change follows. |
 | **Skill** | `pr-address-feedback` | `.agents/skills/pr-address-feedback/SKILL.md` | Walks through PR review comments one-by-one to triage and build an approvable resolution plan. |
 | **Skill** | `refactor-plan` | `.agents/skills/refactor-plan/SKILL.md` | Creates a concrete multi-phase plan before executing multi-file refactoring. |
 | **Skill** | `ub-mode` | `.agents/skills/ub-mode/SKILL.md` | Enforces disciplined engineering principles: First Make it Work, Then Make it Right, Follow Practice (TDD, CRAP, Dryer, Mutator). |

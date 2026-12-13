@@ -19,6 +19,7 @@ from .config import (
     RESOURCE_TYPES,
     SCHEMAS_DIR,
     WORKSPACE_ROOT,
+    env_without_git_repo_vars,
     load_registry,
     run_cmd,
 )
@@ -285,7 +286,7 @@ def cmd_verify(args: argparse.Namespace) -> None:
             is_opt = bool(hook.get("optional", False))
             if not hcmd:
                 continue
-            code, out, err = run_cmd(hcmd, cwd=WORKSPACE_ROOT)
+            code, out, err = run_cmd(hcmd, cwd=WORKSPACE_ROOT, env=env_without_git_repo_vars())
             if code == 0:
                 print(f"[HOOK PASS] {hname}")
                 passed += 1

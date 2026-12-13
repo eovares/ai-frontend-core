@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Unit tests for auto_pull.py pure helpers."""
 
+import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
+
+# Git exports GIT_DIR / GIT_INDEX_FILE to hooks; fixtures must not inherit them.
+for _name in subprocess.run(["git", "rev-parse", "--local-env-vars"], capture_output=True, text=True, check=True).stdout.split():
+    os.environ.pop(_name, None)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auto_pull as ap  # noqa: E402

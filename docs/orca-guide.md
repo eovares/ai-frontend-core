@@ -28,6 +28,16 @@ Use the hub script `.agents/scripts/orca-worktree-setup.sh` as the repository's 
 4. Turn on **Wait for setup to complete before starting agent**, so agents start with the rules loaded.
 5. Open **Advanced > Command source** and choose **Local only**, so the hub is not mentioned in the project's committed files (`orca.yaml`). With the default, **orca.yaml only**, Orca ignores the local script.
 
+Settings of the three projects, checked in Orca on 2026-12-13:
+
+| Project | Setup script | When to run | Wait for setup | Command source |
+|---|---|---|---|---|
+| `ai-frontend-core` | `"$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"` | Run by default | On | Local only |
+| `design-tokens` | `npm install && "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"` | Run by default | On | Local only |
+| `design-system-web-components` | `npm install && "$ORCA_ROOT_PATH/.agents/scripts/orca-worktree-setup.sh"` | Run by default | On | Local only |
+
+In a repository that uses npm, put `npm install &&` before the script, so the new worktree can run its tests. No worktree has been created with these settings yet.
+
 The script reads the primary checkout's `.agents/.core-state.json` and attaches the same profiles and mode. It needs `ai-core` on `PATH` (`python3 .agents/scripts/agents-manager.py install-cli`). It does nothing when the primary checkout is not attached, and running it twice gives the same result.
 
 `$ORCA_ROOT_PATH` and `$ORCA_WORKTREE_PATH` exist only when Orca runs the command. To run it by hand from a worktree, write the paths out:

@@ -1,96 +1,122 @@
 # Daily workflow with Orca
 
-Status: draft. Based on the Orca documentation; the full cycle has not been run end to end.
+Status: draft. Based on the Orca documentation and the `orca` CLI help; the full cycle has not been run end to end.
 
-How to apply the [delivery workflow](../.agents/instructions/delivery-workflow.md) with Orca bots and worktrees. Setup and permissions are in [`orca-guide.md`](orca-guide.md).
+How the [delivery workflow](../.agents/instructions/delivery-workflow.md) runs with Orca bots, worktrees and GitHub Projects. Setup, permissions and bot settings are in [`orca-guide.md`](orca-guide.md).
 
-## 1. Three pieces
+## 1. Pieces
 
 | Piece | What it is | Use it for |
 |---|---|---|
-| Bot chat | A persistent assistant in its own folder | Planning, specs, review |
+| Bot chat | A persistent assistant in its own folder, not in the repository | Planning, specs, review, asking for work |
 | Worktree (workspace) | A copy of the repository on its own branch | One task that changes files |
 | Primary checkout | Your main clone | Keeping `main` up to date |
+| Issue and pull request | The record on GitHub | The handoff between steps |
+| GitHub Project | A board over the Issues | Seeing what is pending |
 
-Rule: **one Issue, one worktree, one pull request. Delete the worktree after the merge.**
+Rule: **one Issue, one worktree, one pull request per stage. Delete the worktree after the merge.**
 
-## 2. From start to finish
+## 2. The team
+
+| Bot | Repositories | Does | Ends with |
+|---|---|---|---|
+| Product Owner | All three | Triages an Issue | A comment |
+| Analyst (paused) | All three | Writes the spec of an accepted Issue | A spec pull request |
+| Design Systems Engineer | `design-tokens` and `design-system-web-components` | Implements an accepted Issue | A pull request |
+| UI Engineer | `design-system-web-components` | Implements an accepted Issue | A pull request |
+| AI Tooling Engineer | `ai-frontend-core` | Implements an accepted Issue | A pull request |
+| Reviewer | All three | Reviews a pull request | Findings in its chat |
+| Tech Writer (paused) | All three | Documents a merged change | A documentation pull request |
+
+A paused bot runs nothing until you press **Resume** in its chat.
+
+## 3. From Issue to merge
 
 ```mermaid
 flowchart TD
-    A([Idea or bug]) --> B[Create the Issue<br/>Product Owner bot triages it]
+    A([Idea or bug]) --> B[Issue<br/>Product Owner triages it]
     B --> C{You add the accepted label}
     C --> D{Needs a spec?}
-    D -- Yes --> E[Analyst bot opens the spec pull request]
+    D -- Yes --> E[Analyst opens the spec pull request]
     E --> F[You review and merge the spec]
     D -- No --> G
-    F --> G[Orca: new workspace from the Issue<br/>base origin/main]
-    G --> H[Engineer agent: failing test, code, pull request]
-    H --> I[Reviewer bot reviews the pull request]
-    I --> J{Blockers?}
-    J -- Yes --> H
-    J -- No --> K[You merge]
-    K --> L[Delete the workspace in Orca]
+    F --> G[Engineer: worktree, failing test, code, pull request]
+    G --> H[Reviewer reviews the pull request]
+    H --> I{Blockers?}
+    I -- Yes --> G
+    I -- No --> J[You merge]
+    J --> K[Tech Writer, if documentation is needed]
+    J --> L[Delete the workspace]
 ```
-
-## 3. Step by step
 
 | # | Where | What you do |
 |---|---|---|
-| 0 | Once per repository | Set the worktree setup command (`orca-guide.md`, section 2). Without it a new worktree has no AI resources |
+| 0 | Once per repository | Set the worktree setup command (`orca-guide.md`, section 2) |
 | 1 | Product Owner chat | `Triage Issue #N in <owner/repo>` |
 | 2 | GitHub | Add `accepted` |
 | 3 | Analyst chat, only if a spec is needed | `Write the spec for Issue #N in <owner/repo>`, then merge it |
-| 4 | Orca, new workspace | Link the Issue, start from `origin/main`, pick the agent |
-| 5 | The workspace | `Implement Issue #N. Follow the delivery workflow: failing test first, then code, and open a pull request. Do not merge.` |
-| 6 | Reviewer chat | `Review pull request #M in <owner/repo>` |
-| 7 | GitHub | Merge |
-| 8 | Orca | Delete the workspace |
+| 4 | Engineer chat | `Implement Issue #N. Follow the delivery workflow: failing test first, then code, and open a pull request. Do not merge.` |
+| 5 | Reviewer chat | `Review pull request #M in <owner/repo>` |
+| 6 | GitHub | Merge |
+| 7 | Orca | Delete the workspace |
 
-Command line version of step 4:
+Bots start by reading and reporting. When one reports its plan, tell it in the chat that it may make the changes.
+
+Which changes need a spec is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md): OpenSpec when behaviour or a contract must stay true, SDD lite when it is worth writing down, otherwise the Issue and pull request only.
+
+## 4. Worktrees
+
+For code, an engineer bot starts a worker: an agent in a new worktree, whose work comes back as a branch and a pull request. The worktree setup command links the hub resources into it.
+
+To keep more control, create the workspace yourself instead of step 4: link the Issue, start from `origin/main`, pick the agent and send the same prompt.
 
 ```bash
 orca worktree create --repo name:<repo> --name issue-<N> --issue <N> --base-branch origin/main --agent <agent>
 ```
 
-## 4. A normal day
+Run tasks in parallel only when they do not touch the same files. Two at once is a reasonable limit.
 
-```mermaid
-flowchart LR
-    M[Start: review open pull requests] --> P[Pick one or two accepted Issues]
-    P --> W[One workspace per Issue]
-    W --> R[Review and merge]
-    R --> C[End: delete merged workspaces]
-```
+## 5. Handoffs between bots
 
-- Finish and merge before starting more. Two tasks at once is a reasonable limit.
-- Run tasks in parallel only when they do not touch the same files.
-- Start a new chat for each task.
+One bot can reach another. These commands come from the CLI help and have not been run.
 
-## 5. Options for implementation
+| Kind | Command | Effect |
+|---|---|---|
+| Handoff | `orca orchestration send --to bot:<name> --type handoff --subject "<task>" --body "<limits and expected result>"` | The other bot takes over and answers in its own chat |
+| Question | `orca orchestration send --to bot:<name> --type question --subject "<question>"` | The answer comes back and the first bot finishes the job |
 
-**Decided:** start with option A. Move to B for routine Issues once a few have gone through. Keep C off.
+The Orca documentation also describes reassigning an open item to another bot.
+
+A handoff is not your approval. The bots' instructions say not to change anything until the owner allows it, and the gates stay yours: the `accepted` label and every merge.
+
+## 6. GitHub Projects
+
+The bots do not edit Projects. Built-in GitHub workflows move the cards.
+
+- `ai-frontend-core`: [AI Tooling](ai-tooling-project.md). Set **In Progress** by hand.
+- `design-tokens` and `design-system-web-components`: [Design System](design-system-project.md).
+
+## 7. How much to automate
 
 | Option | How | Good | Bad |
 |---|---|---|---|
-| A. You create the workspace | Steps 4 and 5 | Most control, one agent per task | A few manual clicks |
-| B. The engineer bot starts a worker | Ask the bot; it opens a worker in a new worktree and gets the pull request back | Less manual work | Two agents spend tokens; check which agent and model the worker uses |
-| C. Automations or GitHub mentions | A schedule or an `@` mention starts the job | Hands off | Spends tokens unattended; the computer must be awake |
-| D. Several agents on the same task | Compare the diffs and keep one | Better choice on hard problems | Multiplies the cost |
+| A. You pass each step | Section 3 | Most control | More clicks |
+| B. Bots hand off | Section 5 | Less manual work | Untested, spends more tokens |
+| C. GitHub events | A label or a pull request starts a bot | Hands off | Needs the GitHub connector and an awake computer, spends tokens unattended |
+| D. A coordinator bot | It splits work among workers | Parallel work | Orchestration is experimental in Orca |
 
-Recommended: **A** until a few Issues have gone through, then **B** for routine ones. Keep C off and use D only for hard problems.
+**Decided:** run A until one Issue has gone through the whole cycle. Then try B, starting with engineer to Reviewer; that needs a change in the bots' instructions first. Consider C later, only for pull request review. Do not use D for now.
 
-## 6. Not verified yet
+## 8. Not verified yet
 
 - The full cycle on a real Issue.
-- Whether the setup command is configured in each repository.
-- The bot role files are not mounted in `design-tokens` or `design-system-web-components`, so the prompt in step 5 states the rules itself.
-- Which agent and model a bot uses for its workers.
+- Any handoff or question between bots.
+- Which model and permission mode a worker uses, and whether it reads the bot's instructions. The Orca documentation does not say.
+- The GitHub connector: no bot has it.
 
 ## Sources
 
 - [Bots](https://orca.dev/docs/bots)
+- [Orchestration](https://orca.dev/docs/cli/orchestration)
 - [Worktrees](https://orca.dev/docs/model/worktrees)
 - [Automations](https://orca.dev/docs/cli/automations)
-- [GitHub review](https://orca.dev/docs/review/github)
-- [Parallel agents](https://orca.dev/docs/recipes/parallel-agents)

@@ -49,7 +49,6 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
         check=False,
     )
 
-
 SNAPSHOTS_DIR = ROOT / "tests" / "snapshots"
 PROFILES_PATH = ROOT / ".agents" / "profiles.json"
 

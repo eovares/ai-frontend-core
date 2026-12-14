@@ -110,16 +110,20 @@ orca bot item set <n> --status needs-you --comment-file - --ask 'Send it to <Bot
 EOF
 ```
 
-2. Only if you pick the send option, create the request for the other bot and close the item:
+2. Only if you pick the send option, start the other bot in a **new chat** with a one-time run, then close the item. A new chat keeps each task's context small; `orca bot item add --for` would add it to the Home Chat.
 
 ```bash
-orca bot item add --for 'bot:Bot <name>' --title '<task>' --description-file - <<'EOF'
-<objective, expected result, links, limits>
+by="$(date -v+1M +%Y-%m-%dT%H:%M:%S%z | sed -E 's/([0-9]{2})$/:\1/')"
+orca automations create --name '<task>' --bot 'Bot <name>' --once --by "$by" --runs-in new --prompt "$(cat <<'EOF'
+<objective, expected result, links, limits>. Sent after the owner picked the send option.
 EOF
+)"
 orca bot item set <n> --status done
 ```
 
-Free text goes through `--comment-file` and `--description-file` with a quoted `'EOF'`, so the shell never runs `$(...)` or backticks found in it. Keep titles short and in single quotes.
+The run deletes itself when it has finished. If it fails, or it does not open a new chat, open a new chat in that bot and paste the prompt from the item.
+
+Free text goes through `--comment-file` or a heredoc with a quoted `'EOF'`, so the shell never runs `$(...)` or backticks found in it. Keep titles short and in single quotes. The `date` command is the macOS one.
 
 Rules:
 
@@ -149,6 +153,7 @@ The bots do not edit Projects. Built-in GitHub workflows move the cards.
 ## 8. Not verified yet
 
 - The full cycle on a real Issue.
+- Whether a one-time run created from another bot's chat opens a new chat. It did when created from a terminal.
 - Whether every bot follows the handoff rule, and whether the receiving bot takes the request as your permission.
 - Which model and permission mode a worker uses, and whether it reads the bot's instructions. The Orca documentation does not say.
 - The GitHub connector: no bot has it.

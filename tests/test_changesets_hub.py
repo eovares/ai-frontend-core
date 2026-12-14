@@ -93,10 +93,13 @@ class TestChangesetsHubConfig(unittest.TestCase):
         content = workflow_path.read_text(encoding="utf-8")
         self.assertIn("contents: write", content)
         self.assertIn("pull-requests: write", content)
-        self.assertIn("changesets/action@", content)
-        self.assertIn("@changesets/cli@latest version", content)
+        self.assertIn("changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d", content)
+        self.assertNotIn("@latest", content)
+        self.assertIn("@changesets/cli@3.1.1 version", content)
         self.assertIn("npm run version", content)
-        self.assertNotIn("publish:", content)
+        self.assertIn("publish:", content)
+        self.assertIn("@changesets/cli@3.1.1 tag", content)
+        self.assertIn("git push --follow-tags", content)
 
     def test_missing_changeset_workflow_exists_and_is_non_blocking(self) -> None:
         workflow_path = ROOT / ".github" / "workflows" / "changeset-check.yml"
@@ -105,6 +108,9 @@ class TestChangesetsHubConfig(unittest.TestCase):
         self.assertIn("pull_request:", content)
         self.assertIn("::warning", content)
         self.assertNotIn("exit 1", content)
+        self.assertIn("BASE_REF: ${{ github.base_ref }}", content)
+        run_section = content.split("run:", 1)[1]
+        self.assertNotIn("${{ github.base_ref }}", run_section)
 
     def test_first_release_changeset_exists(self) -> None:
         changeset_files = [

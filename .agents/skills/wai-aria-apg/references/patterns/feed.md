@@ -6,7 +6,7 @@
 
 A [feed](https://www.w3.org/WAI/ARIA/apg/patterns/feed/#feed) is a section of a page that automatically loads new sections of content as the user scrolls. The sections of content in a feed are presented in [article](https://www.w3.org/WAI/ARIA/apg/patterns/feed/#article) elements. So, a feed can be thought of as a dynamic list of articles that often appears to scroll infinitely.
 
-The feature that most distinguishes feed from other ARIA patterns that support loading data as users scroll, e.g., a [grid](../grid/grid-pattern.html), is that a feed is a structure, not a widget. Consequently, assistive technologies with a reading mode, such as screen readers, default to reading mode when interacting with feed content. However, unlike most other WAI-ARIA structures, a feed establishes an interoperability contract between the web page and assistive technologies. The contract governs scroll interactions so that assistive technology users can read articles, jump forward and backward by article, and reliably trigger new articles to load while in reading mode.
+The feature that most distinguishes feed from other ARIA patterns that support loading data as users scroll, e.g., a [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/grid-pattern.html), is that a feed is a structure, not a widget. Consequently, assistive technologies with a reading mode, such as screen readers, default to reading mode when interacting with feed content. However, unlike most other WAI-ARIA structures, a feed establishes an interoperability contract between the web page and assistive technologies. The contract governs scroll interactions so that assistive technology users can read articles, jump forward and backward by article, and reliably trigger new articles to load while in reading mode.
 
 For example, a product page on a shopping site may have a related products section that displays five products at a time. As the user scrolls, more products are requested and loaded into the DOM. While a static design might include a next button for loading five more products, a dynamic implementation that automatically loads more data as the user scrolls simplifies the user experience and reduces the inertia associated with viewing more than the first five product suggestions. But, unfortunately when web pages load content dynamically based on scroll events, it can cause usability and interoperability difficulties for users of assistive technologies.
 
@@ -26,7 +26,7 @@ Another feature of the feed pattern is its ability to facilitate skim reading fo
 
 ## Example
 
-[Infinite Scrolling Feed Example](examples/feed.html)
+[Infinite Scrolling Feed Example](https://www.w3.org/WAI/ARIA/apg/patterns/feed/examples/feed.html)
 
 ## Keyboard Interaction
 
@@ -75,7 +75,7 @@ When focus is inside the feed:
 
 **NOTE:** The feed role was introduced by WAI-ARIA 1.1. Since native desktop operating systems offer only a few conventions that are applicable to the feed pattern, the implementation of a feed illustrated by this example is intended to serve as as a proposal. Feedback is welcome in [issue 565.](https://github.com/w3c/aria-practices/issues/565)
 
-The example below implements the [Feed Pattern](../feed-pattern.html) for a restaurant review site. To imitate an infinitely scrolling set of data, information about ten restaurants is repeatedly loaded as the user reads the feed. This example includes an article load time selector that simulates data fetch delays.
+The example below implements the [Feed Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed-pattern.html) for a restaurant review site. To imitate an infinitely scrolling set of data, information about ten restaurants is repeatedly loaded as the user reads the feed. This example includes an article load time selector that simulates data fetch delays.
 
 #### Example Usage Option
 
@@ -116,9 +116,9 @@ Terms of use
 
 The following JavaScript and CSS is used by the feed-display.html page:
 
-- CSS: [feedDisplay.css](css/feedDisplay.css)
-- JavaScript: [feed.js](js/feed.js), [feedDisplay.js](js/feedDisplay.js), [main.js](js/main.js), [utils.js](../../../shared/js/utils.js)
+- CSS: [feedDisplay.css](https://www.w3.org/WAI/ARIA/apg/patterns/feed/css/feedDisplay.css)
+- JavaScript: [feed.js](https://www.w3.org/WAI/ARIA/apg/patterns/feed/js/feed.js), [feedDisplay.js](https://www.w3.org/WAI/ARIA/apg/patterns/feed/js/feedDisplay.js), [main.js](https://www.w3.org/WAI/ARIA/apg/patterns/feed/js/main.js), [utils.js](https://www.w3.org/WAI/ARIA/shared/js/utils.js)
 
 #### HTML Source Code
 
-Please open [feed-display.html](feed-display.html) and view source.
+Please open [feed-display.html](https://www.w3.org/WAI/ARIA/apg/patterns/feed/feed-display.html) and view source.

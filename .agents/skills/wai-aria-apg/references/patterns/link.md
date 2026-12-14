@@ -12,7 +12,7 @@ Authors are strongly encouraged to use a native host language link element, such
 
 ## Examples
 
-[Link Examples](examples/link.html): Link widgets constructed from HTML `span` and `img` elements.
+[Link Examples](https://www.w3.org/WAI/ARIA/apg/patterns/link/examples/link.html): Link widgets constructed from HTML `span` and `img` elements.
 
 ## Keyboard Interaction
 
@@ -33,7 +33,7 @@ The element containing the link text or graphic has role of [link](https://www.w
 
 #### About This Example
 
-The examples below demonstrate three variations of the [Link Pattern](../link-pattern.html). The link pattern is used when it is necessary for elements other than the HTML `a` element to have link behaviors.
+The examples below demonstrate three variations of the [Link Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/link-pattern.html). The link pattern is used when it is necessary for elements other than the HTML `a` element to have link behaviors.
 
 **Note:** Use the HTML `a` element to create links whenever possible. Browsers provide valuable functionality for native HTML links, e.g., open the target in a new window and copy the target URL to the system clipboard.
 
@@ -62,7 +62,7 @@ The examples below demonstrate three variations of the [Link Pattern](../link-pa
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 ##### Example 1: Link on a `span` Element with Text Content
 
@@ -72,8 +72,8 @@ The examples below demonstrate three variations of the [Link Pattern](../link-pa
 
 #### JavaScript and CSS Source Code
 
-- CSS: [link.css](css/link.css)
-- JavaScript: [link.js](js/link.js)
+- CSS: [link.css](https://www.w3.org/WAI/ARIA/apg/patterns/link/css/link.css)
+- JavaScript: [link.js](https://www.w3.org/WAI/ARIA/apg/patterns/link/js/link.js)
 
 #### HTML Source Code
 

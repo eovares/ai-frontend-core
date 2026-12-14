@@ -8,15 +8,15 @@ A radio group is a set of checkable buttons, known as radio buttons, where no mo
 
 ## Examples
 
-- [Radio Group Example Using Roving tabindex](examples/radio.html)
-- [Radio Group Example Using aria-activedescendant](examples/radio-activedescendant.html)
-- [Rating Radio Group Example](examples/radio-rating.html): Radio group that provides input for a five-star rating scale.
+- [Radio Group Example Using Roving tabindex](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio.html)
+- [Radio Group Example Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-activedescendant.html)
+- [Rating Radio Group Example](https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating.html): Radio group that provides input for a five-star rating scale.
 
 ## Keyboard Interaction
 
 ### For Radio Groups Not Contained in a Toolbar
 
-This section describes the keyboard interaction implemented for most radio groups. For the special case of a radio group nested inside a [toolbar](../toolbar/toolbar-pattern.html), use the keyboard interaction described in the following section.
+This section describes the keyboard interaction implemented for most radio groups. For the special case of a radio group nested inside a [toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/toolbar-pattern.html), use the keyboard interaction described in the following section.
 
 - `Tab` and `Shift` + `Tab`: Move focus into and out of the radio group. When focus moves into a radio group:
   - If a radio button is checked, focus is set on the checked button.
@@ -48,7 +48,7 @@ Because arrow keys are used to navigate among elements of a toolbar and the `Tab
 
 #### Note
 
-Radio buttons in a toolbar are frequently styled in a manner that appears more like toggle buttons. For an example, See the [Simple Editor Toolbar Example](../toolbar/examples/toolbar.html).
+Radio buttons in a toolbar are frequently styled in a manner that appears more like toggle buttons. For an example, See the [Simple Editor Toolbar Example](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar.html).
 
 ## WAI-ARIA Roles, States, and Properties
 
@@ -69,12 +69,12 @@ Radio buttons in a toolbar are frequently styled in a manner that appears more l
 
 #### About This Example
 
-This example implements the features of the [Radio Group Pattern](../radio-group-pattern.html) for two radio groups -- one for choosing a pizza crust and another for choosing a delivery method. This implementation uses `aria-activedescendant` for informing assistive technologies which radio button has visual focus.
+This example implements the features of the [Radio Group Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio-group-pattern.html) for two radio groups -- one for choosing a pizza crust and another for choosing a delivery method. This implementation uses `aria-activedescendant` for informing assistive technologies which radio button has visual focus.
 
 Similar examples include:
 
-- [Radio Group Example Using Roving tabindex](radio.html): A radio button group that uses roving `tabindex` for managing keyboard focus.
-- [Rating Radio Group Example](radio-rating.html): Radio group that provides input for a five-star rating scale.
+- [Radio Group Example Using Roving tabindex](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio.html): A radio button group that uses roving `tabindex` for managing keyboard focus.
+- [Rating Radio Group Example](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio-rating.html): Radio group that provides input for a five-star rating scale.
 
 #### Example
 
@@ -104,7 +104,7 @@ Similar examples include:
 
 #### Keyboard Support
 
-**NOTE:** When visual focus is on a radio button in the radio group, DOM focus remains on the radio group container and the value of `aria-activedescendant` on the radio group refers to the radio button that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator, not DOM focus. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+**NOTE:** When visual focus is on a radio button in the radio group, DOM focus remains on the radio group container and the value of `aria-activedescendant` on the radio group refers to the radio button that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator, not DOM focus. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 | Key | Function |
 | --- | --- |
@@ -120,19 +120,19 @@ Similar examples include:
 | `radiogroup` |  | `ul` | Identifies the element as a container for a group of `radio` buttons. |
 |  | `aria-labelledby="[IDREF]"` | `ul` | Refers to the element that contains the label of the radio group. |
 |  | `tabindex="0"` | `ul` | Includes the radio group in the page `Tab` sequence. Applied to the radio group because `aria--activedescendant` is used to manage focus as described below. |
-|  | `aria-activedescendant="[IDREF]"` | `ul` | When a radio button in the radio group is visually indicated as having keyboard focus, refers to that radio button. When arrow keys are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the radio group element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="[IDREF]"` | `ul` | When a radio button in the radio group is visually indicated as having keyboard focus, refers to that radio button. When arrow keys are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the radio group element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 | `radio` |  | `li` | Identifies the element as an ARIA `radio` button. The accessible name is computed from the child text content of the element. |
 |  | `aria-checked="false"` | `li` | Identifies `radio` buttons which are not checked. CSS attribute selectors (e.g. `[aria-checked="false"]`) are used to synchronize the visual states with the value of the `aria-checked` attribute. The CSS `::before` pseudo-element is used to indicate visual state of unchecked radio buttons to support high contrast settings in operating systems and browsers. |
 |  | `aria-checked="true"` | `li` | Identifies the `radio` button which is checked. CSS attribute selectors (e.g. `[aria-checked="true"]`) are used to synchronize the visual states with the value of the `aria-checked` attribute. The CSS `::before` pseudo-element is used to indicate visual state of checked radio buttons to support high contrast settings in operating systems and browsers. |
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [radio.css](css/radio.css)
-- JavaScript: [radio-activedescendant.js](js/radio-activedescendant.js)
+- CSS: [radio.css](https://www.w3.org/WAI/ARIA/apg/patterns/radio/css/radio.css)
+- JavaScript: [radio-activedescendant.js](https://www.w3.org/WAI/ARIA/apg/patterns/radio/js/radio-activedescendant.js)
 
 #### HTML Source Code
 
@@ -148,13 +148,13 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-Following is an example of a rating input that demonstrates the [Radio Group Pattern.](../radio-group-pattern.html) The rating is indicated by the number of stars selected by the user.
+Following is an example of a rating input that demonstrates the [Radio Group Pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/radio-group-pattern.html) The rating is indicated by the number of stars selected by the user.
 
 Similar examples include:
 
-- [Rating Slider Example](../../slider/examples/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
-- [Radio Group Example Using aria-activedescendant](radio-activedescendant.html): Radio button group that uses `aria-activedescendant` for managing keyboard focus.
-- [Radio Group Example Using Roving tabindex](radio.html): A radio button group that uses roving `tabindex` for managing keyboard focus.
+- [Rating Slider Example](https://www.w3.org/WAI/ARIA/apg/slider/examples/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
+- [Radio Group Example Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio-activedescendant.html): Radio button group that uses `aria-activedescendant` for managing keyboard focus.
+- [Radio Group Example Using Roving tabindex](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio.html): A radio button group that uses roving `tabindex` for managing keyboard focus.
 
 #### Example
 
@@ -186,15 +186,15 @@ Rating
 |  | `aria-labelledby="ID_REFERENCE"` | `div` | Refers to the element that contains the label of the radio group. |
 | `radio` |  | `g` | Identifies the `g` element as an ARIA `radio` button. |
 |  | `aria-label="name"` | `g` | Defines an accessible name that identifies the number of stars associated with the radio button (e.g. "one star", two stars", ..). |
-|  | `tabindex="-1"` | `g` | Makes the element focusable but not part of the page `Tab` sequence. Applied to all radio buttons contained in the radio group except for one that is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="0"` | `g` | Makes the radio button focusable and includes it in the page `Tab` sequence. Set on only one radio in the radio group. On page load, is set on the first radio button in the radio group. Moves with focus inside the radio group so the most recently focused radio button is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `g` | Makes the element focusable but not part of the page `Tab` sequence. Applied to all radio buttons contained in the radio group except for one that is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `g` | Makes the radio button focusable and includes it in the page `Tab` sequence. Set on only one radio in the radio group. On page load, is set on the first radio button in the radio group. Moves with focus inside the radio group so the most recently focused radio button is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-checked="false"` | `g` | Identifies `radio` buttons which are not checked. CSS attribute selectors (e.g. `[aria-checked="false"]`) are used to synchronize the visual states with the value of the `aria-checked` attribute. The CSS `::before` pseudo-element is used to indicate visual state of unchecked radio buttons to support high contrast settings in operating systems and browsers. |
 |  | `aria-checked="true"` | `g` | Identifies the `radio` button which is checked. CSS attribute selectors (e.g. `[aria-checked="true"]`) are used to synchronize the visual states with the value of the `aria-checked` attribute. The CSS `::before` pseudo-element is used to indicate visual state of checked radio buttons to support high contrast settings in operating systems and browsers. |
 
 #### JavaScript and CSS Source Code
 
-- CSS: [radio-rating.css](css/radio-rating.css)
-- JavaScript: [radio-rating.js](js/radio-rating.js)
+- CSS: [radio-rating.css](https://www.w3.org/WAI/ARIA/apg/patterns/radio/css/radio-rating.css)
+- JavaScript: [radio-rating.js](https://www.w3.org/WAI/ARIA/apg/patterns/radio/js/radio-rating.js)
 
 #### HTML Source Code
 
@@ -210,12 +210,12 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example implements the features of the [Radio Group Pattern](../radio-group-pattern.html) for two radio groups -- one for choosing a pizza crust and another for choosing a delivery method. This implementation uses a roving tabindex for managing focus within the radio group.
+This example implements the features of the [Radio Group Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio-group-pattern.html) for two radio groups -- one for choosing a pizza crust and another for choosing a delivery method. This implementation uses a roving tabindex for managing focus within the radio group.
 
 Similar examples include:
 
-- [Radio Group Example Using aria-activedescendant](radio-activedescendant.html): Radio button group that uses `aria-activedescendant` for managing keyboard focus.
-- [Rating Radio Group Example](radio-rating.html): Radio group that provides input for a five-star rating scale.
+- [Radio Group Example Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio-activedescendant.html): Radio button group that uses `aria-activedescendant` for managing keyboard focus.
+- [Rating Radio Group Example](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio-rating.html): Radio group that provides input for a five-star rating scale.
 
 #### Example
 
@@ -262,19 +262,19 @@ Dine in
 | `radiogroup` |  | `div` | Identifies the `div` element as a container for a group of `radio` buttons. Is not focusable because focus is managed using a roving tabindex strategy as described below. |
 |  | `aria-labelledby="[IDREF]"` | `div` | Refers to the element that contains the label of the radio group. |
 | `radio` |  | `div` | Identifies the `div` element as an ARIA `radio` button. The accessible name is computed from the child text content of the `div` element. |
-|  | `tabindex="-1"` | `div` | Makes the element focusable but not part of the page `Tab` sequence. Applied to all radio buttons contained in the radio group except for one that is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="0"` | `div` | Makes the radio button focusable and includes it in the page `Tab` sequence. Set on only one radio in the radio group. On page load, is set on the first radio button in the radio group. Moves with focus inside the radio group so the most recently focused radio button is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `div` | Makes the element focusable but not part of the page `Tab` sequence. Applied to all radio buttons contained in the radio group except for one that is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `div` | Makes the radio button focusable and includes it in the page `Tab` sequence. Set on only one radio in the radio group. On page load, is set on the first radio button in the radio group. Moves with focus inside the radio group so the most recently focused radio button is included in the page `Tab` sequence. This approach to managing focus is described in the practice for [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-checked="false"` | `div` | Identifies `radio` buttons which are not checked. CSS attribute selectors (e.g. `[aria-checked="false"]`) are used to synchronize the visual states with the value of the `aria-checked` attribute. The CSS `::before` pseudo-element is used to indicate visual state of unchecked radio buttons to support high contrast settings in operating systems and browsers. |
 |  | `aria-checked="true"` | `div` | Identifies the `radio` button which is checked. CSS attribute selectors (e.g. `[aria-checked="true"]`) are used to synchronize the visual states with the value of the `aria-checked` attribute. The CSS `::before` pseudo-element is used to indicate visual state of checked radio buttons to support high contrast settings in operating systems and browsers. |
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [radio.css](css/radio.css)
-- JavaScript: [radio.js](js/radio.js)
+- CSS: [radio.css](https://www.w3.org/WAI/ARIA/apg/patterns/radio/css/radio.css)
+- JavaScript: [radio.js](https://www.w3.org/WAI/ARIA/apg/patterns/radio/js/radio.js)
 
 #### HTML Source Code
 

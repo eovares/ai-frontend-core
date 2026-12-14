@@ -57,7 +57,7 @@ For example, for a battery indicator, it would be useful to know how many minute
 
 ## Range properties with meter
 
-The `aria-valuemin` and `aria-valuemax` properties only need to be set for elements with role `meter` if the meter's minimum value is not 0 or its maximum value is not 100. It is necessary, however, to always specify a value for `aria-valuenow` and to ensure the value is greater than or equal to the minimum allowed value and less than or equal to the maximum allowed value. A detailed description of the `meter` role is in the [meter pattern](../../patterns/meter/meter-pattern.html).
+The `aria-valuemin` and `aria-valuemax` properties only need to be set for elements with role `meter` if the meter's minimum value is not 0 or its maximum value is not 100. It is necessary, however, to always specify a value for `aria-valuenow` and to ensure the value is greater than or equal to the minimum allowed value and less than or equal to the maximum allowed value. A detailed description of the `meter` role is in the [meter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/meter/meter-pattern.html).
 
 This example of a meter shows the current Central Processing Unit (CPU) usage.
 
@@ -143,7 +143,7 @@ The `aria-valuemin` and `aria-valuemax` properties only need to be set for the `
 
 ## Range properties with sliders
 
-The `aria-valuemin` and `aria-valuemax` properties only need to be set for the `slider` role when the slider's minimum is not 0 or the maximum value is not 100. The `aria-valuenow` property is required for `slider` role and the author needs to make sure it is within the minimum and maximum values. A detailed description of the `slider` role can be found in the [slider pattern](../../patterns/slider/slider-pattern.html) and [slider (multi-thumb) pattern](../../patterns/slider-multithumb/slider-multithumb-pattern.html).
+The `aria-valuemin` and `aria-valuemax` properties only need to be set for the `slider` role when the slider's minimum is not 0 or the maximum value is not 100. The `aria-valuenow` property is required for `slider` role and the author needs to make sure it is within the minimum and maximum values. A detailed description of the `slider` role can be found in the [slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-pattern.html) and [slider (multi-thumb) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/slider-multithumb-pattern.html).
 
 The following example shows a temperature controller. In this example, `aria-valuenow` is meaningful to the user, and so `aria-valuetext` is not used.
 
@@ -177,7 +177,7 @@ The following example is a fan control. The `aria-valuenow` value is "1", which 
 
 ## Range properties with spin buttons
 
-The `aria-valuemin` and `aria-valuemax` properties are used only when a `spinbutton` has a defined range. They do not have default values, so if they are not specified, range limits will not be exposed to assistive technologies. Similarly, the `aria-valuenow` property is set only when a `spinbutton` has a value. If it is not set, a value is not exposed to assistive technologies for the `spinbutton`. `aria-valuetext` can be used when appropriate. A detailed description of the `spinbutton` role can be found in the [spinbutton pattern](../../patterns/spinbutton/spinbutton-pattern.html).
+The `aria-valuemin` and `aria-valuemax` properties are used only when a `spinbutton` has a defined range. They do not have default values, so if they are not specified, range limits will not be exposed to assistive technologies. Similarly, the `aria-valuenow` property is set only when a `spinbutton` has a value. If it is not set, a value is not exposed to assistive technologies for the `spinbutton`. `aria-valuetext` can be used when appropriate. A detailed description of the `spinbutton` role can be found in the [spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/spinbutton-pattern.html).
 
 The following example sets the price of paperclips in cents.
 

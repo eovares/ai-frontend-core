@@ -4,7 +4,7 @@
 
 ## About This Pattern
 
-A [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#combobox) is an input widget that has an associated popup. The popup enables users to choose a value for the input from a collection. The popup may be a [listbox](../listbox/listbox-pattern.html), [grid](../grid/grid-pattern.html), [tree](../treeview/treeview-pattern.html), or [dialog.](../dialog-modal/dialog-modal-pattern.html)
+A [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#combobox) is an input widget that has an associated popup. The popup enables users to choose a value for the input from a collection. The popup may be a [listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/listbox-pattern.html), [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/grid-pattern.html), [tree](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-pattern.html), or [dialog.](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/dialog-modal-pattern.html)
 
 In some implementations, the popup presents allowed values, while in other implementations, the popup presents suggested values. Many implementations also include a third optional element -- a graphical Open button adjacent to the combobox, which indicates availability of the popup. Activating the Open button displays the popup if suggestions are available.
 
@@ -30,16 +30,16 @@ The nature of possible values presented by a popup and the way they are presente
 
 If a combobox is editable and has any form of list autocomplete, the popup may appear and disappear as the user types. For example, if the user types a two character string that triggers five suggestions to be displayed but then types a third character that forms a string that does not have any matching suggestions, the popup may close and, if present, the inline completion string disappears.
 
-Two other widgets that are also visually compact and enable users to make a single choice from a set of discrete choices are [listbox](../listbox/listbox-pattern.html) and [menu button](../menu-button/menu-button-pattern.html). One feature that distinguishes combobox from both listbox and menu button is that the user's choice can be presented as a value in an editable field, which gives users the ability to select some or all of the value for copying to the clipboard. Comboboxes and menu buttons can be implemented so users can explore the set of allowed choices without losing a previously made choice. That is, users can navigate the set of available choices in a combobox popup or menu and then press `escape`, which closes the popup or menu without changing previous input. In contrast, navigating among options in a single-select listbox immediately changes its value, and `Escape` does not provide an undo mechanism. Comboboxes and listboxes can be marked as required with `aria-required="true"`, and they have an accessible name that is distinct from their value. Thus, when assistive technology users focus either a combobox or listbox in its default state, they can perceive both a name and value for the widget. However, a menu button cannot be marked required, and while it has an accessible name, it does not have a value so is not suitable for conveying the user's choice in its collapsed state.
+Two other widgets that are also visually compact and enable users to make a single choice from a set of discrete choices are [listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/listbox-pattern.html) and [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-pattern.html). One feature that distinguishes combobox from both listbox and menu button is that the user's choice can be presented as a value in an editable field, which gives users the ability to select some or all of the value for copying to the clipboard. Comboboxes and menu buttons can be implemented so users can explore the set of allowed choices without losing a previously made choice. That is, users can navigate the set of available choices in a combobox popup or menu and then press `escape`, which closes the popup or menu without changing previous input. In contrast, navigating among options in a single-select listbox immediately changes its value, and `Escape` does not provide an undo mechanism. Comboboxes and listboxes can be marked as required with `aria-required="true"`, and they have an accessible name that is distinct from their value. Thus, when assistive technology users focus either a combobox or listbox in its default state, they can perceive both a name and value for the widget. However, a menu button cannot be marked required, and while it has an accessible name, it does not have a value so is not suitable for conveying the user's choice in its collapsed state.
 
 ## Examples
 
-- [Select-Only Combobox](examples/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
-- [Editable Combobox with Both List and Inline Autocomplete](examples/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
-- [Editable Combobox with List Autocomplete](examples/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
-- [Editable Combobox Without Autocomplete](examples/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
-- [Editable Combobox with Grid Popup](examples/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
-- [Date Picker Combobox](examples/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
+- [Editable Combobox with Both List and Inline Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
+- [Editable Combobox with List Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
+- [Editable Combobox Without Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
+- [Editable Combobox with Grid Popup](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 ## Keyboard Interaction
 
@@ -94,7 +94,7 @@ When focus is in a listbox popup:
 
 #### Note
 
-1. DOM Focus is maintained on the combobox and the assistive technology focus is moved within the listbox using `aria-activedescendant` as described in [Managing Focus in Composites Using aria-activedescendant](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+1. DOM Focus is maintained on the combobox and the assistive technology focus is moved within the listbox using `aria-activedescendant` as described in [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 2. Selection follows focus in the listbox; the listbox allows only one suggested value to be selected at a time for the combobox value.
 
 ### Grid Popup Keyboard Interaction
@@ -123,7 +123,7 @@ In a grid popup, each suggested value may be represented by either a single cell
 
 #### Note
 
-1. DOM Focus is maintained on the combobox and the assistive technology focus is moved within the grid using `aria-activedescendant` as described in [Managing Focus in Composites Using aria-activedescendant](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+1. DOM Focus is maintained on the combobox and the assistive technology focus is moved within the grid using `aria-activedescendant` as described in [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 2. The grid allows only one suggested value to be selected at a time for the combobox value.
 3. In a grid popup, each suggested value may be represented by either a single cell or an entire row. This aspect of design effects focus and selection movement:
   1. If every cell contains a different suggested value:
@@ -161,7 +161,7 @@ When focus is in a vertically oriented tree popup:
 
 #### Note
 
-1. DOM Focus is maintained on the combobox and the assistive technology focus is moved within the tree using `aria-activedescendant` as described in [Managing Focus in Composites Using aria-activedescendant](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+1. DOM Focus is maintained on the combobox and the assistive technology focus is moved within the tree using `aria-activedescendant` as described in [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 2. The tree allows only one suggested value to be selected at a time for the combobox value.
 3. In a tree popup, some or all parent nodes may not be selectable values; they may serve as category labels for suggested values. If focus moves to a node that is not a selectable value, either:
   - The previously selected node, if any, remains selected until focus moves to a node that is selectable.
@@ -178,7 +178,7 @@ When focus is in a dialog popup:
 - There are two ways to close the popup and return focus to the combobox:
   1. Perform an action in the dialog, such as activate a button, that specifies a value for the combobox.
   2. Cancel out of the dialog, e.g., press `Escape` or activate the cancel button in the dialog. Canceling either returns focus to the text box without changing the combobox value or returns focus to the combobox and clears the combobox.
-- The dialog implements the keyboard interaction defined in the [modal dialog pattern.](../dialog-modal/dialog-modal-pattern.html)
+- The dialog implements the keyboard interaction defined in the [modal dialog pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/dialog-modal-pattern.html)
 
 #### Note
 
@@ -205,10 +205,10 @@ Unlike other combobox popups, dialogs do not support `aria-activedescendant` so 
 1. In ARIA 1.0, the combobox referenced its popup with [aria-owns](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#aria-owns) instead of [aria-controls](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#aria-controls). While user agents might support comboboxes with [aria-owns](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#aria-owns) for backwards compatibility with legacy content, it is strongly recommended that authors use [aria-controls](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#aria-controls).
 2. When referring to the roles, states, and properties documentation for the below list of patterns used for popups, keep in mind that a combobox is a single-select widget where selection follows focus in the popup.
 3. The roles, states, and properties for popup elements are defined in their respective design patterns:
-  - [Listbox Roles, States, and Properties](../listbox/listbox-pattern.html#roles_states_properties)
-  - [Grid Roles, States, and Properties](../grid/grid-pattern.html#roles_states_properties)
-  - [Tree Roles, States, and Properties](../treeview/treeview-pattern.html#roles_states_properties)
-  - [Dialog Roles, States, and Properties](../dialog-modal/dialog-modal-pattern.html#roles_states_properties)
+  - [Listbox Roles, States, and Properties](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/listbox-pattern.html#roles_states_properties)
+  - [Grid Roles, States, and Properties](https://www.w3.org/WAI/ARIA/apg/patterns/grid/grid-pattern.html#roles_states_properties)
+  - [Tree Roles, States, and Properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-pattern.html#roles_states_properties)
+  - [Dialog Roles, States, and Properties](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/dialog-modal-pattern.html#roles_states_properties)
 
 ---
 
@@ -220,15 +220,15 @@ Unlike other combobox popups, dialogs do not support `aria-activedescendant` so 
 
 #### About This Example
 
-The below combobox for choosing the name of a US state or territory demonstrates the [Combobox Pattern](../combobox-pattern.html). The design pattern describes four types of autocomplete behavior. This example illustrates the autocomplete behavior referred to in the pattern as list with inline completion. If the user types one or more characters in the edit box and the typed characters match the beginning of the name of one or more states or territories, a listbox popup appears containing the matching names, and the first match is automatically selected. In addition, the portion of the selected suggestion that has not been typed by the user, a completion string, appears inline after the input cursor in the textbox. The automatically selected suggestion becomes the value of the textbox when the combobox loses focus unless the user chooses a different suggestion or changes the character string in the textbox. Note that this implementation enables users to input the name of a state or territory, but it does not prevent input of any other arbitrary value.
+The below combobox for choosing the name of a US state or territory demonstrates the [Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html). The design pattern describes four types of autocomplete behavior. This example illustrates the autocomplete behavior referred to in the pattern as list with inline completion. If the user types one or more characters in the edit box and the typed characters match the beginning of the name of one or more states or territories, a listbox popup appears containing the matching names, and the first match is automatically selected. In addition, the portion of the selected suggestion that has not been typed by the user, a completion string, appears inline after the input cursor in the textbox. The automatically selected suggestion becomes the value of the textbox when the combobox loses focus unless the user chooses a different suggestion or changes the character string in the textbox. Note that this implementation enables users to input the name of a state or territory, but it does not prevent input of any other arbitrary value.
 
 Similar examples include:
 
-- [Select-Only Combobox](combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
-- [Editable Combobox with List Autocomplete](combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
-- [Editable Combobox Without Autocomplete](combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
-- [Editable Combobox with Grid Popup](grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
-- [Date Picker Combobox](combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
+- [Editable Combobox with List Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
+- [Editable Combobox Without Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
+- [Editable Combobox with Grid Popup](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 #### Example
 
@@ -305,7 +305,7 @@ State
 
 #### Keyboard Support
 
-The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the Combobox Pattern](../combobox-pattern.html#keyboard_interaction).
+The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#keyboard_interaction).
 
 ##### Textbox
 
@@ -320,7 +320,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 ##### Listbox Popup
 
-**NOTE:** When visual focus is in the listbox, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+**NOTE:** When visual focus is in the listbox, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 | Key | Function |
 | --- | --- |
@@ -340,7 +340,7 @@ The button has been removed from the tab sequence of the page, but is still impo
 
 #### Role, Property, State, and Tabindex Attributes
 
-The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](../combobox-pattern.html#roles_states_properties).
+The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#roles_states_properties).
 
 ##### Textbox
 
@@ -352,7 +352,7 @@ The example combobox on this page implements the following ARIA roles, states, a
 |  | `aria-expanded="false"` | `input[type="text"]` | Indicates that the popup element **is not** displayed. |
 |  | `aria-expanded="true"` | `input[type="text"]` | Indicates that the popup element **is** displayed. |
 |  | `id="string"` | `input[type="text"]` | Referenced by `for` attribute of `label` element to provide an accessible name. Recommended naming method for HTML input elements because clicking label focuses input. |
-|  | `aria-activedescendant="ID_REF"` | `input[type="text"]` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="ID_REF"` | `input[type="text"]` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 
 ##### Listbox Popup
 
@@ -375,8 +375,8 @@ The example combobox on this page implements the following ARIA roles, states, a
 
 #### JavaScript and CSS Source Code
 
-- CSS: [combobox-autocomplete.css](css/combobox-autocomplete.css)
-- JavaScript: [combobox-autocomplete.js](js/combobox-autocomplete.js)
+- CSS: [combobox-autocomplete.css](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/css/combobox-autocomplete.css)
+- JavaScript: [combobox-autocomplete.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/combobox-autocomplete.js)
 
 #### HTML Source Code
 
@@ -392,15 +392,15 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The below combobox for choosing the name of a US state or territory demonstrates the [Combobox Pattern](../combobox-pattern.html). The design pattern describes four types of autocomplete behavior. This example illustrates the autocomplete behavior known as list autocomplete with manual selection. If the user types one or more characters in the edit box and the typed characters match the beginning of the name of one or more states or territories, a listbox popup appears containing the matching names. When the listbox appears, a suggested name is not automatically selected. Thus, after typing, if the user tabs or clicks out of the combobox without choosing a value from the listbox, the typed string becomes the value of the combobox. Note that this implementation enables users to input the name of a state or territory, but it does not prevent input of any other arbitrary value.
+The below combobox for choosing the name of a US state or territory demonstrates the [Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html). The design pattern describes four types of autocomplete behavior. This example illustrates the autocomplete behavior known as list autocomplete with manual selection. If the user types one or more characters in the edit box and the typed characters match the beginning of the name of one or more states or territories, a listbox popup appears containing the matching names. When the listbox appears, a suggested name is not automatically selected. Thus, after typing, if the user tabs or clicks out of the combobox without choosing a value from the listbox, the typed string becomes the value of the combobox. Note that this implementation enables users to input the name of a state or territory, but it does not prevent input of any other arbitrary value.
 
 Similar examples include:
 
-- [Select-Only Combobox](combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
-- [Editable Combobox with Both List and Inline Autocomplete](combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
-- [Editable Combobox Without Autocomplete](combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
-- [Editable Combobox with Grid Popup](grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
-- [Date Picker Combobox](combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
+- [Editable Combobox with Both List and Inline Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
+- [Editable Combobox Without Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
+- [Editable Combobox with Grid Popup](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 #### Example
 
@@ -477,7 +477,7 @@ State
 
 #### Keyboard Support
 
-The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the Combobox Pattern](../combobox-pattern.html#keyboard_interaction).
+The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#keyboard_interaction).
 
 ##### Textbox
 
@@ -492,7 +492,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 ##### Listbox Popup
 
-**NOTE:** When visual focus is in the listbox, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+**NOTE:** When visual focus is in the listbox, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 | Key | Function |
 | --- | --- |
@@ -512,7 +512,7 @@ The button has been removed from the tab sequence of the page, but is still impo
 
 #### Role, Property, State, and Tabindex Attributes
 
-The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](../combobox-pattern.html#roles_states_properties).
+The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#roles_states_properties).
 
 ##### Textbox
 
@@ -524,7 +524,7 @@ The example combobox on this page implements the following ARIA roles, states, a
 |  | `aria-expanded="false"` | `input[type="text"]` | Indicates that the popup element **is not** displayed. |
 |  | `aria-expanded="true"` | `input[type="text"]` | Indicates that the popup element **is** displayed. |
 |  | `id="string"` | `input[type="text"]` | Referenced by `for` attribute of `label` element to provide an accessible name. Recommended naming method for HTML input elements because clicking label focuses input. |
-|  | `aria-activedescendant="ID_REF"` | `input[type="text"]` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="ID_REF"` | `input[type="text"]` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 
 ##### Listbox Popup
 
@@ -547,8 +547,8 @@ The example combobox on this page implements the following ARIA roles, states, a
 
 #### JavaScript and CSS Source Code
 
-- CSS: [combobox-autocomplete.css](css/combobox-autocomplete.css)
-- JavaScript: [combobox-autocomplete.js](js/combobox-autocomplete.js)
+- CSS: [combobox-autocomplete.css](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/css/combobox-autocomplete.css)
+- JavaScript: [combobox-autocomplete.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/combobox-autocomplete.js)
 
 #### HTML Source Code
 
@@ -564,15 +564,15 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The below combobox that enables users to choose a term from a hypothetical list of previously searched terms demonstrates the [Combobox Pattern](../combobox-pattern.html). The design pattern describes four types of autocomplete behavior. This example illustrates the autocomplete behavior known as no autocomplete. The terms that appear in the listbox popup are not related to the string that is present in the textbox. In this implementation, the listbox popup is not automatically triggered when the textbox receives focus; the list is opened when the user types a character into the textbox or through an explicit open command.
+The below combobox that enables users to choose a term from a hypothetical list of previously searched terms demonstrates the [Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html). The design pattern describes four types of autocomplete behavior. This example illustrates the autocomplete behavior known as no autocomplete. The terms that appear in the listbox popup are not related to the string that is present in the textbox. In this implementation, the listbox popup is not automatically triggered when the textbox receives focus; the list is opened when the user types a character into the textbox or through an explicit open command.
 
 Similar examples include:
 
-- [Select-Only Combobox](combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
-- [Editable Combobox with Both List and Inline Autocomplete](combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
-- [Editable Combobox with List Autocomplete](combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
-- [Editable Combobox with Grid Popup](grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
-- [Date Picker Combobox](combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
+- [Editable Combobox with Both List and Inline Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
+- [Editable Combobox with List Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
+- [Editable Combobox with Grid Popup](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 #### Example
 
@@ -604,7 +604,7 @@ Search
 
 #### Keyboard Support
 
-The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the Combobox Pattern](../combobox-pattern.html#keyboard_interaction).
+The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#keyboard_interaction).
 
 ##### Textbox
 
@@ -618,7 +618,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 ##### Listbox Popup
 
-**NOTE:** When visual focus is in the listbox, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+**NOTE:** When visual focus is in the listbox, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 | Key | Function |
 | --- | --- |
@@ -638,7 +638,7 @@ The button has been removed from the tab sequence of the page, but is still impo
 
 #### Role, Property, State, and Tabindex Attributes
 
-The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](../combobox-pattern.html#roles_states_properties).
+The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#roles_states_properties).
 
 ##### Textbox
 
@@ -650,7 +650,7 @@ The example combobox on this page implements the following ARIA roles, states, a
 |  | `aria-expanded="false"` | `input[type="text"]` | Indicates that the popup element **is not** displayed. |
 |  | `aria-expanded="true"` | `input[type="text"]` | Indicates that the popup element **is** displayed. |
 |  | `id="string"` | `input[type="text"]` | Referenced by `for` attribute of `label` element to provide an accessible name. Recommended naming method for HTML input elements because clicking label focuses input. |
-|  | `aria-activedescendant="ID_REF"` | `input[type="text"]` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="ID_REF"` | `input[type="text"]` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 
 ##### Listbox Popup
 
@@ -673,8 +673,8 @@ The example combobox on this page implements the following ARIA roles, states, a
 
 #### JavaScript and CSS Source Code
 
-- CSS: [combobox-autocomplete.css](css/combobox-autocomplete.css)
-- JavaScript: [combobox-autocomplete.js](js/combobox-autocomplete.js)
+- CSS: [combobox-autocomplete.css](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/css/combobox-autocomplete.css)
+- JavaScript: [combobox-autocomplete.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/combobox-autocomplete.js)
 
 #### HTML Source Code
 
@@ -690,16 +690,16 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The below date picker demonstrates an implementation of the [Combobox Pattern](../combobox-pattern.html) that opens a dialog. The date picker dialog is opened by activating the choose date button or by moving keyboard focus to the combobox and pressing `Down Arrow` or `Alt` + `Down Arrow`. The dialog contains an implementation of the [grid pattern](../../grid/grid-pattern.html) for displaying a calendar and enabling selection of a date. Additional buttons in the dialog are available for changing the month and year shown in the grid.
+The below date picker demonstrates an implementation of the [Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html) that opens a dialog. The date picker dialog is opened by activating the choose date button or by moving keyboard focus to the combobox and pressing `Down Arrow` or `Alt` + `Down Arrow`. The dialog contains an implementation of the [grid pattern](https://www.w3.org/WAI/ARIA/apg/grid/grid-pattern.html) for displaying a calendar and enabling selection of a date. Additional buttons in the dialog are available for changing the month and year shown in the grid.
 
 Similar examples include:
 
-- [Date Picker Dialog example](../../dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
-- [Select-Only Combobox](combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
-- [Editable Combobox with Both List and Inline Autocomplete](combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as "list with inline autocomplete".
-- [Editable Combobox with List Autocomplete](combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as "list with manual selection".
-- [Editable Combobox Without Autocomplete](combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
-- [Editable Combobox with Grid Popup](grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
+- [Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
+- [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
+- [Editable Combobox with Both List and Inline Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as "list with inline autocomplete".
+- [Editable Combobox with List Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as "list with manual selection".
+- [Editable Combobox Without Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
+- [Editable Combobox with Grid Popup](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
 
 #### Example
 
@@ -746,8 +746,8 @@ CancelOK
 | Key | Function |
 | --- | --- |
 | `ESC` | Closes the dialog and moves focus to the combobox. |
-| `TAB` | Moves focus to next element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](../../grid/grid-pattern.html), only one element in the calendar grid is in the `Tab` sequence. If focus is on the last button (i.e., "OK"), moves focus to the first button (i.e. "Previous Year"). |
-| `Shift` + `TAB` | Moves focus to previous element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](../../grid/grid-pattern.html), only one element in the calendar grid is in the `Tab` sequence. If focus is on the first button (i.e., "Previous Year"), moves focus to the last button (i.e. "OK"). |
+| `TAB` | Moves focus to next element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/grid/grid-pattern.html), only one element in the calendar grid is in the `Tab` sequence. If focus is on the last button (i.e., "OK"), moves focus to the first button (i.e. "Previous Year"). |
+| `Shift` + `TAB` | Moves focus to previous element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/grid/grid-pattern.html), only one element in the calendar grid is in the `Tab` sequence. If focus is on the first button (i.e., "Previous Year"), moves focus to the last button (i.e. "OK"). |
 
 ##### Date Picker Dialog: Calendar Buttons
 
@@ -821,16 +821,16 @@ CancelOK
 | --- | --- | --- | --- |
 | `grid` |  | `table` | Identifies the `table` element as a `grid` widget. Since the `grid` role is applied to a `table` element, the `row`, `columnheader`, and `gridcell` roles do not need to be specified because they are implied by `tr`, `th`, and `td` tags. |
 |  | `aria-labelledby="IDREF"` | `table` | Identifies the element that provides the accessible name for the `grid`, which is the `h2` that shows the month and year of the dates displayed in the grid. |
-|  | `tabindex="0"` | `td` | Makes the gridcell focusable and includes it in the dialog `Tab` sequence. Set dynamically by the JavaScript when the element is to be included in the dialog `Tab` sequence. At any given time, only one gridcell within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="-1"` | `td` | Makes the gridcell focusable and excludes it from the dialog `Tab` sequence. Changed dynamically to `0` by the JavaScript when the gridcell is to be included in the dialog `Tab` sequence. At any given time, only one gridcell within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `td` | Makes the gridcell focusable and includes it in the dialog `Tab` sequence. Set dynamically by the JavaScript when the element is to be included in the dialog `Tab` sequence. At any given time, only one gridcell within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `td` | Makes the gridcell focusable and excludes it from the dialog `Tab` sequence. Changed dynamically to `0` by the JavaScript when the gridcell is to be included in the dialog `Tab` sequence. At any given time, only one gridcell within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-selected="true"` | `td` | Indicates the cell is selected. Set on the gridcell representing the current value of the combobox; no other gridcells have `aria-selected` specified. |
 
 **Note:** Since the names of the days of the week in the column headers are abbreviated to two characters, they may be difficult to understand when announced by a screen reader. An alternative column header name can be provided to screen readers by applying the `abbr` attribute to the `th` elements. So, each `th` element includes an `abbr` attribute containing the full spelling of the name of the day for that column.
 
 #### JavaScript and CSS Source Code
 
-- CSS: [combobox-datepicker.css](css/combobox-datepicker.css)
-- JavaScript: [combobox-datepicker.js](js/combobox-datepicker.js)
+- CSS: [combobox-datepicker.css](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/css/combobox-datepicker.css)
+- JavaScript: [combobox-datepicker.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/combobox-datepicker.js)
 
 #### HTML Source Code
 
@@ -846,15 +846,15 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example implementation of the [Combobox Pattern](../combobox-pattern.html) demonstrates a single-select combobox widget that is functionally similar to an HTML `select` element. Unlike the editable combobox examples, this select-only combobox is not made with an `<input>` element, and it does not accept freeform user input. However, like an HTML `<select>`, users can type characters to select matching options.
+The following example implementation of the [Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html) demonstrates a single-select combobox widget that is functionally similar to an HTML `select` element. Unlike the editable combobox examples, this select-only combobox is not made with an `<input>` element, and it does not accept freeform user input. However, like an HTML `<select>`, users can type characters to select matching options.
 
 Similar examples include:
 
-- [Editable Combobox with Both List and Inline Autocomplete](combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
-- [Editable Combobox with List Autocomplete](combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
-- [Editable Combobox Without Autocomplete](combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
-- [Editable Combobox with Grid Popup](grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
-- [Date Picker Combobox](combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Editable Combobox with Both List and Inline Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
+- [Editable Combobox with List Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
+- [Editable Combobox Without Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
+- [Editable Combobox with Grid Popup](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/grid-combo.html): An editable combobox that presents suggestions in a grid, enabling users to navigate descriptive information about each suggestion.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 #### Example
 
@@ -870,7 +870,7 @@ While the functionality and user experience of this example are nearly equivalen
 
 #### Keyboard Support
 
-The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the combobox pattern.](../combobox-pattern.html#keyboard_interaction)
+The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the combobox pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#keyboard_interaction)
 
 ##### Closed Combobox
 
@@ -887,7 +887,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 ##### Listbox Popup
 
-**NOTE:** When visual focus is in the listbox, DOM focus remains on the combobox and the value of `aria-activedescendant` on the combobox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+**NOTE:** When visual focus is in the listbox, DOM focus remains on the combobox and the value of `aria-activedescendant` on the combobox is set to a value that refers to the listbox option that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 | Key | Function |
 | --- | --- |
@@ -906,7 +906,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 #### Role, Property, State, and Tabindex Attributes
 
-The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](../combobox-pattern.html#roles_states_properties).
+The example combobox on this page implements the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#roles_states_properties).
 
 ##### Combobox
 
@@ -917,7 +917,7 @@ The example combobox on this page implements the following ARIA roles, states, a
 |  | `aria-controls="#IDREF"` | `div` | Identifies the element that serves as the popup. |
 |  | `aria-expanded="false"` | `div` | Indicates that the popup element **is not** displayed. |
 |  | `aria-expanded="true"` | `div` | Indicates that the popup element **is** displayed. |
-|  | `aria-activedescendant="IDREF"` | `div` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="IDREF"` | `div` | When an option in the listbox is visually indicated as having keyboard focus, refers to that option. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 
 ##### Listbox Popup
 
@@ -929,8 +929,8 @@ The example combobox on this page implements the following ARIA roles, states, a
 
 #### JavaScript and CSS Source Code
 
-- CSS: [select-only.css](css/select-only.css)
-- JavaScript: [select-only.js](js/select-only.js)
+- CSS: [select-only.css](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/css/select-only.css)
+- JavaScript: [select-only.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/select-only.js)
 
 #### HTML Source Code
 
@@ -946,7 +946,7 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example combobox implements the [combobox pattern](../combobox-pattern.html) using a grid for the suggested values popup.
+The following example combobox implements the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html) using a grid for the suggested values popup.
 
 In this example, users can specify the name of a fruit or vegetable by either typing a value in the box or choosing from the set of values presented in a grid popup. The popup becomes available after the textbox contains a character that matches the beginning of the name of one of the items in the set of value suggestions. Users may type any value in the textbox; this implementation does not limit input to values that are in the set of value suggestions.
 
@@ -954,11 +954,11 @@ The grid that presents suggested values has two columns. Each row of the grid re
 
 Similar examples include:
 
-- [Select-Only Combobox](combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
-- [Editable Combobox with Both List and Inline Autocomplete](combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
-- [Editable Combobox with List Autocomplete](combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
-- [Editable Combobox Without Autocomplete](combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
-- [Date Picker Combobox](combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Select-Only Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-select-only.html): A single-select combobox with no text input that is functionally similar to an HTML `select` element.
+- [Editable Combobox with Both List and Inline Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-both.html): An editable combobox that demonstrates the autocomplete behavior known as list with inline autocomplete.
+- [Editable Combobox with List Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-list.html): An editable combobox that demonstrates the autocomplete behavior known as list with manual selection.
+- [Editable Combobox Without Autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-autocomplete-none.html): An editable combobox that demonstrates the behavior associated with `aria-autocomplete=none`.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 #### Example
 
@@ -970,7 +970,7 @@ Browsers do not manage visibility of elements referenced by `aria-activedescenda
 
 #### Keyboard Support
 
-The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the combobox pattern.](../combobox-pattern.html#keyboard_interaction)
+The example combobox on this page implements the following keyboard interface. Other variations and options for the keyboard interface are described in the [Keyboard Interaction section of the combobox pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#keyboard_interaction)
 
 ##### Textbox
 
@@ -983,7 +983,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 ##### Grid Popup
 
-**NOTE:** When visual focus is in the grid, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to an element in the grid that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+**NOTE:** When visual focus is in the grid, DOM focus remains on the textbox and the value of `aria-activedescendant` on the textbox is set to a value that refers to an element in the grid that is visually indicated as focused. Where the following descriptions of keyboard commands mention focus, they are referring to the visual focus indicator. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 | Key | Function |
 | --- | --- |
@@ -999,7 +999,7 @@ The example combobox on this page implements the following keyboard interface. O
 
 #### Role, Property, State, and Tabindex Attributes
 
-The example comboboxes on this page implement the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the combobox pattern.](../combobox-pattern.html#roles_states_properties)
+The example comboboxes on this page implement the following ARIA roles, states, and properties. Information about other ways of applying ARIA roles, states, and properties is available in the [Roles, States, and Properties section of the combobox pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/combobox-pattern.html#roles_states_properties)
 
 ##### Textbox
 
@@ -1012,7 +1012,7 @@ The example comboboxes on this page implement the following ARIA roles, states, 
 |  | `id="string"` | `input[type="text"]` | Referenced by `for` attribute of `label` element to provide an accessible name. Recommended naming method for HTML input elements because clicking label focuses input. |
 |  | `aria-autocomplete="list"` | `input[type="text"]` | Indicates that the autocomplete behavior of the input is to suggest a list of possible values in a popup. |
 |  | `aria-controls="IDREF"` | `input[type="text"]` | Identifies the popup element that lists suggested values. |
-|  | `aria-activedescendant="IDREF"` | `input[type="text"]` | When a cell in the grid is visually indicated as having keyboard focus, refers to that cell. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="IDREF"` | `input[type="text"]` | When a cell in the grid is visually indicated as having keyboard focus, refers to that cell. When navigation keys, such as `Down Arrow`, are pressed, the JavaScript changes the value. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `input` element. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 
 ##### Grid Popup
 
@@ -1026,8 +1026,8 @@ The example comboboxes on this page implement the following ARIA roles, states, 
 
 #### JavaScript and CSS Source Code
 
-- CSS: [grid-combo.css](css/grid-combo.css)
-- JavaScript: [grid-combo.js](js/grid-combo.js), [grid-combo-example.js](js/grid-combo-example.js), [utils.js](../../../shared/js/utils.js)
+- CSS: [grid-combo.css](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/css/grid-combo.css)
+- JavaScript: [grid-combo.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/grid-combo.js), [grid-combo-example.js](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/js/grid-combo-example.js), [utils.js](https://www.w3.org/WAI/ARIA/shared/js/utils.js)
 
 #### HTML Source Code
 

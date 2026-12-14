@@ -19,8 +19,8 @@ Features needed to provide sufficient rotation control include:
 
 ## Examples
 
-- [Auto-Rotating Image Carousel with Buttons for Slide Control:](examples/carousel-1-prev-next.html) A basic image carousel that demonstrates the accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with buttons for previous and next slide.
-- [Auto-Rotating Image Carousel with Tabs for Slide Control:](examples/carousel-2-tablist.html) An image carousel that demonstrates accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with a set of tabs.
+- [Auto-Rotating Image Carousel with Buttons for Slide Control:](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/examples/carousel-1-prev-next.html) A basic image carousel that demonstrates the accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with buttons for previous and next slide.
+- [Auto-Rotating Image Carousel with Tabs for Slide Control:](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/examples/carousel-2-tablist.html) An image carousel that demonstrates accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with a set of tabs.
 
 ## Terms
 
@@ -41,24 +41,24 @@ The following terms are used to describe components of a carousel.
 
 - If the carousel has an auto-rotate feature, automatic slide rotation stops when any element in the carousel receives keyboard focus. It does not resume unless the user activates the rotation control.
 - `Tab` and `Shift` + `Tab`: Move focus through the interactive elements of the carousel as specified by the page tab sequence -- scripting for `Tab` is not necessary.
-- Button elements implement the keyboard interaction defined in the [button pattern](../button/button-pattern.html). Note: Activating the rotation control, next slide, and previous slide do not move focus, so users may easily repetitively activate them as many times as desired.
+- Button elements implement the keyboard interaction defined in the [button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html). Note: Activating the rotation control, next slide, and previous slide do not move focus, so users may easily repetitively activate them as many times as desired.
 - If present, the rotation control is the first element in the `Tab` sequence inside the carousel. It is essential that it precede the rotating content so it can be easily located.
-- If tab elements are used for slide picker controls, they implement the keyboard interaction defined in the [Tabs Pattern.](../tabs/tabs-pattern.html)
+- If tab elements are used for slide picker controls, they implement the keyboard interaction defined in the [Tabs Pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-pattern.html)
 
 ## WAI-ARIA Roles, States, and Properties
 
 This section describes the element composition for three styles of carousels:
 
 - Basic: Has rotation, previous slide, and next slide controls but no slide picker controls.
-- Tabbed: Has basic controls plus a single tab stop for slide picker controls implemented using the [tabs pattern.](../tabs/tabs-pattern.html)
-- Grouped: Has basic controls plus a series of tab stops in a group of slide picker controls where each control implements the [button pattern.](../button/button-pattern.html) Because each slide selector button adds an element to the page tab sequence, this style is the least friendly for keyboard users.
+- Tabbed: Has basic controls plus a single tab stop for slide picker controls implemented using the [tabs pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-pattern.html)
+- Grouped: Has basic controls plus a series of tab stops in a group of slide picker controls where each control implements the [button pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html) Because each slide selector button adds an element to the page tab sequence, this style is the least friendly for keyboard users.
 
 ### Basic carousel elements
 
-- A carousel container element that encompasses all components of the carousel, including both carousel controls and slides, has either role [region](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#region) or role [group.](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#group) The most appropriate role for the carousel container depends on the information architecture of the page. See the [Landmark Regions Practice](../../practices/landmark-regions/landmark-regions-practice.html) to determine whether the carousel warrants being designated as a landmark region.
+- A carousel container element that encompasses all components of the carousel, including both carousel controls and slides, has either role [region](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#region) or role [group.](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#group) The most appropriate role for the carousel container depends on the information architecture of the page. See the [Landmark Regions Practice](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/landmark-regions-practice.html) to determine whether the carousel warrants being designated as a landmark region.
 - The carousel container has the [aria-roledescription](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-roledescription) property set to `carousel`.
 - If the carousel has a visible label, its accessible label is provided by the property [aria-labelledby](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-labelledby) on the carousel container set to the ID of the element containing the visible label. Otherwise, an accessible label is provided by the property [aria-label](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-label) set on the carousel container. Note that since the `aria-roledescription` is set to "carousel", the label does not contain the word "carousel".
-- The rotation control, next slide control, and previous slide control are either native button elements (recommended) or implement the [button pattern](../button/button-pattern.html).
+- The rotation control, next slide control, and previous slide control are either native button elements (recommended) or implement the [button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html).
 - The rotation control has an accessible label provided by either its inner text or [aria-label](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-label). The label changes to match the action the button will perform, e.g., "Stop slide rotation" or "Start slide rotation". A label that changes when the button is activated clearly communicates both that slide content can change automatically and when it is doing so. Note that since the label changes, the rotation control does not have any states, e.g., `aria-pressed`, specified.
 - Each slide container has role [group](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#group) with the property [aria-roledescription](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-roledescription) set to `slide`.
 - Each slide has an accessible name:
@@ -75,11 +75,11 @@ This section describes the element composition for three styles of carousels:
 The structure of a tabbed carousel is the same as a basic carousel except that:
 
 - Each slide container has role [tabpanel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#tabpanel) in lieu of `group`, and it does not have the `aria-roledescription` property.
-- It has slide picker controls implemented using the [tabs pattern](../tabs/tabs-pattern.html) where:
+- It has slide picker controls implemented using the [tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-pattern.html) where:
   - Each control is a `tab` element, so activating a tab displays the slide associated with that tab.
   - The accessible name of each `tab` indicates which slide it will display by including the name or number of the slide, e.g., "Slide 3". Slide names are preferable if each slide has a unique name.
   - The set of controls is grouped in a `tablist` element with an accessible name provided by the value of [aria-label](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-label) that identifies the purpose of the tabs, e.g., "Choose slide to display."
-  - The `tab`, `tablist`, and `tabpanel` implement the properties specified in the [tabs pattern](../tabs/tabs-pattern.html).
+  - The `tab`, `tablist`, and `tabpanel` implement the properties specified in the [tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-pattern.html).
 
 ### Grouped Carousel Elements
 
@@ -87,7 +87,7 @@ A grouped carousel has the same structure as a basic carousel, but it also inclu
 
 - The set of slide picker controls is contained in an element with role [group](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#group).
 - The group containing the picker controls has an accessible label provided by the value of [aria-label](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-label) that identifies the purpose of the controls, e.g., "Choose slide to display."
-- Each picker control is a native button element (recommended) or implements the [button pattern.](../button/button-pattern.html)
+- Each picker control is a native button element (recommended) or implements the [button pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html)
 - The accessible name of each picker button matches the name of the slide it displays. One technique for accomplishing this is to set [aria-labelledby](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-labelledby) to a value that references the slide `group` element.
 - The picker button representing the currently displayed slide has the property [aria-disabled](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/#aria-disabled) set to `true`. Note: `aria-disabled` is preferable to the HTML `disabled` attribute because this is a circumstance where screen reader users benefit from the disabled button being included in the page `Tab` sequence.
 
@@ -101,11 +101,11 @@ A grouped carousel has the same structure as a basic carousel, but it also inclu
 
 #### About This Example
 
-The following example implementation of the [Carousel Pattern](../carousel-pattern.html) demonstrates features of the pattern that are essential to accessibility for carousels that automatically start rotating when the page loads. For instance, rotation stops when users either move focus into the carousel or hover the mouse over carousel content, and users can manually control which slide is displayed with previous and next slide buttons. The accessibility features section that follows the example describes these features in detail.
+The following example implementation of the [Carousel Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel-pattern.html) demonstrates features of the pattern that are essential to accessibility for carousels that automatically start rotating when the page loads. For instance, rotation stops when users either move focus into the carousel or hover the mouse over carousel content, and users can manually control which slide is displayed with previous and next slide buttons. The accessibility features section that follows the example describes these features in detail.
 
 Similar examples include:
 
-- [Auto-Rotating Image Carousel with Tabs for Slide Control:](carousel-2-tablist.html) An image carousel that demonstrates accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with a set of tabs.
+- [Auto-Rotating Image Carousel with Tabs for Slide Control:](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/carousel-2-tablist.html) An image carousel that demonstrates accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with a set of tabs.
 
 #### Example Options
 
@@ -209,8 +209,8 @@ When automatic rotation is turned off, the carousel slide content is included in
 
 #### JavaScript and CSS Source Code
 
-- CSS: [carousel-prev-next.css](css/carousel-prev-next.css)
-- JavaScript: [carousel-prev-next.js](js/carousel-prev-next.js)
+- CSS: [carousel-prev-next.css](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/css/carousel-prev-next.css)
+- JavaScript: [carousel-prev-next.js](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/js/carousel-prev-next.js)
 
 #### HTML Source Code
 
@@ -226,11 +226,11 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example implementation of the [Carousel Pattern](../carousel-pattern.html) demonstrates features of the pattern that are essential to accessibility for carousels that automatically start rotating when the page loads. This example also illustrates how to use the [tabs pattern](../../tabs/tabs-pattern.html) to provide users with a way to skip slides in the sequence by directly choosing which one to view. Navigation among slides is provided by a series of circular buttons that function as tabs and are rendered over the rotating slides. Automatic rotation stops when users move focus to any control or link in the carousel or hover the mouse over carousel content. The accessibility features section that follows the example describes these aspects of the design in detail.
+The following example implementation of the [Carousel Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel-pattern.html) demonstrates features of the pattern that are essential to accessibility for carousels that automatically start rotating when the page loads. This example also illustrates how to use the [tabs pattern](https://www.w3.org/WAI/ARIA/apg/tabs/tabs-pattern.html) to provide users with a way to skip slides in the sequence by directly choosing which one to view. Navigation among slides is provided by a series of circular buttons that function as tabs and are rendered over the rotating slides. Automatic rotation stops when users move focus to any control or link in the carousel or hover the mouse over carousel content. The accessibility features section that follows the example describes these aspects of the design in detail.
 
 Similar examples include:
 
-- [Auto-Rotating Image Carousel with Buttons for Slide Control:](carousel-1-prev-next.html) A basic image carousel that demonstrates the accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with buttons for previous and next slide.
+- [Auto-Rotating Image Carousel with Buttons for Slide Control:](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/carousel-1-prev-next.html) A basic image carousel that demonstrates the accessibility features necessary for carousels that rotate automatically on page load and also enables users to choose which slide is displayed with buttons for previous and next slide.
 
 #### Example Options
 
@@ -351,7 +351,7 @@ Note that making a tab panel live is not recommended for typical tabs. In the ca
 |  | `aria-label="Slide X"` | `button` | Provides an accessible name for the tab. |
 |  | `aria-selected="true"` | `button` | Indicates the tab control is activated and its associated panel is displayed. Set when a tab receives focus. |
 |  | `aria-selected="false"` | `button` | Indicates the tab control is not active and its associated panel is **NOT** displayed. Set for all tab elements in the tab set except the for the tab associated with the currently displayed slide. |
-|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected tab is in the page `Tab` sequence. Since the tab element is an HTML `button`, the tabindex attribute is removed when a tab is selected (activated) rather than setting `tabindex="0"`. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected tab is in the page `Tab` sequence. Since the tab element is an HTML `button`, the tabindex attribute is removed when a tab is selected (activated) rather than setting `tabindex="0"`. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-controls="IDREF"` | `button` | Refers to the `tabpanel` element associated with the tab. |
 | `tabpanel` |  | `div` | Indicates the element serves as a `tabpanel` that is controlled by its associated tab element. Is hidden unless its associated `tab` control is activated. |
 |  | `aria-roledescription="slide"` | `div` | Informs assistive technologies to identify the element as a "slide" rather than as a "tabpanel". Affects how assistive technologies render the role but does not affect assistive technology functionality. NOTE: The `aria-roledescription` value is defined using the language of the page and should be localized by the author. |
@@ -359,8 +359,8 @@ Note that making a tab panel live is not recommended for typical tabs. In the ca
 
 #### JavaScript and CSS Source Code
 
-- CSS: [carousel-tablist.css](css/carousel-tablist.css)
-- JavaScript: [carousel-tablist.js](js/carousel-tablist.js)
+- CSS: [carousel-tablist.css](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/css/carousel-tablist.css)
+- JavaScript: [carousel-tablist.js](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/js/carousel-tablist.js)
 
 #### HTML Source Code
 

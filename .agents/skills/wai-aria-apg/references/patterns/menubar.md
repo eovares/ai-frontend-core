@@ -4,7 +4,7 @@
 
 ## About This Pattern
 
-A [menu](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#menu) is a widget that offers a list of choices to the user, such as a set of actions or functions. Menu widgets behave like native operating system menus, such as the menus that pull down from the menubars commonly found at the top of many desktop application windows. A menu is usually opened, or made visible, by activating a [menu button](../menu-button/menu-button-pattern.html), choosing an item in a menu that opens a sub menu, or by invoking a command, such as `Shift` + `F10` in Windows, that opens a context specific menu. When a user activates a choice in a menu, the menu usually closes unless the choice opened a submenu.
+A [menu](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#menu) is a widget that offers a list of choices to the user, such as a set of actions or functions. Menu widgets behave like native operating system menus, such as the menus that pull down from the menubars commonly found at the top of many desktop application windows. A menu is usually opened, or made visible, by activating a [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-pattern.html), choosing an item in a menu that opens a sub menu, or by invoking a command, such as `Shift` + `F10` in Windows, that opens a context specific menu. When a user activates a choice in a menu, the menu usually closes unless the choice opened a submenu.
 
 A menu that is visually persistent is a [menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#menubar). A menubar is typically horizontal and is often used to create a menu bar similar to those found near the top of the window in many desktop applications, offering the user quick access to a consistent set of commands.
 
@@ -12,8 +12,8 @@ A common convention for indicating that a menu item launches a dialog box is to 
 
 ## Examples
 
-- [Editor Menubar Example](examples/menubar-editor.html): Demonstrates menu radios and menu checkboxes in submenus of a menubar that provides text formatting commands for a text field.
-- [Navigation Menubar Example](examples/menubar-navigation.html): Demonstrates a menubar that provides site navigation.
+- [Editor Menubar Example](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/examples/menubar-editor.html): Demonstrates menu radios and menu checkboxes in submenus of a menubar that provides text formatting commands for a text field.
+- [Navigation Menubar Example](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/examples/menubar-navigation.html): Demonstrates a menubar that provides site navigation.
 
 ## Keyboard Interaction
 
@@ -30,7 +30,7 @@ When reading the following descriptions, also keep in mind that:
 3. Submenus, also known as popup menus, are elements with role `menu`.
 4. Except where noted, menus opened from a menubutton behave the same as menus opened from a menubar.
 
-When a `menu` opens, or when a `menubar` receives focus, keyboard focus is placed on the first item. Because `menubar` and `menu` elements are composite widgets as described in the practice for [Keyboard Navigation Inside Components](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_general_within), `Tab` and `Shift` + `Tab` do not move focus among the items in the menu. Instead, the keyboard commands described in this section enable users to move focus among the elements in a `menubar` or `menu`.
+When a `menu` opens, or when a `menubar` receives focus, keyboard focus is placed on the first item. Because `menubar` and `menu` elements are composite widgets as described in the practice for [Keyboard Navigation Inside Components](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_general_within), `Tab` and `Shift` + `Tab` do not move focus among the items in the menu. Instead, the keyboard commands described in this section enable users to move focus among the elements in a `menubar` or `menu`.
 
 - `Tab` and `Shift` + `Tab`:
   - Move focus into a `menubar`:
@@ -93,7 +93,7 @@ When a `menu` opens, or when a `menubar` receives focus, keyboard focus is place
   - Is the sibling element immediately following its parent `menuitem`.
 - A parent menuitem has [aria-haspopup](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#aria-haspopup) set to either `menu` or `true`.
 - A parent menuitem has [aria-expanded](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#aria-expanded) set to `false` when its child menu is not visible and set to `true` when the child menu is visible.
-- One of the following approaches is used to enable scripts to move focus among items in a menu as described in the practice for [Keyboard Navigation Inside Components](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_general_within):
+- One of the following approaches is used to enable scripts to move focus among items in a menu as described in the practice for [Keyboard Navigation Inside Components](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_general_within):
   - The menu container has `tabindex` set to `-1` or `0` and [aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#aria-activedescendant) set to the ID of the focused item.
   - Each item in the menu has `tabindex` set to `-1`, except in a menubar, where the first item has `tabindex` set to `0`.
 - When a [menuitemcheckbox](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#menuitemcheckbox) or [menuitemradio](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#menuitemradio) is checked, [aria-checked](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#aria-checked) is set to `true`.
@@ -121,12 +121,12 @@ If [aria-owns](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#aria-owns) is s
 
 #### About This Example
 
-The following example demonstrates using the [Menubar Pattern](../menu-and-menubar-pattern.html) to provide access to editing actions for a text area. Each item in the menubar identifies a category of text formatting actions that can be executed from its submenu. The submenus demonstrate `menuitemradio` and `menuitemcheckbox` elements.
+The following example demonstrates using the [Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-and-menubar-pattern.html) to provide access to editing actions for a text area. Each item in the menubar identifies a category of text formatting actions that can be executed from its submenu. The submenus demonstrate `menuitemradio` and `menuitemcheckbox` elements.
 
 Similar examples include:
 
-- [Toolbar Example](../../toolbar/examples/toolbar.html): A text formatting toolbar that uses roving tabindex to manage focus and contains several types of controls, including toggle buttons, radio buttons, a menu button, a spin button, a checkbox, and a link.
-- [Navigation Menubar Example](menubar-navigation.html): A menubar that presents site navigation menus.
+- [Toolbar Example](https://www.w3.org/WAI/ARIA/apg/toolbar/examples/toolbar.html): A text formatting toolbar that uses roving tabindex to manage focus and contains several types of controls, including toggle buttons, radio buttons, a menu button, a spin button, a checkbox, and a link.
+- [Navigation Menubar Example](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menubar-navigation.html): A menubar that presents site navigation menus.
 
 #### Example
 
@@ -220,11 +220,11 @@ Four score and seven years ago our fathers brought forth on this continent a new
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `menubar` |  | `ul` | Identifies the element as a `menubar` container for a set of `menuitem` elements. The menubar element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `menubar` |  | `ul` | Identifies the element as a `menubar` container for a set of `menuitem` elements. The menubar element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-label="string"` | `ul` | Defines an accessible name for the `menubar`. Helps assistive technology users understand the purpose of the menubar and distinguish it from any other menubars or similar elements on the page. |
 | `menuitem` |  | `span` | Identifies the element as a menu item within the menubar. Accessible name comes from the text content. |
 |  | `tabindex="-1"` | `span` | Makes the `menuitem` element keyboard focusable but **not** part of the `Tab` sequence of the page. |
-|  | `tabindex="0"` | `span` | Makes the `menuitem` element keyboard focusable and part of the `tab` sequence of the page. Only one `menuitem` in the `menubar` has `tabindex="0"`. When the page loads, the first item in the menubar has `tabindex="0"`. Focus is managed using the practice for [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `span` | Makes the `menuitem` element keyboard focusable and part of the `tab` sequence of the page. Only one `menuitem` in the `menubar` has `tabindex="0"`. When the page loads, the first item in the menubar has `tabindex="0"`. Focus is managed using the practice for [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-haspopup="true"` | `span` | Indicates that the `menuitem` has a submenu. |
 |  | `aria-expanded="true"` | `span` | Indicates the submenu is open. The visual appearance of the expanded state is synchronized with the `aria-expanded` value using CSS attribute selectors and hidden from screen readers with `aria-hidden="true"`. |
 |  | `aria-expanded="false"` | `span` | Indicates the submenu is closed. The visual appearance of the expanded state is synchronized with the `aria-expanded` value using CSS attribute selectors and hidden from screen readers with `aria-hidden="true"`. |
@@ -234,7 +234,7 @@ Four score and seven years ago our fathers brought forth on this continent a new
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `menu` |  | `ul` | Identifies the element as a menu container for a set of menu items. The menu element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `menu` |  | `ul` | Identifies the element as a menu container for a set of menu items. The menu element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-label="string"` | `ul` | Defines an accessible name for the `menu`. |
 | `menuitem` |  | `li` | Identifies the element as an item in the submenu. Accessible name comes from the text content. |
 |  | `tabindex="-1"` | `li` | Makes the item focusable but **not** part of the page `tab` sequence. |
@@ -262,9 +262,9 @@ Four score and seven years ago our fathers brought forth on this continent a new
 
 #### JavaScript and CSS Source Code
 
-- CSS: [menubar-editor.css](css/menubar-editor.css)
-- JavaScript: [menubar-editor.js](js/menubar-editor.js)
-- JavaScript: [style-manager.js](js/style-manager.js)
+- CSS: [menubar-editor.css](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/css/menubar-editor.css)
+- JavaScript: [menubar-editor.js](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/js/menubar-editor.js)
+- JavaScript: [style-manager.js](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/js/style-manager.js)
 
 #### HTML Source Code
 
@@ -282,18 +282,18 @@ To copy the following HTML code, please open it in CodePen.
 
 ##### Caution!
 
-Before considering use of the [Menubar Pattern](../menu-and-menubar-pattern.html) for site navigation, it is important to understand:
+Before considering use of the [Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-and-menubar-pattern.html) for site navigation, it is important to understand:
 
 - The `menubar` pattern requires complex functionality that is unnecessary for typical site navigation that is styled to look like a menubar with expandable sections or fly outs.
-- A pattern more suited for typical site navigation with expandable groups of links is the [Disclosure Pattern](../../disclosure/disclosure-pattern.html). For an example, see [Example Disclosure Navigation Menu](../../disclosure/examples/disclosure-navigation.html).
+- A pattern more suited for typical site navigation with expandable groups of links is the [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/disclosure/disclosure-pattern.html). For an example, see [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/disclosure/examples/disclosure-navigation.html).
 
-The following implementation of the [Menubar Pattern](../menu-and-menubar-pattern.html) demonstrates how a menubar can provide navigation menus. The parent menu items in the menubar represent a section of a mythical university web site and open a submenu containing menu items that link to pages within that section. The navigation system it illustrates is comparable to the navigation illustrated in the [Example Disclosure Navigation Menu](../../disclosure/examples/disclosure-navigation.html). As noted above, the disclosure pattern is better suited for most web sites because few sites need the additional keyboard functionality required to support the ARIA `menubar` and `menu` roles.
+The following implementation of the [Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-and-menubar-pattern.html) demonstrates how a menubar can provide navigation menus. The parent menu items in the menubar represent a section of a mythical university web site and open a submenu containing menu items that link to pages within that section. The navigation system it illustrates is comparable to the navigation illustrated in the [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/disclosure/examples/disclosure-navigation.html). As noted above, the disclosure pattern is better suited for most web sites because few sites need the additional keyboard functionality required to support the ARIA `menubar` and `menu` roles.
 
 Similar examples include:
 
-- [Editor Menubar Example](menubar-editor.html): Example of a menubar that presents text styling actions similar to an editor application.
-- [Example Disclosure Navigation Menu](../../disclosure/examples/disclosure-navigation.html): Navigation menus implemented as simple drop down lists of links that are shown and hidden using disclosure buttons.
-- [Example Disclosure Navigation Menu with Top-Level Links](../../disclosure/examples/disclosure-navigation-hybrid.html)
+- [Editor Menubar Example](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menubar-editor.html): Example of a menubar that presents text styling actions similar to an editor application.
+- [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/disclosure/examples/disclosure-navigation.html): Navigation menus implemented as simple drop down lists of links that are shown and hidden using disclosure buttons.
+- [Example Disclosure Navigation Menu with Top-Level Links](https://www.w3.org/WAI/ARIA/apg/disclosure/examples/disclosure-navigation-hybrid.html)
 
 #### Example
 
@@ -369,11 +369,11 @@ Mythical University footer information
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `menubar` |  | `ul` | Identifies the element as a `menubar` container for a set of `menuitem` elements. The menubar element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `menubar` |  | `ul` | Identifies the element as a `menubar` container for a set of `menuitem` elements. The menubar element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-label="string"` | `ul` | Defines an accessible name for the `menubar`. Helps assistive technology users understand the purpose of the menubar and distinguish it from any other menubars or similar elements on the page. |
 | `menuitem` |  | `a` | Identifies the element as a menu item. The accessible name is calculated from the text content of the `a` element. |
 |  | `tabindex="-1"` | `a` | Makes the `a` element keyboard focusable, but **not** part of the tab sequence. |
-|  | `tabindex="0"` | `a` | Includes the element in the `Tab` sequence. Only one menubar item has `tabindex="0"`. On page load, the first menubar item has `tabindex="0"`. Focus is managed using the practice for [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `a` | Includes the element in the `Tab` sequence. Only one menubar item has `tabindex="0"`. On page load, the first menubar item has `tabindex="0"`. Focus is managed using the practice for [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-current="page"` | `a` | Identifies the link URL has the same URL as the web page. If the link URL is not the same, the attribute is removed. Menu items in the menubar in the path to the current page menu item are given a `title` attribute with the text content of "Contains current page link" to indicate to screen reader users the menu item contains the current page link. |
 |  | `aria-haspopup="true"` | `a` | Indicates the menuitem has a submenu. |
 |  | `aria-expanded="true"` | `a` | Indicates the submenu is open. |
@@ -395,8 +395,8 @@ Mythical University footer information
 
 #### JavaScript and CSS Source Code
 
-- CSS: [menubar-navigation.css](css/menubar-navigation.css)
-- JavaScript: [menubar-navigation.js](js/menubar-navigation.js)
+- CSS: [menubar-navigation.css](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/css/menubar-navigation.css)
+- JavaScript: [menubar-navigation.js](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/js/menubar-navigation.js)
 
 #### HTML Source Code
 

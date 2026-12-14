@@ -4,7 +4,7 @@
 
 ## About This Pattern
 
-A multi-thumb slider implements the [Slider Pattern](../slider/slider-pattern.html) but includes two or more thumbs, often on a single rail. Each thumb sets one of the values in a group of related values. For example, in a product search, a two-thumb slider could be used to enable users to set the minimum and maximum price limits for the search. In many two-thumb sliders, the thumbs are not allowed to pass one another, such as when the slider sets the minimum and maximum values for a range. For example, in a price range selector, the maximum value of the thumb that sets the lower end of the range is limited by the current value of the thumb that sets the upper end of the range. Conversely, the minimum value of the upper end thumb is limited by the current value of the lower end thumb. However, in some multi-thumb sliders, each thumb sets a value that does not depend on the other thumb values.
+A multi-thumb slider implements the [Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-pattern.html) but includes two or more thumbs, often on a single rail. Each thumb sets one of the values in a group of related values. For example, in a product search, a two-thumb slider could be used to enable users to set the minimum and maximum price limits for the search. In many two-thumb sliders, the thumbs are not allowed to pass one another, such as when the slider sets the minimum and maximum values for a range. For example, in a price range selector, the maximum value of the thumb that sets the lower end of the range is limited by the current value of the thumb that sets the upper end of the range. Conversely, the minimum value of the upper end thumb is limited by the current value of the lower end thumb. However, in some multi-thumb sliders, each thumb sets a value that does not depend on the other thumb values.
 
 ### Warning
 
@@ -12,11 +12,11 @@ Some users of touch-based assistive technologies may experience difficulty utili
 
 ## Example
 
-[Horizontal Multi-Thumb Slider Example](examples/slider-multithumb.html): Demonstrates a two-thumb slider for picking a price range for a hotel reservation.
+[Horizontal Multi-Thumb Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/examples/slider-multithumb.html): Demonstrates a two-thumb slider for picking a price range for a hotel reservation.
 
 ## Keyboard Interaction
 
-- Each thumb is in the page tab sequence and has the keyboard interactions described in the [Slider Pattern](../slider/slider-pattern.html#keyboard_interaction).
+- Each thumb is in the page tab sequence and has the keyboard interactions described in the [Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-pattern.html#keyboard_interaction).
 - The tab order remains constant regardless of thumb value and visual position within the slider. For example, if the value of a thumb changes such that it moves past one of the other thumbs, the tab order does not change.
 
 ## WAI-ARIA Roles, States, and Properties
@@ -44,14 +44,14 @@ Some users of touch-based assistive technologies may experience difficulty utili
 
 Some users of touch-based assistive technologies may experience difficulty utilizing widgets that implement this slider pattern because the gestures their assistive technology provides for operating sliders may not yet generate the necessary output. To change the slider value, touch-based assistive technologies need to respond to user gestures for increasing and decreasing the value by synthesizing key events. This is a new convention that may not be fully implemented by some assistive technologies. Authors should fully test slider widgets using assistive technologies on devices where touch is a primary input mechanism before considering incorporation into production systems.
 
-The following example of the [Multi-Thumb Slider Pattern](../slider-multithumb-pattern.html) demonstrates an input for setting a pair of values that represent a range. This example enables users to specify a price range for a hotel reservation by moving the two arrows (thumbs) that represent the minimum and maximum price.
+The following example of the [Multi-Thumb Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb-pattern.html) demonstrates an input for setting a pair of values that represent a range. This example enables users to specify a price range for a hotel reservation by moving the two arrows (thumbs) that represent the minimum and maximum price.
 
 Similar examples include:
 
-- [Color Viewer Slider Example](../../slider/examples/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
-- [Vertical Temperature Slider Example](../../slider/examples/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
-- [Rating Slider Example](../../slider/examples/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum value of a rating input for a five star rating scale.
-- [Media Seek Slider Example](../../slider/examples/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
+- [Color Viewer Slider Example](https://www.w3.org/WAI/ARIA/apg/slider/examples/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
+- [Vertical Temperature Slider Example](https://www.w3.org/WAI/ARIA/apg/slider/examples/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
+- [Rating Slider Example](https://www.w3.org/WAI/ARIA/apg/slider/examples/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum value of a rating input for a five star rating scale.
+- [Media Seek Slider Example](https://www.w3.org/WAI/ARIA/apg/slider/examples/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
 
 #### Example
 
@@ -92,8 +92,8 @@ Similar examples include:
 
 #### JavaScript and CSS Source Code
 
-- CSS: [slider-multithumb.css](css/slider-multithumb.css)
-- JavaScript: [slider-multithumb.js](js/slider-multithumb.js)
+- CSS: [slider-multithumb.css](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/css/slider-multithumb.css)
+- JavaScript: [slider-multithumb.js](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/js/slider-multithumb.js)
 
 #### HTML Source Code
 

@@ -3,12 +3,12 @@
   "repository": "https://github.com/w3c/aria-practices.git",
   "commit": "f14b2490a6728cda85fd7feafbd148b3c3eaf038",
   "files": {
-    "grid-and-table-properties.md": "e4f1cb75fd8999b5da911c42ec1d11097cc6a99d2e264d7896b6adbbac805243",
+    "grid-and-table-properties.md": "4aa15d2ba83005b47e479e6e2fe120fa7ad7ba8a3da0f6fd65fc67d42d1fb461",
     "hiding-semantics.md": "b5749c20dab1b59dd00506e903fbf184e8b8051915707015eaa8cbb0af357c0c",
-    "keyboard-interface.md": "5858beba47ed7e7117314f9b6f712e53ea5f0f752d6fea460120f1b95014dd29",
-    "landmark-regions.md": "936be0d7a2cdc5688f4abc8692a1791f30b677523b8bea0fee8048a7c521b951",
-    "names-and-descriptions.md": "c7ea0b8377378da09eb0fd7fe2fad50a20cfa9631379c48a9773c5b130cd91ef",
-    "range-related-properties.md": "0129e29e723b0b98947bcc281a61e36a500094cb342574ae1ad2408f86acb0b8",
+    "keyboard-interface.md": "6650e8db9483ec8d134eb458b5dd3e5314e66f8f1165488f4213c111a2644c24",
+    "landmark-regions.md": "4552090256d66dc7f159f0cc10a3059b3242546b72f28413a3479ba444a589b7",
+    "names-and-descriptions.md": "53924f57dcf9a18e4860765ad57748f1b2bc7a6b2915cc9239fe3328b90c8b03",
+    "range-related-properties.md": "ac5cf07c6ce735f4dc4feca1ed13b0395bcb43e4f8d35a8cf544a3421b83c471",
     "read-me-first.md": "9a840becc9eaa1e2f006067f9078eec619bd5dc9aedcb9e78eaf8e17eba46833",
     "structural-roles.md": "37603e063716ca7659f59b9c2d4efb4b054dae38b6ef2e638043d045325c9ec0"
   }

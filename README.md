@@ -252,4 +252,4 @@ python3 .agents/scripts/agents-manager.py info <name>
 
 ## License
 
-This project is licensed under the terms described in the [LICENSE](./LICENSE) file.
+This project is licensed under the terms described in the [LICENSE](./LICENSE.md) file.

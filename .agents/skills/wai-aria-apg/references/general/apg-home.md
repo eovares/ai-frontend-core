@@ -4,16 +4,16 @@
 
 Learn to use the accessibility semantics defined by the Accessible Rich Internet Application (ARIA) specification to create accessible web experiences. This guide describes how to apply accessibility semantics to common design patterns and widgets. It provides design patterns and functional examples complemented by in-depth guidance for fundamental practices.
 
-[View Patterns](patterns/patterns.html)[Image: A laptop screen fills with an accessibility icon and emits a checkmark.]
+[View Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/patterns.html)[Image: A laptop screen fills with an accessibility icon and emits a checkmark.]
 
 ## APG Resources
 
 Building blocks that help you make the web accessible
 
-- Design Patterns and Examples Learn how to make accessible web components and widgets with ARIA roles, states and properties and by implementing keyboard support. One or more ways of implementing each pattern is demonstrated with a functional example. [Learn More](patterns/patterns.html) [Image: A menagerie of widgets.]
-- Use ARIA Landmarks Learn how to use HTML sectioning elements and ARIA landmark roles to make it easy for assistive technology users to understand the meaning of the layout of a page. [Learn More](practices/landmark-regions/landmark-regions-practice.html) [Image: A document flies apart into chunks.]
-- Providing Accessible Names and Descriptions Providing elements with accessible names and, where appropriate, accessible descriptions is one of the most important responsibilities authors have when developing accessible web experiences. [Learn More](practices/names-and-descriptions/names-and-descriptions-practice.html) [Image: Indicators delve inside a document.]
-- And So Much More... Learn about other fundamental practices related to correctly using accessibility semantics, developing keyboard interfaces, and more. [Learn More](practices/practices.html) [Image: A box with an accessibility label is chock full of widgets and document bits.]
+- Design Patterns and Examples Learn how to make accessible web components and widgets with ARIA roles, states and properties and by implementing keyboard support. One or more ways of implementing each pattern is demonstrated with a functional example. [Learn More](https://www.w3.org/WAI/ARIA/apg/patterns/patterns.html) [Image: A menagerie of widgets.]
+- Use ARIA Landmarks Learn how to use HTML sectioning elements and ARIA landmark roles to make it easy for assistive technology users to understand the meaning of the layout of a page. [Learn More](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/landmark-regions-practice.html) [Image: A document flies apart into chunks.]
+- Providing Accessible Names and Descriptions Providing elements with accessible names and, where appropriate, accessible descriptions is one of the most important responsibilities authors have when developing accessible web experiences. [Learn More](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/names-and-descriptions-practice.html) [Image: Indicators delve inside a document.]
+- And So Much More... Learn about other fundamental practices related to correctly using accessibility semantics, developing keyboard interfaces, and more. [Learn More](https://www.w3.org/WAI/ARIA/apg/practices/practices.html) [Image: A box with an accessibility label is chock full of widgets and document bits.]
 
 ## Get Involved
 

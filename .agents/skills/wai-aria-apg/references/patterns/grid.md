@@ -6,21 +6,21 @@
 
 A [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#grid) widget is a container that enables users to navigate the information or interactive elements it contains using directional navigation keys, such as arrow keys, `Home`, and `End`. As a generic container widget that offers flexible keyboard navigation, it can serve a wide variety of needs. It can be used for purposes as simple as grouping a collection of checkboxes or navigation links or as complex as creating a full-featured spreadsheet application. While the words "row" and "column" are used in the names of WAI-ARIA attributes and by assistive technologies when describing and presenting the logical structure of elements with the `grid` role, using the `grid` role on an element does not necessarily imply that its visual presentation is tabular.
 
-When presenting content that is tabular, consider the following factors when choosing between implementing this `grid` pattern or the [table](../table/table-pattern.html) pattern.
+When presenting content that is tabular, consider the following factors when choosing between implementing this `grid` pattern or the [table](https://www.w3.org/WAI/ARIA/apg/patterns/table/table-pattern.html) pattern.
 
 - A `grid` is a composite widget so it:
   - Always contains multiple focusable elements.
   - Only one of the focusable elements contained by the grid is included in the page tab sequence.
-  - Requires the author to provide code that [manages focus movement inside it](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_general_within).
+  - Requires the author to provide code that [manages focus movement inside it](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_general_within).
 - All focusable elements contained in a table are included in the page tab sequence.
 
 Uses of the `grid` pattern broadly fall into two categories: presenting tabular information (data grids) and grouping other widgets (layout grids). Even though both data grids and layout grids employ the same ARIA roles, states, and properties, differences in their content and purpose surface factors that are important to consider in keyboard interaction design. To address these factors, the following two sections describe separate keyboard interaction patterns for data and layout grids.
 
 ## Examples
 
-- [Layout Grid Examples](examples/layout-grids.html): Three example implementations of grids that are used to lay out widgets, including a collection of navigation links, a message recipients list, and a set of search results.
-- [Data Grid Examples](examples/data-grids.html): Three example implementations of grid that include features relevant to presenting tabular information, such as content editing, sort, and column hiding.
-- [Advanced Data Grid Example](examples/advanced-data-grid.html): Example of a grid with behaviors and features similar to a typical spreadsheet, including cell and row selection.
+- [Layout Grid Examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/examples/layout-grids.html): Three example implementations of grids that are used to lay out widgets, including a collection of navigation links, a message recipients list, and a set of search results.
+- [Data Grid Examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/examples/data-grids.html): Three example implementations of grid that include features relevant to presenting tabular information, such as content editing, sort, and column hiding.
+- [Advanced Data Grid Example](https://www.w3.org/WAI/ARIA/apg/patterns/grid/examples/advanced-data-grid.html): Example of a grid with behaviors and features similar to a typical spreadsheet, including cell and row selection.
 
 ## Data Grids For Presenting Tabular Information
 
@@ -61,7 +61,7 @@ If a grid supports selection of cells, rows, or columns, the following keys are 
 
 ##### Note
 
-See [Key Assignment Conventions for Common Functions](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_common_conventions) for cut, copy, and paste key assignments.
+See [Key Assignment Conventions for Common Functions](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_common_conventions) for cut, copy, and paste key assignments.
 
 ## Layout Grids for Grouping Widgets
 
@@ -69,7 +69,7 @@ The `grid` pattern can be used to group a set of interactive elements, such as l
 
 Unlike grids used to present data, A `grid` used for layout does not necessarily have header cells for labelling rows or columns and might contain only a single row or a single column. Even if it has multiple rows and columns, it may present a single, logically homogenous set of elements. For example, a list of recipients for a message may be a grid where each cell contains a link that represents a recipient. The grid may initially have a single row but then wrap into multiple rows as recipients are added. In such circumstances, grid navigation keys may also wrap so the user can read the list from beginning to end by pressing either `Right Arrow` or `Down Arrow`. While This type of focus movement wrapping can be very helpful in a layout grid, it would be disorienting if used in a data grid, especially for users of assistive technologies.
 
-Because arrow keys are used to move focus inside of a `grid`, a `grid` is both easier to build and use if the components it contains do not require the arrow keys to operate. If a cell contains an element like a [listbox](../listbox/listbox-pattern.html), then an extra key command to focus and activate the listbox is needed as well as a command for restoring the grid navigation functionality. Approaches to supporting this need are described in the section on [Editing and Navigating Inside a Cell](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#gridNav_inside).
+Because arrow keys are used to move focus inside of a `grid`, a `grid` is both easier to build and use if the components it contains do not require the arrow keys to operate. If a cell contains an element like a [listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/listbox-pattern.html), then an extra key command to focus and activate the listbox is needed as well as a command for restoring the grid navigation functionality. Approaches to supporting this need are described in the section on [Editing and Navigating Inside a Cell](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#gridNav_inside).
 
 ### Keyboard Interaction For Layout Grids
 
@@ -104,7 +104,7 @@ It would be unusual for a layout grid to provide functions that require cell sel
 
 #### Note
 
-See [Key Assignment Conventions for Common Functions](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_common_conventions) for cut, copy, and paste key assignments.
+See [Key Assignment Conventions for Common Functions](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_common_conventions) for cut, copy, and paste key assignments.
 
 ## Keyboard Interaction - Setting Focus and Navigating Inside Cells
 
@@ -160,13 +160,13 @@ When grid navigation is disabled, conventional changes to navigation behaviors i
   - [gridcell](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#gridcell) if the cell does not contain column or row header information.
 - If there is an element in the user interface that serves as a label for the grid, [aria-labelledby](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-labelledby) is set on the grid element with a value that refers to the labelling element. Otherwise, a label is specified for the grid element using [aria-label](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-label).
 - If the grid has a caption or description, [aria-describedby](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-describedby) is set on the grid element with a value referring to the element containing the description.
-- If the grid provides sort functions, [aria-sort](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-sort) is set to an appropriate value on the header cell element for the sorted column or row as described in the [Grid and Table Properties Practice](../../practices/grid-and-table-properties/grid-and-table-properties-practice.html#gridAndTableProperties_sort).
+- If the grid provides sort functions, [aria-sort](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-sort) is set to an appropriate value on the header cell element for the sorted column or row as described in the [Grid and Table Properties Practice](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/grid-and-table-properties-practice.html#gridAndTableProperties_sort).
 - If the grid supports selection, when a cell or row is selected, the selected element has [aria-selected](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-selected) set `true`. If the grid supports column selection and a column is selected, all cells in the column have `aria-selected` set to `true`.
 - If the grid provides content editing functionality and contains cells that may have edit capabilities disabled in certain conditions, [aria-readonly](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-readonly) may be set `true` on cells where editing is disabled. If edit functions are disabled for all cells, `aria-readonly` may be set `true` on the grid element. Grids that do not provide editing functions do not include the `aria-readonly` attribute on any of their elements.
-- If there are conditions where some rows or columns are hidden or not present in the DOM, e.g., data is dynamically loaded when scrolling or the grid provides functions for hiding rows or columns, the following properties are applied as described in the [Grid and Table Properties Practice](../../practices/grid-and-table-properties/grid-and-table-properties-practice.html).
+- If there are conditions where some rows or columns are hidden or not present in the DOM, e.g., data is dynamically loaded when scrolling or the grid provides functions for hiding rows or columns, the following properties are applied as described in the [Grid and Table Properties Practice](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/grid-and-table-properties-practice.html).
   - [aria-colcount](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-colcount) or [aria-rowcount](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-rowcount) is set to the total number of columns or rows, respectively.
   - [aria-colindex](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-colindex) or [aria-rowindex](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-rowindex) is set to the position of a cell within a row or column, respectively.
-- If the grid includes cells that span multiple rows or multiple columns, and if the `grid` role is NOT applied to an HTML `table` element, then [aria-rowspan](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-rowspan) or [aria-colspan](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-colspan) is applied as described in the [Grid and Table Properties Practice](../../practices/grid-and-table-properties/grid-and-table-properties-practice.html#gridAndTableProperties_spans).
+- If the grid includes cells that span multiple rows or multiple columns, and if the `grid` role is NOT applied to an HTML `table` element, then [aria-rowspan](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-rowspan) or [aria-colspan](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#aria-colspan) is applied as described in the [Grid and Table Properties Practice](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/grid-and-table-properties-practice.html#gridAndTableProperties_spans).
 
 ### Note
 
@@ -185,12 +185,12 @@ When grid navigation is disabled, conventional changes to navigation behaviors i
 
 This example has not yet been developed. Development is described in [issue 155.](https://github.com/w3c/aria-practices/issues/155)
 
-This implementation of the [Grid Pattern](../grid-pattern.html) demonstrates how to implement a grid that has functionality similar to a spreadsheet.
+This implementation of the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid-pattern.html) demonstrates how to implement a grid that has functionality similar to a spreadsheet.
 
 Similar examples include:
 
-- [Data Grid Examples](data-grids.html): Three example implementations of grid that include features relevant to presenting tabular information, such as content editing, sort, and column hiding.
-- [Layout Grid Examples](layout-grids.html): Three example implementations of grids that are used to lay out widgets, including a collection of navigation links, a message recipients list, and a set of search results.
+- [Data Grid Examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/data-grids.html): Three example implementations of grid that include features relevant to presenting tabular information, such as content editing, sort, and column hiding.
+- [Layout Grid Examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/layout-grids.html): Three example implementations of grids that are used to lay out widgets, including a collection of navigation links, a message recipients list, and a set of search results.
 
 #### Example
 
@@ -237,12 +237,12 @@ Please replace this content with a list of accessibility features demonstrated i
 
 #### About This Example
 
-Following are three example implementations of the [Grid Pattern](../grid-pattern.html) that demonstrate the keyboard interactions and ARIA features that enable accessible, interactive presentation of tabular information. Each of the following three grids presents a set of financial transactions. The first is a simple grid with minimum ARIA markup and keyboard support. The second and third implementations add advanced features, such as content editing, sort, scroll, and show/hide.
+Following are three example implementations of the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid-pattern.html) that demonstrate the keyboard interactions and ARIA features that enable accessible, interactive presentation of tabular information. Each of the following three grids presents a set of financial transactions. The first is a simple grid with minimum ARIA markup and keyboard support. The second and third implementations add advanced features, such as content editing, sort, scroll, and show/hide.
 
 Similar examples include:
 
-- [Layout Grid Examples](layout-grids.html): Three example implementations of grids that are used to lay out widgets, including a collection of navigation links, a message recipients list, and a set of search results.
-- [Advanced Data Grid Example](advanced-data-grid.html): Example of a grid with behaviors and features similar to a typical spreadsheet, including cell and row selection.
+- [Layout Grid Examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/layout-grids.html): Three example implementations of grids that are used to lay out widgets, including a collection of navigation links, a message recipients list, and a set of search results.
+- [Advanced Data Grid Example](https://www.w3.org/WAI/ARIA/apg/patterns/grid/advanced-data-grid.html): Example of a grid with behaviors and features similar to a typical spreadsheet, including cell and row selection.
 
 #### Examples
 
@@ -336,7 +336,7 @@ Hide Type and Category
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `grid` |  | `table` | Identifies the element that serves as the grid widget container. The grid element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). Since the `grid` role is applied to a `table` element, the `row` , `rowheader`, `colheader`, and `gridcell` roles do not need to be specified because they are implied by `tr`, `th`, and `td` tags. |
+| `grid` |  | `table` | Identifies the element that serves as the grid widget container. The grid element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). Since the `grid` role is applied to a `table` element, the `row` , `rowheader`, `colheader`, and `gridcell` roles do not need to be specified because they are implied by `tr`, `th`, and `td` tags. |
 |  | `aria-labelledby="ID_REF"` | `table` | Refers to the heading element that labels the grid. |
 |  | `aria-rowcount="16"` | `table` | In example 3, specified because a total of 16 rows are available, but fewer than 16 rows are visible. In this case, to demonstrate this feature, some rows are hidden using `display:none`, which excludes them from the browser's accessibility tree. a more common scenario for using `aria-rowcount` is when not all data is loaded into the DOM at one time. |
 |  | `aria-colcount="6"` | `table` | In example 3, specified because a total of 6 columns are available, but when columns are hidden, fewer than 6 columns are visible. Similar to how `aria-rowcount` overrides the browser calculation of the total number of rows, the browser uses this value for the total number of columns so it can report the correct number when columns are hidden. |
@@ -349,13 +349,13 @@ Hide Type and Category
 #### JavaScript and CSS Source Code
 
 - CSS:
-  - [dataGrids.css](css/dataGrids.css)
-  - [menuButton.css](css/menuButton.css)
+  - [dataGrids.css](https://www.w3.org/WAI/ARIA/apg/patterns/grid/css/dataGrids.css)
+  - [menuButton.css](https://www.w3.org/WAI/ARIA/apg/patterns/grid/css/menuButton.css)
 - JavaScript:
-  - [dataGrid.js](js/dataGrid.js)
-  - [dataGrids.js](js/dataGrids.js)
-  - [menuButton.js](js/menuButton.js)
-  - [utils.js](../../../shared/js/utils.js)
+  - [dataGrid.js](https://www.w3.org/WAI/ARIA/apg/patterns/grid/js/dataGrid.js)
+  - [dataGrids.js](https://www.w3.org/WAI/ARIA/apg/patterns/grid/js/dataGrids.js)
+  - [menuButton.js](https://www.w3.org/WAI/ARIA/apg/patterns/grid/js/menuButton.js)
+  - [utils.js](https://www.w3.org/WAI/ARIA/shared/js/utils.js)
 
 #### HTML Source Code
 
@@ -389,7 +389,7 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following examples demonstrate how the [Grid Pattern](../grid-pattern.html) can be used to group a collection of interactive widgets into a single tab stop. In these examples, each widget, such as a link or button, is in a separate cell of the grid, and the user can navigate between them with the arrow keys. While navigating with the arrow keys, widgets receive keyboard focus and can be activated with `Space` or `Enter`.
+The following examples demonstrate how the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid-pattern.html) can be used to group a collection of interactive widgets into a single tab stop. In these examples, each widget, such as a link or button, is in a separate cell of the grid, and the user can navigate between them with the arrow keys. While navigating with the arrow keys, widgets receive keyboard focus and can be activated with `Space` or `Enter`.
 
 In addition to streamlining keyboard interfaces, these grids also convey logical grouping and semantic relationships for the elements they contain. For people who can see the screen, these groupings and relationships are visually communicated with layout and other elements of the visual design. And, by navigating the logical structure that a grid widget provides, screen reader users are also able to easily perceive the same semantic relationships.
 
@@ -397,8 +397,8 @@ The distinguishing feature of `grid` that enables it to be used for grouping oth
 
 Similar examples include:
 
-- [Data Grid Examples](data-grids.html): Three example implementations of grid that include features relevant to presenting tabular information, such as content editing, sort, and column hiding.
-- [Advanced Data Grid Example](advanced-data-grid.html): Example of a grid with behaviors and features similar to a typical spreadsheet, including cell and row selection.
+- [Data Grid Examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/data-grids.html): Three example implementations of grid that include features relevant to presenting tabular information, such as content editing, sort, and column hiding.
+- [Advanced Data Grid Example](https://www.w3.org/WAI/ARIA/apg/patterns/grid/advanced-data-grid.html): Example of a grid with behaviors and features similar to a typical spreadsheet, including cell and row selection.
 
 #### Examples
 
@@ -556,9 +556,9 @@ PreviousNext
 This implementation of grid allows the following focus movement behaviors to be declared in the HTML.
 
 - **Whether to focus a cell or an element inside it when the cell is clicked or a navigation key is pressed:**
-  The section of the grid pattern on [Setting Focus and Navigating Inside Cells](../grid-pattern.html#gridNav) describes how to design the focus placement strategy.
+  The section of the grid pattern on [Setting Focus and Navigating Inside Cells](https://www.w3.org/WAI/ARIA/apg/patterns/grid-pattern.html#gridNav) describes how to design the focus placement strategy.
 - **Whether focus can wrap from the last column to the first column in the next row or from the first column to the last column in the previous row when `Right Arrow` and `Left Arrow` are pressed:**
-  This wrapping is expected in all grids except for those presenting tabular, i.e., spreadsheet-like, data. The [data grid examples](data-grids.html) demonstrate grids where focus movement does not wrap at the ends of rows.
+  This wrapping is expected in all grids except for those presenting tabular, i.e., spreadsheet-like, data. The [data grid examples](https://www.w3.org/WAI/ARIA/apg/patterns/grid/data-grids.html) demonstrate grids where focus movement does not wrap at the ends of rows.
 - **Whether focus can wrap to the first row in the next column or the last row in the previous column when `Down Arrow` and `Up Arrow` are pressed:**
   The only condition where this wrapping is appropriate is when every cell in the grid belongs to a single logical set. In other words, if presentation of all elements in a single row is logically equivalent to presenting the same elements in an arbitrary number of rows and columns, then it is appropriate for `Down Arrow` and `Up Arrow` to behave as if all cells are in a single column. For instance, in example 1, all cells contain a navigation link. That set of six links could be presented in a single row, a single column, or divided into two rows of three or three rows of two; all these presentations would be logically equivalent. Conversely, in example 3, each logical row contains three cells, and it would be bizarre for the focus to move from the last search result link to the organization cell of the first search result when `Down Arrow` is pressed.
 
@@ -590,24 +590,24 @@ The example JavaScript allows the desired focus placement and wrapping behavior 
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `grid` |  | `div` | Identifies the element containing the grid widget. The grid element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `grid` |  | `div` | Identifies the element containing the grid widget. The grid element is not focusable because it implements the practice described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-labelledby="ID_REF"` | `div` | Refers to the element that labels the grid. |
 |  | `aria-rowcount="19"` | `div` | Specified in example 3 because the total number of rows available is 19, but fewer than 19 rows are visible to assistive technologies. To demonstrate this feature, some rows are hidden using `display:none`, which excludes them from the browser's accessibility tree. More commonly, `aria-rowcount` is used when not all data is loaded into the DOM at one time. |
 | `row` |  | `div` | Identifies the element containing all the cells for a row. In these examples, the rows are not physical; they are logical groups of cells: In example 2, each recipient and its remove icon make a logical row, but on a physical row, there may be multiple recipients. In example 3, each search result is a logical row, but that logical row occupies multiple physical rows on the screen. |
 |  | `aria-rowindex="INDEX_VALUE"` | `div` | Used in example 3 because not all rows are present in the accessibility tree. Overrides browser calculation of row number provided to assistive technologies. Has a value from 1 to 19 that is dynamically inserted by the JavaScript. **Note:** it is 1-based, not 0-based. |
 | `gridcell` |  | `span, div` | Identifies the element containing the content for a single cell. |
-|  | `tabindex="-1"` | `span, div` | Makes the cell focusable and excludes it from the page `Tab` sequence. Applied to all cells that do not contain an interactive widget that consumes arrow keys, such as a link or button. Changed dynamically to `0` by the JavaScript when the cell is to be included in the page `Tab` sequence. At any given time, only one of the cells or widgets within the grid is in the page `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="-1"` | Widgets inside cells | Makes the widget, e.g., link or button, focusable and excludes it from the page `Tab` sequence. Clicks and keyboard commands that move focus inside the grid can focus widgets if the containing cell is not focusable. Changed dynamically to `0` by the JavaScript when the widget is to be included in the page `Tab` sequence. At any given time, only one of the cells or widgets within the grid is in the page `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="0"` | span, div, or if present, widget inside cell | Makes the element focusable and includes it in the page `Tab` sequence. Set dynamically by the JavaScript when the element is to be included in the page `Tab` sequence. At any given time, only one element within the grid is in the page `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `span, div` | Makes the cell focusable and excludes it from the page `Tab` sequence. Applied to all cells that do not contain an interactive widget that consumes arrow keys, such as a link or button. Changed dynamically to `0` by the JavaScript when the cell is to be included in the page `Tab` sequence. At any given time, only one of the cells or widgets within the grid is in the page `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | Widgets inside cells | Makes the widget, e.g., link or button, focusable and excludes it from the page `Tab` sequence. Clicks and keyboard commands that move focus inside the grid can focus widgets if the containing cell is not focusable. Changed dynamically to `0` by the JavaScript when the widget is to be included in the page `Tab` sequence. At any given time, only one of the cells or widgets within the grid is in the page `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | span, div, or if present, widget inside cell | Makes the element focusable and includes it in the page `Tab` sequence. Set dynamically by the JavaScript when the element is to be included in the page `Tab` sequence. At any given time, only one element within the grid is in the page `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 
 #### JavaScript and CSS Source Code
 
 - CSS:
-  - [layoutGrids.css](css/layoutGrids.css)
+  - [layoutGrids.css](https://www.w3.org/WAI/ARIA/apg/patterns/grid/css/layoutGrids.css)
 - JavaScript:
-  - [layoutGrids.js](js/layoutGrids.js)
-  - [dataGrid.js](js/dataGrid.js)
-  - [utils.js](../../../shared/js/utils.js)
+  - [layoutGrids.js](https://www.w3.org/WAI/ARIA/apg/patterns/grid/js/layoutGrids.js)
+  - [dataGrid.js](https://www.w3.org/WAI/ARIA/apg/patterns/grid/js/dataGrid.js)
+  - [utils.js](https://www.w3.org/WAI/ARIA/shared/js/utils.js)
 
 #### HTML Source Code
 

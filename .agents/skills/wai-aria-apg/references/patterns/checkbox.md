@@ -20,8 +20,8 @@ The user can use the tri-state checkbox to change all options in the group with 
 
 ## Examples
 
-- [Checkbox (Two-State) Example](examples/checkbox.html): Demonstrates a simple 2-state checkbox.
-- [Checkbox (Mixed-State) Example](examples/checkbox-mixed.html): Demonstrates a checkbox that uses the mixed value for aria-checked to reflect and control checked states within a group of two-state HTML checkboxes contained in an HTML `fieldset`.
+- [Checkbox (Two-State) Example](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox.html): Demonstrates a simple 2-state checkbox.
+- [Checkbox (Mixed-State) Example](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed.html): Demonstrates a checkbox that uses the mixed value for aria-checked to reflect and control checked states within a group of two-state HTML checkboxes contained in an HTML `fieldset`.
 
 ## Keyboard Interaction
 
@@ -50,11 +50,11 @@ When the checkbox has focus, pressing the `Space` key changes the state of the c
 
 #### About This Example
 
-This example demonstrates using the [Checkbox Pattern](../checkbox-pattern.html) to create a tri-state, or mixed-state, checkbox. In this implementation, the mixed-state checkbox represents the state of a set of standard HTML checkboxes. If none of the checkboxes in the set are checked, the mixed state checkbox is not checked, and if all members of the set are checked, the mixed state checkbox is checked. If the set contains both some checked and unchecked checkboxes, the mixed state checkbox is partially checked. Activating the tri-state checkbox changes the states of the checkboxes in the set.
+This example demonstrates using the [Checkbox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox-pattern.html) to create a tri-state, or mixed-state, checkbox. In this implementation, the mixed-state checkbox represents the state of a set of standard HTML checkboxes. If none of the checkboxes in the set are checked, the mixed state checkbox is not checked, and if all members of the set are checked, the mixed state checkbox is checked. If the set contains both some checked and unchecked checkboxes, the mixed state checkbox is partially checked. Activating the tri-state checkbox changes the states of the checkboxes in the set.
 
 Similar examples include:
 
-- [Checkbox (Two State)](checkbox.html): Simple two state checkbox.
+- [Checkbox (Two State)](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/checkbox.html): Simple two state checkbox.
 
 #### Example
 
@@ -88,8 +88,8 @@ Note: The SVG element needs to have the CSS `forced-color-adjust` property set t
 
 #### JavaScript and CSS Source Code
 
-- CSS: [checkbox-mixed.css](css/checkbox-mixed.css)
-- JavaScript: [checkbox-mixed.js](js/checkbox-mixed.js)
+- CSS: [checkbox-mixed.css](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/css/checkbox-mixed.css)
+- JavaScript: [checkbox-mixed.js](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/js/checkbox-mixed.js)
 
 #### HTML Source Code
 
@@ -105,11 +105,11 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example implements the [Checkbox Pattern](../checkbox-pattern.html) for a two state checkbox using `div` elements.
+This example implements the [Checkbox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox-pattern.html) for a two state checkbox using `div` elements.
 
 Similar examples include:
 
-- [Checkbox (Mixed-State)](checkbox-mixed.html): Demonstrates a checkbox that uses the mixed value for aria-checked to reflect and control checked states within a group of two-state HTML checkboxes contained in an HTML `fieldset`.
+- [Checkbox (Mixed-State)](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/checkbox-mixed.html): Demonstrates a checkbox that uses the mixed value for aria-checked to reflect and control checked states within a group of two-state HTML checkboxes contained in an HTML `fieldset`.
 
 #### Example
 
@@ -150,8 +150,8 @@ Similar examples include:
 
 #### JavaScript and CSS Source Code
 
-- CSS: [checkbox.css](css/checkbox.css)
-- JavaScript: [checkbox.js](js/checkbox.js)
+- CSS: [checkbox.css](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/css/checkbox.css)
+- JavaScript: [checkbox.js](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/js/checkbox.js)
 
 #### HTML Source Code
 

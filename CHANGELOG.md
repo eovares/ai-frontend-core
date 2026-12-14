@@ -135,6 +135,9 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **governance**: SDD lite specs go in spec/<feature>/spec.md; changelog, changeset and archive go in the implementation pull request; spec and implementation use separate pull requests.
 
 ### Fixed
+- **docs**: Fixed relative links broken by the docs-by-type move: `check-docs-links.py` now maps old to new paths (the previous map was an identity), skips `origin: remote` skills by `target_path`, and only checks moved-doc paths. Regenerated the attach and sync snapshot baselines from the committed tree.
+- **skills**: `wai-aria-apg` resolves relative APG links against each page's source URL (`sync_aria.py` now joins every relative `href`, not only `#` anchors), and its `SOURCE.json` hashes were updated.
+- **repo**: Added `LICENSE.md` (proprietary license) and pointed the README license link at it.
 - **docs**: Corrected how Orca chooses the worktree command source in `docs/guides/orca-guide.md`, and the settings path in the setup script comment.
 - **docs**: Corrected where the Orca worktree setup script and bot permissions are set in `docs/guides/orca-guide.md`.
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).

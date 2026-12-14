@@ -31,13 +31,13 @@ While APG is not a standard, its patterns and practices do convey requirements f
 
 It is important to understand, however, that the APG pattern library is not intended to serve as a catalog of all possible, valid, and potentially usable ways of building accessible user interfaces. Consequently, some developers may find it necessary to go beyond simply combining various APG patterns to create an experience that supports their UI requirements. If building UI that deviates from APG patterns, ensure the design and behavior of the UI:
 
-- Are consistent with relevant guidance covered by [APG practices](../../practices/practices.html).
+- Are consistent with relevant guidance covered by [APG practices](https://www.w3.org/WAI/ARIA/apg/practices/practices.html).
 - Comply with normative requirements of the [ARIA specification](https://www.w3.org/WAI/ARIA/apg/about/introduction/#abstract).
 - Follow or mimic keyboard conventions in similar APG patterns or native operating system widgets.
 
 ## APG is not a UI Design System
 
-While the APG includes a library of patterns and functional examples, it's objectives do not include providing a comprehensive design system or production-ready code. Not only would developing a production-ready design system be beyond the capacity of the Authoring Practices Task Force, developing examples that satisfy requirements of a unified design system would inhibit its primary aim of building broad understanding of relevant practices. APG examples, including code style, are designed to facilitate learning the accessibility concepts they illustrate. To show how different approaches to design can satisfy accessibility requirements, the styles and behaviors of examples are sometimes intentionally inconsistent from one another. Additionally, the examples are intended to be reasonably realistic and utilize modern coding techniques, but their purpose is not to teach other dimensions of web engineering, e.g., localization and robust platform interoperability. Further information about platform and browser support is conveyed in the [Read Me First](../../practices/read-me-first/read-me-first-practice.html).
+While the APG includes a library of patterns and functional examples, it's objectives do not include providing a comprehensive design system or production-ready code. Not only would developing a production-ready design system be beyond the capacity of the Authoring Practices Task Force, developing examples that satisfy requirements of a unified design system would inhibit its primary aim of building broad understanding of relevant practices. APG examples, including code style, are designed to facilitate learning the accessibility concepts they illustrate. To show how different approaches to design can satisfy accessibility requirements, the styles and behaviors of examples are sometimes intentionally inconsistent from one another. Additionally, the examples are intended to be reasonably realistic and utilize modern coding techniques, but their purpose is not to teach other dimensions of web engineering, e.g., localization and robust platform interoperability. Further information about platform and browser support is conveyed in the [Read Me First](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/read-me-first-practice.html).
 
 ## Important Prerequisite Knowledge
 
@@ -50,15 +50,15 @@ People who understand web design or engineering but are not familiar with access
 - [WAI Accessibility Fundamentals](https://www.w3.org/WAI/fundamentals/)
 - [WAI Overview of Design and Development](https://www.w3.org/WAI/design-develop/)
 
-Readers who already have sufficient familiarity with accessibility and assistive technologies also need an understanding the purpose of ARIA and what accessibility semantics are. These topics are covered by [ARIA Basics](../aria-basics/aria-basics.html).
+Readers who already have sufficient familiarity with accessibility and assistive technologies also need an understanding the purpose of ARIA and what accessibility semantics are. These topics are covered by [ARIA Basics](https://www.w3.org/WAI/ARIA/apg/about/aria-basics/aria-basics.html).
 
 ## How the APG is Organized
 
-The APG is organized into the following major sections. Note that as advised in several places throughout the APG, it is important to understand the information presented in the [Read Me First](../../practices/read-me-first/read-me-first-practice.html) before utilizing any of the patterns or practices.
+The APG is organized into the following major sections. Note that as advised in several places throughout the APG, it is important to understand the information presented in the [Read Me First](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/read-me-first-practice.html) before utilizing any of the patterns or practices.
 
 | Section | Description |
 | --- | --- |
-| [Patterns](../../patterns/patterns.html) | A library of more than 30 common user interface patterns, ranging from typical buttons and popup menus to complex tree grids. Each pattern describes its purpose, keyboard interaction model, accessibility semantics, and is complemented by one or more illustrative functional example implementations. |
-| [Practices](../../practices/practices.html) | Gives in-depth explanation of how to satisfy a variety of accessibility needs that surface when making rich internet application experiences accessible, such as providing accessible names, enabling keyboard interaction, conveying page structure to assistive technologies, and supporting high contrast operating system settings. For instance, the practices section on providing accessible names and descriptions gives detailed descriptions of seven different naming techniques as well as a table providing guidance for naming more than 80 types of elements. |
-| [Index](../../index/index.html) | Provides multiple indexes of example implementations of patterns, e.g., examples listed by ARIA role, state, and property. |
-| [About](../about.html) | Provides information about the APG, such as the introduction, acknowledgements, coverage and quality reports, and more. |
+| [Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/patterns.html) | A library of more than 30 common user interface patterns, ranging from typical buttons and popup menus to complex tree grids. Each pattern describes its purpose, keyboard interaction model, accessibility semantics, and is complemented by one or more illustrative functional example implementations. |
+| [Practices](https://www.w3.org/WAI/ARIA/apg/practices/practices.html) | Gives in-depth explanation of how to satisfy a variety of accessibility needs that surface when making rich internet application experiences accessible, such as providing accessible names, enabling keyboard interaction, conveying page structure to assistive technologies, and supporting high contrast operating system settings. For instance, the practices section on providing accessible names and descriptions gives detailed descriptions of seven different naming techniques as well as a table providing guidance for naming more than 80 types of elements. |
+| [Index](https://www.w3.org/WAI/ARIA/apg/index/index.html) | Provides multiple indexes of example implementations of patterns, e.g., examples listed by ARIA role, state, and property. |
+| [About](https://www.w3.org/WAI/ARIA/apg/about/about.html) | Provides information about the APG, such as the introduction, acknowledgements, coverage and quality reports, and more. |

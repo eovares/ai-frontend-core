@@ -6,13 +6,13 @@
 
 An [alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/#alert) is an element that displays a brief, important message in a way that attracts the user's attention without interrupting the user's task. Dynamically rendered alerts are automatically announced by most screen readers, and in some operating systems, they may trigger an alert sound. It is important to note that, at this time, screen readers do not inform users of alerts that are present on the page before page load completes.
 
-Because alerts are intended to provide important and potentially time-sensitive information without interfering with the user's ability to continue working, it is crucial they do not affect keyboard focus. The [Alert Dialog Pattern](../alertdialog/alertdialog-pattern.html) is designed for situations where interrupting work flow is necessary.
+Because alerts are intended to provide important and potentially time-sensitive information without interfering with the user's ability to continue working, it is crucial they do not affect keyboard focus. The [Alert Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/alertdialog-pattern.html) is designed for situations where interrupting work flow is necessary.
 
 It is also important to avoid designing alerts that disappear automatically. An alert that disappears too quickly can lead to failure to meet [WCAG 2.0 success criterion 2.2.3](https://www.w3.org/TR/UNDERSTANDING-WCAG20/time-limits-no-exceptions.html). Another critical design consideration is the frequency of interruption caused by alerts. Frequent interruptions inhibit usability for people with visual and cognitive disabilities, which makes meeting the requirements of [WCAG 2.0 success criterion 2.2.4](https://www.w3.org/TR/UNDERSTANDING-WCAG20/time-limits-postponed.html) more difficult.
 
 ## Example
 
-[Alert Example](examples/alert.html)
+[Alert Example](https://www.w3.org/WAI/ARIA/apg/patterns/alert/examples/alert.html)
 
 ## Keyboard Interaction
 
@@ -32,11 +32,11 @@ The widget has a role of [alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
 #### About This Example
 
-The below example demonstrates the [Alert Pattern](../alert-pattern.html). Activating the Trigger Alert button causes a message to be inserted into the example alert element.
+The below example demonstrates the [Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert-pattern.html). Activating the Trigger Alert button causes a message to be inserted into the example alert element.
 
 Similar examples include:
 
-- [Alert Dialog Example](../../alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
+- [Alert Dialog Example](https://www.w3.org/WAI/ARIA/apg/alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
 
 #### Example
 
@@ -62,12 +62,12 @@ No keyboard interaction needed.
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [alert.css](css/alert.css)
-- JavaScript: [alert.js](js/alert.js)
+- CSS: [alert.css](https://www.w3.org/WAI/ARIA/apg/patterns/alert/css/alert.css)
+- JavaScript: [alert.js](https://www.w3.org/WAI/ARIA/apg/patterns/alert/js/alert.js)
 
 #### HTML Source Code
 

@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -157,8 +158,8 @@ def render_inline(nodes: list[Node | str], base_url: str = "") -> str:
             inner = render_inline(child.children, base_url).strip()
             href = child.attrs.get("href", "").strip()
             if inner and href:
-                if base_url and href.startswith("#"):
-                    href = f"{base_url}{href}"
+                if base_url and not urllib.parse.urlparse(href).scheme:
+                    href = urllib.parse.urljoin(base_url, href)
                 parts.append(f"[{inner}]({href})")
             elif inner:
                 parts.append(inner)

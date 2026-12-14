@@ -103,7 +103,7 @@ def _strip_anchor(target: str) -> str:
 
 
 def _is_external(target: str) -> bool:
-    return target.startswith(("http://", "https://", "mailto:", "tel:", "#", "<"))
+    return target.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "#", "<"))
 
 
 def find_broken_links(root: Path) -> list[dict[str, str]]:

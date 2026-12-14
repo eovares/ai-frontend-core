@@ -4,13 +4,13 @@
 
 ## About This Pattern
 
-A menu button is a [button](../button/button-pattern.html) that opens a menu as described in the [Menu and Menubar Pattern](../menubar/menu-and-menubar-pattern.html). It is often styled as a typical push button with a downward pointing arrow or triangle to hint that activating the button will display a menu.
+A menu button is a [button](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html) that opens a menu as described in the [Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menu-and-menubar-pattern.html). It is often styled as a typical push button with a downward pointing arrow or triangle to hint that activating the button will display a menu.
 
 ## Examples
 
-- [Action Menu Button Example Using aria-activedescendant](examples/menu-button-actions-active-descendant.html): A button that opens a menu of actions or commands where focus in the menu is managed using aria-activedescendant.
-- [Action Menu Button Example Using element.focus()](examples/menu-button-actions.html): A menu button made from an HTML `button` element that opens a menu of actions or commands where focus in the menu is managed using `element.focus()`.
-- [Navigation Menu Button](examples/menu-button-links.html): A menu button made from an HTML `a` element that opens a menu of items that behave as links.
+- [Action Menu Button Example Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/examples/menu-button-actions-active-descendant.html): A button that opens a menu of actions or commands where focus in the menu is managed using aria-activedescendant.
+- [Action Menu Button Example Using element.focus()](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/examples/menu-button-actions.html): A menu button made from an HTML `button` element that opens a menu of actions or commands where focus in the menu is managed using `element.focus()`.
+- [Navigation Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/examples/menu-button-links.html): A menu button made from an HTML `a` element that opens a menu of items that behave as links.
 
 ## Keyboard Interaction
 
@@ -19,7 +19,7 @@ A menu button is a [button](../button/button-pattern.html) that opens a menu as 
   - `Space`: Opens the menu and places focus on the first menu item.
   - (Optional) `Down Arrow`: opens the menu and moves focus to the first menu item.
   - (Optional) `Up Arrow`: opens the menu and moves focus to the last menu item.
-- The keyboard behaviors needed after the menu is open are described in the [Menu and Menubar Pattern](../menubar/menu-and-menubar-pattern.html).
+- The keyboard behaviors needed after the menu is open are described in the [Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menu-and-menubar-pattern.html).
 
 ## WAI-ARIA Roles, States, and Properties
 
@@ -28,7 +28,7 @@ A menu button is a [button](../button/button-pattern.html) that opens a menu as 
 - When the menu is displayed, the element with role `button` has [aria-expanded](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/#aria-expanded) set to `true`. When the menu is hidden, `aria-expanded` is set to `false`.
 - The element that contains the menu items displayed by activating the button has role [menu](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/#menu).
 - Optionally, the element with role `button` has a value specified for [aria-controls](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/#aria-controls) that refers to the element with role `menu`.
-- Additional roles, states, and properties needed for the menu element are described in the [Menu and Menubar Pattern](../menubar/menu-and-menubar-pattern.html).
+- Additional roles, states, and properties needed for the menu element are described in the [Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menu-and-menubar-pattern.html).
 
 ---
 
@@ -40,14 +40,14 @@ A menu button is a [button](../button/button-pattern.html) that opens a menu as 
 
 #### About This Example
 
-This example demonstrates how the [Menu Button Pattern](../menu-button-pattern.html) can be used to create a button that opens an actions menu. In this example, choosing an action from the menu will cause the chosen action to be displayed in the Last Action edit box.
+This example demonstrates how the [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button-pattern.html) can be used to create a button that opens an actions menu. In this example, choosing an action from the menu will cause the chosen action to be displayed in the Last Action edit box.
 
-This implementation manages focus in the menu as described in the section on [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+This implementation manages focus in the menu as described in the section on [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
 
 Similar examples include:
 
-- [Action Menu Button Example Using element.focus()](menu-button-actions.html): A button that opens a menu of actions or commands where focus in the menu is managed using `element.focus()`.
-- [Navigation Menu Button](menu-button-links.html): A button that opens a menu of items that behave as links.
+- [Action Menu Button Example Using element.focus()](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-actions.html): A button that opens a menu of actions or commands where focus in the menu is managed using `element.focus()`.
+- [Navigation Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-links.html): A button that opens a menu of items that behave as links.
 
 #### Example
 
@@ -107,17 +107,17 @@ Last Action:
 | `menu` |  | `ul` | Identifies the `ul` element as a `menu`. |
 |  | `aria-labelledby="ID_REFERENCE"` | `ul` | Refers to the element that contains the accessible name for the `menu`. The menu is labeled by the menu button. |
 |  | `tabindex="-1"` | `ul` | Allows DOM focus to be set on the menu container with the JavaScript focus method. Dynamically added by the JavaScript. Note that users never perceive the menu container as focused. When the menu is open, only menu items are perceived as focused. |
-|  | `aria-activedescendant="ID_REFERENCE"` | `ul` | Refers to the descendant `menuitem` element that is visually indicated as focused. The `ID_REFERENCE` value is updated when keys that move the focus indicator among menu items are pressed. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `ul` element with role `menu`. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
+|  | `aria-activedescendant="ID_REFERENCE"` | `ul` | Refers to the descendant `menuitem` element that is visually indicated as focused. The `ID_REFERENCE` value is updated when keys that move the focus indicator among menu items are pressed. Enables assistive technologies to know which element the application regards as focused while DOM focus remains on the `ul` element with role `menu`. For more information about this focus management technique, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant). |
 | `menuitem` |  | `li` | Identifies the `li` element as a `menuitem`. The text content of the `li` element provides the accessible name of the `menuitem`. |
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [menu-button-actions.css](css/menu-button-actions.css)
-- JavaScript: [menu-button-actions-active-descendant.js](js/menu-button-actions-active-descendant.js)
+- CSS: [menu-button-actions.css](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/css/menu-button-actions.css)
+- JavaScript: [menu-button-actions-active-descendant.js](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/js/menu-button-actions-active-descendant.js)
 
 #### HTML Source Code
 
@@ -133,14 +133,14 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example demonstrates how the [Menu Button Pattern](../menu-button-pattern.html) can be used to create a button that opens an actions menu. In this example, choosing an action from the menu will cause the chosen action to be displayed in the Last Action edit box.
+This example demonstrates how the [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button-pattern.html) can be used to create a button that opens an actions menu. In this example, choosing an action from the menu will cause the chosen action to be displayed in the Last Action edit box.
 
-In this implementation, each item in the menu is made focusable by setting `tabindex="-1"` so the JavaScript can use `element.focus()` to set focus in response to events that trigger focus movement inside the menu. An alternative technique for managing focus movement among menu items is demonstrated in [the action menu button example that uses aria-activedescendant.](menu-button-actions-active-descendant.html)
+In this implementation, each item in the menu is made focusable by setting `tabindex="-1"` so the JavaScript can use `element.focus()` to set focus in response to events that trigger focus movement inside the menu. An alternative technique for managing focus movement among menu items is demonstrated in [the action menu button example that uses aria-activedescendant.](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-actions-active-descendant.html)
 
 Similar examples include:
 
-- [Action Menu Button Example Using aria-activedescendant](menu-button-actions-active-descendant.html): A button that opens a menu of actions or commands where focus in the menu is managed using aria-activedescendant.
-- [Navigation Menu Button](menu-button-links.html): A button that opens a menu of items that behave as links.
+- [Action Menu Button Example Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-actions-active-descendant.html): A button that opens a menu of actions or commands where focus in the menu is managed using aria-activedescendant.
+- [Navigation Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-links.html): A button that opens a menu of items that behave as links.
 
 #### Example
 
@@ -204,12 +204,12 @@ Last Action:
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [menu-button-actions.css](css/menu-button-actions.css)
-- JavaScript: [menu-button-actions.js](js/menu-button-actions.js)
+- CSS: [menu-button-actions.css](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/css/menu-button-actions.css)
+- JavaScript: [menu-button-actions.js](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/js/menu-button-actions.js)
 
 #### HTML Source Code
 
@@ -225,14 +225,14 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example demonstrates the [Menu Button Pattern](../menu-button-pattern.html) for a button that displays a menu of link targets. The menu items are made from HTML links, so they maintain their HTML link behaviors. That is, activating a menuitem loads the link target, and the browser's link context menu and associated actions are available.
+This example demonstrates the [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button-pattern.html) for a button that displays a menu of link targets. The menu items are made from HTML links, so they maintain their HTML link behaviors. That is, activating a menuitem loads the link target, and the browser's link context menu and associated actions are available.
 
-In this implementation, an HTML `button` element reveals a menu structure made with an HTML `ul` element. The `menuitem` role is on the HTML `a` element contained by each `li` element so link behaviors are available when focus is set on the menu item. Another reason for applying the `menuitem` role to the `a` element instead of the `li` element is that the semantics of descendants of `menuitem` elements are not exposed in the accessibility tree. That is, an item in a menu can only be a `menuitem` because accessibility APIs do not enable assistive technologies to render elements contained inside of an item in a menu. For a more detailed description of this constraint, see [Roles That Automatically Hide Semantics by Making Their Descendants Presentational](../../../practices/hiding-semantics/hiding-semantics-practice.html#children_presentational).
+In this implementation, an HTML `button` element reveals a menu structure made with an HTML `ul` element. The `menuitem` role is on the HTML `a` element contained by each `li` element so link behaviors are available when focus is set on the menu item. Another reason for applying the `menuitem` role to the `a` element instead of the `li` element is that the semantics of descendants of `menuitem` elements are not exposed in the accessibility tree. That is, an item in a menu can only be a `menuitem` because accessibility APIs do not enable assistive technologies to render elements contained inside of an item in a menu. For a more detailed description of this constraint, see [Roles That Automatically Hide Semantics by Making Their Descendants Presentational](https://www.w3.org/WAI/ARIA/practices/hiding-semantics/hiding-semantics-practice.html#children_presentational).
 
 Similar examples include:
 
-- [Action Menu Button Example Using element.focus()](menu-button-actions.html): A button that opens a menu of actions or commands where focus in the menu is managed using `element.focus()`.
-- [Action Menu Button Example Using aria-activedescendant](menu-button-actions-active-descendant.html): A button that opens a menu of actions or commands where focus in the menu is managed using aria-activedescendant.
+- [Action Menu Button Example Using element.focus()](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-actions.html): A button that opens a menu of actions or commands where focus in the menu is managed using `element.focus()`.
+- [Action Menu Button Example Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/menu-button-actions-active-descendant.html): A button that opens a menu of actions or commands where focus in the menu is managed using aria-activedescendant.
 
 #### Example
 
@@ -295,18 +295,18 @@ The label for the button is provided by the text content of the `button` element
 | --- | --- | --- | --- |
 | `menu` |  | `ul` | Identifies the `ul` element as a `menu`. |
 |  | `aria-labelledby="ID_REFERENCE"` | `ul` | Refers to the element that contains the accessible name for the `menu`. The menu is labeled by the menu button. |
-| `none` |  | `li` | Hides the implied `listitem` role of the `li` element from assistive technologies. For more details, see [Hiding Semantics with the `presentation` Role](../../../practices/hiding-semantics/hiding-semantics-practice.html). |
+| `none` |  | `li` | Hides the implied `listitem` role of the `li` element from assistive technologies. For more details, see [Hiding Semantics with the `presentation` Role](https://www.w3.org/WAI/ARIA/practices/hiding-semantics/hiding-semantics-practice.html). |
 | `menuitem` |  | `a` | Identifies the element as a `menuitem`. The text content of the `a` element provides the accessible name of the `menuitem`. |
 |  | `tabindex="-1"` | `a` | removes the `a` element from the page tab sequence but keeps it focusable with JavaScript. |
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [menu-button-links.css](css/menu-button-links.css)
-- JavaScript: [menu-button-links.js](js/menu-button-links.js)
+- CSS: [menu-button-links.css](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/css/menu-button-links.css)
+- JavaScript: [menu-button-links.js](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/js/menu-button-links.js)
 
 #### HTML Source Code
 

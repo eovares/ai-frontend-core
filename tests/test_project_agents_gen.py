@@ -142,6 +142,94 @@ class TestProjectAgentsGeneration(unittest.TestCase):
             second_content = (target / "AGENTS.md").read_text(encoding="utf-8")
             self.assertEqual(first_content, second_content)
 
+    def test_pre_commit_regenerates_agents_md_when_project_md_staged(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\nInitial\n", encoding="utf-8")
+
+            cmd_attach(
+                argparse.Namespace(
+                    target=str(target),
+                    mode="copy",
+                    profile="minimal",
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=False,
+                )
+            )
+
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\nUpdated via commit\n", encoding="utf-8")
+            clean_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            subprocess.run(["git", "add", "PROJECT.md"], cwd=target, env=clean_env, check=True, capture_output=True)
+            hook_res = subprocess.run([str(target / ".agents/hooks/prevent-ai-ip-leak")], cwd=target, env=clean_env, capture_output=True, text=True)
+            self.assertEqual(hook_res.returncode, 0, msg=hook_res.stderr or hook_res.stdout)
+
+            agents_text = (target / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertIn("Updated via commit", agents_text)
+            state = json.loads((target / ".agents/.core-state.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                state.get("agents_md_fingerprint"),
+                hashlib.sha256(agents_text.encode("utf-8")).hexdigest(),
+            )
+
+    def test_pre_commit_preserves_hand_edited_agents_md(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\nInitial\n", encoding="utf-8")
+
+            cmd_attach(
+                argparse.Namespace(
+                    target=str(target),
+                    mode="copy",
+                    profile="minimal",
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=False,
+                )
+            )
+
+            hand_edited = "# Hand-edited AGENTS.md\nCustom local rule.\n"
+            (target / "AGENTS.md").write_text(hand_edited, encoding="utf-8")
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\nUpdated\n", encoding="utf-8")
+            clean_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            subprocess.run(["git", "add", "PROJECT.md"], cwd=target, env=clean_env, check=True, capture_output=True)
+            hook_res = subprocess.run([str(target / ".agents/hooks/prevent-ai-ip-leak")], cwd=target, env=clean_env, capture_output=True, text=True)
+            self.assertEqual(hook_res.returncode, 0, msg=hook_res.stderr or hook_res.stdout)
+            self.assertEqual((target / "AGENTS.md").read_text(encoding="utf-8"), hand_edited)
+
+    def test_pre_commit_preserves_agents_md_when_fingerprint_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\nInitial\n", encoding="utf-8")
+
+            cmd_attach(
+                argparse.Namespace(
+                    target=str(target),
+                    mode="copy",
+                    profile="minimal",
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=False,
+                )
+            )
+
+            existing = "# Existing AGENTS.md without fingerprint\n"
+            (target / "AGENTS.md").write_text(existing, encoding="utf-8")
+            state_path = target / ".agents/.core-state.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state.pop("agents_md_fingerprint", None)
+            state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\nUpdated\n", encoding="utf-8")
+            clean_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            subprocess.run(["git", "add", "PROJECT.md"], cwd=target, env=clean_env, check=True, capture_output=True)
+            hook_res = subprocess.run([str(target / ".agents/hooks/prevent-ai-ip-leak")], cwd=target, env=clean_env, capture_output=True, text=True)
+            self.assertEqual(hook_res.returncode, 0, msg=hook_res.stderr or hook_res.stdout)
+            self.assertEqual((target / "AGENTS.md").read_text(encoding="utf-8"), existing)
+
 
 if __name__ == "__main__":
     unittest.main()

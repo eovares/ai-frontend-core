@@ -66,13 +66,18 @@ except Exception:
     raise SystemExit(0)
 
 expected_fp = state.get("agents_md_fingerprint")
-if agents_path.exists() and expected_fp:
+if agents_path.exists():
+    if not expected_fp:
+        print("⚠️  [AI-CORE] Local AGENTS.md has no fingerprint; treating as hand-edited and skipping regeneration.")
+        raise SystemExit(0)
     actual_fp = hashlib.sha256(agents_path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
     if actual_fp != expected_fp:
         print("⚠️  [AI-CORE] Local AGENTS.md was hand-edited; skipping regeneration from PROJECT.md.")
         raise SystemExit(0)
 
-generated = f"{core_path.read_text(encoding=\"utf-8\").rstrip()}\n\n{project_path.read_text(encoding=\"utf-8\").lstrip()}"
+core_text = core_path.read_text(encoding="utf-8").rstrip()
+project_text = project_path.read_text(encoding="utf-8").lstrip()
+generated = f"{core_text}\n\n{project_text}"
 agents_path.write_text(generated, encoding="utf-8")
 state["agents_md_fingerprint"] = hashlib.sha256(generated.encode("utf-8")).hexdigest()
 state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")

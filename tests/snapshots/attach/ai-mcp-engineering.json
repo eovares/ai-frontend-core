@@ -157,7 +157,7 @@
     ".agents/hooks/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".agents/hooks/ai-hook-adapter": "9888456cf99bcbe67a9b1f46e1c4c87375a2c6178a0d481dde1cb56714597a1e",
     ".agents/hooks/auto-version-component-tokens": "7c1afb6724bbc90eca184532d8b16ad03a255213548373b37e5f190a416e1e00",
-    ".agents/hooks/prevent-ai-ip-leak": "0d6c5d4b3c20d135c4a650283ecdbd966ca3464828326fb52e4c971161f288b7",
+    ".agents/hooks/prevent-ai-ip-leak": "02f32eed061ebbe65d8e2df08364e95591c8b68b8d2b53b8a7a4dff7e94a2e9c",
     ".agents/hooks/session-ledger": "d1e9738d8bdbbd813d194403f70d124eddbe6d5e88b7034b0af99d90ce8a2afc",
     ".agents/instructions/agent-skills.md": "c501656f9a1c14a5c9d0e5f54cf80290fe5a70387c1a58acf970e619e1e6276e",
     ".agents/instructions/agents.md": "05ca77656669d76091460783bf8e82bcd0ec91e9d27f6d2dab570a66e170380d",

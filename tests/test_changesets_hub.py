@@ -87,6 +87,39 @@ class TestChangesetsHubConfig(unittest.TestCase):
             finally:
                 cdl.tracked_files = original
 
+    def test_release_workflow_exists_and_is_configured(self) -> None:
+        workflow_path = ROOT / ".github" / "workflows" / "release.yml"
+        self.assertTrue(workflow_path.exists(), ".github/workflows/release.yml must exist")
+        content = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("contents: write", content)
+        self.assertIn("pull-requests: write", content)
+        self.assertIn("changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d", content)
+        self.assertNotIn("@latest", content)
+        self.assertIn("@changesets/cli@3.1.1 version", content)
+        self.assertIn("npm run version", content)
+        self.assertIn("publish:", content)
+        self.assertIn("@changesets/cli@3.1.1 tag", content)
+        self.assertIn("git push --follow-tags", content)
+
+    def test_missing_changeset_workflow_exists_and_is_non_blocking(self) -> None:
+        workflow_path = ROOT / ".github" / "workflows" / "changeset-check.yml"
+        self.assertTrue(workflow_path.exists(), ".github/workflows/changeset-check.yml must exist")
+        content = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("pull_request:", content)
+        self.assertIn("::warning", content)
+        self.assertNotIn("exit 1", content)
+        self.assertIn("BASE_REF: ${{ github.base_ref }}", content)
+        run_section = content.split("run:", 1)[1]
+        self.assertNotIn("${{ github.base_ref }}", run_section)
+
+    def test_first_release_changeset_exists(self) -> None:
+        changeset_files = [
+            p for p in (ROOT / ".changeset").glob("*.md") if p.name != "README.md"
+        ]
+        self.assertTrue(changeset_files, "At least one .changeset/*.md file must exist for 1.1.0")
+        combined = "\n".join(p.read_text(encoding="utf-8") for p in changeset_files)
+        self.assertIn('"ai-frontend-core": minor', combined)
+
 
 if __name__ == "__main__":
     unittest.main()

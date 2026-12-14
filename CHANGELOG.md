@@ -4,11 +4,12 @@ All notable changes to **`ai-frontend-core`** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog` (`ai-core changelog`) and the `.agents/skills/changelog-manager` workflow.
+Entries in this hub are hand-written under `## [Unreleased]` and released with Changesets (`.changeset/`).
 
 ## [Unreleased]
 
 ### Added
+- **ci(release)**: Added GitHub Actions release workflow (`.github/workflows/release.yml`), non-blocking missing-changeset PR warning check (`.github/workflows/changeset-check.yml`), and initial 1.1.0 changeset (`.changeset/initial-release-1-1-0.md`).
 - Orca bots offer a next step for every result, including fixes, conflicts, failures and recovery.
 - Orca buttons let the owner add `accepted` (Product Owner) and merge a reviewed pull request (Reviewer).
 - **tests**: Added `tests/test_attach_sync_snapshots.py` and `tests/snapshots/` to verify deterministic `attach` and `pull` (`sync`) file lists and content hashes across all profiles.

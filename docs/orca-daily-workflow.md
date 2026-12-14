@@ -104,16 +104,22 @@ The bot that finishes does this, from its own chat:
 1. Add an item and mark it as needing you. The comment carries the context and the prompt, so you can copy it if the send fails.
 
 ```bash
-orca bot item add --title "<next step>" --link <pull request or issue URL>
-orca bot item set <n> --status needs-you --comment "<context and the prompt>" --ask "Send it to <Bot>?" --option "Send to <Bot>" --option "Not now"
+orca bot item add --title '<next step>' --link <pull request or issue URL>
+orca bot item set <n> --status needs-you --comment-file - --ask 'Send it to <Bot>?' --option 'Send to <Bot>' --option 'Not now' <<'EOF'
+<context and the prompt>
+EOF
 ```
 
 2. Only if you pick the send option, create the request for the other bot and close the item:
 
 ```bash
-orca bot item add --for "bot:Bot <name>" --title "<task>" --description "<objective, expected result, links, limits>"
+orca bot item add --for 'bot:Bot <name>' --title '<task>' --description-file - <<'EOF'
+<objective, expected result, links, limits>
+EOF
 orca bot item set <n> --status done
 ```
+
+Free text goes through `--comment-file` and `--description-file` with a quoted `'EOF'`, so the shell never runs `$(...)` or backticks found in it. Keep titles short and in single quotes.
 
 Rules:
 
@@ -138,7 +144,7 @@ The bots do not edit Projects. Built-in GitHub workflows move the cards.
 | C. GitHub events | A label or a pull request starts a bot | Hands off | Needs the GitHub connector and an awake computer, spends tokens unattended |
 | D. A coordinator bot | It splits work among workers | Parallel work | Orchestration is experimental in Orca |
 
-**Decided:** use B, with the copied prompt of A as the fallback. Consider C later, only for pull request review. Do not use D for now.
+**Decided:** use B, with the copied prompt of A as the fallback. The owner chose to use it before the full cycle has been run, so check each handoff until one Issue has gone through. Consider C later, only for pull request review. Do not use D for now.
 
 ## 8. Not verified yet
 

@@ -19,23 +19,6 @@ from test_agents_manager import _git, mgr  # noqa: E402
 SNAPSHOTS_DIR = ROOT / "tests" / "snapshots"
 PROFILES_PATH = ROOT / ".agents" / "profiles.json"
 
-GENERATED_FILES = (
-    "AGENTS.md",
-    "CLAUDE.md",
-    "GEMINI.md",
-    "QWEN.md",
-    ".cursorrules",
-    ".windsurfrules",
-    ".github/copilot-instructions.md",
-    ".vscode/mcp.json",
-    ".mcp.json",
-    "opencode.json",
-    ".qwen/settings.json",
-    ".cursorignore",
-    ".claudeignore",
-    ".qwenignore",
-)
-
 
 def _load_profiles() -> list[str]:
     data = json.loads(PROFILES_PATH.read_text(encoding="utf-8"))
@@ -53,7 +36,7 @@ def _init_temp_repo(repo: Path) -> None:
 
 
 def _capture_repo_state(repo: Path) -> dict:
-    """Capture a deterministic snapshot of managed files and generated file hashes."""
+    """Capture a deterministic snapshot of all repo files and their content hashes."""
     files: list[str] = []
     hashes: dict[str, str] = {}
 
@@ -64,14 +47,16 @@ def _capture_repo_state(repo: Path) -> dict:
         if path.is_dir() and not path.is_symlink():
             continue
         files.append(rel)
+        # .agents/.core-state.json records runtime timestamps/paths per attach/sync.
+        if rel == ".agents/.core-state.json":
+            continue
+        if path.is_symlink():
+            content = os.readlink(path).encode("utf-8")
+        else:
+            content = path.read_bytes()
+        hashes[rel] = hashlib.sha256(content).hexdigest()
 
-    for rel in GENERATED_FILES:
-        target = repo / rel
-        if target.exists():
-            content = target.read_bytes()
-            hashes[rel] = hashlib.sha256(content).hexdigest()
-
-    return {"files": files, "generated_hashes": hashes}
+    return {"files": files, "file_hashes": hashes}
 
 
 def _run_attach(repo: Path, profile: str) -> None:

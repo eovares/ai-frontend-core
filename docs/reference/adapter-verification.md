@@ -29,12 +29,20 @@ Second round (no tools; `claude --tools ""`, `copilot --available-tools="" --no-
 
 Not installed on the verification machine: Gemini, Qwen Code, Codex, OpenCode, Cursor, Windsurf, Kimi, Hermes.
 
+Third round (`copilot --available-tools=""`, default instructions; `copilot instruction list`; `agy` control):
+
+| Tool | Quoted the sentence | Control | Notes |
+| --- | --- | --- | --- |
+| GitHub Copilot CLI | yes, with tools off | `NONE` (empty repo) | `copilot instruction list` names `AGENTS.md` as a repository instruction source. `--no-custom-instructions` removes it at runtime; `instruction list` ignores that flag. |
+| Antigravity (`agy`) | yes | `NONE` (empty repo) | No flag found to disable tools; plan mode still permits reads. |
+
 ## Limits
 
-The first round could not separate "rules loaded" from "the tool read `AGENTS.md`". The second round can, for Claude Code: it answered with no tools available. For Copilot, the rules reach it through custom instructions. Antigravity is still unresolved.
+Claude Code and Copilot CLI load `AGENTS.md` without tools (Claude Code cites it by name). Antigravity loads it and the empty control is `NONE`, but it cannot run with tools off, so loaded-versus-read stays open.
 
 ## Next steps
 
-- Find a way to disable Antigravity's tools, and run its control.
+- Find a way to disable Antigravity's tools to close its open question.
+- Test Gemini, Qwen Code, Codex, OpenCode, Cursor and Windsurf once installed.
 - Test the remaining tools once installed.
 - Only then change `verified` flags in `.agents/governance.json`.

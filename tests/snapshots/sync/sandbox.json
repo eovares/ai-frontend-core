@@ -70,7 +70,7 @@
     "opencode.json"
   ],
   "file_hashes": {
-    ".agents/CORE-AGENTS.md": "02977e4eb7c8705d379c3480ce8578622bc5b41366d4b8ddaa827b7115fcc439",
+    ".agents/CORE-AGENTS.md": "96d01a40b9c87dc1fad5f3124fb238434615b50578a8a2a90cc54f8f73b4e535",
     ".agents/agents/orchestrator-supervisor.md": "a1f4ffae05a43fa5b6e392b8fee49040c192dc2844ffe4d3961dd5a503e96b8b",
     ".agents/agents/principal-software-engineer.md": "f0153bece9f3d0f87a9693f9b2a88e22756c156a727fe4dfc398cebb44d49185",
     ".agents/agents/qa-subagent.md": "2e3a7787fe28cd7eec3065a71b7b8bc446c8bcf74e4053897b7d385dc3ba2bbe",

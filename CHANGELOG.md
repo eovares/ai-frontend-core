@@ -8,6 +8,9 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 
 ## [Unreleased]
 
+### Fixed
+- **governance**: Restored the shared rules lost in the `AGENTS.md` split (commit approval, secret check before push, attribution override, parallel worktrees, branch deletion, memory and context rules, neutralization preview, vendor folders, remote skills) and added a test that fails if one is removed.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

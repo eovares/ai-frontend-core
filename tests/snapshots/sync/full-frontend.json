@@ -710,7 +710,7 @@
     "opencode.json"
   ],
   "file_hashes": {
-    ".agents/CORE-AGENTS.md": "02977e4eb7c8705d379c3480ce8578622bc5b41366d4b8ddaa827b7115fcc439",
+    ".agents/CORE-AGENTS.md": "96d01a40b9c87dc1fad5f3124fb238434615b50578a8a2a90cc54f8f73b4e535",
     ".agents/agents/accessibility-runtime-tester.md": "7ebd5e99ab79348c1f55d5884553ffbda6cf4d6c612a8f093fd8ffc61444e02c",
     ".agents/agents/accessibility.md": "a58d115146b54b076ecf58dab4bbf72d81c5e3caa820264bf9b3b1bab0cd9ef9",
     ".agents/agents/agents-manager.md": "52832952c847d0d361fe47d0a77538764e451ef7f0068608e49283e40fa7ec49",

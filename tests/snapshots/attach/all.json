@@ -1498,7 +1498,7 @@
     "opencode.json"
   ],
   "file_hashes": {
-    ".agents/CORE-AGENTS.md": "02977e4eb7c8705d379c3480ce8578622bc5b41366d4b8ddaa827b7115fcc439",
+    ".agents/CORE-AGENTS.md": "96d01a40b9c87dc1fad5f3124fb238434615b50578a8a2a90cc54f8f73b4e535",
     ".agents/agents/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".agents/agents/accessibility-runtime-tester.md": "7ebd5e99ab79348c1f55d5884553ffbda6cf4d6c612a8f093fd8ffc61444e02c",
     ".agents/agents/accessibility.md": "a58d115146b54b076ecf58dab4bbf72d81c5e3caa820264bf9b3b1bab0cd9ef9",
@@ -1564,7 +1564,7 @@
     ".agents/instructions/quality-iso25010.md": "0ae190e4415c14313ba8bec9b95a0c425874c2dea873977608bbfc06f576157e",
     ".agents/instructions/sandbox.md": "2eba01893fda7aac7454af5e3f2886e36ea7cbe879fb3b1c1444beca0eb03621",
     ".agents/instructions/sdd-spec-tracks.md": "90cf46f78ca6371ce6daccbdb6e0eb957f95c25e7e90839ccb589fe455bb1738",
-    ".agents/instructions/shared-rules.md": "8c54eeb02a82482e04d1230e6216dfb47302cbbc71d428ba5ba5d274df12a163",
+    ".agents/instructions/shared-rules.md": "62d8aacf22780678ba90f029eb49f917e8b575141ac98efe1d2c2549f41626a8",
     ".agents/instructions/spec-driven-workflow-v1.md": "b664c3c3ffc55b9623e3fe986c3251e7c75d87ee8379a2af3b5143f745c7c39f",
     ".agents/instructions/tailwind-v4-vite.md": "f43bf4fdbc4040b2e4c75f68d6451079bfe51ea654414acff6d628eb6a448af3",
     ".agents/instructions/taming.md": "7cf4354a96c2e35a7c16beacba38f85ffd45cc86a69a55f807b12aee8b2c48ff",

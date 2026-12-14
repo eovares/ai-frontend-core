@@ -70,6 +70,17 @@ class TestAgentsFolders(unittest.TestCase):
             issues = check_agents_folders(agents_dir)
             self.assertTrue(any(lvl == "ERROR" and "context" in msg for lvl, msg in issues), issues)
 
+    def test_symlinked_context_folder_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            without_context = [f for f in ALLOWED_FOLDERS if f != "context"]
+            agents_dir = _setup_agents_dir(tmp_path, without_context)
+            target_dir = tmp_path / "shared-context"
+            target_dir.mkdir()
+            (agents_dir / "context").symlink_to(target_dir)
+            issues = check_agents_folders(agents_dir)
+            self.assertEqual(issues, [])
+
     def test_workspace_agents_dir_is_compliant(self) -> None:
         issues = check_agents_folders(AGENTS_DIR)
         self.assertEqual(issues, [])

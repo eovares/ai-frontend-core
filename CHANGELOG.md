@@ -9,7 +9,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 ## [Unreleased]
 
 ### Added
-- Bot Fix Engineer role: fixes review findings, failed checks and accepted bugs in the three repositories.
+- **ci(sdd)**: Added `.github/pull_request_template.md` with `Track` (`OpenSpec`, `SDD lite`, or `Issue and PR only`) and `Spec` fields, plus non-blocking PR track check (`.github/workflows/pr-track-check.yml`, `.github/scripts/check-pr-track.py`) and tests (`tests/test_pr_track_check.py`).
 - **ci(release)**: Added GitHub Actions release workflow (`.github/workflows/release.yml`), non-blocking missing-changeset PR warning check (`.github/workflows/changeset-check.yml`), and initial 1.1.0 changeset (`.changeset/initial-release-1-1-0.md`).
 - Orca bots offer a next step for every result, including fixes, conflicts, failures and recovery.
 - Orca buttons let the owner add `accepted` (Product Owner) and merge a reviewed pull request (Reviewer).
@@ -95,6 +95,8 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **release**: Add private Changesets config, package.json version SSOT, sync-version.py, and .changeset/*.md naming exceptions
 - **governance**: add Context & File Governance section, governance.json schema, single-template adapters, docs/adr/README.md, and blocking document location check (#72)
 - **ai-core**: Generate local AGENTS.md from hub rules + PROJECT.md in attach and sync with .core-state.json fingerprint, pre-commit regeneration, and doctor warning
+- **verify**: Enforce closed .agents/ folder list from governance.json in verify and CI (#73)
+- **agents**: Bot Fix Engineer role: fixes review findings, failed checks and accepted bugs in the three repositories.
 
 ### Changed
 - **skills**: `internal-dev-workbench` no longer names a specific assistant, so the audit reports no warning.
@@ -138,6 +140,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **doctor**: Doctor secret scan no longer flags task-name filename templates (sk- matched inside 'task-desc'); requires a non-alphanumeric boundary before sk-
 - **skills**: Removed a stale link to a generated snapshot from playwright-cli example output
 - **agents**: Added missing frontmatter (name, description) to the agents-manager agent, matching the other 29 agents
+- **ci**: Prevent PR track-check parser from matching across newlines on empty Track or Spec fields
 
 ## [1.0.0] - 2026-12-01
 

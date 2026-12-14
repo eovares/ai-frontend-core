@@ -1593,7 +1593,7 @@
     ".agents/scripts/ai_core/mcp.py": "8ac4fe63c30bc0c11567ed0339e7451b50f1d1a1a1f862eeebd330c7a3193de6",
     ".agents/scripts/ai_core/registry.py": "be8054791df88ebbe193ab0b4d67d14a7265be05a261342fc1417c63d5f1f7cc",
     ".agents/scripts/ai_core/sync.py": "cf6bf0a023ab559cb31ff90e7add2de9c1c7d534c0ac769491367afc5aa9d504",
-    ".agents/scripts/ai_core/verify.py": "30f4cf1776cc792a24f6fe855c29f8b7e58b26828b5f34bd8a7ffae0e5e4a179",
+    ".agents/scripts/ai_core/verify.py": "94a2cd4155ccd82c8fa75a151b710e77a6fd4155d1d9039d8dd1e6237d75bb67",
     ".agents/scripts/bootstrap-core.sh": "3a240b05af32d7e4f9bbd87a04d569fa0170e4a256e280fab61c711216093230",
     ".agents/scripts/check-document-locations.py": "c1c959c731751e76cd649a8c38a9ffac2ad069bd175567f314dbc6fb6b7a2147",
     ".agents/scripts/orca-worktree-setup.sh": "c9921607f3cece3a0ca890054ce333904351de33fd7e560bca4f4057c14258fd",

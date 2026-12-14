@@ -251,7 +251,7 @@
     "opencode.json"
   ],
   "file_hashes": {
-    ".agents/CORE-AGENTS.md": "02977e4eb7c8705d379c3480ce8578622bc5b41366d4b8ddaa827b7115fcc439",
+    ".agents/CORE-AGENTS.md": "96d01a40b9c87dc1fad5f3124fb238434615b50578a8a2a90cc54f8f73b4e535",
     ".agents/agents/agents-manager.md": "52832952c847d0d361fe47d0a77538764e451ef7f0068608e49283e40fa7ec49",
     ".agents/agents/auto-commit-runner.md": "127441dcabfeaec72c7af7e21d886d8af3018d53a4e9c7e5dc1ee5c5b52a49cb",
     ".agents/agents/context-sync-agent.md": "37c86920144010635460d98a34d6ec8268ad3df820b6492d9fb485021b28c522",

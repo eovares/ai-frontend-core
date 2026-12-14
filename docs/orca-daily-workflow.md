@@ -53,9 +53,10 @@ flowchart TD
     D -- No --> G
     F --> G[Engineer: worktree, failing test, code, pull request]
     G --> H[Reviewer reviews the pull request]
-    H --> I{Blockers?}
-    I -- Yes --> G
-    I -- No --> J[You merge]
+    H --> I{Findings or failed checks?}
+    I -- Yes --> M[You pick Fix: Fix Engineer pushes to the same branch]
+    M --> H
+    I -- No --> J[You pick Merge, or merge on GitHub]
     J --> K[Tech Writer, if documentation is needed]
     J --> L[Delete the workspace]
 ```
@@ -64,14 +65,15 @@ flowchart TD
 |---|---|---|
 | 0 | Once per repository | Set the worktree setup command (`orca-guide.md`, section 2) |
 | 1 | Product Owner chat | `Triage Issue #N in <owner/repo>` |
-| 2 | GitHub | Add `accepted` |
+| 2 | Product Owner item, or GitHub | Pick **Add accepted**, or add the label yourself |
 | 3 | Analyst chat, only if a spec is needed | `Write the spec for Issue #N in <owner/repo>`, then merge it |
 | 4 | Engineer chat | `Implement Issue #N. Follow the delivery workflow: failing test first, then code, and open a pull request. Do not merge.` |
 | 5 | Reviewer chat | `Review pull request #M in <owner/repo>` |
-| 6 | GitHub | Merge |
-| 7 | Orca | Delete the workspace |
+| 6 | Fix Engineer, only if there are findings | Pick **Fix**, then **Review again** |
+| 7 | Reviewer item, or GitHub | Pick **Merge**, or merge yourself |
+| 8 | Orca | Delete the workspace |
 
-Bots start by reading and reporting. When one reports its plan, tell it in the chat that it may make the changes.
+Buttons are described in [section 5](#5-handoffs-between-bots). Bots start by reading and reporting. When one reports its plan, tell it in the chat that it may make the changes.
 
 Which changes need a spec is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md): OpenSpec when behaviour or a contract must stay true, SDD lite when it is worth writing down, otherwise the Issue and pull request only.
 

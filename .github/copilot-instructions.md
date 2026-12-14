@@ -1,9 +1,4 @@
-# GitHub Copilot Instructions
+<!-- DO NOT EDIT: Canonical adapter forwarder; verified against the template in .agents/scripts/ai_core/adapters.py. -->
+# GitHub Copilot
 
-All project standards, architectural rules, and guidelines are centralized in:
-👉 **[AGENTS.md](../AGENTS.md)**
-
-## Core Rules for Copilot
-
-- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.
-- Store any agent resources (skills, agents, instructions, prompts) inside `.agents/`.
+All project rules, architecture, and workflows for GitHub Copilot live in `AGENTS.md`.

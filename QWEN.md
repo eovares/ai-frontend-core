@@ -1,11 +1,7 @@
-# QWEN.md
+<!-- DO NOT EDIT: Canonical adapter forwarder; verified against the template in .agents/scripts/ai_core/adapters.py. -->
+# Qwen Code
 
-Instructions for Qwen Code in this workspace.
+All project rules, architecture, and workflows for Qwen Code live in `AGENTS.md`.
+Note: Qwen Code adapter behavior is not verified until tested.
 
-All architectural guidelines, project rules, and conventions are centralized in:
-👉 **[AGENTS.md](./AGENTS.md)**
-
-## Qwen Code-Specific Notes
-
-- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.
-- Store any agent resources (skills, agents, instructions, prompts) inside `.agents/`.
+@./AGENTS.md

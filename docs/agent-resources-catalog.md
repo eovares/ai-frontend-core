@@ -385,6 +385,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Schema** | `mcp.schema.json` | `.agents/schemas/mcp.schema.json` | JSON Schema validating MCP configuration formats and tool definitions. |
 | **Schema** | `profiles.schema.json` | `.agents/schemas/profiles.schema.json` | JSON Schema validating `.agents/profiles.json` selective injection profiles (`minimal`, `design-tokens`, `accessibility`, `figma`, `web-components`, `qa-testing`, `docs-writing`, `cicd-security`, `full-frontend`, `sdd`, `all`). |
 | **Schema** | `core.schema.json` | `.agents/schemas/core.schema.json` | JSON Schema validating `.agents/core.json` multi-core manifest contracts, precedence (`priority`), dependencies (`requires`), and `extra_verify_commands`. |
+| **Schema** | `governance.schema.json` | `.agents/schemas/governance.schema.json` | JSON Schema validating `.agents/governance.json` canonical governance lists (`folders`, `adapters`, `tools`, `documentTypes`). |
 | **Manifest** | `core.json` | `.agents/core.json` | Formal multi-core contract declaring `name: "frontend"`, `version`, `engine`, `requires: ["base"]`, `priority: 20`, and domain verify hooks. |
 | **Config** | `profiles.json` | `.agents/profiles.json` | Composable injection profiles selecting domain-scoped skills, agents, instructions, prompts, and MCP servers for `ai-core attach --profile`. |
 | **Registry** | `registry.json` | `.agents/registry.json` | Single source of provenance tracking all 141 local and imported resources with `layer` classification (`base` vs. `domain`). |

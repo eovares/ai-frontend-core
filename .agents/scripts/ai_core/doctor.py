@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from typing import List, Tuple
 
+from .adapters import check_adapters, load_governance_adapters
 from .config import (
     AGENTS_DIR,
     AIIGNORE_FILE,
@@ -76,27 +77,12 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     else:
         checks.append(("WARN", "Architecture", ".agents/core.json manifest is missing"))
 
-    adapters = [
-        ("Claude Code", WORKSPACE_ROOT / "CLAUDE.md", "AGENTS.md"),
-        ("Antigravity", WORKSPACE_ROOT / "GEMINI.md", "AGENTS.md"),
-        ("Qwen Code", WORKSPACE_ROOT / "QWEN.md", "AGENTS.md"),
-        ("Cursor", WORKSPACE_ROOT / ".cursorrules", "AGENTS.md"),
-        ("Windsurf", WORKSPACE_ROOT / ".windsurfrules", "AGENTS.md"),
-        ("GitHub Copilot", WORKSPACE_ROOT / ".github" / "copilot-instructions.md", "AGENTS.md"),
-        ("EditorConfig", WORKSPACE_ROOT / ".editorconfig", None),
-    ]
-    for name, apath, ref in adapters:
-        if not apath.exists():
-            checks.append(("WARN", "Adapters", f"Adapter for {name} is missing: {apath.name}"))
-        else:
-            if ref:
-                content = apath.read_text(encoding="utf-8", errors="ignore")
-                if ref in content:
-                    checks.append(("PASS", "Adapters", f"{name} adapter ({apath.name}) correctly links to {ref}"))
-                else:
-                    checks.append(("WARN", "Adapters", f"{name} adapter ({apath.name}) does not mention {ref}"))
-            else:
-                checks.append(("PASS", "Adapters", f"{name} ({apath.name}) configured"))
+    checks.extend(check_adapters(WORKSPACE_ROOT, load_governance_adapters()))
+    editorconfig = WORKSPACE_ROOT / ".editorconfig"
+    if editorconfig.exists():
+        checks.append(("PASS", "Adapters", "EditorConfig (.editorconfig) configured"))
+    else:
+        checks.append(("WARN", "Adapters", "Adapter for EditorConfig is missing: .editorconfig"))
 
     # 3. AI Ignore SSOT
     if AIIGNORE_FILE.exists():

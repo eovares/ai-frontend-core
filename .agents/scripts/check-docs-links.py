@@ -106,6 +106,15 @@ def _is_external(target: str) -> bool:
     return target.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "#", "<"))
 
 
+FENCE_RE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.S | re.M)
+CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
+
+
+def _without_code(text: str) -> str:
+    """Blank fenced blocks and inline code spans: examples there are not navigation links."""
+    return CODE_SPAN_RE.sub("", FENCE_RE.sub("", text))
+
+
 def find_broken_links(root: Path) -> list[dict[str, str]]:
     remote_prefixes = _remote_skill_prefixes(root)
     broken: list[dict[str, str]] = []
@@ -113,7 +122,7 @@ def find_broken_links(root: Path) -> list[dict[str, str]]:
         rel_file = file_path.relative_to(root).as_posix()
         text = file_path.read_text(encoding="utf-8", errors="ignore")
         if file_path.suffix == ".md":
-            for match in MD_LINK_RE.finditer(text):
+            for match in MD_LINK_RE.finditer(_without_code(text)):
                 raw_target = match.group(1)
                 if _is_external(raw_target):
                     continue

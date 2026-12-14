@@ -49,3 +49,7 @@ jobs:
       - name: Run Environment & Architecture Doctor
         run: |
           python3 .agents/scripts/agents-manager.py doctor
+
+      - name: Check Docs Links
+        run: |
+          python3 .agents/scripts/check-docs-links.py

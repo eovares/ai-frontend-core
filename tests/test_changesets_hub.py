@@ -95,10 +95,10 @@ class TestChangesetsHubConfig(unittest.TestCase):
         self.assertIn("pull-requests: write", content)
         self.assertIn("changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d", content)
         self.assertNotIn("@latest", content)
-        self.assertIn("@changesets/cli@3.1.1 version", content)
+        self.assertIn("@changesets/cli@3.2.0 version", content)
         self.assertIn("npm run version", content)
         self.assertIn("publish:", content)
-        self.assertIn("@changesets/cli@3.1.1 tag", content)
+        self.assertIn("@changesets/cli@3.2.0 tag", content)
         self.assertIn("git push --follow-tags", content)
 
     def test_missing_changeset_workflow_exists_and_is_non_blocking(self) -> None:

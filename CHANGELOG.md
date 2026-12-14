@@ -8,6 +8,8 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
 ### Changed
 - **ai-core**: Attached repositories get their `AGENTS.md` generated from the shared rules and `PROJECT.md`, with the rules copied in. The shared rules and the document-location and spec-track guides are mounted in every profile. `doctor` warns when `AGENTS.md` lacks the current shared rules (spec `shared-rules` T2).
 

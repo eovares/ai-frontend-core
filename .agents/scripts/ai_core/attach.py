@@ -318,12 +318,13 @@ def _check_target_git_leaks(target: Path, state: Optional[Dict[str, Any]]) -> Li
     for line in out.splitlines():
         if len(line) < 4:
             continue
+        status_code = line[:2]
         path_str = line[3:].strip()
         if " -> " in path_str:
             path_str = path_str.split(" -> ", 1)[1].strip()
         if any(path_str == p or path_str.startswith(p) for p in PROTECTED_IP_PREFIXES):
             leaks.append(path_str)
-        elif managed_agents_md and path_str == "AGENTS.md":
+        elif path_str == "AGENTS.md" and (managed_agents_md or status_code == "??"):
             leaks.append(path_str)
     return leaks
 
@@ -745,10 +746,11 @@ def cmd_attach(args: argparse.Namespace) -> None:
             ".vscode/mcp.json",
             "opencode.json",
             ".qwen/settings.json",
-            "AGENTS.md",
         ]:
             if rel in state["managed_paths"] and not _is_git_tracked(target, rel):
                 exclude_lines.append(rel)
+        if ("AGENTS.md" in state["managed_paths"] or (target / "AGENTS.md").exists()) and not _is_git_tracked(target, "AGENTS.md"):
+            exclude_lines.append("AGENTS.md")
         if npm_ignore_managed and not _is_git_tracked(target, ".npmignore"):
             exclude_lines.append(".npmignore")
         _update_managed_block(exclude_file, EXCLUDE_START, EXCLUDE_END, exclude_lines)

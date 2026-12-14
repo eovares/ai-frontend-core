@@ -57,7 +57,7 @@ class TestProjectAgentsGeneration(unittest.TestCase):
             self.assertTrue(agents_md.exists())
             content = agents_md.read_text(encoding="utf-8")
             self.assertIn("My sample project.", content)
-            self.assertIn("Single Source of Truth", content)
+            self.assertIn("Absolute SSOT & Immutable Assistant Adapters", content)
 
             # No .claude/ path created (AC7)
             self.assertFalse((target / ".claude").exists())

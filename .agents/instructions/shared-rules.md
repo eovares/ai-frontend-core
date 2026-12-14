@@ -92,7 +92,7 @@ Each repository has a versioned `PROJECT.md` at its root with eight sections:
 
 ### Memory & Local Context
 
-- **Memory**: Active lessons live in `.agents/instructions/<domain>-memory.md`; consolidated rules live in `.agents/instructions/<domain>.md` (fallback: `.agents/instructions/memory.md`). Append one entry (`## <short title>` + 1–3 lines) to the end of the matching file; never rewrite earlier entries. Never store secrets, credentials, or personal data.
+- **Memory**: Active lessons live in `.agents/instructions/<domain>-memory.md`; consolidated rules live in `.agents/instructions/<domain>.md` (fallback: a `memory.md` file in the same folder). Append one entry (`## <short title>` + 1–3 lines) to the end of the matching file; never rewrite earlier entries. Never store secrets, credentials, or personal data.
 - **Memory Read Rule**: Before working on a domain, read its consolidated file (`<domain>.md`) and memory file (`<domain>-memory.md`) if they exist. Consolidate with `memory-merger` when a memory file passes about 10 entries.
 - **Local Context (`.agents/context/`)**: Local memory shared by all tools (`README.md`, `environment.md`, `handoff.md`, one folder or kebab-case file per topic, and `archive/`). Holds no secrets, no architectural decisions (those go to `docs/adr/`), and no project knowledge (that goes to `PROJECT.md`).
 - **Context Read Rule**: Do not load `.agents/context/` or `docs/adr/` files blindly. Read the relevant one before structural, build, release, or domain changes.

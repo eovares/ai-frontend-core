@@ -28,6 +28,7 @@ from .config import (
     PROTECTED_IP_PREFIXES,
     ROOT_ADAPTER_FILES,
     SHARED_AGENT_FILES,
+    ALWAYS_INSTRUCTIONS,
     WORKSPACE_ROOT,
     _get_core_config_file,
     _get_hub_commit,
@@ -40,6 +41,7 @@ from .config import (
     _unrecord_attached_repo,
     _utc_now_iso,
 )
+from .agents_md import build_agents_md
 from .manifest import (
     _detect_recommended_profile,
     _parse_profile_list,
@@ -125,15 +127,19 @@ def _compute_fingerprint(content: str) -> str:
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
-def _build_project_agents_md(hub_agents_md: Path, project_md: Path) -> str:
-    """Combine hub AGENTS.md rules with the full content of target PROJECT.md."""
-    hub_text = hub_agents_md.read_text(encoding="utf-8").rstrip()
-    project_text = project_md.read_text(encoding="utf-8").lstrip()
-    return f"{hub_text}\n\n{project_text}"
+SHARED_RULES_REL = Path(".agents") / "instructions" / "shared-rules.md"
 
 
-def _build_local_agents_md(project_name: str) -> str:
-    return (
+def _build_project_agents_md(shared_rules: Path, project_md: Path) -> str:
+    """Combine the shared rules (copied in, not linked) with the full content of PROJECT.md."""
+    return build_agents_md(
+        shared_rules.read_text(encoding="utf-8"),
+        project_md.read_text(encoding="utf-8"),
+    )
+
+
+def _build_local_agents_md(project_name: str, shared_rules: Optional[Path] = None) -> str:
+    template = (
         f"# AGENTS.md — {project_name} (Local AI Core Overlay)\n\n"
         "> This project-local file is excluded from Git via `.git/info/exclude` to protect private AI orchestration IP.\n"
         "> Core governance, universal rules, and `.agents/` standards are inherited from:\n"
@@ -155,6 +161,9 @@ def _build_local_agents_md(project_name: str) -> str:
         "- **Local AI Context (`.agents/context/`)**: Link local, non-versioned AI context under `.agents/context/<topic>.md` with clear when-to-read triggers (do not duplicate `docs/adr/`):\n"
         "  - *[Optional: e.g., Before structural changes, read `docs/adr/README.md` and `.agents/context/architecture.md`.]*\n"
     )
+    if shared_rules is None or not shared_rules.is_file():
+        return template
+    return build_agents_md(shared_rules.read_text(encoding="utf-8"), template)
 
 
 def _load_target_local_mcp_servers(target: Path) -> Dict[str, Any]:
@@ -607,7 +616,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
                 continue
             if item.name.endswith("-memory.md"):
                 continue
-            if allowed_inst is not None and item.name not in allowed_inst:
+            if allowed_inst is not None and item.name not in allowed_inst and item.name not in ALWAYS_INSTRUCTIONS:
                 continue
             rel = f".agents/instructions/{item.name}"
             _mount_file(item, target / rel, mode)
@@ -647,8 +656,9 @@ def cmd_attach(args: argparse.Namespace) -> None:
     target_project_md = target / "PROJECT.md"
     agents_md_fingerprint: Optional[str] = existing_state.get("agents_md_fingerprint") if existing_state else None
 
-    if target_project_md.exists() and hub_agents_md.exists():
-        generated_content = _build_project_agents_md(hub_agents_md, target_project_md)
+    hub_shared_rules = WORKSPACE_ROOT / SHARED_RULES_REL
+    if target_project_md.exists() and hub_shared_rules.exists():
+        generated_content = _build_project_agents_md(hub_shared_rules, target_project_md)
         if _is_git_tracked(target, "AGENTS.md") and not force:
             print("[INFO] Preserving existing tracked AGENTS.md in target repo. Core rules are at .agents/CORE-AGENTS.md.")
         elif target_agents_md.exists() and not target_agents_md.is_symlink():
@@ -682,7 +692,7 @@ def cmd_attach(args: argparse.Namespace) -> None:
     elif not target_agents_md.exists() or ("AGENTS.md" in old_managed and force):
         if target_agents_md.is_symlink():
             target_agents_md.unlink()
-        local_content = _build_local_agents_md(target.name)
+        local_content = _build_local_agents_md(target.name, hub_shared_rules)
         target_agents_md.write_text(local_content, encoding="utf-8")
         agents_md_fingerprint = _compute_fingerprint(local_content)
         track_managed("AGENTS.md")

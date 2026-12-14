@@ -179,7 +179,7 @@ A spec is never copied across. The other repository reads the Issue and the publ
 
 ## 5. What is not settled
 
-- **Installing OpenSpec.** The CLI is installed per developer machine; see [the usage guide](../guides/openspec-usage-guide.md). The `openspec/` folders and `config.yaml` were written by hand from the documentation, so run `openspec validate --all` and fix what it reports.
+- **Installing OpenSpec.** The CLI is installed per developer machine; see [the usage guide](../../docs/guides/openspec-usage-guide.md). The `openspec/` folders and `config.yaml` were written by hand from the documentation, so run `openspec validate --all` and fix what it reports.
 - **Where its skills come from.** The 13 OpenSpec skills (`openspec`, `openspec-explore`, `openspec-propose`, `openspec-apply-change`, `openspec-archive-change` and the rest) are imported into the hub from `Fission-AI/OpenSpec` (`skills/`, commit 4c2da48) as remote resources and belong to the `sdd` profile. Mount them with `ai-core attach --profile sdd`. Do not run `openspec init` for skills, and do not run `openspec update`: it would write its own copies. The OpenSpec repository has no agents or hooks to import; its `scripts/` and `.agents/skills/` are maintainer tooling. Refresh with `agents-manager.py update`.
 - **The CLI is still needed.** The skills call the `openspec` command (`allowed-tools: Bash(openspec:*)`), so install it per developer machine with a pinned version.
 - **Pin the version.** OpenSpec releases about weekly and had breaking changes in 1.16, 2.0 and 2.1. Pin an exact version and disable telemetry with `OPENSPEC_TELEMETRY=0`.

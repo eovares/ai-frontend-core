@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that Markdown documents live in the locations defined by docs/reference/document-locations.md.
+"""Check that Markdown documents live in the locations defined by .agents/instructions/document-locations.md.
 
 Reports Markdown files tracked by Git outside the allowed folders, and top-level
 folders with names that break the rules (spaces, or planning folders that belong
@@ -49,7 +49,7 @@ def problems(root: Path) -> list[str]:
         if path.startswith(IGNORED_PREFIXES) or path.endswith("/README.md") or PACKAGE_README.match(path):
             continue
         if not path.startswith(ALLOWED_DIRS):
-            found.append(f"{path}: outside the allowed folders (see docs/reference/document-locations.md)")
+            found.append(f"{path}: outside the allowed folders (see .agents/instructions/document-locations.md)")
     for entry in sorted(root.iterdir()):
         if entry.name.startswith("."):
             continue

@@ -53,3 +53,7 @@ jobs:
       - name: Check Docs Links
         run: |
           python3 .agents/scripts/check-docs-links.py
+
+      - name: Check Generated AGENTS.md
+        run: |
+          python3 .agents/scripts/agents-manager.py generate-agents-md --check

@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- Design System project: added the In Review status, turned off Auto-close issue and linked both repositories.
 - Bot developers may edit CI workflows when the accepted Issue asks for it, without weakening checks.
 - Recorded that the Orca bots use Approve for me permissions.
 - Rewrote the Orca daily workflow guide: the bot team, handoffs, worktrees and GitHub Projects.

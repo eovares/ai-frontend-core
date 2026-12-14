@@ -9,11 +9,11 @@ Request Issues from the two repositories:
 - `design-tokens`: `token-request`, `spec-change`, `feedback`
 - `design-system-web-components`: `token-available`, `spec-change`, `feedback`
 
-A `project-sync` workflow in each repository adds these Issues to this Project automatically. Being in the Project does not mean a request is accepted.
+Both repositories are linked to the Project. A `project-sync` workflow in each repository adds these Issues to this Project automatically. Being in the Project does not mean a request is accepted.
 
 ## Who works the queue
 
-The owner of the repository in the `Repository` field. Use the **Tokens** and **Components** views to see one repository's queue, and **Table By repository** to see both.
+The owner of the repository in the `Repository` field. Use the **Tokens** and **Components** views to see one repository's queue, and **By repository** to see both.
 
 ## Acceptance
 
@@ -27,7 +27,8 @@ Before anyone explores, proposes or implements a change, the owner adds the `acc
 
 - **Todo:** the request is in the Project and not started. It may or may not be accepted yet.
 - **In Progress:** someone has started the work. Set by hand.
-- **Done:** the Issue is closed. Set automatically (`Item closed`). A pull request that says `Closes #n` closes the Issue when it merges.
+- **In Review:** a pull request is linked to the Issue. Set automatically (`Pull request linked to issue`).
+- **Done:** the Issue is closed. Set automatically (`Item closed`). A pull request that says `Closes #n` closes the Issue when it merges. Moving a card to Done does not close the Issue (`Auto-close issue` is off).
 
 The **Linked pull requests** field shows the pull request that implements each Issue.
 

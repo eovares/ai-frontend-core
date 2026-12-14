@@ -38,6 +38,7 @@ mgr = _load_agents_manager()
 
 
 def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    # Kept local so this test module stays self-contained without importing from test_agents_manager.
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     return subprocess.run(
         ["git", *args],
@@ -47,6 +48,7 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
         text=True,
         check=False,
     )
+
 
 SNAPSHOTS_DIR = ROOT / "tests" / "snapshots"
 PROFILES_PATH = ROOT / ".agents" / "profiles.json"

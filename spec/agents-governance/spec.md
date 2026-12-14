@@ -16,7 +16,7 @@ Attached repositories edit their local `AGENTS.md`, and `ai-core` then stops upd
 ### Project rules
 
 - **R1** Each attached repository has a versioned `PROJECT.md` at its root with eight sections: project; stack and template; structure; commands; tests; own rules; boundaries (always, ask first, never); decisions and links.
-- **R2** `attach` and `sync` generate the local `AGENTS.md` as the hub rules followed by the content of `PROJECT.md`, copied in, not referenced.
+- **R2** `attach` and `sync` generate the local `AGENTS.md` as the hub rules followed by the content of `PROJECT.md`, copied in, not referenced. Which hub rules are copied, and from which file, is defined in `spec/shared-rules/spec.md`.
 - **R3** The generated file has a fingerprint in `.agents/.core-state.json`. `sync` never overwrites a hand-edited `AGENTS.md`; a pre-commit hook regenerates it and `doctor` warns.
 - **R4** Migrating an existing `AGENTS.md` to `PROJECT.md` makes a backup, separates project content from template and hub content, flags conflicts, shows a preview and waits for approval.
 

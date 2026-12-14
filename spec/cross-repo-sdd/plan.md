@@ -1,6 +1,6 @@
 # Cross-repository SDD: tokens and web components
 
-Research, options and plan for bidirectional, AI-mediated work between a design tokens repository and a web components repository, using the two spec tracks in [sdd-spec-tracks.md](./sdd-spec-tracks.md) and Atomic Design. It applies to any pair where one repository publishes design tokens and another publishes UI components that consume them. Names in angle brackets are placeholders: `<tokens-repo>`, `<components-repo>`, `<prefix>` (CSS custom property prefix), `<scope>` (package scope). Each repository records its own progress in its `docs/adr/`, not here.
+Research, options and plan for bidirectional, AI-mediated work between a design tokens repository and a web components repository, using the two spec tracks in [sdd-spec-tracks.md](../../docs/reference/sdd-spec-tracks.md) and Atomic Design. It applies to any pair where one repository publishes design tokens and another publishes UI components that consume them. Names in angle brackets are placeholders: `<tokens-repo>`, `<components-repo>`, `<prefix>` (CSS custom property prefix), `<scope>` (package scope). Each repository records its own progress in its `docs/adr/`, not here.
 
 ## 1. Goal
 

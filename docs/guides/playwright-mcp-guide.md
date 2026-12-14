@@ -42,9 +42,9 @@ flowchart TD
 
 ## 2. Configuration & Multi-Agent Synchronization
 
-In accordance with this repository's architectural guidelines ([AGENTS.md](../AGENTS.md)), the Playwright MCP server is declared in the canonical `.agents/mcp.json` and synchronized across all AI tool adapters.
+In accordance with this repository's architectural guidelines ([AGENTS.md](../../AGENTS.md)), the Playwright MCP server is declared in the canonical `.agents/mcp.json` and synchronized across all AI tool adapters.
 
-### A. Canonical Configuration ([.agents/mcp.json](../.agents/mcp.json))
+### A. Canonical Configuration ([.agents/mcp.json](../../.agents/mcp.json))
 ```json
 {
   "mcpServers": {
@@ -173,7 +173,7 @@ playwright-cli install --skills=agents -g
 
 | Flag / Command | Target Directory | Best For |
 | :--- | :--- | :--- |
-| `playwright-cli install --skills=agents` | `.agents/skills/playwright-cli/` | **Recommended:** Fully compliant with this repository's universal `.agents/` SSOT architecture ([AGENTS.md](../AGENTS.md)). Cross-agent compatible across Cursor, Claude Code, Copilot, and Antigravity. |
+| `playwright-cli install --skills=agents` | `.agents/skills/playwright-cli/` | **Recommended:** Fully compliant with this repository's universal `.agents/` SSOT architecture ([AGENTS.md](../../AGENTS.md)). Cross-agent compatible across Cursor, Claude Code, Copilot, and Antigravity. |
 | `playwright-cli install --skills` | `.claude/skills/playwright-cli/` | Claude Code standalone projects using default Claude directory layout. |
 | `playwright-cli install --skills -g` | `~/.claude/skills/` or `~/.agents/skills/` | Available globally across all projects on your machine. |
 | `playwright-cli install --skills=agents -g` | `~/.agents/skills/playwright-cli/` | Global universal `.agents/` configuration across repositories. |

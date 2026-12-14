@@ -2,7 +2,7 @@
 
 Status: draft. Based on the Orca documentation and the `orca` CLI help; the full cycle has not been run end to end.
 
-How the [delivery workflow](../.agents/instructions/delivery-workflow.md) runs with Orca bots, worktrees and GitHub Projects. Setup, permissions and bot settings are in [`orca-guide.md`](orca-guide.md).
+How the [delivery workflow](../../.agents/instructions/delivery-workflow.md) runs with Orca bots, worktrees and GitHub Projects. Setup, permissions and bot settings are in [`orca-guide.md`](orca-guide.md).
 
 ## 1. Pieces
 
@@ -37,7 +37,7 @@ A paused bot runs nothing until you press **Resume** in its chat.
 2. For a separate chat, press **+** (**New tab**) next to the **Home** tab, and under `<bot name> · Side chats` pick the bot's agent: Claude Code or Antigravity.
 3. Send the prompt.
 
-![The + button next to the Home tab, with its New tab tooltip](images/orca-new-tab-button.png)
+![The + button next to the Home tab, with its New tab tooltip](../images/orca-new-tab-button.png)
 
 Start a new chat for each task, so old messages do not cost tokens. A bot reads changes to its instructions in a new chat. Checked in Orca on 2026-12-13: the menu was opened, but no side chat was started.
 
@@ -75,7 +75,7 @@ flowchart TD
 
 Buttons are described in [section 5](#5-handoffs-between-bots). Bots start by reading and reporting. When one reports its plan, tell it in the chat that it may make the changes.
 
-Which changes need a spec is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md): OpenSpec when behaviour or a contract must stay true, SDD lite when it is worth writing down, otherwise the Issue and pull request only.
+Which changes need a spec is defined in [`sdd-spec-tracks.md`](../reference/sdd-spec-tracks.md): OpenSpec when behaviour or a contract must stay true, SDD lite when it is worth writing down, otherwise the Issue and pull request only.
 
 ## 4. Worktrees
 
@@ -212,8 +212,8 @@ This cycle has not been run yet.
 
 The bots do not edit Projects. Built-in GitHub workflows move the cards.
 
-- `ai-frontend-core`: [AI Tooling](ai-tooling-project.md). Set **In Progress** by hand.
-- `design-tokens` and `design-system-web-components`: [Design System](design-system-project.md).
+- `ai-frontend-core`: [AI Tooling](../product/ai-tooling-project.md). Set **In Progress** by hand.
+- `design-tokens` and `design-system-web-components`: [Design System](../product/design-system-project.md).
 
 ## 7. How much to automate
 

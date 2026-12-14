@@ -2,7 +2,7 @@
 
 Work on the shared AI core (`ai-frontend-core`) and the AI workflow around it. Project: <https://github.com/users/eovares/projects/3> (private).
 
-It is separate from the [Design System](design-system-project.md) Project, which queues requests between the design repositories. To create a Project from scratch, see [`github-projects.md`](github-projects.md).
+It is separate from the [Design System](design-system-project.md) Project, which queues requests between the design repositories. To create a Project from scratch, see [`github-projects.md`](../reference/github-projects.md).
 
 ## What goes here
 
@@ -48,13 +48,13 @@ Auto-add only picks up items created or updated after it was turned on. Add olde
 
 1. Open an Issue with acceptance criteria. For a spec, open a parent Issue and one sub-issue per task.
 2. The owner adds the `accepted` label.
-3. Write the spec first if the change needs one (see [`sdd-spec-tracks.md`](sdd-spec-tracks.md)), in its own pull request.
+3. Write the spec first if the change needs one (see [`sdd-spec-tracks.md`](../reference/sdd-spec-tracks.md)), in its own pull request.
 4. Set the Issue to In Progress and implement it on a branch.
 5. Open a pull request with `Closes #N`. The Issue moves to In Review.
 6. Someone other than the implementer reviews it, and the checks pass.
 7. The owner merges. The Issue closes and moves to Done.
 
-The full rules are in [`delivery-workflow.md`](../.agents/instructions/delivery-workflow.md).
+The full rules are in [`delivery-workflow.md`](../../.agents/instructions/delivery-workflow.md).
 
 ## Verification
 

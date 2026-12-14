@@ -58,7 +58,7 @@ Figma supports two primary MCP server models:
 
 ## 3. Configuration & Multi-Agent Synchronization
 
-In accordance with this repository's architectural guidelines ([AGENTS.md](../AGENTS.md)), MCP servers are maintained in a single canonical file and synchronized to client adapters.
+In accordance with this repository's architectural guidelines ([AGENTS.md](../../AGENTS.md)), MCP servers are maintained in a single canonical file and synchronized to client adapters.
 
 ### A. Canonical Workspace Configuration (`.agents/mcp.json`)
 

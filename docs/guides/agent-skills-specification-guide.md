@@ -141,7 +141,7 @@ When maintaining `.agents/skills/`, this workspace distinguishes between **User-
 
 ## 8. Workspace Lifecycle & Auditing (`audit-skill`)
 
-In this workspace, every new, imported, or existing skill is governed by [`AGENTS.md`](../AGENTS.md) and verified through our automated tooling:
+In this workspace, every new, imported, or existing skill is governed by [`AGENTS.md`](../../AGENTS.md) and verified through our automated tooling:
 
 ```bash
 # 1. Scaffold a new local skill (origin: "user")
@@ -162,5 +162,5 @@ python3 .agents/scripts/agents-manager.py verify
 - [ ] Passes `audit-skill` with **0 Frontmatter or Body Cross-Agent Neutrality violations** across Antigravity, Claude Code, Cursor, GitHub Copilot, Windsurf, Codex, and Gemini CLI.
 - [ ] If `origin: "remote"`, preserves upstream content untouched outside surgical neutrality fixes (approved by the user).
 - [ ] Written strictly in **English**.
-- [ ] Registered in [`.agents/registry.json`](../.agents/registry.json) (`origin: "user"` or `"remote"`).
-- [ ] Documented in [`docs/reference/agent-resources-catalog.md`](./agent-resources-catalog.md) under the appropriate domain category and subcategory.
+- [ ] Registered in [`.agents/registry.json`](../../.agents/registry.json) (`origin: "user"` or `"remote"`).
+- [ ] Documented in [`docs/reference/agent-resources-catalog.md`](../reference/agent-resources-catalog.md) under the appropriate domain category and subcategory.

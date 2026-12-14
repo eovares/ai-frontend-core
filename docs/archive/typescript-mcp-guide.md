@@ -62,9 +62,9 @@ flowchart TD
 
 ## 2. Configuration & Multi-Agent Synchronization
 
-In accordance with this repository's architectural guidelines ([AGENTS.md](../AGENTS.md)), the server is declared in the canonical `.agents/mcp.json` and synchronized across all AI tool adapters.
+In accordance with this repository's architectural guidelines ([AGENTS.md](../../AGENTS.md)), the server is declared in the canonical `.agents/mcp.json` and synchronized across all AI tool adapters.
 
-### A. Canonical Configuration ([.agents/mcp.json](../.agents/mcp.json))
+### A. Canonical Configuration ([.agents/mcp.json](../../.agents/mcp.json))
 ```json
 {
   "mcpServers": {

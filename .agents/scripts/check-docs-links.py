@@ -14,31 +14,34 @@ import sys
 from pathlib import Path
 
 MOVE_MAP: dict[str, str] = {
-    "docs/architecture/agent-delivery-workflow-options.md": "docs/architecture/agent-delivery-workflow-options.md",
-    "docs/reference/agent-resources-catalog.md": "docs/reference/agent-resources-catalog.md",
-    "docs/architecture/agent-resources-lifecycle.md": "docs/architecture/agent-resources-lifecycle.md",
-    "docs/guides/agent-skills-specification-guide.md": "docs/guides/agent-skills-specification-guide.md",
-    "docs/architecture/ai-agents-strategy.md": "docs/architecture/ai-agents-strategy.md",
-    "docs/guides/ai-frontend-core-guide.md": "docs/guides/ai-frontend-core-guide.md",
-    "docs/product/ai-tooling-project.md": "docs/product/ai-tooling-project.md",
-    "docs/guides/branch-protection-guide.md": "docs/guides/branch-protection-guide.md",
-    "docs/guides/chrome-devtools-mcp-guide.md": "docs/guides/chrome-devtools-mcp-guide.md",
-    "docs/architecture/cross-repo-github-app-dispatch.md": "docs/architecture/cross-repo-github-app-dispatch.md",
-    "spec/cross-repo-sdd/plan.md": "spec/cross-repo-sdd/plan.md",
-    "docs/product/design-system-project.md": "docs/product/design-system-project.md",
-    "docs/reference/document-locations.md": "docs/reference/document-locations.md",
-    "docs/guides/figma-mcp-guide.md": "docs/guides/figma-mcp-guide.md",
-    "docs/reference/github-projects.md": "docs/reference/github-projects.md",
-    "docs/architecture/hybrid-hierarchical-ai-platform-blueprint.md": "docs/architecture/hybrid-hierarchical-ai-platform-blueprint.md",
-    "docs/guides/openspec-usage-guide.md": "docs/guides/openspec-usage-guide.md",
-    "docs/guides/orca-daily-workflow.md": "docs/guides/orca-daily-workflow.md",
-    "docs/guides/orca-guide.md": "docs/guides/orca-guide.md",
-    "docs/guides/playwright-mcp-guide.md": "docs/guides/playwright-mcp-guide.md",
-    "docs/reference/sdd-spec-tracks.md": "docs/reference/sdd-spec-tracks.md",
-    "docs/archive/typescript-mcp-guide.md": "docs/archive/typescript-mcp-guide.md",
-    "docs/architecture/universal-ai-blueprint.md": "docs/architecture/universal-ai-blueprint.md",
-    "docs/reference/vscode-profiles.md": "docs/reference/vscode-profiles.md",
+    "docs/agent-delivery-workflow-options.md": "docs/architecture/agent-delivery-workflow-options.md",
+    "docs/agent-resources-catalog.md": "docs/reference/agent-resources-catalog.md",
+    "docs/agent-resources-lifecycle.md": "docs/architecture/agent-resources-lifecycle.md",
+    "docs/agent-skills-specification-guide.md": "docs/guides/agent-skills-specification-guide.md",
+    "docs/ai-agents-strategy.md": "docs/architecture/ai-agents-strategy.md",
+    "docs/ai-frontend-core-guide.md": "docs/guides/ai-frontend-core-guide.md",
+    "docs/ai-tooling-project.md": "docs/product/ai-tooling-project.md",
+    "docs/branch-protection-guide.md": "docs/guides/branch-protection-guide.md",
+    "docs/chrome-devtools-mcp-guide.md": "docs/guides/chrome-devtools-mcp-guide.md",
+    "docs/cross-repo-github-app-dispatch.md": "docs/architecture/cross-repo-github-app-dispatch.md",
+    "docs/cross-repo-sdd-plan.md": "spec/cross-repo-sdd/plan.md",
+    "docs/design-system-project.md": "docs/product/design-system-project.md",
+    "docs/document-locations.md": "docs/reference/document-locations.md",
+    "docs/figma-mcp-guide.md": "docs/guides/figma-mcp-guide.md",
+    "docs/github-projects.md": "docs/reference/github-projects.md",
+    "docs/hybrid-hierarchical-ai-platform-blueprint.md": "docs/architecture/hybrid-hierarchical-ai-platform-blueprint.md",
+    "docs/openspec-usage-guide.md": "docs/guides/openspec-usage-guide.md",
+    "docs/orca-daily-workflow.md": "docs/guides/orca-daily-workflow.md",
+    "docs/orca-guide.md": "docs/guides/orca-guide.md",
+    "docs/playwright-mcp-guide.md": "docs/guides/playwright-mcp-guide.md",
+    "docs/sdd-spec-tracks.md": "docs/reference/sdd-spec-tracks.md",
+    "docs/typescript-mcp-guide.md": "docs/archive/typescript-mcp-guide.md",
+    "docs/universal-ai-blueprint.md": "docs/architecture/universal-ai-blueprint.md",
+    "docs/vscode-profiles.md": "docs/reference/vscode-profiles.md",
 }
+
+SCOPE_PREFIXES = ("docs/", "spec/", ".agents/instructions/", ".github/")
+SCOPE_FILES = {"AGENTS.md", "README.md", "CHANGELOG.md"}
 
 IGNORED_DIRS = {
     ".git", "node_modules", "vendor", "dist", "build", "coverage",
@@ -61,14 +64,19 @@ def _remote_skill_prefixes(root: Path) -> list[Path]:
     resources = data.get("resources", {})
     items = resources.values() if isinstance(resources, dict) else resources
     for item in items:
-        if isinstance(item, dict) and item.get("origin") == "remote" and item.get("path"):
-            prefixes.append((root / item["path"]).resolve())
+        if isinstance(item, dict) and item.get("origin") == "remote" and item.get("target_path"):
+            prefixes.append((root / item["target_path"]).resolve())
     return prefixes
 
 
 def _is_remote_skill(file_path: Path, remote_prefixes: list[Path]) -> bool:
     resolved = file_path.resolve()
     return any(resolved == p or p in resolved.parents for p in remote_prefixes)
+
+
+def _in_scope(root: Path, file_path: Path) -> bool:
+    rel = file_path.relative_to(root).as_posix()
+    return rel in SCOPE_FILES or rel.startswith(SCOPE_PREFIXES)
 
 
 def _iter_repo_files(root: Path, remote_prefixes: list[Path]) -> list[Path]:
@@ -79,7 +87,7 @@ def _iter_repo_files(root: Path, remote_prefixes: list[Path]) -> list[Path]:
             if not name.endswith((".md", ".py", ".sh", ".yml", ".yaml", ".json")):
                 continue
             p = Path(dirpath) / name
-            if _is_remote_skill(p, remote_prefixes):
+            if _is_remote_skill(p, remote_prefixes) or not _in_scope(root, p):
                 continue
             files.append(p)
     return sorted(files)

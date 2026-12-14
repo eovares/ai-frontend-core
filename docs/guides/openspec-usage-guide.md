@@ -1,6 +1,6 @@
 # How to use OpenSpec
 
-Practical guide for any repository that uses this utility, including a tokens repository and a components repository that consume each other. It covers setup, the daily loop, a worked example and the options for how much process to apply. For which changes go through OpenSpec and which use SDD lite, see [sdd-spec-tracks.md](./sdd-spec-tracks.md).
+Practical guide for any repository that uses this utility, including a tokens repository and a components repository that consume each other. It covers setup, the daily loop, a worked example and the options for how much process to apply. For which changes go through OpenSpec and which use SDD lite, see [sdd-spec-tracks.md](../reference/sdd-spec-tracks.md).
 
 Facts about OpenSpec come from its documentation (https://openspec.dev/docs) and the CLI at version 2.3.0. Anything not confirmed is marked **unverified**.
 

@@ -165,6 +165,6 @@ Because Git does not track empty directories by default, each subdirectory in `.
 
 Whenever a project rule needs to be added, updated, or removed (such as adding a new naming convention or modifying linter rules):
 
-1. **Edit exclusively [AGENTS.md](../AGENTS.md).**
+1. **Edit exclusively [AGENTS.md](../../AGENTS.md).**
 2. **Do not modify** `CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, or `.github/copilot-instructions.md`, as they automatically point to the Single Source of Truth.
 3. If an additional assistant is adopted in the future, verify whether it reads `AGENTS.md` natively or add a minimal shim referencing `AGENTS.md`.

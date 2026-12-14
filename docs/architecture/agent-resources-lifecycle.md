@@ -12,7 +12,7 @@ When scaling AI agent capabilities in software repositories, teams face two majo
 
 ### Core Governance Rules & SSOT Hierarchy (Ordered by Precedence)
 
-All AI assistants and contributors must strictly adhere to the 10 canonical governance rules defined in [AGENTS.md](../AGENTS.md), ordered by precedence:
+All AI assistants and contributors must strictly adhere to the 10 canonical governance rules defined in [AGENTS.md](../../AGENTS.md), ordered by precedence:
 
 | # | Rule | Scope / Domain | Key Description & Invariant |
 | :-: | :--- | :--- | :--- |
@@ -21,7 +21,7 @@ All AI assistants and contributors must strictly adhere to the 10 canonical gove
 | **3** | **English for All AI Artifacts** | 🔤 Language Standard | All AI configurations, instructions, rules, prompts, and skills must be written strictly in English for optimal tokenization and instruction following across modern LLMs. |
 | **4** | **AI Exclusions & Security SSOT** | 🔒 Security & Privacy | `.agents/aiignore` is the canonical exclusion source, synchronized in lockstep with `.cursorignore`, `.claudeignore`, and `.qwenignore` to prevent leaking credentials or indexing lockfiles. |
 | **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling & Protocol | `.agents/mcp.json` is the canonical MCP SSOT, automatically synchronized to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes` for Hermes Agent) without diverging tool configurations. |
-| **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Documentation | Whenever any agent resource is created, imported, modified, recategorized, or deleted, [docs/reference/agent-resources-catalog.md](./agent-resources-catalog.md) must be updated immediately in lockstep. |
+| **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Documentation | Whenever any agent resource is created, imported, modified, recategorized, or deleted, [docs/reference/agent-resources-catalog.md](../reference/agent-resources-catalog.md) must be updated immediately in lockstep. |
 | **7** | **Provenance Tracking: User-Created Resources (`origin: "user"`)** | 🏷️ Local Provenance | All user-authored resources must be recorded in `.agents/registry.json` tracking author, creation timestamp, target path, and description. |
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Remote Provenance | All external Git resources must be recorded in `.agents/registry.json` tracking upstream repository URL, subpath, pinned commit SHA, and installation path. |
 | **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling & Operations | All resource discovery, MCP configuration, scaffolding, verification, and updates must be executed via `.agents/agents/agents-manager.md` and `.agents/scripts/agents-manager.py` (or `ai-core`). |
@@ -70,7 +70,7 @@ Every agent resource resides in the canonical `.agents/` folder under its design
 
 ## 3. Provenance Schema (`.agents/registry.json`)
 
-All resources are tracked in `.agents/registry.json`, validated by the local schema [`.agents/schemas/registry.schema.json`](../.agents/schemas/registry.schema.json).
+All resources are tracked in `.agents/registry.json`, validated by the local schema [`.agents/schemas/registry.schema.json`](../../.agents/schemas/registry.schema.json).
 
 ### Schema Structure Example
 
@@ -289,9 +289,9 @@ python3 .agents/scripts/agents-manager.py doctor
 
 To ensure that no broken or out-of-sync agent resources are committed:
 
-1. **Pre-commit Hook ([`.husky/pre-commit`](../.husky/pre-commit)):**
+1. **Pre-commit Hook ([`.husky/pre-commit`](../../.husky/pre-commit)):**
    Automatically runs `agents-manager.py verify`, `audit_skills.py`, `unittest` (`tests/test_*.py`), and design-token spec/file checks before every `git commit`.
-2. **GitHub Actions ([`.github/workflows/validate-agents.yml`](../.github/workflows/validate-agents.yml)):**
+2. **GitHub Actions ([`.github/workflows/validate-agents.yml`](../../.github/workflows/validate-agents.yml)):**
    Runs `verify`, `audit_skills.py`, `tests/test_agents_manager.py`, design-token validations, and `doctor` on every push and pull request.
-3. **VS Code Tasks ([`.vscode/tasks.json`](../.vscode/tasks.json)):**
+3. **VS Code Tasks ([`.vscode/tasks.json`](../../.vscode/tasks.json)):**
    Run `verify`, `doctor`, `analyze`, `sync`, and `mcp sync` directly from `Cmd+Shift+P` → *Tasks: Run Task*.

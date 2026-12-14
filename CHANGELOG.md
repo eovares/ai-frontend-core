@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- Orca bots offer a next step for every result, including fixes, conflicts, failures and recovery.
 - Orca buttons let the owner add `accepted` (Product Owner) and merge a reviewed pull request (Reviewer).
 - **tests**: Added `tests/test_attach_sync_snapshots.py` and `tests/snapshots/` to verify deterministic `attach` and `pull` (`sync`) file lists and content hashes across all profiles.
 - Documented the order of work with Orca bots: parallel or one after another, and sub-issues.

@@ -21,7 +21,7 @@ Safely conform an existing repository to `ai-frontend-core` governance rules acr
    - Scan for secrets and private hub content before versioning anything; require confirmation.
    - Use `git mv` for tracked files and copy unversioned files to `.agents/context/archive/<yyyy-mm>/`.
    - Rewrite markdown links and leave a notice at old paths.
-   - Write an undo manifest (`undo-<date>.json`) so any run can be reverted with `ai-core conform --undo <manifest>`.
+   - Write an undo manifest (`undo-<date>.json`) so any run can be reverted with `ai-core conform --undo <manifest>` (reverts file changes on disk; does not revert the git commit).
 
 ## Guardrails
 

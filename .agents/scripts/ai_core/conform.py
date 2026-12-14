@@ -162,6 +162,14 @@ def migrate_agents_to_project(
         should_write = approve
 
     if should_write:
+        sec = _scan_secrets_and_hub_ip(preview)
+        if sec:
+            ans = input_fn(f"Security/hub-IP findings in PROJECT.md preview: {sec}. Continue? [y/N]: ").strip().lower()
+            if ans not in ("y", "yes"):
+                should_write = False
+                conflicts.append(f"Aborted writing PROJECT.md due to security/hub-IP findings: {sec}")
+
+    if should_write:
         project_md.write_text(preview, encoding="utf-8")
 
     return {
@@ -327,6 +335,17 @@ def conform_repo(
     if worktree_warnings:
         for w in worktree_warnings:
             print(f"[WARN] {w}")
+        if execute and not approve_all:
+            ans = input_fn("Active worktrees detected. Continue anyway? [y/N]: ").strip().lower()
+            if ans not in ("y", "yes"):
+                return {
+                    "executed": False,
+                    "aborted_reason": "active_worktrees",
+                    "worktree_warnings": worktree_warnings,
+                    "proposals": [],
+                    "report_markdown": "",
+                    "context_audit": {},
+                }
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     conform_dir = target / ".agents" / "context" / "conform"
@@ -448,7 +467,7 @@ def conform_repo(
                 continue
 
         if p["area"] == "agents-to-project":
-            mig_res = migrate_agents_to_project(target, approve=True if approve_all else None, input_fn=input_fn)
+            mig_res = migrate_agents_to_project(target, approve=True, input_fn=input_fn)
             migrations.append({
                 "area": "agents-to-project",
                 "written": mig_res["written"],
@@ -499,32 +518,51 @@ def conform_repo(
         _write_undo_manifest(undo_path, undo_data)
 
     broken_links = _check_broken_links(target)
+    if broken_links:
+        for bl in broken_links:
+            print(f"[ERROR] Broken link in {bl['file']}: {bl['link']}")
 
     committed = False
-    if _is_git_repo(target) and (moves or migrations):
-        status_res = subprocess.run(
-            ["git", "status", "--porcelain"],
-            cwd=target,
-            env=_clean_git_env(),
-            capture_output=True,
-            text=True,
-        )
-        if status_res.stdout.strip():
+    if _is_git_repo(target) and (moves or migrations) and not broken_links:
+        touched_paths: List[str] = []
+        for m in moves:
+            if m["destination"] not in touched_paths:
+                touched_paths.append(m["destination"])
+            if m["source"] not in touched_paths:
+                touched_paths.append(m["source"])
+        for lr in link_rewrites:
+            if lr["file"] not in touched_paths:
+                touched_paths.append(lr["file"])
+        for mig in migrations:
+            if mig.get("written") and "PROJECT.md" not in touched_paths:
+                touched_paths.append("PROJECT.md")
+        for extra in (report_path.relative_to(target).as_posix(), undo_path.relative_to(target).as_posix()):
+            if extra not in touched_paths:
+                touched_paths.append(extra)
+
+        if touched_paths:
             subprocess.run(
-                ["git", "add", "-A"],
+                ["git", "add", "--", *touched_paths],
                 cwd=target,
                 env=_clean_git_env(),
                 check=True,
                 capture_output=True,
             )
-            subprocess.run(
-                ["git", "commit", "-m", f"chore(conform): apply governance conformance ({today})"],
+            diff_res = subprocess.run(
+                ["git", "diff", "--cached", "--quiet"],
                 cwd=target,
                 env=_clean_git_env(),
-                check=True,
                 capture_output=True,
             )
-            committed = True
+            if diff_res.returncode != 0:
+                subprocess.run(
+                    ["git", "commit", "-m", f"chore(conform): apply governance conformance ({today})"],
+                    cwd=target,
+                    env=_clean_git_env(),
+                    check=True,
+                    capture_output=True,
+                )
+                committed = True
 
     return {
         "executed": True,

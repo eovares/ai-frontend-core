@@ -198,6 +198,62 @@ class TestIssues81To83RepoConform(unittest.TestCase):
             self.assertEqual((target / "AGENTS.md.bak").read_text(encoding="utf-8"), "ORIGINAL BACKUP\n")
             self.assertTrue(any("hub marker" in c.lower() for c in res["conflicts"]))
 
+    def test_commit_stages_only_touched_paths_not_unrelated_dirty_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            old_ts = time.time() - (48 * 3600)
+            os.utime(target / "GUIDE.md", (old_ts, old_ts))
+            (target / "UNRELATED.txt").write_text("dirty secret or wip\n", encoding="utf-8")
+
+            res = conform_repo(target, execute=True, approve_all=True)
+            self.assertTrue(res["committed"])
+            show = subprocess.run(
+                ["git", "show", "--name-only", "--format=", "HEAD"],
+                cwd=target,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertNotIn("UNRELATED.txt", show.stdout)
+            self.assertTrue((target / "UNRELATED.txt").exists())
+
+    def test_migrate_agents_to_project_scans_secrets_before_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            (target / "AGENTS.md").write_text(
+                "# AGENTS.md\n\n## 1. Project\ntoken = ghp_1234567890123456789012345\n",
+                encoding="utf-8",
+            )
+            res = migrate_agents_to_project(target, approve=True, input_fn=lambda _: "n")
+            self.assertFalse(res["written"])
+            self.assertFalse((target / "PROJECT.md").exists())
+            self.assertTrue(any("security/hub-ip" in c.lower() for c in res["conflicts"]))
+
+    def test_conform_warns_and_stops_on_active_worktrees_when_declined(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"ORCA_WORKTREE": "worker-1"}):
+            target = Path(tmp)
+            _init_git_repo(target)
+            res = conform_repo(target, execute=True, approve_all=False, input_fn=lambda _: "n")
+            self.assertFalse(res["executed"])
+            self.assertEqual(res.get("aborted_reason"), "active_worktrees")
+            self.assertTrue(res["worktree_warnings"])
+
+    def test_conform_stops_before_commit_when_broken_links_exist(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "README.md").write_text("See [missing](./does-not-exist.md).\n", encoding="utf-8")
+            (target / "GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            old_ts = time.time() - (48 * 3600)
+            os.utime(target / "GUIDE.md", (old_ts, old_ts))
+
+            res = conform_repo(target, execute=True, approve_all=True)
+            self.assertTrue(res["executed"])
+            self.assertTrue(res["broken_links"])
+            self.assertFalse(res["committed"])
+
 
 if __name__ == "__main__":
     unittest.main()

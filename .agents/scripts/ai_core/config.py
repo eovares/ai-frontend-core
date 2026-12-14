@@ -114,6 +114,14 @@ SHARED_AGENT_SUBDIRS = [
     "scripts",
 ]
 SHARED_AGENT_FILES = ["mcp.json", "aiignore", "registry.json", "governance.json"]
+# Instruction files every attached repository receives, whatever its profile: the shared rules name them.
+ALWAYS_INSTRUCTIONS = (
+    "shared-rules.md",
+    "document-locations.md",
+    "sdd-spec-tracks.md",
+    "delivery-workflow.md",
+    "quality-iso25010.md",
+)
 ROOT_ADAPTER_FILES = [
     "CLAUDE.md",
     "GEMINI.md",

@@ -50,6 +50,22 @@ def check_agents_md_fingerprint(target: Path) -> List[Tuple[str, str, str]]:
     return []
 
 
+def check_shared_rules_current(target: Path) -> List[Tuple[str, str, str]]:
+    """Warn when AGENTS.md does not contain the current shared rules (spec/shared-rules R7)."""
+    shared = target / ".agents" / "instructions" / "shared-rules.md"
+    agents_md = target / "AGENTS.md"
+    if not shared.is_file() or not agents_md.is_file():
+        return []
+    shared_text = shared.read_text(encoding="utf-8").rstrip()
+    if shared_text in agents_md.read_text(encoding="utf-8"):
+        return []
+    return [(
+        "WARN",
+        "Architecture",
+        "AGENTS.md does not contain the current shared rules; run `generate-agents-md` (hub) or `ai-core pull` (attached repository).",
+    )]
+
+
 def check_context_dir(target: Path) -> List[Tuple[str, str, str]]:
     """Report missing headers, files outside index, and topics active > 30 days."""
     audit = audit_context(target)
@@ -103,6 +119,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         checks.append(("FAIL", "Architecture", "AGENTS.md (SSOT) is missing from workspace root"))
 
     checks.extend(check_agents_md_fingerprint(WORKSPACE_ROOT))
+    checks.extend(check_shared_rules_current(WORKSPACE_ROOT))
     checks.extend(check_context_dir(WORKSPACE_ROOT))
     checks.extend(check_active_worktrees(WORKSPACE_ROOT))
 

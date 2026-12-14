@@ -17,6 +17,11 @@ def generate_agents_md(root: Path) -> str:
     return f"{AGENTS_MD_HEADER}{shared_text}\n\n---\n\n{project_text}\n"
 
 
+def build_agents_md(shared_text: str, project_text: str) -> str:
+    """Return AGENTS.md text from already-read shared rules and PROJECT.md text."""
+    return f"{AGENTS_MD_HEADER}{shared_text.rstrip()}\n\n---\n\n{project_text.rstrip()}\n"
+
+
 def check_agents_md(root: Path) -> bool:
     """Return True if AGENTS.md on disk matches generate_agents_md(root)."""
     agents_path = root / "AGENTS.md"

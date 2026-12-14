@@ -36,6 +36,8 @@ A paused bot runs nothing until you press **Resume** in its chat.
 2. For a separate chat, press **+** (**New tab**) next to the **Home** tab, and under `<bot name> · Side chats` pick the bot's agent: Claude Code or Antigravity.
 3. Send the prompt.
 
+![The + button next to the Home tab, with its New tab tooltip](images/orca-new-tab-button.png)
+
 Start a new chat for each task, so old messages do not cost tokens. A bot reads changes to its instructions in a new chat. Checked in Orca on 2026-12-13: the menu was opened, but no side chat was started.
 
 ## 3. From Issue to merge

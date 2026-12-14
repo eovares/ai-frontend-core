@@ -142,6 +142,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **skills**: Removed a stale link to a generated snapshot from playwright-cli example output
 - **agents**: Added missing frontmatter (name, description) to the agents-manager agent, matching the other 29 agents
 - **ci**: Prevent PR track-check parser from matching across newlines on empty Track or Spec fields
+- **conform**: Conform: approval before any write, PROJECT.md with the eight sections, link rewriting relative to each file, full undo, -y bypass removed, report written to .agents/context/conform/, and context-manage and repo-conform registered in the minimal profile (PR #101 review)
 
 ## [1.0.0] - 2026-12-01
 

@@ -12,19 +12,23 @@ Safely conform an existing repository to `ai-frontend-core` governance rules acr
 
 ## Workflow
 
-1. **Worktree check**: Detect active worktrees (`git worktree list`, `ORCA_*`) and warn before doing anything (passing `-y`/`--yes` accepts active worktree warnings without pausing). Never touch another worktree's folder.
-2. **Report mode (`ai-core conform --report`)**: Analyze without making changes and write a report to `.agents/context/conform/report-<date>.md` with proposed destinations and alternatives.
-3. **Approval**: Obtain per-file or per-area approval before executing.
-4. **Execute (`ai-core conform --execute`)**:
+1. **Worktree check**: Detect active worktrees (`git worktree list`, `ORCA_*`). When any are found, the run warns and asks before it executes. There is no flag that skips this pause. Worktrees nested inside the repository are never read or rewritten.
+2. **Report mode (`ai-core conform`)**: Analyze and write only the report to `.agents/context/conform/report-<date>.md`. It lists proposed destinations, alternatives and skip reasons. It changes no repository file and creates no branch.
+3. **Approval (`ai-core conform --execute`)**: Every proposal is asked for, one at a time, before anything is written. For `AGENTS.md` -> `PROJECT.md` the preview (all eight sections) is printed first, then the approval is asked. If nothing is approved, nothing is written: no branch, no report, no backup.
+4. **Execute** (approved rows only):
    - Run on branch `chore/conform-<date>`.
    - Skip files modified in the last 24 hours, topics with `status: active`, and files cited in `handoff.md`.
-   - Scan for secrets and private hub content before versioning anything; require confirmation.
-   - Use `git mv` for tracked files and copy unversioned files to `.agents/context/archive/<yyyy-mm>/`.
-   - Rewrite markdown links and leave a notice at old paths.
-   - Write an undo manifest (`undo-<date>.json`) so any run can be reverted with `ai-core conform --undo <manifest>` (reverts file changes on disk; does not revert the git commit).
+   - Scan for secrets and private hub content before versioning anything; require a second confirmation.
+   - Use `git mv` for tracked files. Copy unversioned files to `.agents/context/archive/<yyyy-mm>/` and then move them.
+   - Leave a notice at every old path, and rewrite links so each one resolves from the file that holds it. The moved file's own relative links are rewritten too.
+   - Back up `AGENTS.md` to `AGENTS.md.bak` before writing `PROJECT.md`. An existing `PROJECT.md` is never overwritten.
+   - Write an undo manifest (`undo-<date>.json`), which records every operation in order.
+5. **Post-checks**: Broken links introduced by the run block the commit and the command exits non-zero. The context and `AGENTS.md` fingerprint checks of `doctor` run and their findings are reported.
+6. **Undo (`ai-core conform --undo <manifest>`)**: Replays the manifest in reverse and restores every file on disk. It does not revert the git commit.
 
 ## Guardrails
 
 - Never delete original files.
 - Never edit skills with `origin: remote`.
 - Never translate without asking.
+- Never bypass per-file approval; there is no `--yes` flag.

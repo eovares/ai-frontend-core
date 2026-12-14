@@ -1,0 +1,172 @@
+"""Failing-first tests for Issues #75, #76, #81, #82, and #83."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent / ".agents" / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from ai_core.conform import (
+    audit_context,
+    conform_repo,
+    migrate_agents_to_project,
+    undo_conform,
+)
+from ai_core.doctor import check_active_worktrees, check_context_dir
+
+
+def _clean_git_env() -> dict:
+    return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
+def _init_git_repo(path: Path) -> None:
+    env = _clean_git_env()
+    subprocess.run(["git", "init"], cwd=path, env=env, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=path, env=env, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=path, env=env, check=True, capture_output=True)
+
+
+class TestIssue75MigrateAgentsToProject(unittest.TestCase):
+    def test_migrate_creates_backup_separates_content_flags_conflicts_and_waits_approval(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            agents_md = target / "AGENTS.md"
+            agents_md.write_text(
+                "# AGENTS.md\n\n"
+                "> **Single Source of Truth (SSOT)**\n\n"
+                "## 1. Project\nMy custom app.\n\n"
+                "## 4. Commands\nnpm test\n",
+                encoding="utf-8",
+            )
+            # Pre-existing PROJECT.md triggers conflict flag
+            (target / "PROJECT.md").write_text("# PROJECT.md\n\n## 1. Project\nOld.\n", encoding="utf-8")
+
+            # Declined approval should not overwrite PROJECT.md, but should create backup
+            res_declined = migrate_agents_to_project(target, approve=False)
+            self.assertTrue(res_declined["backup_path"].exists())
+            self.assertTrue(len(res_declined["conflicts"]) > 0)
+            self.assertIn("My custom app.", res_declined["preview"])
+            self.assertNotIn("Single Source of Truth (SSOT)", res_declined["preview"])
+            self.assertFalse(res_declined["written"])
+            self.assertIn("Old.", (target / "PROJECT.md").read_text(encoding="utf-8"))
+
+            # Approved should write PROJECT.md
+            res_approved = migrate_agents_to_project(target, approve=True)
+            self.assertTrue(res_approved["written"])
+            self.assertIn("My custom app.", (target / "PROJECT.md").read_text(encoding="utf-8"))
+
+
+class TestIssue76ContextManageAndDoctor(unittest.TestCase):
+    def test_context_manage_skill_exists(self) -> None:
+        skill = Path(__file__).resolve().parent.parent / ".agents" / "skills" / "context-manage" / "SKILL.md"
+        self.assertTrue(skill.exists(), "context-manage SKILL.md must exist")
+
+    def test_doctor_checks_missing_headers_unindexed_and_stale_active_topics(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            ctx = target / ".agents" / "context"
+            ctx.mkdir(parents=True)
+            (ctx / "README.md").write_text("# Context Index\n\n- [valid-topic.md](./valid-topic.md)\n", encoding="utf-8")
+            (ctx / "environment.md").write_text("# Environment\n", encoding="utf-8")
+            (ctx / "handoff.md").write_text("# Handoff\n", encoding="utf-8")
+
+            old_date = (datetime.now(timezone.utc) - timedelta(days=45)).strftime("%Y-%m-%d")
+            (ctx / "valid-topic.md").write_text(
+                f"---\nstatus: active\ncreated: {old_date}\ntool: antigravity\npromote-to: docs/adr/\n---\n\nOld active topic.\n",
+                encoding="utf-8",
+            )
+            (ctx / "unindexed-no-header.md").write_text("No frontmatter here.\n", encoding="utf-8")
+
+            findings = check_context_dir(target)
+            messages = "\n".join(msg for _, _, msg in findings)
+            self.assertIn("missing header", messages.lower())
+            self.assertIn("outside index", messages.lower())
+            self.assertIn("30 days", messages.lower())
+
+
+class TestIssues81To83RepoConform(unittest.TestCase):
+    def test_repo_conform_skill_exists(self) -> None:
+        skill = Path(__file__).resolve().parent.parent / ".agents" / "skills" / "repo-conform" / "SKILL.md"
+        self.assertTrue(skill.exists(), "repo-conform SKILL.md must exist")
+
+    def test_report_mode_changes_nothing_and_writes_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "README.md").write_text("# Repo\n", encoding="utf-8")
+            subprocess.run(["git", "add", "README.md"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+
+            ctx = target / ".agents" / "context"
+            ctx.mkdir(parents=True)
+            (ctx / "notes.md").write_text("Some notes.\n", encoding="utf-8")
+
+            report = conform_repo(target, execute=False)
+            self.assertTrue(Path(report["report_path"]).exists())
+            self.assertTrue((ctx / "notes.md").exists())
+
+    def test_skip_rules_24h_active_and_handoff(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            ctx = target / ".agents" / "context"
+            ctx.mkdir(parents=True)
+            (ctx / "handoff.md").write_text("Working on [cited.md](./cited.md)\n", encoding="utf-8")
+            (ctx / "cited.md").write_text("Cited in handoff.\n", encoding="utf-8")
+            (ctx / "active.md").write_text("---\nstatus: active\ncreated: 2026-01-01\ntool: codex\npromote-to: none\n---\nActive.\n", encoding="utf-8")
+            (ctx / "recent.md").write_text("Recent.\n", encoding="utf-8")
+
+            # Make cited.md and active.md older than 24h so only their own rules skip them
+            old_ts = time.time() - (48 * 3600)
+            os.utime(ctx / "cited.md", (old_ts, old_ts))
+            os.utime(ctx / "active.md", (old_ts, old_ts))
+
+            audit = audit_context(target)
+            skipped_names = {Path(item["path"]).name: item["skip_reason"] for item in audit["skipped"]}
+            self.assertIn("cited.md", skipped_names)
+            self.assertIn("active.md", skipped_names)
+            self.assertIn("recent.md", skipped_names)
+
+    def test_execute_moves_rewrites_links_and_supports_undo(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            (target / "README.md").write_text("# Repo\nSee [Guide](./GUIDE.md).\n", encoding="utf-8")
+            subprocess.run(["git", "add", "GUIDE.md", "README.md"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+
+            # Set mtime > 24h ago so it's not skipped
+            old_ts = time.time() - (48 * 3600)
+            os.utime(target / "GUIDE.md", (old_ts, old_ts))
+
+            res = conform_repo(target, execute=True, approve_all=True)
+            self.assertTrue(res["executed"])
+            self.assertTrue((target / "docs" / "guide.md").exists())
+            self.assertIn("docs/guide.md", (target / "README.md").read_text(encoding="utf-8"))
+            self.assertTrue((target / "GUIDE.md").exists())  # notice at old path
+            self.assertIn("Moved to", (target / "GUIDE.md").read_text(encoding="utf-8"))
+
+            manifest_path = Path(res["undo_manifest"])
+            self.assertTrue(manifest_path.exists())
+            undo_conform(target, manifest_path)
+            self.assertFalse((target / "docs" / "guide.md").exists())
+            self.assertIn("./GUIDE.md", (target / "README.md").read_text(encoding="utf-8"))
+
+    def test_worktree_detection_warns_in_doctor_and_conform(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"ORCA_WORKTREE": "worker-1"}):
+            target = Path(tmp)
+            findings = check_active_worktrees(target)
+            self.assertTrue(any(status == "WARN" and "worktree" in msg.lower() for status, _, msg in findings))
+
+
+if __name__ == "__main__":
+    unittest.main()

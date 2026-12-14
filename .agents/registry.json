@@ -4226,6 +4226,28 @@
       "created_at": "2026-12-14T04:23:13.819542+00:00",
       "updated_at": "2026-12-14T04:23:13.819542+00:00",
       "description": "Custom schema in workspace"
+    },
+    "repo-conform": {
+      "name": "repo-conform",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "user",
+      "target_path": ".agents/skills/repo-conform",
+      "created_at": "2026-12-14T14:27:29.990888+00:00",
+      "updated_at": "2026-12-14T14:27:29.990888+00:00",
+      "description": "Conform an existing repository to governance rules (AGENTS.md to PROJECT.md, .agents/context/, and docs/) with report mode, per-file approval, and undo manifest. Use when migrating or conforming an attached repository. Do not use for routine feature work or without per-file approval."
+    },
+    "context-manage": {
+      "name": "context-manage",
+      "type": "skill",
+      "layer": "domain",
+      "origin": "user",
+      "author": "user",
+      "target_path": ".agents/skills/context-manage",
+      "created_at": "2026-12-14T14:27:29.990888+00:00",
+      "updated_at": "2026-12-14T14:27:29.990888+00:00",
+      "description": "Open, close, and audit local context topics under .agents/context/ (README.md, environment.md, handoff.md, archive/<yyyy-mm>/). Use when managing local AI working memory or auditing context topics. Do not use for permanent architecture decisions (use docs/adr/) or project rules (use PROJECT.md)."
     }
   }
 }

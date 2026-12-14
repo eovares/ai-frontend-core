@@ -97,6 +97,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **governance**: add Context & File Governance section, governance.json schema, single-template adapters, docs/adr/README.md, and blocking document location check (#72)
 - **ai-core**: Generate local AGENTS.md from hub rules + PROJECT.md in attach and sync with .core-state.json fingerprint, pre-commit regeneration, and doctor warning
 - **verify**: Enforce closed .agents/ folder list from governance.json in verify and CI (#73)
+- **governance**: Add AGENTS.md->PROJECT.md migration, context-manage skill, doctor context/worktree checks, repo-conform skill, and ai-core conform/context audit commands (#75, #76, #81, #82, #83)
 
 ### Changed
 - **skills**: `internal-dev-workbench` no longer names a specific assistant, so the audit reports no warning.

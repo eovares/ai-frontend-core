@@ -7,6 +7,7 @@ import argparse
 from .attach import cmd_attach, cmd_detach, cmd_profile, cmd_status
 from .changelog import cmd_changelog
 from .config import cmd_cores, cmd_install_cli, cmd_register
+from .conform import cmd_conform, cmd_context
 from .discover import cmd_discover
 from .doctor import cmd_doctor, cmd_init
 from .ignore import cmd_ignore
@@ -107,6 +108,22 @@ def build_parser() -> argparse.ArgumentParser:
     prof_ls_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     prof_ls_p.set_defaults(func=cmd_profile, profile_action="list")
     prof_p.set_defaults(func=cmd_profile, profile_action="list")
+
+    # CONFORM & CONTEXT AUDIT
+    conf_p = subparsers.add_parser("conform", help="Analyze or conform a repository to governance rules.")
+    conf_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    conf_p.add_argument("--report", action="store_true", help="Report mode only (default; changes nothing)")
+    conf_p.add_argument("--execute", action="store_true", help="Execute approved moves on chore/conform-<date>")
+    conf_p.add_argument("--migrate-agents", action="store_true", help="Include AGENTS.md -> PROJECT.md migration")
+    conf_p.add_argument("--undo", help="Undo an executed conform run using its manifest JSON")
+    conf_p.add_argument("-y", "--yes", action="store_true", help="Approve all proposed moves without prompting")
+    conf_p.set_defaults(func=cmd_conform)
+
+    ctx_p = subparsers.add_parser("context", help="Manage or audit .agents/context/ local memory.")
+    ctx_sub = ctx_p.add_subparsers(dest="context_action", required=True)
+    ctx_audit_p = ctx_sub.add_parser("audit", help="Audit .agents/context/ for missing headers, unindexed files, and stale topics.")
+    ctx_audit_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
+    ctx_audit_p.set_defaults(func=cmd_context)
 
     # DISCOVER & SUGGEST
     disc_p = subparsers.add_parser("discover", help="Scan a remote repo and suggest best resources to import.")

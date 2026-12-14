@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import List, Tuple
 
 from .adapters import check_adapters, load_governance_adapters
+from .conform import audit_context, detect_active_worktrees
 from .config import (
     AGENTS_DIR,
     AIIGNORE_FILE,
@@ -47,6 +48,24 @@ def check_agents_md_fingerprint(target: Path) -> List[Tuple[str, str, str]]:
             "Local AGENTS.md has been hand-edited (fingerprint mismatch with .agents/.core-state.json); sync will not overwrite it.",
         )]
     return []
+
+
+def check_context_dir(target: Path) -> List[Tuple[str, str, str]]:
+    """Report missing headers, files outside index, and topics active > 30 days."""
+    audit = audit_context(target)
+    findings: List[Tuple[str, str, str]] = []
+    for item in audit.get("missing_headers", []):
+        findings.append(("WARN", "Context", f"Context topic missing header(s) {item['missing']}: {item['path']}"))
+    for p in audit.get("outside_index", []):
+        findings.append(("WARN", "Context", f"Context file outside index (README.md): {p}"))
+    for p in audit.get("stale_active", []):
+        findings.append(("WARN", "Context", f"Context topic active for more than 30 days: {p}"))
+    return findings
+
+
+def check_active_worktrees(target: Path) -> List[Tuple[str, str, str]]:
+    """Report active git worktrees or Orca worktree sessions."""
+    return [("WARN", "Worktrees", w) for w in detect_active_worktrees(target)]
 
 
 def cmd_doctor(args: argparse.Namespace) -> None:
@@ -84,6 +103,8 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         checks.append(("FAIL", "Architecture", "AGENTS.md (SSOT) is missing from workspace root"))
 
     checks.extend(check_agents_md_fingerprint(WORKSPACE_ROOT))
+    checks.extend(check_context_dir(WORKSPACE_ROOT))
+    checks.extend(check_active_worktrees(WORKSPACE_ROOT))
 
     if CORE_MANIFEST_FILE.exists():
         try:

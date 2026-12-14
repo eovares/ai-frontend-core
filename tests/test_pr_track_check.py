@@ -80,6 +80,18 @@ class TestPrTrackCheck(unittest.TestCase):
         warnings = mod.validate_pr_body(body)
         self.assertTrue(any("Spec" in w for w in warnings))
 
+    def test_unclosed_html_comment_spec_warns(self):
+        mod = load_module()
+        body = "Track: SDD lite\nSpec: <!-- unclosed comment"
+        warnings = mod.validate_pr_body(body)
+        self.assertTrue(any("Spec" in w for w in warnings))
+
+    def test_duplicate_track_lines_warn(self):
+        mod = load_module()
+        body = "Track: SDD lite\nTrack: OpenSpec\nSpec: spec/agents-governance/spec.md"
+        warnings = mod.validate_pr_body(body)
+        self.assertTrue(any("Multiple Track" in w for w in warnings))
+
 
 if __name__ == "__main__":
     unittest.main()

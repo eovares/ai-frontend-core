@@ -8,6 +8,8 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 - **docs**: Organized `docs/` by type (`guides/`, `reference/`, `architecture/`, `adr/`, `product/`, `archive/`), added `docs/README.md` and per-folder `README.md` indexes, moved `cross-repo-sdd-plan.md` to `spec/cross-repo-sdd/plan.md`, added `.agents/scripts/check-docs-links.py`, and enforced `docs/` index completeness and allowed type folders in `.agents/scripts/check-document-locations.py` (Closes #78, #79, #80).
 - **agents**: Bot Fix Engineer role: fixes review findings, failed checks and accepted bugs in the three repositories.

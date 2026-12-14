@@ -46,6 +46,43 @@ VENDOR_PATTERNS = (
 )
 
 
+def check_agents_folders(agents_dir: Path = AGENTS_DIR) -> List[Tuple[str, str]]:
+    """Enforce that .agents/ contains only the allowed folders from governance.json with .gitkeep in empty ones."""
+    gov_path = agents_dir / "governance.json"
+    if not gov_path.exists():
+        return [("ERROR", f"Missing governance list file: {gov_path}")]
+    try:
+        gov_data = json.loads(gov_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [("ERROR", f"Failed to parse {gov_path}: {exc}")]
+
+    allowed_folders = gov_data.get("folders")
+    if not isinstance(allowed_folders, list) or not all(isinstance(f, str) for f in allowed_folders):
+        return [("ERROR", f"Invalid 'folders' list in {gov_path}")]
+
+    allowed_set = set(allowed_folders)
+    issues: List[Tuple[str, str]] = []
+    present_dirs: set[str] = set()
+
+    for entry in sorted(agents_dir.iterdir(), key=lambda p: p.name):
+        if entry.is_dir() or entry.is_symlink():
+            present_dirs.add(entry.name)
+            if entry.name not in allowed_set:
+                issues.append(("ERROR", f"Unexpected folder in .agents/: '{entry.name}' (allowed: {sorted(allowed_set)})"))
+
+    for folder_name in allowed_folders:
+        if folder_name not in present_dirs:
+            if folder_name == "context":
+                continue
+            issues.append(("ERROR", f"Missing required folder in .agents/: '{folder_name}'"))
+            continue
+        folder_path = agents_dir / folder_name
+        if not folder_path.is_symlink() and not any(folder_path.iterdir()):
+            issues.append(("ERROR", f"Empty folder .agents/{folder_name}/ must contain a .gitkeep file"))
+
+    return issues
+
+
 def cmd_verify(args: argparse.Namespace) -> None:
     """Verifies registry health, skill frontmatters, execution permissions, schemas, and core manifest."""
     registry = load_registry()
@@ -277,6 +314,13 @@ def cmd_verify(args: argparse.Namespace) -> None:
             issues.append(("ERROR", f"Failed validating .agents/core.json: {e}"))
     else:
         issues.append(("WARN", "Missing .agents/core.json core manifest"))
+
+    # 10b. Closed list of .agents/ folders from governance.json
+    folder_issues = check_agents_folders(AGENTS_DIR)
+    if folder_issues:
+        issues.extend(folder_issues)
+    else:
+        passed += 1
 
     # 11. Optional domain extra_verify_commands declared in .agents/core.json
     if run_core_hooks and core_manifest:

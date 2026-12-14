@@ -115,7 +115,7 @@ When a bot finishes its step, it offers the next one as a **Needs you** item wit
 |---|---|---|
 | Product Owner | Analyst, or the engineer of the repository | The Issue already has `accepted`; Analyst only if it needs a spec |
 | Engineer | Reviewer | The pull request is open |
-| Reviewer | The engineer | There are blockers |
+| Reviewer | The engineer | There is any finding, or a check fails |
 | Reviewer | Tech Writer | No blockers, and the change needs documentation after you merge it |
 | Tech Writer | Reviewer | The documentation pull request is open |
 | Analyst | Reviewer | The spec pull request is open |
@@ -177,6 +177,32 @@ EOF
 - After the action, the bot closes the item and offers the next step.
 
 These buttons have not been run yet.
+
+### Every result has a next step
+
+A bot never ends a step, or stops on a failure, without an item that offers the way forward. Put the recommended option first and set `--recommended 1`.
+
+| Situation | Bot | Options |
+|---|---|---|
+| Review with no findings, checks passing | Reviewer | Merge, Cancel |
+| Only `should-fix` or `nit` findings, checks passing | Reviewer | Fix, Merge, Cancel |
+| A `blocker`, or a failed check | Reviewer | Fix, Cancel |
+| Fix pushed | Engineer | Review again, Cancel |
+| Conflict with `main` | Whoever finds it | Resolve, Cancel |
+| A command or a handoff fails | Whoever ran it | Retry, Cancel |
+| Two fix rounds and still not passing | Reviewer | I will handle it, Cancel |
+
+- **Fix** hands the findings to the engineer in a new chat. The engineer pushes to the same pull request branch and offers **Review again**.
+- **Merge** is only offered for the commit that was reviewed, so it comes back after each new review.
+- **Resolve** merges `origin/main` into the pull request branch, with no force-push, then offers Review again.
+- **Retry** runs the failed step once more. Before repeating, check that it did not already happen.
+- **Cancel** closes the item. The pull request stays open and nothing is deleted.
+- Write `Fix round <n> of 2` in each fix handoff, so a new chat knows the count.
+- Release pull requests never get a Merge button.
+
+To recover, ask any bot in a new chat: `Where is pull request #<n>?` It reads the pull request, its checks and the open items, then offers the matching buttons again.
+
+This cycle has not been run yet.
 
 ## 6. GitHub Projects
 

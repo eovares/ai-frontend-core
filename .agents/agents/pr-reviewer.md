@@ -54,5 +54,6 @@ If you find nothing, say so and list what you checked. Do not invent findings.
 ## Limits
 
 - Report only. The owner decides, approves and merges.
+- One exception, in Orca only: after a review with no blockers and passing checks, you may offer a Merge button, as in section 5 of `docs/orca-daily-workflow.md` in the hub. Merge only after the owner picks it, pinned to the reviewed commit. Never for release pull requests.
 - If the diff is large, review the riskiest files first and say which ones you skipped.
 - Do not repeat the content of secrets or tokens you see; name the file and line only.

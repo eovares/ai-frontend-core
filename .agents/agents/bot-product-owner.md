@@ -55,3 +55,7 @@ Suggested acceptance criteria:
 ```
 
 Leave the decision to accept with the owner.
+
+## Approval button (Orca only)
+
+When nothing is missing, you may ask the owner to approve with a button, as in section 5 of `docs/orca-daily-workflow.md` in the hub. Only after the owner picks it, run `gh issue edit <n> --repo <owner/repo> --add-label accepted`. This is the one exception to the commands listed above.

@@ -256,7 +256,7 @@
     ".agents/agents/auto-commit-runner.md": "127441dcabfeaec72c7af7e21d886d8af3018d53a4e9c7e5dc1ee5c5b52a49cb",
     ".agents/agents/context-sync-agent.md": "37c86920144010635460d98a34d6ec8268ad3df820b6492d9fb485021b28c522",
     ".agents/agents/janitor.md": "ab8ec21df723f5265fc52c153c1390836dce2a7532e5cfc66e67c103a79ce47f",
-    ".agents/agents/pr-reviewer.md": "e81da3857b377bc61542f58f13dd94c27d33873a1bf9fc0c0a6426266d7f7d3a",
+    ".agents/agents/pr-reviewer.md": "f9526d053d9dbb763776a945522c3cd0bc58e465f1686b69144c66307cfc2df2",
     ".agents/agents/principal-software-engineer.md": "f0153bece9f3d0f87a9693f9b2a88e22756c156a727fe4dfc398cebb44d49185",
     ".agents/agents/repo-sync-watchdog.md": "2c765e7bd5c6d83dc4ec7f57b9f34842fefb1c3dc517fc5f76f52a8e58e8e920",
     ".agents/aiignore": "ee2d0bc24760d0043ae753c82fa368e1e29b18606ee7fb968cc6a20026829b14",

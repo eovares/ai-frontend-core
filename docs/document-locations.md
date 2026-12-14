@@ -23,9 +23,9 @@ Where documents, specs, plans and AI context files belong in this repository. Ag
 2. **Guides are flat in `docs/`** unless a folder above applies. Do not create `docs/codebase/`, `docs/ways-of-work/` or `plan/` at the root.
 3. **One folder per feature in `spec/`.** A feature's `spec.md` (what must hold) and `plan.md` (how and in what order) live together in `spec/<feature>/`. When the feature is done, move the whole folder to `spec/archive/`.
 4. **Local AI context stays local.** Codebase maps and operational notes go to `.agents/context/`, which is excluded from Git. Anything the team must read goes to `docs/`.
-5. **Names are lowercase kebab-case.** `name-for-document.md`, with the fixed names from `AGENTS.md` rule 12 (`README.md`, `CHANGELOG.md`, `SKILL.md`, and so on).
+5. **Names are lowercase kebab-case.** `name-for-document.md`, with the fixed names from `AGENTS.md` rule 12 (`README.md`, `PROJECT.md`, `CHANGELOG.md`, `SKILL.md`, and so on).
 6. **Do not create output folders for temporary work.** Use the scratchpad or `.agents/context/`.
 
-The check `python3 .agents/scripts/check-document-locations.py` lists top-level folders and Markdown files outside these rules. CI runs it on every push and pull request in warning mode, so findings appear as annotations without failing the build. After one week it becomes blocking.
+The check `python3 .agents/scripts/check-document-locations.py` lists top-level folders and Markdown files outside these rules. CI runs it on every push and pull request as a blocking check.
 
 See also [SDD spec tracks](./sdd-spec-tracks.md) for when to use `spec/` or `openspec/`.

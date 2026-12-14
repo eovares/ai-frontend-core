@@ -4215,6 +4215,17 @@
       "created_at": "2026-12-13T21:00:00.000000+00:00",
       "updated_at": "2026-12-13T21:00:00.000000+00:00",
       "description": "Syncs package.json version into .agents/core.json and releases CHANGELOG.md."
+    },
+    "governance": {
+      "name": "governance",
+      "type": "schema",
+      "layer": "domain",
+      "origin": "user",
+      "author": "user",
+      "target_path": ".agents/schemas/governance.schema.json",
+      "created_at": "2026-12-14T04:23:13.819542+00:00",
+      "updated_at": "2026-12-14T04:23:13.819542+00:00",
+      "description": "Custom schema in workspace"
     }
   }
 }

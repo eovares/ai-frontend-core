@@ -93,6 +93,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **docs**: Delivery workflow agents: inventory, gaps, options and recommendation (docs/agent-delivery-workflow-options.md)
 - **skills**: create-pull-request, local-ci and merge-pull-request in the minimal profile
 - **release**: Add private Changesets config, package.json version SSOT, sync-version.py, and .changeset/*.md naming exceptions
+- **governance**: add Context & File Governance section, governance.json schema, single-template adapters, docs/adr/README.md, and blocking document location check (#72)
 
 ### Changed
 - **skills**: `internal-dev-workbench` no longer names a specific assistant, so the audit reports no warning.

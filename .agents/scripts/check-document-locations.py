@@ -8,16 +8,16 @@ under spec/<feature>/). Exits 1 when anything is reported, so it can run in CI.
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ALLOWED_DIRS = (
-    "docs/", "doc/", "spec/", "openspec/", ".agents/", ".github/", ".changeset/",
-    "sandbox/", "tests/", "templates/", "examples/", "samples/", "demo/",
-    "fixtures/", "testdata/", "benchmarks/", ".claude/", ".cursor/", "memory-bank/",
-)
+_GOV_PATH = Path(__file__).resolve().parents[1] / "governance.json"
+_GOV = json.loads(_GOV_PATH.read_text(encoding="utf-8"))["documentTypes"]
+
+ALLOWED_DIRS = tuple(_GOV["allowedDirs"])
 # Generated or third-party output: never reported.
 IGNORED_PREFIXES = (
     "node_modules/", "vendor/", "dist/", "build/", "coverage/", "storybook-static/",
@@ -25,11 +25,8 @@ IGNORED_PREFIXES = (
 )
 # Directory READMEs are allowed anywhere; PACKAGE_README is kept for monorepo roots.
 PACKAGE_README = re.compile(r"^(packages|apps|libs)/[^/]+/README\.md$")
-ALLOWED_ROOT_FILES = {
-    "README.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "QWEN.md",
-    "CHANGELOG.md", "LICENSE.md", "NOTICE.md",
-}
-FORBIDDEN_TOP_LEVEL = {"plan", "ways-of-work", "codebase"}
+ALLOWED_ROOT_FILES = set(_GOV["allowedRootFiles"])
+FORBIDDEN_TOP_LEVEL = set(_GOV["forbiddenTopLevel"])
 
 
 def tracked_files(root: Path) -> list[str]:

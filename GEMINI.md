@@ -1,11 +1,7 @@
-# GEMINI.md
+<!-- DO NOT EDIT: Generated from the canonical adapter template. -->
+# Antigravity
 
-Instructions for Antigravity in this workspace.
+All project rules, architecture, and workflows for Antigravity live in `AGENTS.md`.
+Note: Antigravity adapter behavior is not verified until tested.
 
-All architectural guidelines, project rules, and conventions are centralized in:
-👉 **[AGENTS.md](./AGENTS.md)**
-
-## Antigravity-Specific Notes
-
-- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.
-- Store any agent resources (skills, agents, instructions, prompts) inside `.agents/`.
+@./AGENTS.md

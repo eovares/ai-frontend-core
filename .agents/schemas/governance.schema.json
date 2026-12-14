@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-frontend-core.local/schemas/governance.schema.json",
+  "title": "Governance Lists",
+  "description": "Single source of truth for governance lists: .agents/ folders, tool adapters, supported tools, and allowed document types/locations.",
+  "type": "object",
+  "required": ["folders", "adapters", "tools", "documentTypes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "folders": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "adapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tool", "path", "importLine", "verified"],
+        "additionalProperties": false,
+        "properties": {
+          "tool": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "importLine": { "type": ["string", "null"] },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "documentTypes": {
+      "type": "object",
+      "required": ["allowedRootFiles", "allowedDirs", "forbiddenTopLevel"],
+      "additionalProperties": false,
+      "properties": {
+        "allowedRootFiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "allowedDirs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "forbiddenTopLevel": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

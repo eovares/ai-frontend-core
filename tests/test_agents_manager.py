@@ -676,6 +676,87 @@ class TestChangelogAutomation(unittest.TestCase):
             mgr.cmd_detach(argparse.Namespace(target=str(repo), purge=False))
             self.assertFalse(npmignore.exists())
 
+    def test_attach_excludes_untracked_preserved_agents_md(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            repo = Path(tmp_str) / "untracked-agents"
+            repo.mkdir(parents=True)
+            _git(repo, "init")
+            _git(repo, "config", "user.email", "test@example.com")
+            _git(repo, "config", "user.name", "Test")
+            (repo / "README.md").write_text("# Demo\n", encoding="utf-8")
+            _git(repo, "add", "README.md")
+            _git(repo, "commit", "-m", "init")
+
+            custom_agents = "# Custom Local Agents\nDo not overwrite.\n"
+            (repo / "AGENTS.md").write_text(custom_agents, encoding="utf-8")
+
+            mgr.cmd_attach(
+                argparse.Namespace(
+                    target=str(repo),
+                    mode="copy",
+                    profile="minimal",
+                    add_profile=None,
+                    remove_profile=None,
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=True,
+                )
+            )
+
+            self.assertEqual((repo / "AGENTS.md").read_text(encoding="utf-8"), custom_agents)
+            exclude_content = (repo / ".git" / "info" / "exclude").read_text(encoding="utf-8")
+            self.assertIn("AGENTS.md", exclude_content)
+            self.assertEqual(_git(repo, "status", "--porcelain").stdout.strip(), "")
+
+            mgr.cmd_pull(
+                argparse.Namespace(
+                    target=str(repo),
+                    all=False,
+                    git_pull=False,
+                    profile=None,
+                    force=False,
+                )
+            )
+            self.assertEqual((repo / "AGENTS.md").read_text(encoding="utf-8"), custom_agents)
+            exclude_content = (repo / ".git" / "info" / "exclude").read_text(encoding="utf-8")
+            self.assertIn("AGENTS.md", exclude_content)
+            self.assertEqual(_git(repo, "status", "--porcelain").stdout.strip(), "")
+
+            # If exclude is removed, leak check should report untracked AGENTS.md
+            (repo / ".git" / "info" / "exclude").write_text("", encoding="utf-8")
+            leaks = mgr._check_target_git_leaks(repo, mgr._load_target_state(repo))
+            self.assertIn("AGENTS.md", leaks)
+
+    def test_attach_does_not_exclude_tracked_agents_md(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            repo = Path(tmp_str) / "tracked-agents"
+            repo.mkdir(parents=True)
+            _git(repo, "init")
+            _git(repo, "config", "user.email", "test@example.com")
+            _git(repo, "config", "user.name", "Test")
+            tracked_agents = "# Tracked Agents\n"
+            (repo / "AGENTS.md").write_text(tracked_agents, encoding="utf-8")
+            _git(repo, "add", "AGENTS.md")
+            _git(repo, "commit", "-m", "init")
+
+            mgr.cmd_attach(
+                argparse.Namespace(
+                    target=str(repo),
+                    mode="copy",
+                    profile="minimal",
+                    add_profile=None,
+                    remove_profile=None,
+                    force=False,
+                    allow_non_git=False,
+                    no_hook=True,
+                )
+            )
+
+            self.assertEqual((repo / "AGENTS.md").read_text(encoding="utf-8"), tracked_agents)
+            exclude_content = (repo / ".git" / "info" / "exclude").read_text(encoding="utf-8")
+            self.assertNotIn("AGENTS.md", exclude_content)
+            self.assertEqual(_git(repo, "status", "--porcelain").stdout.strip(), "")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -287,7 +287,7 @@
     ".agents/scripts/ai-core": "6e7e69c25bb65442df55d0de308897aa2caf3cb311559a8cef5bd7330856b8d5",
     ".agents/scripts/ai_core/__init__.py": "dd807d455fe1abb8accc7c05f61e5441ae82cec84e2ac10824214ce46aadaef3",
     ".agents/scripts/ai_core/adapters.py": "340b5ddd43545c6c8f52cfd1ee3fa66b7b8df6480a5750dfe3b291953eb4ac26",
-    ".agents/scripts/ai_core/attach.py": "538d08a1f48a465a62ee6be7bd8f73fbee604ad7d5908107c36f62c07cd73cff",
+    ".agents/scripts/ai_core/attach.py": "b795456cfbb28d07721068bfb245da99497f85a07da815d4c6254318e11649b1",
     ".agents/scripts/ai_core/changelog.py": "8745e7f9e777e508e4c107c124ca4591a1fd3c417c30d0cc803b1a7138d4659a",
     ".agents/scripts/ai_core/cli.py": "9a05f783850b88cd09b70cf9a8eb33f85e47eb411e138c88cafb3b8d8d9fab5e",
     ".agents/scripts/ai_core/config.py": "42bfc1f7d7c1799aa41fd406a732753dd9b5f6ad88e1407ef4b08f419b38c32f",

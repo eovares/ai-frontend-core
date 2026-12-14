@@ -49,4 +49,35 @@ if [ -n "$BLOCKED" ]; then
   exit 1
 fi
 
+# Regenerate local AGENTS.md from .agents/CORE-AGENTS.md + PROJECT.md when PROJECT.md is staged
+if echo "$STAGED_FILES" | grep -qx "PROJECT.md" && [ -f ".agents/CORE-AGENTS.md" ] && [ -f "$STATE_FILE" ] && command -v python3 >/dev/null 2>&1; then
+  python3 -c '
+import hashlib, json
+from pathlib import Path
+
+state_path = Path(".agents/.core-state.json")
+core_path = Path(".agents/CORE-AGENTS.md")
+project_path = Path("PROJECT.md")
+agents_path = Path("AGENTS.md")
+
+try:
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+except Exception:
+    raise SystemExit(0)
+
+expected_fp = state.get("agents_md_fingerprint")
+if agents_path.exists() and expected_fp:
+    actual_fp = hashlib.sha256(agents_path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+    if actual_fp != expected_fp:
+        print("⚠️  [AI-CORE] Local AGENTS.md was hand-edited; skipping regeneration from PROJECT.md.")
+        raise SystemExit(0)
+
+generated = f"{core_path.read_text(encoding=\"utf-8\").rstrip()}\n\n{project_path.read_text(encoding=\"utf-8\").lstrip()}"
+agents_path.write_text(generated, encoding="utf-8")
+state["agents_md_fingerprint"] = hashlib.sha256(generated.encode("utf-8")).hexdigest()
+state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+print("🔄 [AI-CORE] Regenerated local AGENTS.md from .agents/CORE-AGENTS.md + PROJECT.md.")
+'
+fi
+
 exit 0

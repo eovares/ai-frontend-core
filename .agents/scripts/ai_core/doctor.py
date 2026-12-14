@@ -3,6 +3,8 @@ Workspace environment diagnostics (`doctor`) and scaffolding (`init`) for ai_cor
 """
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -22,6 +24,29 @@ from .config import (
 from .ignore import check_aiignore_sync, sync_aiignore
 from .manifest import _validate_core_manifest, load_core_manifest
 from .mcp import check_mcp_sync, cmd_mcp_sync, load_mcp_config
+
+
+def check_agents_md_fingerprint(target: Path) -> List[Tuple[str, str, str]]:
+    """Warn if local AGENTS.md has been hand-edited compared to .agents/.core-state.json."""
+    state_file = target / ".agents" / ".core-state.json"
+    agents_md = target / "AGENTS.md"
+    if not state_file.exists() or not agents_md.exists():
+        return []
+    try:
+        state = json.loads(state_file.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    expected_fp = state.get("agents_md_fingerprint")
+    if not expected_fp:
+        return []
+    actual_fp = hashlib.sha256(agents_md.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+    if actual_fp != expected_fp:
+        return [(
+            "WARN",
+            "Architecture",
+            "Local AGENTS.md has been hand-edited (fingerprint mismatch with .agents/.core-state.json); sync will not overwrite it.",
+        )]
+    return []
 
 
 def cmd_doctor(args: argparse.Namespace) -> None:
@@ -57,6 +82,8 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         checks.append(("PASS", "Architecture", "Canonical AGENTS.md (SSOT) exists in workspace root"))
     else:
         checks.append(("FAIL", "Architecture", "AGENTS.md (SSOT) is missing from workspace root"))
+
+    checks.extend(check_agents_md_fingerprint(WORKSPACE_ROOT))
 
     if CORE_MANIFEST_FILE.exists():
         try:

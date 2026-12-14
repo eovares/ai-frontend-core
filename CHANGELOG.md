@@ -94,6 +94,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **skills**: create-pull-request, local-ci and merge-pull-request in the minimal profile
 - **release**: Add private Changesets config, package.json version SSOT, sync-version.py, and .changeset/*.md naming exceptions
 - **governance**: add Context & File Governance section, governance.json schema, single-template adapters, docs/adr/README.md, and blocking document location check (#72)
+- **ai-core**: Generate local AGENTS.md from hub rules + PROJECT.md in attach and sync with .core-state.json fingerprint, pre-commit regeneration, and doctor warning
 
 ### Changed
 - **skills**: `internal-dev-workbench` no longer names a specific assistant, so the audit reports no warning.

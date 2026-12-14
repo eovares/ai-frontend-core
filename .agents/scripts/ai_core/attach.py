@@ -4,6 +4,7 @@ and attachment status inspection (`status`) with IP leak protection.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -117,6 +118,18 @@ def _mount_file(src: Path, dst: Path, mode: str) -> None:
         os.symlink(src.resolve(), dst)
     else:
         shutil.copy2(src, dst)
+
+
+def _compute_fingerprint(content: str) -> str:
+    """Return SHA-256 hex digest of generated AGENTS.md content."""
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def _build_project_agents_md(hub_agents_md: Path, project_md: Path) -> str:
+    """Combine hub AGENTS.md rules with the full content of target PROJECT.md."""
+    hub_text = hub_agents_md.read_text(encoding="utf-8").rstrip()
+    project_text = project_md.read_text(encoding="utf-8").lstrip()
+    return f"{hub_text}\n\n{project_text}"
 
 
 def _build_local_agents_md(project_name: str) -> str:
@@ -630,12 +643,47 @@ def cmd_attach(args: argparse.Namespace) -> None:
 
     # 5. Handle project-local AGENTS.md cleanly
     target_agents_md = target / "AGENTS.md"
-    if _is_git_tracked(target, "AGENTS.md") and not force:
+    target_project_md = target / "PROJECT.md"
+    agents_md_fingerprint: Optional[str] = existing_state.get("agents_md_fingerprint") if existing_state else None
+
+    if target_project_md.exists() and hub_agents_md.exists():
+        generated_content = _build_project_agents_md(hub_agents_md, target_project_md)
+        if _is_git_tracked(target, "AGENTS.md") and not force:
+            print("[INFO] Preserving existing tracked AGENTS.md in target repo. Core rules are at .agents/CORE-AGENTS.md.")
+        elif target_agents_md.exists() and not target_agents_md.is_symlink():
+            if agents_md_fingerprint is not None:
+                current_fp = _compute_fingerprint(target_agents_md.read_text(encoding="utf-8"))
+                if current_fp != agents_md_fingerprint and not force:
+                    print("[INFO] Local AGENTS.md was hand-edited (fingerprint mismatch); preserving without overwriting.")
+                    track_managed("AGENTS.md")
+                else:
+                    if current_fp != _compute_fingerprint(generated_content):
+                        target_agents_md.write_text(generated_content, encoding="utf-8")
+                        print("[*] Regenerated local AGENTS.md from hub rules + PROJECT.md.")
+                    agents_md_fingerprint = _compute_fingerprint(generated_content)
+                    track_managed("AGENTS.md")
+            elif force:
+                target_agents_md.write_text(generated_content, encoding="utf-8")
+                agents_md_fingerprint = _compute_fingerprint(generated_content)
+                track_managed("AGENTS.md")
+                print("[*] Generated local AGENTS.md from hub rules + PROJECT.md.")
+            else:
+                print("[INFO] Existing untracked AGENTS.md preserved (not overwritten). Core rules are at .agents/CORE-AGENTS.md.")
+        else:
+            if target_agents_md.is_symlink():
+                target_agents_md.unlink()
+            target_agents_md.write_text(generated_content, encoding="utf-8")
+            agents_md_fingerprint = _compute_fingerprint(generated_content)
+            track_managed("AGENTS.md")
+            print("[*] Generated local AGENTS.md from hub rules + PROJECT.md (excluded from Git).")
+    elif _is_git_tracked(target, "AGENTS.md") and not force:
         print("[INFO] Preserving existing tracked AGENTS.md in target repo. Core rules are at .agents/CORE-AGENTS.md.")
     elif not target_agents_md.exists() or ("AGENTS.md" in old_managed and force):
         if target_agents_md.is_symlink():
             target_agents_md.unlink()
-        target_agents_md.write_text(_build_local_agents_md(target.name), encoding="utf-8")
+        local_content = _build_local_agents_md(target.name)
+        target_agents_md.write_text(local_content, encoding="utf-8")
+        agents_md_fingerprint = _compute_fingerprint(local_content)
         track_managed("AGENTS.md")
         print("[*] Created project-local AGENTS.md overlay (excluded from Git).")
     elif "AGENTS.md" in old_managed and target_agents_md.exists():
@@ -677,6 +725,8 @@ def cmd_attach(args: argparse.Namespace) -> None:
         "updated_at": _utc_now_iso(),
         "managed_paths": sorted(set(managed_paths)),
     }
+    if agents_md_fingerprint is not None:
+        state["agents_md_fingerprint"] = agents_md_fingerprint
     _save_target_state(target, state)
 
     # 9. IP Protection Layer 1: .npmignore (for publishable npm packages) & .git/info/exclude

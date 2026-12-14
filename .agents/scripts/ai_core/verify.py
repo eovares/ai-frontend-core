@@ -72,13 +72,15 @@ def check_agents_folders(agents_dir: Path = AGENTS_DIR) -> List[Tuple[str, str]]
 
     for folder_name in allowed_folders:
         if folder_name not in present_dirs:
-            if folder_name == "context":
-                continue
             issues.append(("ERROR", f"Missing required folder in .agents/: '{folder_name}'"))
             continue
         folder_path = agents_dir / folder_name
-        if not folder_path.is_symlink() and not any(folder_path.iterdir()):
-            issues.append(("ERROR", f"Empty folder .agents/{folder_name}/ must contain a .gitkeep file"))
+        if not folder_path.is_symlink():
+            entries = list(folder_path.iterdir())
+            has_non_hidden = any(not e.name.startswith(".") for e in entries)
+            has_gitkeep = any(e.name == ".gitkeep" for e in entries)
+            if not has_non_hidden and not has_gitkeep:
+                issues.append(("ERROR", f"Empty folder .agents/{folder_name}/ must contain a .gitkeep file"))
 
     return issues
 

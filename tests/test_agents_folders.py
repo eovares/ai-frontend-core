@@ -13,17 +13,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from ai_core.config import AGENTS_DIR
 from ai_core.verify import check_agents_folders
 
-ALLOWED_FOLDERS = [
-    "skills",
-    "agents",
-    "instructions",
-    "prompts",
-    "hooks",
-    "scripts",
-    "schemas",
-    "plugins",
-    "context",
-]
+ALLOWED_FOLDERS: list[str] = json.loads((AGENTS_DIR / "governance.json").read_text(encoding="utf-8"))["folders"]
 
 
 def _setup_agents_dir(root: Path, folders: list[str], empty_without_gitkeep: set[str] | None = None) -> Path:
@@ -65,6 +55,20 @@ class TestAgentsFolders(unittest.TestCase):
             agents_dir = _setup_agents_dir(Path(tmp), ALLOWED_FOLDERS, empty_without_gitkeep={"plugins"})
             issues = check_agents_folders(agents_dir)
             self.assertTrue(any(lvl == "ERROR" and "plugins" in msg and ".gitkeep" in msg for lvl, msg in issues), issues)
+
+    def test_folder_with_only_ds_store_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            agents_dir = _setup_agents_dir(Path(tmp), ALLOWED_FOLDERS, empty_without_gitkeep={"plugins"})
+            (agents_dir / "plugins" / ".DS_Store").write_text("", encoding="utf-8")
+            issues = check_agents_folders(agents_dir)
+            self.assertTrue(any(lvl == "ERROR" and "plugins" in msg and ".gitkeep" in msg for lvl, msg in issues), issues)
+
+    def test_missing_context_folder_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            without_context = [f for f in ALLOWED_FOLDERS if f != "context"]
+            agents_dir = _setup_agents_dir(Path(tmp), without_context)
+            issues = check_agents_folders(agents_dir)
+            self.assertTrue(any(lvl == "ERROR" and "context" in msg for lvl, msg in issues), issues)
 
     def test_workspace_agents_dir_is_compliant(self) -> None:
         issues = check_agents_folders(AGENTS_DIR)

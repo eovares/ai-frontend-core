@@ -40,7 +40,7 @@ def validate_pr_body(body: str) -> list[str]:
     warnings: list[str] = []
     if not body or not body.strip():
         return [
-            "Missing Track field in PR description. Set Track to one of: OpenSpec, SDD lite, Issue and PR only (see docs/sdd-spec-tracks.md)."
+            "Missing Track field in PR description. Set Track to one of: OpenSpec, SDD lite, Issue and PR only (see docs/reference/sdd-spec-tracks.md)."
         ]
 
     tracks = _extract_fields(body, "Track")
@@ -51,7 +51,7 @@ def validate_pr_body(body: str) -> list[str]:
     track = tracks[0] if tracks else None
     if not track:
         warnings.append(
-            "Missing Track field in PR description. Set Track to one of: OpenSpec, SDD lite, Issue and PR only (see docs/sdd-spec-tracks.md)."
+            "Missing Track field in PR description. Set Track to one of: OpenSpec, SDD lite, Issue and PR only (see docs/reference/sdd-spec-tracks.md)."
         )
         return warnings
 
@@ -59,7 +59,7 @@ def validate_pr_body(body: str) -> list[str]:
     valid_lower = {t.lower(): t for t in VALID_TRACKS}
     if normalized_track not in valid_lower:
         warnings.append(
-            f"Invalid Track '{track}'. Expected one of: {', '.join(VALID_TRACKS)} (see docs/sdd-spec-tracks.md)."
+            f"Invalid Track '{track}'. Expected one of: {', '.join(VALID_TRACKS)} (see docs/reference/sdd-spec-tracks.md)."
         )
         return warnings
 

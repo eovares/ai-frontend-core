@@ -14,7 +14,7 @@ adr: docs/adr/0001-hybrid-hierarchical-sandbox-orchestration.md
   - `.agents/instructions/sandbox.md` (filesystem, network egress, secrets, and `ai-core` mode rules)
   - `.agents/scripts/verify-sandbox.sh` (automated negative + positive containment checks)
   - `sandbox` profile entry in `.agents/profiles.json`
-  - Lockstep updates to `.agents/registry.json` and `docs/agent-resources-catalog.md`
+  - Lockstep updates to `.agents/registry.json` and `docs/reference/agent-resources-catalog.md`
 
 ## Phase 2: 5-Role Orchestration Agents & Contracts
 - **Goal**: Define the 5 specialized roles with structured handoff contracts and iteration budgets.

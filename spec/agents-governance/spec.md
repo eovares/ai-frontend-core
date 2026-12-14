@@ -43,7 +43,7 @@ Attached repositories edit their local `AGENTS.md`, and `ai-core` then stops upd
 
 ### Flow and safety
 
-- **R17** Before implementing, the change is classified per `docs/sdd-spec-tracks.md`, and a required spec is merged first.
+- **R17** Before implementing, the change is classified per `docs/reference/sdd-spec-tracks.md`, and a required spec is merged first.
 - **R18** The pull request template has a "Track" field and a link to the spec. CI warns before it ever blocks.
 - **R19** The document location check becomes blocking together with `PROJECT.md`, which is an allowed root file and a fixed name.
 - **R20** Before any change to generation, snapshots of what `attach` and `sync` produce per profile exist, and running either twice changes nothing.

@@ -113,7 +113,7 @@ SHARED_AGENT_SUBDIRS = [
     "schemas",
     "scripts",
 ]
-SHARED_AGENT_FILES = ["mcp.json", "aiignore", "registry.json"]
+SHARED_AGENT_FILES = ["mcp.json", "aiignore", "registry.json", "governance.json"]
 ROOT_ADAPTER_FILES = [
     "CLAUDE.md",
     "GEMINI.md",

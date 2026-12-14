@@ -79,6 +79,34 @@ class TestGovernanceT1(unittest.TestCase):
             claude_results = [r for r in results if "CLAUDE.md" in r[2]]
             self.assertTrue(any(r[0] in ("WARN", "FAIL") for r in claude_results))
 
+    def test_attach_includes_governance_json(self):
+        import argparse
+        import contextlib
+        import io
+        import sys
+
+        sys.path.insert(0, str(REPO_ROOT / ".agents" / "scripts"))
+        import ai_core
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            with contextlib.redirect_stdout(io.StringIO()):
+                ai_core.cmd_attach(
+                    argparse.Namespace(
+                        target=str(repo),
+                        mode="copy",
+                        profile="minimal",
+                        force=False,
+                        allow_non_git=True,
+                        no_hook=True,
+                    )
+                )
+            self.assertTrue(
+                (repo / ".agents" / "governance.json").exists(),
+                "attach output must include .agents/governance.json",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

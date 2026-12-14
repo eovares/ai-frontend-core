@@ -1,9 +1,18 @@
+"""Snapshot tests for `attach` and `pull` (`sync`) across all profiles.
+
+Note: The snapshot baselines under `tests/snapshots/` are generated from the
+current implementation, so they detect unintended drift (changes in file lists
+or content hashes) rather than acting as an independent oracle.
+"""
+
 import argparse
 import contextlib
 import hashlib
+import importlib.util
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,7 +23,30 @@ SCRIPTS_DIR = ROOT / ".agents" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from test_agents_manager import _git, mgr  # noqa: E402
+
+def _load_agents_manager():
+    spec = importlib.util.spec_from_file_location(
+        "agents_manager", SCRIPTS_DIR / "agents-manager.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+mgr = _load_agents_manager()
+
+
+def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    return subprocess.run(
+        ["git", *args],
+        cwd=repo,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
 
 SNAPSHOTS_DIR = ROOT / "tests" / "snapshots"
 PROFILES_PATH = ROOT / ".agents" / "profiles.json"

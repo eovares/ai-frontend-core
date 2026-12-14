@@ -198,7 +198,7 @@
     ".agents/plugins/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".agents/prompts/frontend-pr-review.md": "726873f4c162102c1a46040a5e3259d20c6d1b298f005e7776ddf49e58210e4f",
     ".agents/prompts/release-checklist.md": "4c9a3882d886fae8542832636cc2429828f31a904ed84da29bb8ed85cfa46f7b",
-    ".agents/registry.json": "85e05851f0433ccb1050497279f399b36da8c6225c74af2d17e7eac280887ac2",
+    ".agents/registry.json": "f19b66c9b9e65c56c9e8e8ef1342aea42cc386042cf21b396874c472fe8912cd",
     ".agents/schemas/core.schema.json": "5fa1d053665d95898bae3e028b260f229d17b9914bc15c30facec03277b03eda",
     ".agents/schemas/handoff.schema.json": "bfea4f061ab41026c8c20296163f88c066a118ad2daf482fb9c3b3b5308f1395",
     ".agents/schemas/mcp.schema.json": "a38eb9b420b4d106f92dd134f56440fa8b14150f6af0f4fddb013518065a1892",

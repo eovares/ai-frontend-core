@@ -26,6 +26,7 @@ Rule: **one Issue, one worktree, one pull request per stage. Delete the worktree
 | UI Engineer | `design-system-web-components` | Implements an accepted Issue | A pull request |
 | AI Tooling Engineer | `ai-frontend-core` | Implements an accepted Issue | A pull request |
 | Reviewer | All three | Reviews a pull request | Findings in its chat |
+| Fix Engineer | All three | Fixes review findings, failed checks, conflicts and accepted bugs | Commits on the pull request branch |
 | Tech Writer (paused) | All three | Documents a merged change | A documentation pull request |
 
 A paused bot runs nothing until you press **Resume** in its chat.
@@ -115,7 +116,8 @@ When a bot finishes its step, it offers the next one as a **Needs you** item wit
 |---|---|---|
 | Product Owner | Analyst, or the engineer of the repository | The Issue already has `accepted`; Analyst only if it needs a spec |
 | Engineer | Reviewer | The pull request is open |
-| Reviewer | The engineer | There is any finding, or a check fails |
+| Reviewer | Fix Engineer | There is any finding, or a check fails |
+| Fix Engineer | Reviewer | The fix is pushed |
 | Reviewer | Tech Writer | No blockers, and the change needs documentation after you merge it |
 | Tech Writer | Reviewer | The documentation pull request is open |
 | Analyst | Reviewer | The spec pull request is open |
@@ -187,12 +189,12 @@ A bot never ends a step, or stops on a failure, without an item that offers the 
 | Review with no findings, checks passing | Reviewer | Merge, Cancel |
 | Only `should-fix` or `nit` findings, checks passing | Reviewer | Fix, Merge, Cancel |
 | A `blocker`, or a failed check | Reviewer | Fix, Cancel |
-| Fix pushed | Engineer | Review again, Cancel |
+| Fix pushed | Fix Engineer | Review again, Cancel |
 | Conflict with `main` | Whoever finds it | Resolve, Cancel |
 | A command or a handoff fails | Whoever ran it | Retry, Cancel |
 | Two fix rounds and still not passing | Reviewer | I will handle it, Cancel |
 
-- **Fix** hands the findings to the engineer in a new chat. The engineer pushes to the same pull request branch and offers **Review again**.
+- **Fix** hands the pull request, commit and findings to the Fix Engineer in a new chat. It pushes to the same pull request branch and offers **Review again**.
 - **Merge** is only offered for the commit that was reviewed, so it comes back after each new review.
 - **Resolve** merges `origin/main` into the pull request branch, with no force-push, then offers Review again.
 - **Retry** runs the failed step once more. Before repeating, check that it did not already happen.

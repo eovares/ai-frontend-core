@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -155,13 +156,43 @@ class TestChangesetsHubConfig(unittest.TestCase):
         run_section = content.split("run:", 1)[1]
         self.assertNotIn("${{ github.base_ref }}", run_section)
 
-    def test_first_release_changeset_exists(self) -> None:
+    @staticmethod
+    def _has_first_release_record(root: Path) -> bool:
+        changeset_dir = root / ".changeset"
         changeset_files = [
-            p for p in (ROOT / ".changeset").glob("*.md") if p.name != "README.md"
+            p for p in changeset_dir.glob("*.md") if p.name != "README.md"
         ]
-        self.assertTrue(changeset_files, "At least one .changeset/*.md file must exist for 1.1.0")
-        combined = "\n".join(p.read_text(encoding="utf-8") for p in changeset_files)
-        self.assertIn('"ai-frontend-core": minor', combined)
+        if changeset_files:
+            combined = "\n".join(p.read_text(encoding="utf-8") for p in changeset_files)
+            if '"ai-frontend-core": minor' in combined:
+                return True
+
+        changelog_path = root / "CHANGELOG.md"
+        if changelog_path.exists():
+            changelog = changelog_path.read_text(encoding="utf-8")
+            if re.search(r"^## \[1\.1\.0\] - \d{4}-\d{2}-\d{2}$", changelog, re.MULTILINE):
+                return True
+
+        return False
+
+    def test_first_release_changeset_exists(self) -> None:
+        self.assertTrue(
+            self._has_first_release_record(ROOT),
+            "Either a .changeset/*.md file for 1.1.0 or a dated ## [1.1.0] section in CHANGELOG.md must exist",
+        )
+
+    def test_first_release_record_requires_changeset_or_changelog(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / ".changeset").mkdir()
+            (tmp_root / "CHANGELOG.md").write_text("# Changelog\n\n## [Unreleased]\n", encoding="utf-8")
+            self.assertFalse(self._has_first_release_record(tmp_root))
+
+            (tmp_root / "CHANGELOG.md").write_text(
+                "# Changelog\n\n## [Unreleased]\n\n## [1.1.0] - 2026-12-14\n\n### Added\n- Initial release.\n",
+                encoding="utf-8",
+            )
+            self.assertTrue(self._has_first_release_record(tmp_root))
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ The owner of the repository in the `Repository` field. Use the **Tokens** and **
 
 ## Acceptance
 
-Before anyone explores, proposes or implements a change, the owner adds the `accepted` label to the Issue. This follows the SDD lite and OpenSpec lifecycle in the hub (`docs/sdd-spec-tracks.md`, step 1).
+Before anyone explores, proposes or implements a change, the owner adds the `accepted` label to the Issue. This follows the SDD lite and OpenSpec lifecycle in the hub (`docs/reference/sdd-spec-tracks.md`, step 1).
 
 - Use the **Accepted** view (filter `label:accepted is:open`, grouped by **Status**) to see the accepted work: what is ready to start and what is in progress.
 - Use the **Board** view as the full backlog, including requests not yet accepted.

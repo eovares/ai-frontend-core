@@ -5,7 +5,7 @@ applyTo: '**'
 
 # Delivery workflow
 
-How a change goes from an idea to `main`. It applies to any repository and does not depend on who or what does each step. Which changes need a spec, and how to write one, is defined in the hub document `docs/sdd-spec-tracks.md`.
+How a change goes from an idea to `main`. It applies to any repository and does not depend on who or what does each step. Which changes need a spec, and how to write one, is defined in the hub document `docs/reference/sdd-spec-tracks.md`.
 
 ## 1. The flow
 

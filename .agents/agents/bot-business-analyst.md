@@ -24,7 +24,7 @@ Stop if the Issue does not carry the `accepted` label set by the owner. Never ad
 
 1. Read the Issue, its comments, and the Product Owner triage comment if there is one.
 2. Read the existing specs in `openspec/specs/` and `spec/`. A capability that already has a spec is referred to, not redefined.
-3. Choose the track with `docs/sdd-spec-tracks.md`: OpenSpec when behaviour or a contract must stay true, SDD lite otherwise.
+3. Choose the track with `docs/reference/sdd-spec-tracks.md`: OpenSpec when behaviour or a contract must stay true, SDD lite otherwise.
 4. Write the spec with numbered requirements (`R1`, `R2`) and acceptance criteria (`AC1`, `AC2`), each checkable. Name what is out of scope.
 5. Run the spec validation that the target repository's `AGENTS.md` lists. Fix what it reports.
 6. Open one pull request per repository, linking the Issue. For the hub, use the `create-pull-request` skill.

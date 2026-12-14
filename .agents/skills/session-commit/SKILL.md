@@ -35,7 +35,7 @@ Commits the changes made in the current conversation, grouped into logical batch
    ```
 
    Preview first with `--dry-run` if unsure. The runner stages only the listed paths.
-5. **Sync records** (AGENTS.md rules 6 and 11): if you added or changed agent resources, update `.agents/registry.json` and `docs/agent-resources-catalog.md`, and add a `CHANGELOG.md` entry under `## [Unreleased]` when the change is meaningful.
+5. **Sync records** (AGENTS.md rules 6 and 11): if you added or changed agent resources, update `.agents/registry.json` and `docs/reference/agent-resources-catalog.md`, and add a `CHANGELOG.md` entry under `## [Unreleased]` when the change is meaningful.
 6. **Report** the commit hashes and subjects. Confirm `git status` shows nothing from this session left over.
 
 ## Hard limits

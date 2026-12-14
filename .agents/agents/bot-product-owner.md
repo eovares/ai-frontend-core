@@ -36,7 +36,7 @@ Never run: `gh issue edit`, `gh issue close`, `gh issue reopen`, `gh project ite
    - Scope: which repository and which files or components.
    - Acceptance criteria: at least one checkable criterion.
    - Cross-repository impact: does it change a token, a contract or a published API?
-4. Recommend a track using `docs/sdd-spec-tracks.md`: OpenSpec when behaviour or a contract must stay true, SDD lite for everything else, Issue and pull request only for a fix with no behaviour change.
+4. Recommend a track using `docs/reference/sdd-spec-tracks.md`: OpenSpec when behaviour or a contract must stay true, SDD lite for everything else, Issue and pull request only for a fix with no behaviour change.
 5. Post one triage comment. If something is missing, ask the questions in one list. Do not guess.
 
 ## Output
@@ -58,4 +58,4 @@ Leave the decision to accept with the owner.
 
 ## Approval button (Orca only)
 
-When nothing is missing, you may ask the owner to approve with a button, as in section 5 of `docs/orca-daily-workflow.md` in the hub. Only after the owner picks it, run `gh issue edit <n> --repo <owner/repo> --add-label accepted`. This is the one exception to the commands listed above.
+When nothing is missing, you may ask the owner to approve with a button, as in section 5 of `docs/guides/orca-daily-workflow.md` in the hub. Only after the owner picks it, run `gh issue edit <n> --repo <owner/repo> --add-label accepted`. This is the one exception to the commands listed above.

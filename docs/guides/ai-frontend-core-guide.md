@@ -238,7 +238,7 @@ Use this when you create or improve a skill, agent, instruction, prompt, script,
      cd /path/to/ai-frontend-core
      python3 .agents/scripts/agents-manager.py sync
      python3 .agents/scripts/agents-manager.py verify
-     # Update docs/agent-resources-catalog.md if a resource was added/removed
+     # Update docs/reference/agent-resources-catalog.md if a resource was added/removed
      git add . && git commit -m "feat(skills): improve <skill-name>" && git push
      ```
   3. All other local projects in `symlink` mode receive the update immediately.
@@ -252,7 +252,7 @@ Use this when you create or improve a skill, agent, instruction, prompt, script,
      #   -y / --yes  (skip interactive confirmation)
      ```
   2. `promote` locates the resource, prints a **unified diff / file preview**, asks for confirmation, copies it into `ai-frontend-core`, runs `sync` (updating `.agents/registry.json`), and executes `verify`.
-  3. Update `docs/agent-resources-catalog.md` in `ai-frontend-core`, commit, and push to your private remote.
+  3. Update `docs/reference/agent-resources-catalog.md` in `ai-frontend-core`, commit, and push to your private remote.
 
 > **Project-Local Memory Rule**: `.agents/instructions/<domain>-memory.md` is intentionally kept **local** to each project. Only promote a generalizable rule into a shared instruction or skill after removing project-specific or confidential client details.
 

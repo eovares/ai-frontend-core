@@ -250,8 +250,8 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 #### 3.2. Model Context Protocol Browser Engine (MCP)
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
-| **MCP** | `playwright` | `.agents/mcp.json` (`@playwright/mcp@latest`) | Official Playwright MCP server for browser automation, web testing, and accessibility snapshot workflows. Guide: [playwright-mcp-guide.md](../docs/playwright-mcp-guide.md). |
-| **MCP** | `chrome-devtools` | `.agents/mcp.json` (`chrome-devtools-mcp@latest`) | Official Chrome DevTools MCP server for live Chrome browser inspection, debugging, console/network analysis, and performance profiling via CDP. Guide: [chrome-devtools-mcp-guide.md](../docs/chrome-devtools-mcp-guide.md). |
+| **MCP** | `playwright` | `.agents/mcp.json` (`@playwright/mcp@latest`) | Official Playwright MCP server for browser automation, web testing, and accessibility snapshot workflows. Guide: [playwright-mcp-guide.md](../docs/guides/playwright-mcp-guide.md). |
+| **MCP** | `chrome-devtools` | `.agents/mcp.json` (`chrome-devtools-mcp@latest`) | Official Chrome DevTools MCP server for live Chrome browser inspection, debugging, console/network analysis, and performance profiling via CDP. Guide: [chrome-devtools-mcp-guide.md](../docs/guides/chrome-devtools-mcp-guide.md). |
 
 #### 3.3. Test Engineering Standards & Specifications (Instructions)
 | Type | Resource / File | Location | Specialization & Functional Description |
@@ -373,7 +373,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | Type | Resource / File | Location | Specialization & Functional Description |
 | :--- | :--- | :--- | :--- |
 | **Script** | `agents-manager.py` | `.agents/scripts/agents-manager.py` | Backward-compatible CLI entrypoint delegating to `.agents/scripts/ai_core/` for registry provenance, MCP sync, health audits, and multi-project core distribution (`attach`, `detach`, `pull`, `promote`, `status`). |
-| **Script** | `check-document-locations.py` | `.agents/scripts/check-document-locations.py` | Reports Markdown files and folder names outside the locations defined in `docs/document-locations.md`. Exits 1 on findings. |
+| **Script** | `check-document-locations.py` | `.agents/scripts/check-document-locations.py` | Reports Markdown files and folder names outside the locations defined in `docs/reference/document-locations.md`. Exits 1 on findings. |
 | **Script** | `orca-worktree-setup.sh` | `.agents/scripts/orca-worktree-setup.sh` | Orca setup command for a new worktree: links `.agents/context/` to the primary checkout and attaches the same profiles and mode. Guide: [orca-guide.md](./orca-guide.md). |
 | **Script** | `ai_core` | `.agents/scripts/ai_core/` | Modular stdlib Python package (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `cli`) powering the core orchestration engine. |
 | **Script** | `ai-core` | `.agents/scripts/ai-core` | Global `PATH` CLI launcher for `ai-frontend-core` resolving `AI_CORE_HOME` or `~/.config/ai-core/config.json` while preserving target repository `cwd`. |
@@ -689,7 +689,7 @@ Furthermore, per **Rule 1 in [AGENTS.md](../AGENTS.md)**:
 | **3** | **English for All AI Artifacts** | 🔤 Standard | All configurations, prompts, and skills written in English. |
 | **4** | **AI Exclusions & Security SSOT** | 🔒 Security | `.agents/aiignore` is SSOT synced to `.cursorignore`, `.claudeignore`, and `.qwenignore`. |
 | **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling | `.agents/mcp.json` canonical SSOT synced to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes`). |
-| **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Docs | Immediate lockstep updates to `docs/agent-resources-catalog.md`. |
+| **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Docs | Immediate lockstep updates to `docs/reference/agent-resources-catalog.md`. |
 | **7** | **Provenance Tracking: User Resources (`origin: "user"`)** | 🏷️ Provenance | Author, timestamp, and target path recorded in `registry.json`. |
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Provenance | Upstream Git URL, commit SHA, and subpath recorded in `registry.json`. |
 | **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling | Lifecycle operations executed via `agents-manager.py` (`ai-core`) and `agents-manager.md`. |

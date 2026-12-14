@@ -163,4 +163,4 @@ python3 .agents/scripts/agents-manager.py verify
 - [ ] If `origin: "remote"`, preserves upstream content untouched outside surgical neutrality fixes (approved by the user).
 - [ ] Written strictly in **English**.
 - [ ] Registered in [`.agents/registry.json`](../.agents/registry.json) (`origin: "user"` or `"remote"`).
-- [ ] Documented in [`docs/agent-resources-catalog.md`](./agent-resources-catalog.md) under the appropriate domain category and subcategory.
+- [ ] Documented in [`docs/reference/agent-resources-catalog.md`](./agent-resources-catalog.md) under the appropriate domain category and subcategory.

@@ -6,7 +6,7 @@ Closes #
 
 ## Classification
 
-- **Track**: <!-- OpenSpec | SDD lite | Issue and PR only (per docs/sdd-spec-tracks.md) -->
+- **Track**: <!-- OpenSpec | SDD lite | Issue and PR only (per docs/reference/sdd-spec-tracks.md) -->
 - **Spec**: <!-- Link or path to spec (required for OpenSpec and SDD lite; N/A for Issue and PR only) -->
 
 ## Testing

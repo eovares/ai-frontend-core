@@ -6,13 +6,13 @@
 
 A tree view widget presents a hierarchical list. Any item in the hierarchy may have child items, and items that have children may be expanded or collapsed to show or hide the children. For example, in a file system navigator that uses a tree view to display folders and files, an item representing a folder can be expanded to reveal the contents of the folder, which may be files, folders, or both.
 
-When using a keyboard to navigate a tree, a visual keyboard indicator informs the user which item is focused. If the tree allows the user to choose just one item for an action, then it is known as a single-select tree. In some implementations of single-select tree, the focused item also has a selected state; this is known as selection follows focus. However, in multi-select trees, which enable the user to select more than one item for an action, the selected state is always independent of the focus. For example, in a typical file system navigator, the user can move focus to select any number of files for an action, such as copy or move. It is important that the visual design distinguish between items that are selected and the item that has focus. For more details, see [this description of differences between focus and selection](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_vs_selection) and [Deciding When to Make Selection Automatically Follow Focus](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+When using a keyboard to navigate a tree, a visual keyboard indicator informs the user which item is focused. If the tree allows the user to choose just one item for an action, then it is known as a single-select tree. In some implementations of single-select tree, the focused item also has a selected state; this is known as selection follows focus. However, in multi-select trees, which enable the user to select more than one item for an action, the selected state is always independent of the focus. For example, in a typical file system navigator, the user can move focus to select any number of files for an action, such as copy or move. It is important that the visual design distinguish between items that are selected and the item that has focus. For more details, see [this description of differences between focus and selection](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_vs_selection) and [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 
 ## Examples
 
-- [File Directory Treeview Example Using Computed Properties](examples/treeview-1a.html): A file selector tree that demonstrates browser support for automatically computing `aria-level`, `aria-posinset` and `aria-setsize` based on DOM structure.
-- [File Directory Treeview Example Using Declared Properties](examples/treeview-1b.html): A file selector tree that demonstrates how to explicitly define values for `aria-level`, `aria-posinset` and `aria-setsize`.
-- [Navigation Treeview Example](examples/treeview-navigation.html): A tree that provides navigation to a set of web pages and demonstrates browser support for automatically computing `aria-level`, `aria-posinset` and `aria-setsize` based on DOM structure.
+- [File Directory Treeview Example Using Computed Properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/examples/treeview-1a.html): A file selector tree that demonstrates browser support for automatically computing `aria-level`, `aria-posinset` and `aria-setsize` based on DOM structure.
+- [File Directory Treeview Example Using Declared Properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/examples/treeview-1b.html): A file selector tree that demonstrates how to explicitly define values for `aria-level`, `aria-posinset` and `aria-setsize`.
+- [Navigation Treeview Example](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/examples/treeview-navigation.html): A tree that provides navigation to a set of web pages and demonstrates browser support for automatically computing `aria-level`, `aria-posinset` and `aria-setsize` based on DOM structure.
 
 ## Terms
 
@@ -82,9 +82,9 @@ For a vertically oriented tree:
 
 ### Note
 
-1. DOM focus (the active element) is functionally distinct from the selected state. For more details, see [this description of differences between focus and selection](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_vs_selection).
-2. The `tree` role supports the [aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-activedescendant) property, which provides an alternative to moving DOM focus among `treeitem` elements when implementing keyboard navigation. For details, see [Managing Focus in Composites Using aria-activedescendant](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
-3. In a single-select tree, moving focus may optionally unselect the previously selected node and select the newly focused node. This model of selection is known as "selection follows focus". Having selection follow focus can be very helpful in some circumstances and can severely degrade accessibility in others. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+1. DOM focus (the active element) is functionally distinct from the selected state. For more details, see [this description of differences between focus and selection](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_vs_selection).
+2. The `tree` role supports the [aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-activedescendant) property, which provides an alternative to moving DOM focus among `treeitem` elements when implementing keyboard navigation. For details, see [Managing Focus in Composites Using aria-activedescendant](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_activedescendant).
+3. In a single-select tree, moving focus may optionally unselect the previously selected node and select the newly focused node. This model of selection is known as "selection follows focus". Having selection follow focus can be very helpful in some circumstances and can severely degrade accessibility in others. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 4. If selecting or unselecting all nodes is an important function, implementing separate controls for these actions, such as buttons for "Select All" and "Unselect All", significantly improves accessibility.
 5. If the nodes in a tree are arranged horizontally:
   1. `Down Arrow` performs as `Right Arrow` is described above, and vice versa.
@@ -104,7 +104,7 @@ For a vertically oriented tree:
   - If any nodes are selected, each selected node has either [aria-selected](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-selected) or [aria-checked](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-checked) set to `true`. No more than one node is selected at a time if the element with role `tree` does *not* have [aria-multiselectable](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-multiselectable) set to `true`.
   - All nodes that are selectable but not selected have either [aria-selected](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-selected) or [aria-checked](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-checked) set to `false`.
   - If the tree contains nodes that are not selectable, neither [aria-selected](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-selected) nor [aria-checked](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-checked) is present on those nodes.
-  - Note that except in trees where selection follows focus, the selected state is distinct from focus. For more details, see [this description of differences between focus and selection](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_vs_selection) and [Deciding When to Make Selection Automatically Follow Focus](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+  - Note that except in trees where selection follows focus, the selected state is distinct from focus. For more details, see [this description of differences between focus and selection](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_focus_vs_selection) and [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 - The element with role `tree` has either a visible label referenced by [aria-labelledby](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-labelledby) or a value specified for [aria-label](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-label).
 - If the complete set of available nodes is not present in the DOM due to dynamic loading as the user moves focus in or scrolls the tree, each node has [aria-level](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-level), [aria-setsize](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-setsize), and [aria-posinset](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-posinset) specified.
 - If the `tree` element is horizontally oriented, it has [aria-orientation](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/#aria-orientation) set to `horizontal`. The default value of `aria-orientation` for a tree is `vertical`.
@@ -131,14 +131,14 @@ For a vertically oriented tree:
 
 #### About This Example
 
-The following example implementation of the [Tree View Pattern](../treeview-pattern.html) simulates a widget for selecting a file or folder from within a hierarchical file system for viewing in a file viewer. In the My Documents tree, each parent node represents a folder and each end node represents a file. Activating a node selects the node and puts the name of the folder or file in the read-only edit field that represents the file viewer.
+The following example implementation of the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html) simulates a widget for selecting a file or folder from within a hierarchical file system for viewing in a file viewer. In the My Documents tree, each parent node represents a folder and each end node represents a file. Activating a node selects the node and puts the name of the folder or file in the read-only edit field that represents the file viewer.
 
-This example relies on the browser to compute values for `aria-setsize`, `aria-posinset`, and `aria-level`. The ARIA specification for these properties states that browsers can, but are not required to, compute their values. So, some browser and assistive technology combinations may not compute or report correct position and level information if it is not explicitly declared. If testing reveals gaps in support for these properties, override automatic computation by explicitly declaring their values as demonstrated in the example of a [File Directory Treeview using *declared* properties.](treeview-1b.html)
+This example relies on the browser to compute values for `aria-setsize`, `aria-posinset`, and `aria-level`. The ARIA specification for these properties states that browsers can, but are not required to, compute their values. So, some browser and assistive technology combinations may not compute or report correct position and level information if it is not explicitly declared. If testing reveals gaps in support for these properties, override automatic computation by explicitly declaring their values as demonstrated in the example of a [File Directory Treeview using *declared* properties.](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-1b.html)
 
 Similar examples include:
 
-- [File Directory Treeview using *declared* properties](treeview-1b.html)
-- [Navigation Treeview Example](treeview-navigation.html)
+- [File Directory Treeview using *declared* properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-1b.html)
+- [Navigation Treeview Example](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-navigation.html)
 
 #### Example
 
@@ -198,11 +198,11 @@ To make the focus indicator easier to see, nodes in the tree have custom focus a
 
 #### Terms Used to Describe Trees
 
-A tree item that can be expanded to reveal child items is called a parent node. It is a closed node when the children are hidden and an open node when it is expanded. An end node does not have any children. For a complete list of terms and definitions, see the [Treeview Pattern](../treeview-pattern.html#terms).
+A tree item that can be expanded to reveal child items is called a parent node. It is a closed node when the children are hidden and an open node when it is expanded. An end node does not have any children. For a complete list of terms and definitions, see the [Treeview Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html#terms).
 
 #### Keyboard Support
 
-Note that in this example, selection and focus are distinct; moving focus does not change which node is selected. Because selection does not follow focus, keyboard and screen reader users can navigate and explore the tree without changing the content of the file viewer. To learn more about this aspect of the design, see [Deciding When to Make Selection Automatically Follow Focus](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+Note that in this example, selection and focus are distinct; moving focus does not change which node is selected. Because selection does not follow focus, keyboard and screen reader users can navigate and explore the tree without changing the content of the file viewer. To learn more about this aspect of the design, see [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 
 | Key | Function |
 | --- | --- |
@@ -221,11 +221,11 @@ Note that in this example, selection and focus are distinct; moving focus does n
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `tree` |  | `ul` | Identifies the `ul` element as a `tree` widget. The tree element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `tree` |  | `ul` | Identifies the `ul` element as a `tree` widget. The tree element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-labelledby="ID_REFERENCE"` | `ul` | Refers to the heading element that contains the label that identifies the purpose of the `tree`. |
 | `treeitem` |  | `li` | Identifies the element as a `treeitem`. |
 |  | `tabindex="-1"` | `li` | Makes the `treeitem` element focusable without including it in the tab sequence of the page. All `treeitem` elements are focusable, but only one is included in the tab sequence. |
-|  | `tabindex="0"` | `li` | Includes the `treeitem` element in the tab sequence. Only one `treeitem` in the `tree` has `tabindex="0"`. In this implementation, the first `treeitem` in the `tree` is included in the tab sequence when the page loads. When the user moves focus in the `tree`, the element included in the tab sequence changes to the element with focus as described in [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `li` | Includes the `treeitem` element in the tab sequence. Only one `treeitem` in the `tree` has `tabindex="0"`. In this implementation, the first `treeitem` in the `tree` is included in the tab sequence when the page loads. When the user moves focus in the `tree`, the element included in the tab sequence changes to the element with focus as described in [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-expanded="false"` | `li` | Applied only to `treeitem` elements that are parent nodes, i.e., they contain a `ul` with the `group` role. Indicates the parent node is closed, i.e., the descendant elements are **not** visible. The visual indication of the collapsed state is synchronized by a CSS attribute selector. |
 |  | `aria-expanded="true"` | `li` | Applied only to `treeitem` elements that are parent nodes, i.e., they contain a `ul` with the `group` role. Indicates the parent node is open, i.e., the descendant elements **are** visible. The visual indication of the expanded state is synchronized by a CSS attribute selector. |
 |  | `aria-selected="false"` | `li` | Applied to `treeitem` elements. Indicates the file or folder for the item is not currently selected. |
@@ -234,10 +234,10 @@ Note that in this example, selection and focus are distinct; moving focus does n
 
 #### JavaScript and CSS Source Code
 
-- CSS: [tree.css](css/tree.css)
-- JavaScript: [tree.js](js/tree.js)
-- JavaScript: [treeitem.js](js/treeitem.js)
-- JavaScript: [treeitemClick.js](js/treeitemClick.js)
+- CSS: [tree.css](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/css/tree.css)
+- JavaScript: [tree.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/tree.js)
+- JavaScript: [treeitem.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/treeitem.js)
+- JavaScript: [treeitemClick.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/treeitemClick.js)
 
 #### HTML Source Code
 
@@ -253,14 +253,14 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example implementation of the [Tree View Pattern](../treeview-pattern.html) simulates a widget for selecting a file or folder from within a hierarchical file system for viewing in a file viewer. In the My Documents tree, each parent node represents a folder and each end node represents a file. Activating a node selects the node and puts the name of the folder or file in the read-only edit field that represents the file viewer.
+The following example implementation of the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html) simulates a widget for selecting a file or folder from within a hierarchical file system for viewing in a file viewer. In the My Documents tree, each parent node represents a folder and each end node represents a file. Activating a node selects the node and puts the name of the folder or file in the read-only edit field that represents the file viewer.
 
 The code in this example explicitly declares values for `aria-setsize`, `aria-posinset` and `aria-level`, which overrides browser computation of values for these properties. The ARIA specification for these properties states that browsers can, but are not required to, compute these values.
 
 Similar examples include:
 
-- [File Directory Treeview using *computed* properties](treeview-1a.html)
-- [Navigation Treeview Example](treeview-navigation.html)
+- [File Directory Treeview using *computed* properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-1a.html)
+- [Navigation Treeview Example](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-navigation.html)
 
 #### Example
 
@@ -320,11 +320,11 @@ To make the focus indicator easier to see, nodes in the tree have custom focus a
 
 #### Terms Used to Describe Trees
 
-A tree item that can be expanded to reveal child items is called a parent node. It is a closed node when the children are hidden and an open node when it is expanded. An end node does not have any children. For a complete list of terms and definitions, see the [Tree View Pattern](../treeview-pattern.html#terms).
+A tree item that can be expanded to reveal child items is called a parent node. It is a closed node when the children are hidden and an open node when it is expanded. An end node does not have any children. For a complete list of terms and definitions, see the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html#terms).
 
 #### Keyboard Support
 
-Note that in this example, selection and focus are distinct; moving focus does not change which node is selected. Because selection does not follow focus, keyboard and screen reader users can navigate and explore the tree without changing the content of the file viewer. To learn more about this aspect of the design, read the guidance section about [Deciding When to Make Selection Automatically Follow Focus](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+Note that in this example, selection and focus are distinct; moving focus does not change which node is selected. Because selection does not follow focus, keyboard and screen reader users can navigate and explore the tree without changing the content of the file viewer. To learn more about this aspect of the design, read the guidance section about [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 
 | Key | Function |
 | --- | --- |
@@ -343,11 +343,11 @@ Note that in this example, selection and focus are distinct; moving focus does n
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `tree` |  | `ul` | Identifies the `ul` element as a `tree` widget. The tree element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `tree` |  | `ul` | Identifies the `ul` element as a `tree` widget. The tree element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-labelledby="ID_REFERENCE"` | `ul` | Refers to the heading element that contains the label that identifies the purpose of the `tree`. |
 | `treeitem` |  | `li` | Identifies the element as a `treeitem`. |
 |  | `tabindex="-1"` | `li` | Makes the `treeitem` element focusable without including it in the tab sequence of the page. All `treeitem` elements are focusable, but only one is included in the tab sequence. |
-|  | `tabindex="0"` | `li` | Includes the `treeitem` element in the tab sequence. Only one `treeitem` in the `tree` has `tabindex="0"`. In this implementation, the first `treeitem` in the `tree` is included in the tab sequence when the page loads. When the user moves focus in the `tree`, the element included in the tab sequence changes to the element with focus as described in [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `li` | Includes the `treeitem` element in the tab sequence. Only one `treeitem` in the `tree` has `tabindex="0"`. In this implementation, the first `treeitem` in the `tree` is included in the tab sequence when the page loads. When the user moves focus in the `tree`, the element included in the tab sequence changes to the element with focus as described in [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-expanded="false"` | `li` | Applied only to `treeitem` elements that are parent nodes, i.e., they contain a `ul` with the `group` role. Indicates the parent node is closed, i.e., the descendant elements are **not** visible. The visual indication of the collapsed state is synchronized by a CSS attribute selector. |
 |  | `aria-expanded="true"` | `li` | Applied only to `treeitem` elements that are parent nodes, i.e., they contain a `ul` with the `group` role. Indicates the parent node is open, i.e., the descendant elements **are** visible. The visual indication of the expanded state is synchronized by a CSS attribute selector. |
 |  | `aria-selected="false"` | `li` | Applied to `treeitem` elements. Indicates the file or folder for the item is not currently selected. |
@@ -359,10 +359,10 @@ Note that in this example, selection and focus are distinct; moving focus does n
 
 #### JavaScript and CSS Source Code
 
-- CSS: [tree.css](css/tree.css)
-- JavaScript: [tree.js](js/tree.js)
-- JavaScript: [treeitem.js](js/treeitem.js)
-- JavaScript: [treeitemClick.js](js/treeitemClick.js)
+- CSS: [tree.css](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/css/tree.css)
+- JavaScript: [tree.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/tree.js)
+- JavaScript: [treeitem.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/treeitem.js)
+- JavaScript: [treeitemClick.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/treeitemClick.js)
 
 #### HTML Source Code
 
@@ -380,19 +380,19 @@ To copy the following HTML code, please open it in CodePen.
 
 ##### Caution!
 
-Before considering use of the [Tree View Pattern](../treeview-pattern.html) for site navigation, it is important to understand:
+Before considering use of the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html) for site navigation, it is important to understand:
 
 - Correct implementation of the `tree` role requires implementation of complex functionality that is not needed for typical site navigation that is styled to look like a tree with expandable sections.
-- A pattern more suited for typical site navigation with expandable groups of links is the [disclosure pattern.](../../disclosure/disclosure-pattern.html)
+- A pattern more suited for typical site navigation with expandable groups of links is the [disclosure pattern.](https://www.w3.org/WAI/ARIA/apg/disclosure/disclosure-pattern.html)
 
-The below example demonstrates how the [Tree View Pattern](../treeview-pattern.html) can be used to build a navigation tree for a set of hierarchically organized web pages. It illustrates navigation of a mythical university web site that is comparable to the navigation illustrated in the [Example Disclosure Navigation Menu](../../disclosure/examples/disclosure-navigation.html). As noted above, the disclosure pattern is better suited for most web sites because few sites need the additional keyboard functionality required to support the ARIA `tree` role.
+The below example demonstrates how the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html) can be used to build a navigation tree for a set of hierarchically organized web pages. It illustrates navigation of a mythical university web site that is comparable to the navigation illustrated in the [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/disclosure/examples/disclosure-navigation.html). As noted above, the disclosure pattern is better suited for most web sites because few sites need the additional keyboard functionality required to support the ARIA `tree` role.
 
-This example relies on the browser to compute values for `aria-setsize`, `aria-posinset`, and `aria-level`. The ARIA specification for these properties states that browsers can, but are not required to, compute their values. So, some browser and assistive technology combinations may not compute or report correct position and level information if it is not explicitly declared. If testing reveals gaps in support for these properties, override automatic computation by explicitly declaring their values as demonstrated in the example of a [File Directory Treeview Example Using Declared Properties.](treeview-1b.html)
+This example relies on the browser to compute values for `aria-setsize`, `aria-posinset`, and `aria-level`. The ARIA specification for these properties states that browsers can, but are not required to, compute their values. So, some browser and assistive technology combinations may not compute or report correct position and level information if it is not explicitly declared. If testing reveals gaps in support for these properties, override automatic computation by explicitly declaring their values as demonstrated in the example of a [File Directory Treeview Example Using Declared Properties.](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-1b.html)
 
 Similar examples include:
 
-- [File Directory Treeview using *computed* properties](treeview-1a.html)
-- [File Directory Treeview using *declared* properties](treeview-1b.html)
+- [File Directory Treeview using *computed* properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-1a.html)
+- [File Directory Treeview using *declared* properties](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-1b.html)
 
 #### Example
 
@@ -434,7 +434,7 @@ The example on this page illustrates the first technique of focusing the level o
 
 #### Terms Used to Describe Trees
 
-A tree item that can be expanded to reveal child items is called a parent node. It is a closed node when the children are hidden and an open node when it is expanded. An end node does not have any children. For a complete list of terms and definitions, see the [Tree View Pattern](../treeview-pattern.html#terms).
+A tree item that can be expanded to reveal child items is called a parent node. It is a closed node when the children are hidden and an open node when it is expanded. An end node does not have any children. For a complete list of terms and definitions, see the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview-pattern.html#terms).
 
 #### Keyboard Support
 
@@ -467,7 +467,7 @@ A tree item that can be expanded to reveal child items is called a parent node. 
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `tree` |  | `ul` | Identifies the `ul` element as a `tree` widget. The tree element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `tree` |  | `ul` | Identifies the `ul` element as a `tree` widget. The tree element is not focusable because it implements the practice described in [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-label="Mythical University"` | `ul` | Provides an accessible name for the `tree`. |
 | `treeitem` |  | `a` | Identifies the element as a `treeitem`. |
 |  | `tabindex="-1"` | `a` | Makes the element with the `treeitem` role focusable without including it in the tab sequence of the page. All `treeitem` elements are focusable, but only one is included in the tab sequence. |
@@ -481,8 +481,8 @@ A tree item that can be expanded to reveal child items is called a parent node. 
 
 #### JavaScript and CSS Source Code
 
-- CSS: [treeview-navigation.css](css/treeview-navigation.css)
-- JavaScript: [treeview-navigation.js](js/treeview-navigation.js)
+- CSS: [treeview-navigation.css](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/css/treeview-navigation.css)
+- JavaScript: [treeview-navigation.js](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/js/treeview-navigation.js)
 
 #### HTML Source Code
 

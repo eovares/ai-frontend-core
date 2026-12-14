@@ -117,7 +117,7 @@ All bots use **Approve for me** permissions, which the app describes as "Reviews
 | Fixes: findings, failed checks, conflicts and accepted bugs | Fix Engineer | Antigravity |
 | Documentation | Tech Writer (paused) | Claude |
 
-The flow is: **Claude plans → Gemini implements → Claude reviews → Gemini fixes → the owner approves the merge**. Which changes need a spec first is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md).
+The flow is: **Claude plans → Gemini implements → Claude reviews → Gemini fixes → the owner approves the merge**. Which changes need a spec first is defined in [`sdd-spec-tracks.md`](../reference/sdd-spec-tracks.md).
 
 ## 9. App settings
 

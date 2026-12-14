@@ -4,15 +4,15 @@
 
 ## About This Pattern
 
-A disclosure is a widget that enables content to be either collapsed (hidden) or expanded (visible). It has two elements: a disclosure [button](../button/button-pattern.html) and a section of content whose visibility is controlled by the button. When the controlled content is hidden, the button is often styled as a typical push button with a right-pointing arrow or triangle to hint that activating the button will display additional content. When the content is visible, the arrow or triangle typically points down.
+A disclosure is a widget that enables content to be either collapsed (hidden) or expanded (visible). It has two elements: a disclosure [button](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html) and a section of content whose visibility is controlled by the button. When the controlled content is hidden, the button is often styled as a typical push button with a right-pointing arrow or triangle to hint that activating the button will display additional content. When the content is visible, the arrow or triangle typically points down.
 
 ## Examples
 
-- [Disclosure (Show/Hide) of Image Description](examples/disclosure-image-description.html)
-- [Disclosure (Show/Hide) of Answers to Frequently Asked Questions](examples/disclosure-faq.html)
-- [Disclosure (Show/Hide) Navigation Menu](examples/disclosure-navigation.html)
-- [Disclosure (Show/Hide) Navigation Menu with Top-Level Links](examples/disclosure-navigation-hybrid.html)
-- [Disclosure (Show/Hide) Card](examples/disclosure-card.html)
+- [Disclosure (Show/Hide) of Image Description](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-image-description.html)
+- [Disclosure (Show/Hide) of Answers to Frequently Asked Questions](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-faq.html)
+- [Disclosure (Show/Hide) Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation.html)
+- [Disclosure (Show/Hide) Navigation Menu with Top-Level Links](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation-hybrid.html)
+- [Disclosure (Show/Hide) Card](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-card.html)
 
 ## Keyboard Interaction
 
@@ -37,7 +37,7 @@ When the disclosure control has focus:
 
 #### About This Example
 
-The following example demonstrates using the [Disclosure Pattern](../disclosure-pattern.html) to create an expandable card.
+The following example demonstrates using the [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure-pattern.html) to create an expandable card.
 
 Authors sometimes want to display a summary of content in a collapsed disclosure that includes content that is more rich or complex than a plain text summary. In addition, they may want to enable users of pointing devices to toggle the expanded state by clicking anywhere within the visible boundaries of the collapsed summary. Authors may assume these goals can be achieved by nesting the entire rich summary within a disclosure button. However, doing so can:
 
@@ -48,10 +48,10 @@ The following example avoids these problems by modifying the structure of the ba
 
 Similar examples include:
 
-- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](disclosure-faq.html)
-- [Example Disclosure (Show/Hide) for an Image Description](disclosure-image-description.html)
-- [Example Disclosure Navigation Menu](disclosure-navigation.html)
-- [Example Disclosure Navigation Menu with Top-Level Links](disclosure-navigation-hybrid.html)
+- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-faq.html)
+- [Example Disclosure (Show/Hide) for an Image Description](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-image-description.html)
+- [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation.html)
+- [Example Disclosure Navigation Menu with Top-Level Links](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation-hybrid.html)
 
 #### Example
 
@@ -105,8 +105,8 @@ Similar examples include:
 
 #### JavaScript and CSS Source Code
 
-- CSS: [disclosure-card.css](css/disclosure-card.css)
-- JavaScript: [disclosure-card.js](js/disclosure-card.js)
+- CSS: [disclosure-card.css](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/css/disclosure-card.css)
+- JavaScript: [disclosure-card.js](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/js/disclosure-card.js)
 
 #### HTML Source Code
 
@@ -122,14 +122,14 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example demonstrates using the [Disclosure Pattern](../disclosure-pattern.html) to create a set of frequently asked questions where the answers may be independently shown or hidden.
+The following example demonstrates using the [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure-pattern.html) to create a set of frequently asked questions where the answers may be independently shown or hidden.
 
 Similar examples include:
 
-- [Example Disclosure (Show/Hide) for an Image Description](disclosure-image-description.html)
-- [Example Disclosure Navigation Menu](disclosure-navigation.html)
-- [Example Disclosure Navigation Menu with Top-Level Links](disclosure-navigation-hybrid.html)
-- [Disclosure (Show/Hide) Card](disclosure-card.html)
+- [Example Disclosure (Show/Hide) for an Image Description](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-image-description.html)
+- [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation.html)
+- [Example Disclosure Navigation Menu with Top-Level Links](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation-hybrid.html)
+- [Disclosure (Show/Hide) Card](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-card.html)
 
 #### Example
 
@@ -165,12 +165,12 @@ Similar examples include:
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [disclosure-faq.css](css/disclosure-faq.css)
-- JavaScript: [disclosureButton.js](js/disclosure-button.js)
+- CSS: [disclosure-faq.css](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/css/disclosure-faq.css)
+- JavaScript: [disclosureButton.js](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/js/disclosure-button.js)
 
 #### HTML Source Code
 
@@ -186,14 +186,14 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example demonstrates using the [Disclosure Pattern](../disclosure-pattern.html) to provide a way of revealing a table of data that complements an image.
+The following example demonstrates using the [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure-pattern.html) to provide a way of revealing a table of data that complements an image.
 
 Similar examples include:
 
-- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](disclosure-faq.html)
-- [Example Disclosure Navigation Menu](disclosure-navigation.html)
-- [Example Disclosure Navigation Menu with Top-Level Links](disclosure-navigation-hybrid.html)
-- [Disclosure (Show/Hide) Card](disclosure-card.html)
+- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-faq.html)
+- [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation.html)
+- [Example Disclosure Navigation Menu with Top-Level Links](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation-hybrid.html)
+- [Disclosure (Show/Hide) Card](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-card.html)
 
 #### Example
 
@@ -259,8 +259,8 @@ Data Table for Minard's Chart
 
 #### JavaScript and CSS Source Code
 
-- CSS: [disclosure-img-long-description.css](css/disclosure-image-description.css)
-- JavaScript: [disclosureButton.js](js/disclosure-button.js)
+- CSS: [disclosure-img-long-description.css](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/css/disclosure-image-description.css)
+- JavaScript: [disclosureButton.js](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/js/disclosure-button.js)
 
 #### HTML Source Code
 
@@ -278,17 +278,17 @@ To copy the following HTML code, please open it in CodePen.
 
 ##### Important
 
-Although this example uses the word "menu" in the colloquial sense to refer to a set of navigation links, it does not use the WAI-ARIA menu role. This implementation of site navigation does not use the menu role because it does not provide the complex functionality that assistive technologies expect in a widget that has the menu role. Typical site navigation does not need all the [keyboard interactions specified by the menu and menubar pattern](../../menubar/menu-and-menubar-pattern.html#keyboard_interaction).
+Although this example uses the word "menu" in the colloquial sense to refer to a set of navigation links, it does not use the WAI-ARIA menu role. This implementation of site navigation does not use the menu role because it does not provide the complex functionality that assistive technologies expect in a widget that has the menu role. Typical site navigation does not need all the [keyboard interactions specified by the menu and menubar pattern](https://www.w3.org/WAI/ARIA/apg/menubar/menu-and-menubar-pattern.html#keyboard_interaction).
 
-The following example demonstrates using the [Disclosure Pattern](../disclosure-pattern.html) to show and hide dropdown lists of links in a navigation bar for a mythical university web site. Unlike the other [disclosure navigation menu example](disclosure-navigation.html), this example includes top-level links alongside the disclosure buttons.
+The following example demonstrates using the [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure-pattern.html) to show and hide dropdown lists of links in a navigation bar for a mythical university web site. Unlike the other [disclosure navigation menu example](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation.html), this example includes top-level links alongside the disclosure buttons.
 
 Similar examples include:
 
-- [Example Disclosure Navigation Menu](disclosure-navigation.html)
-- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](disclosure-faq.html)
-- [Example Disclosure (Show/Hide) for an Image Description](disclosure-image-description.html)
-- [Disclosure (Show/Hide) Card](disclosure-card.html)
-- [Navigation Menubar Example](../../menubar/examples/menubar-navigation.html)
+- [Example Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation.html)
+- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-faq.html)
+- [Example Disclosure (Show/Hide) for an Image Description](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-image-description.html)
+- [Disclosure (Show/Hide) Card](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-card.html)
+- [Navigation Menubar Example](https://www.w3.org/WAI/ARIA/apg/menubar/examples/menubar-navigation.html)
 
 #### Example Usage Options
 
@@ -343,8 +343,8 @@ Mythical University footer information
 
 #### JavaScript and CSS Source Code
 
-- CSS: [disclosure-navigation.css](css/disclosure-navigation.css)
-- JavaScript: [disclosureMenu.js](js/disclosureMenu.js)
+- CSS: [disclosure-navigation.css](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/css/disclosure-navigation.css)
+- JavaScript: [disclosureMenu.js](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/js/disclosureMenu.js)
 
 #### HTML Source Code
 
@@ -362,17 +362,17 @@ To copy the following HTML code, please open it in CodePen.
 
 ##### Important
 
-Although this example uses the word "menu" in the colloquial sense to refer to a set of navigation links, it does not use the WAI-ARIA menu role. This implementation of site navigation does not use the menu role because it does not provide the complex functionality that assistive technologies expect in a widget that has the menu role. Typical site navigation does not need all the [keyboard interactions specified by the menu and menubar pattern](../../menubar/menu-and-menubar-pattern.html#keyboard_interaction).
+Although this example uses the word "menu" in the colloquial sense to refer to a set of navigation links, it does not use the WAI-ARIA menu role. This implementation of site navigation does not use the menu role because it does not provide the complex functionality that assistive technologies expect in a widget that has the menu role. Typical site navigation does not need all the [keyboard interactions specified by the menu and menubar pattern](https://www.w3.org/WAI/ARIA/apg/menubar/menu-and-menubar-pattern.html#keyboard_interaction).
 
-The following example demonstrates using the [Disclosure Pattern](../disclosure-pattern.html) to show and hide dropdown lists of links in a navigation bar for a mythical university web site. Each disclosure button represents a section of the web site, and expanding it shows a list of links to pages within that section.
+The following example demonstrates using the [Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure-pattern.html) to show and hide dropdown lists of links in a navigation bar for a mythical university web site. Each disclosure button represents a section of the web site, and expanding it shows a list of links to pages within that section.
 
 Similar examples include:
 
-- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](disclosure-faq.html)
-- [Example Disclosure (Show/Hide) for an Image Description](disclosure-image-description.html)
-- [Example Disclosure Navigation Menu with Top-Level Links](disclosure-navigation-hybrid.html)
-- [Disclosure (Show/Hide) Card](disclosure-card.html)
-- [Navigation Menubar Example](../../menubar/examples/menubar-navigation.html)
+- [Example Disclosure (Show/Hide) for Answers to Frequently Asked Questions](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-faq.html)
+- [Example Disclosure (Show/Hide) for an Image Description](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-image-description.html)
+- [Example Disclosure Navigation Menu with Top-Level Links](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-navigation-hybrid.html)
+- [Disclosure (Show/Hide) Card](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/disclosure-card.html)
+- [Navigation Menubar Example](https://www.w3.org/WAI/ARIA/apg/menubar/examples/menubar-navigation.html)
 
 #### Example Usage Options
 
@@ -422,12 +422,12 @@ Sample content section. Activating a link above will update and navigate to this
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [disclosure-navigation.css](css/disclosure-navigation.css)
-- JavaScript: [disclosureMenu.js](js/disclosureMenu.js)
+- CSS: [disclosure-navigation.css](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/css/disclosure-navigation.css)
+- JavaScript: [disclosureMenu.js](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/js/disclosureMenu.js)
 
 #### HTML Source Code
 

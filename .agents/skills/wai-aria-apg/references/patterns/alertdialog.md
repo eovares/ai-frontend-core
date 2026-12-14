@@ -4,15 +4,15 @@
 
 ## About This Pattern
 
-An alert dialog is a [modal dialog](../dialog-modal/dialog-modal-pattern.html) that interrupts the user's workflow to communicate an important message and acquire a response. Examples include action confirmation prompts and error message confirmations. The [alertdialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/#alertdialog) role enables assistive technologies and browsers to distinguish alert dialogs from other dialogs so they have the option of giving alert dialogs special treatment, such as playing a system alert sound.
+An alert dialog is a [modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/dialog-modal-pattern.html) that interrupts the user's workflow to communicate an important message and acquire a response. Examples include action confirmation prompts and error message confirmations. The [alertdialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/#alertdialog) role enables assistive technologies and browsers to distinguish alert dialogs from other dialogs so they have the option of giving alert dialogs special treatment, such as playing a system alert sound.
 
 ## Example
 
-[Alert Dialog Example](../alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
+[Alert Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
 
 ## Keyboard Interaction
 
-See the keyboard interaction section for the [modal dialog pattern](../dialog-modal/dialog-modal-pattern.html).
+See the keyboard interaction section for the [modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/dialog-modal-pattern.html).
 
 ## WAI-ARIA Roles, States, and Properties
 
@@ -42,7 +42,7 @@ See the keyboard interaction section for the [modal dialog pattern](../dialog-mo
 
 #### About This Example
 
-The below example of a confirmation prompt demonstrates the [Alert Dialog Pattern](../alertdialog-pattern.html). It also includes an example of the [Alert Pattern](../../alert/alert-pattern.html) to make comparing the experiences provided by the two patterns easy.
+The below example of a confirmation prompt demonstrates the [Alert Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog-pattern.html). It also includes an example of the [Alert Pattern](https://www.w3.org/WAI/ARIA/apg/alert/alert-pattern.html) to make comparing the experiences provided by the two patterns easy.
 
 To use this example:
 
@@ -57,9 +57,9 @@ To use this example:
 
 Similar examples include:
 
-- [Alert](../../alert/examples/alert.html): a basic alert.
-- [Modal Dialog Example](../../dialog-modal/examples/dialog.html): An example demonstrating multiple layers of modal dialogs with both small and large amounts of content.
-- [Date Picker Dialog example](../../dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
+- [Alert](https://www.w3.org/WAI/ARIA/apg/alert/examples/alert.html): a basic alert.
+- [Modal Dialog Example](https://www.w3.org/WAI/ARIA/apg/dialog-modal/examples/dialog.html): An example demonstrating multiple layers of modal dialogs with both small and large amounts of content.
+- [Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
 
 #### Example
 
@@ -111,8 +111,8 @@ NoYes
 
 #### JavaScript and CSS Source Code
 
-- CSS: [alertdialog.css](css/alertdialog.css)
-- JavaScript: [alertdialog.js](js/alertdialog.js), [utils.js](../../../shared/js/utils.js)
+- CSS: [alertdialog.css](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/css/alertdialog.css)
+- JavaScript: [alertdialog.js](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/js/alertdialog.js), [utils.js](https://www.w3.org/WAI/ARIA/shared/js/utils.js)
 
 #### HTML Source Code
 

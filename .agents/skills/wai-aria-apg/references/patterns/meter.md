@@ -13,7 +13,7 @@ A [meter](https://www.w3.org/WAI/ARIA/apg/patterns/meter/#meter) is a graphical 
 
 ## Example
 
-[Meter Example](examples/meter.html)
+[Meter Example](https://www.w3.org/WAI/ARIA/apg/patterns/meter/examples/meter.html)
 
 ## Keyboard Interaction
 
@@ -38,7 +38,7 @@ Not applicable.
 
 #### About This Example
 
-The following example of a CPU meter demonstrates the [Meter Pattern](../meter-pattern.html).
+The following example of a CPU meter demonstrates the [Meter Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/meter-pattern.html).
 
 #### Example
 
@@ -64,8 +64,8 @@ Not applicable.
 
 #### JavaScript and CSS Source Code
 
-- CSS: [meter.css](css/meter.css)
-- JavaScript: [meter.js](js/meter.js)
+- CSS: [meter.css](https://www.w3.org/WAI/ARIA/apg/patterns/meter/css/meter.css)
+- JavaScript: [meter.js](https://www.w3.org/WAI/ARIA/apg/patterns/meter/js/meter.js)
 
 #### HTML Source Code
 

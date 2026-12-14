@@ -70,9 +70,9 @@ Both servers provide browser automation, but they serve complementary roles with
 
 ## 3. Configuration & Multi-Agent Synchronization
 
-Under this repository's architectural guidelines ([AGENTS.md](../AGENTS.md)), MCP servers are maintained in the canonical `.agents/mcp.json` file and synchronized across all tool adapters.
+Under this repository's architectural guidelines ([AGENTS.md](../../AGENTS.md)), MCP servers are maintained in the canonical `.agents/mcp.json` file and synchronized across all tool adapters.
 
-### A. Canonical Configuration ([.agents/mcp.json](../.agents/mcp.json))
+### A. Canonical Configuration ([.agents/mcp.json](../../.agents/mcp.json))
 ```json
 {
   "mcpServers": {
@@ -206,8 +206,8 @@ If you want the AI assistant to inspect your current browsing session or an auth
 
 This workspace includes dedicated resources configured to operate alongside `chrome-devtools-mcp`:
 
-* **Specialized Agent ([.agents/agents/devtools-regression-investigator.md](../.agents/agents/devtools-regression-investigator.md)):** Diagnoses broken user flows, form submission errors, and runtime console issues using Chrome DevTools.
-* **Specialized Skill ([.agents/skills/chrome-devtools/SKILL.md](../.agents/skills/chrome-devtools/SKILL.md)):** Provides agents with prompt instructions for navigating, inspecting styles, capturing traces, and evaluating scripts without hallucinations.
+* **Specialized Agent ([.agents/agents/devtools-regression-investigator.md](../../.agents/agents/devtools-regression-investigator.md)):** Diagnoses broken user flows, form submission errors, and runtime console issues using Chrome DevTools.
+* **Specialized Skill ([.agents/skills/chrome-devtools/SKILL.md](../../.agents/skills/chrome-devtools/SKILL.md)):** Provides agents with prompt instructions for navigating, inspecting styles, capturing traces, and evaluating scripts without hallucinations.
 
 ---
 

@@ -9,7 +9,7 @@ This page introduces the WAI-ARIA (Accessible Rich Internet Applications) suite 
 Quick links to resources:
 
 - [WAI-ARIA standard](https://www.w3.org/TR/wai-aria/)
-- [WAI-ARIA Authoring Practices Guide (APG)](/WAI/ARIA/apg/)
+- [WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/)
 
 ## Introduction
 
@@ -17,7 +17,7 @@ WAI-ARIA, the Accessible Rich Internet Applications Suite, defines a way to make
 
 Without WAI-ARIA, certain functionality used on websites is not available to some users with disabilities — especially people who rely on screen readers and people who cannot use a mouse. WAI-ARIA addresses these accessibility challenges, for example, by defining ways for functionality to be provided to assistive technology. With WAI-ARIA, developers can make advanced web applications accessible and usable to people with disabilities.
 
-This page describes the problems that WAI-ARIA addresses, and introduces the WAI-ARIA suite of technical documents. For more information on the terms used on this page — including *web content*, *user agent*s, and *assistive technology* — see [Introduction to Web Accessibility](/WAI/fundamentals/accessibility-intro/) and [Essential Components of Web Accessibility](/WAI/fundamentals/components/).
+This page describes the problems that WAI-ARIA addresses, and introduces the WAI-ARIA suite of technical documents. For more information on the terms used on this page — including *web content*, *user agent*s, and *assistive technology* — see [Introduction to Web Accessibility](https://www.w3.org/WAI/fundamentals/accessibility-intro/) and [Essential Components of Web Accessibility](https://www.w3.org/WAI/fundamentals/components/).
 
 ### Technical solutions
 
@@ -35,7 +35,7 @@ WAI-ARIA provides web authors with the following semantics that make web content
 
 ## Authoring Practices Guide (APG)
 
-**[ARIA Authoring Practices Guide (APG)](/WAI/ARIA/apg/)**, recommends approaches to help web application developers make widgets, navigation, and behaviors accessible using WAI-ARIA roles, states, and properties.
+**[ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/)**, recommends approaches to help web application developers make widgets, navigation, and behaviors accessible using WAI-ARIA roles, states, and properties.
 
 It describes considerations that might not be evident to most authors from the WAI-ARIA specification, which is oriented primarily at user agent implementers.
 
@@ -67,7 +67,7 @@ Published WAI-ARIA specifications are as follows:
 
 Additional documents are expected in this suite, including other accessibility API mappings and updated authoring guidance. Editors’ drafts under development can be accessed in the [WAI-ARIA GitHub Repositories](https://www.w3.org/groups/wg/aria/tools/).
 
-*W3C Recommendations* and *Working Group Notes* are briefly explained in [How WAI Develops Accessibility Guidelines through the W3C Process](/WAI/standards-guidelines/w3c-process/), which also describes milestones in the W3C Process.
+*W3C Recommendations* and *Working Group Notes* are briefly explained in [How WAI Develops Accessibility Guidelines through the W3C Process](https://www.w3.org/WAI/standards-guidelines/w3c-process/), which also describes milestones in the W3C Process.
 
 ### Technical document format
 
@@ -75,11 +75,11 @@ The WAI-ARIA documents follow the W3C format for technical specifications which 
 
 ## Who develops WAI-ARIA
 
-The WAI-ARIA technical documents are developed by the Accessible Rich Internet Applications Working Group ([ARIA WG](/WAI/about/groups/ariawg/)), which is part of the World Wide Web Consortium ([W3C](https://www.w3.org/)) Web Accessibility Initiative ([WAI](/WAI/)). For more information about the working group, see the [ARIA WG public page](/WAI/about/groups/ariawg/).
+The WAI-ARIA technical documents are developed by the Accessible Rich Internet Applications Working Group ([ARIA WG](https://www.w3.org/WAI/about/groups/ariawg/)), which is part of the World Wide Web Consortium ([W3C](https://www.w3.org/)) Web Accessibility Initiative ([WAI](https://www.w3.org/WAI/)). For more information about the working group, see the [ARIA WG public page](https://www.w3.org/WAI/about/groups/ariawg/).
 
-[How WAI Develops Accessibility Standards through the W3C Process: Milestones and Opportunities to Contribute](/WAI/standards-guidelines/w3c-process/) describes formal periods for public review. Opportunities for review and comment of WAI documents are announced on the [WAI home page](/WAI/) and [WAI Interest Group](/WAI/about/groups/waiig/) mailing list. An email address for sending comments is included in the “Status of this Document” section.
+[How WAI Develops Accessibility Standards through the W3C Process: Milestones and Opportunities to Contribute](https://www.w3.org/WAI/standards-guidelines/w3c-process/) describes formal periods for public review. Opportunities for review and comment of WAI documents are announced on the [WAI home page](https://www.w3.org/WAI/) and [WAI Interest Group](https://www.w3.org/WAI/about/groups/waiig/) mailing list. An email address for sending comments is included in the “Status of this Document” section.
 
-Opportunities for contributing to WAI-ARIA and other WAI work are introduced in [Participating in WAI](/WAI/about/participating/).
+Opportunities for contributing to WAI-ARIA and other WAI work are introduced in [Participating in WAI](https://www.w3.org/WAI/about/participating/).
 
 ## Help improve this page
 

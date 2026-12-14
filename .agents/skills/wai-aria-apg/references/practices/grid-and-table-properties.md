@@ -4,7 +4,7 @@
 
 ## Introduction
 
-To fully present and describe a grid or table, in addition to parsing the headers, rows, and cells using the roles described in the [grid pattern](../../patterns/grid/grid-pattern.html) or [table pattern](../../patterns/table/table-pattern.html), assistive technologies need to be able to determine other structural and presentation characteristics, such as the number and visibility of rows and columns. Characteristics that may need to be described with additional WAI-ARIA attributes include:
+To fully present and describe a grid or table, in addition to parsing the headers, rows, and cells using the roles described in the [grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/grid-pattern.html) or [table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/table-pattern.html), assistive technologies need to be able to determine other structural and presentation characteristics, such as the number and visibility of rows and columns. Characteristics that may need to be described with additional WAI-ARIA attributes include:
 
 - The number of rows and columns.
 - Whether any columns or rows are hidden, e.g., columns 1 through 3 and 5 through 8 are visible but column 4 is hidden.

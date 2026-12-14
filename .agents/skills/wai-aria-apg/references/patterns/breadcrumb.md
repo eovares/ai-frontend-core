@@ -8,7 +8,7 @@ A breadcrumb trail consists of a list of links to the parent pages of the curren
 
 ## Example
 
-[Breadcrumb design pattern example](examples/breadcrumb.html)
+[Breadcrumb design pattern example](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/examples/breadcrumb.html)
 
 ## Keyboard Interaction
 
@@ -30,11 +30,11 @@ Not applicable.
 
 #### About This Example
 
-The following example demonstrates the [Breadcrumb Pattern](../breadcrumb-pattern.html).
+The following example demonstrates the [Breadcrumb Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb-pattern.html).
 
 #### Example
 
-[WAI-ARIA Authoring Practices Guide (APG)](../../../apg-home.html) [Patterns](../../patterns.html) [Breadcrumb Pattern](../breadcrumb-pattern.html) [Breadcrumb Example](./breadcrumb.html)
+[WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg-home.html) [Patterns](https://www.w3.org/WAI/ARIA/apg/patterns.html) [Breadcrumb Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb-pattern.html) [Breadcrumb Example](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/breadcrumb.html)
 
 #### Accessibility Features
 
@@ -57,7 +57,7 @@ No keyboard interaction needed.
 
 #### JavaScript and CSS Source Code
 
-- CSS: [breadcrumb.css](css/breadcrumb.css)
+- CSS: [breadcrumb.css](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/css/breadcrumb.css)
 
 #### HTML Source Code
 

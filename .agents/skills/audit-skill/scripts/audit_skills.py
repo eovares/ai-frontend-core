@@ -359,7 +359,7 @@ def audit_skill(
     if registry_resources and skill_name not in registry_resources:
         warnings.append("Skill is not registered in .agents/registry.json (run agents-manager.py sync)")
     if catalog_text and f"`{skill_name}`" not in catalog_text:
-        warnings.append("Skill is not documented in docs/agent-resources-catalog.md (AGENTS.md Rule 6)")
+        warnings.append("Skill is not documented in docs/reference/agent-resources-catalog.md (AGENTS.md Rule 6)")
 
     status = "ERROR" if errors else ("WARN" if warnings else "PASS")
     return {

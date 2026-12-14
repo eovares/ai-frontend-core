@@ -17,7 +17,7 @@ In some accordions, there are additional elements that are always visible adjace
 
 ## Example
 
-[Accordion Example](examples/accordion.html): demonstrates using an accordion to divide a form into three expandable sections.
+[Accordion Example](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/examples/accordion.html): demonstrates using an accordion to divide a form into three expandable sections.
 
 ## Keyboard Interaction
 
@@ -50,7 +50,7 @@ In some accordions, there are additional elements that are always visible adjace
 
 #### About This Example
 
-The below example section contains a simple personal information input form divided into 3 sections that demonstrates the [Accordion Pattern](../accordion-pattern.html).
+The below example section contains a simple personal information input form divided into 3 sections that demonstrates the [Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion-pattern.html).
 
 #### Example
 
@@ -86,12 +86,12 @@ Address 1: Address 2: City: State: Zip Code:
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [accordion.css](css/accordion.css)
-- JavaScript: [accordion.js](js/accordion.js)
+- CSS: [accordion.css](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/css/accordion.css)
+- JavaScript: [accordion.js](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/js/accordion.js)
 
 #### HTML Source Code
 

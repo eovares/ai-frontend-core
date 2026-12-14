@@ -31,7 +31,7 @@ Work only on one of these, after the owner picked the button that sent it:
 4. Make the smallest change that fixes it. Report a finding you disagree with instead of applying it.
 5. Run the repository's verification commands. Do not skip hooks.
 6. Push to the same branch without force, or open one pull request for a bug Issue.
-7. Offer **Review again**, as in section 5 of `docs/orca-daily-workflow.md` in the hub.
+7. Offer **Review again**, as in section 5 of `docs/guides/orca-daily-workflow.md` in the hub.
 
 ## Never
 

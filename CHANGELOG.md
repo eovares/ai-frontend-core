@@ -9,6 +9,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 ## [Unreleased]
 
 ### Added
+- **docs**: Organized `docs/` by type (`guides/`, `reference/`, `architecture/`, `adr/`, `product/`, `archive/`), added `docs/README.md` and per-folder `README.md` indexes, moved `cross-repo-sdd-plan.md` to `spec/cross-repo-sdd/plan.md`, added `.agents/scripts/check-docs-links.py`, and enforced `docs/` index completeness and allowed type folders in `.agents/scripts/check-document-locations.py` (Closes #78, #79, #80).
 - **agents**: Bot Fix Engineer role: fixes review findings, failed checks and accepted bugs in the three repositories.
 - **ci(sdd)**: Added `.github/pull_request_template.md` with `Track` (`OpenSpec`, `SDD lite`, or `Issue and PR only`) and `Spec` fields, plus non-blocking PR track check (`.github/workflows/pr-track-check.yml`, `.github/scripts/check-pr-track.py`) and tests (`tests/test_pr_track_check.py`).
 - **ci(release)**: Added GitHub Actions release workflow (`.github/workflows/release.yml`), non-blocking missing-changeset PR warning check (`.github/workflows/changeset-check.yml`), and initial 1.1.0 changeset (`.changeset/initial-release-1-1-0.md`).
@@ -22,15 +23,15 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - Bot developers may edit CI workflows when the accepted Issue asks for it, without weakening checks.
 - Recorded that the Orca bots use Approve for me permissions.
 - Rewrote the Orca daily workflow guide: the bot team, handoffs, worktrees and GitHub Projects.
-- **docs**: Recorded the `Bot AI Tooling Engineer` Orca bot for the hub in `docs/orca-guide.md`.
-- **docs**: Added `docs/ai-tooling-project.md`, describing the AI Tooling GitHub Project: statuses, views, automations and the Issue to merge flow.
-- **docs**: Recorded the Orca app settings and their reasons in `docs/orca-guide.md`, and updated the agent permission setting.
-- **docs**: Recorded the result of testing the Orca worktree setup in `docs/orca-guide.md`.
-- **docs**: Recorded the Orca worktree setup settings of the three projects in `docs/orca-guide.md`.
+- **docs**: Recorded the `Bot AI Tooling Engineer` Orca bot for the hub in `docs/guides/orca-guide.md`.
+- **docs**: Added `docs/product/ai-tooling-project.md`, describing the AI Tooling GitHub Project: statuses, views, automations and the Issue to merge flow.
+- **docs**: Recorded the Orca app settings and their reasons in `docs/guides/orca-guide.md`, and updated the agent permission setting.
+- **docs**: Recorded the result of testing the Orca worktree setup in `docs/guides/orca-guide.md`.
+- **docs**: Recorded the Orca worktree setup settings of the three projects in `docs/guides/orca-guide.md`.
 - **docs**: Added the Orca daily workflow and bot configuration guides, and made the delivery-workflow link in `AGENTS.md` a plain path so it resolves in attached repositories.
 - **instructions**: Added the `delivery-workflow` instruction (plan, specify, implement, review, merge), made it rule 14 in `AGENTS.md`, and added it to the `minimal` profile.
 - **agents**: `bot-software-engineer` stops when a change needs a spec that is not merged yet, and `pr-reviewer` checks the diff against the linked spec.
-- **docs**: Added the Orca bot team configuration (model, effort, bound project and state) to `docs/orca-guide.md`.
+- **docs**: Added the Orca bot team configuration (model, effort, bound project and state) to `docs/guides/orca-guide.md`.
 - **agents**: Added `bot-business-analyst` (writes the spec for one `accepted` Issue under `openspec/` or `spec/`) and `bot-technical-writer` (keeps documentation in sync with a merged change, never edits accepted ADRs). Registered in `registry.json`; not in any profile.
 - **agents**: Added `bot-product-owner` (triage, read-only) and `bot-software-engineer` (implements one `accepted` Issue and stops at an open PR) as role definitions for the Orca bot team. Registered in `registry.json`; not added to any profile, so `attach` does not inject them into other repositories.
 - **repo-bridge**: `get tokens` lists the DTCG tokens of the paired repository (`tokens/**/*.json`), one `name<TAB>type<TAB>value` line per token, read-only, from one tree call and one read per file. Aliases are shown as written.
@@ -38,7 +39,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **ai-core**: `ai-core pull` recognizes a husky pre-commit hook that already calls the anti-leak guard, and stops warning about it. Added tests in `tests/test_attach_hooks.py`.
 - **rules**: Added rule 13 to `AGENTS.md`: format changed files before commit, and never bypass a pre-commit hook with `--no-verify`.
 - **rules**: Added rule 12 to `AGENTS.md`: no assistant attribution in commits or pull requests, and no rewriting of shared history without the owner's approval.
-- **docs**: Added `docs/cross-repo-github-app-dispatch.md`, a generic guide to send `repository_dispatch` from one repository to another with a GitHub App token, with placeholders only.
+- **docs**: Added `docs/architecture/cross-repo-github-app-dispatch.md`, a generic guide to send `repository_dispatch` from one repository to another with a GitHub App token, with placeholders only.
 - **agents**: Added read-only `pr-reviewer` agent (ADR-0002 step 4): reads one PR, its diff and CI logs, and reports findings with severity; it never edits, approves, comments or merges. Added to the `minimal` profile.
 - **skills**: Added `verify-token-sync` skill with `check_token_sync.py` (read-only check of component Tokens tables in templates and Figma against the built token values in dist/json, with unit tests); added to the design-tokens profile.
 - **skills**: Added 14 skills from `vercel/vercel` (`vercel-cli`, `cli-ux`, two `.vc` automation skills), `vercel-labs/autoship`, `vercel-labs/agentic-commerce-skills` (`ucp`), `vercel/workflow` (8 skills) and 13 from `vercel/ai/skills` as remote resources, upstream content unchanged. Known audit items kept for review: hardcoded example model IDs in `capture-api-response-test-fixture`, `develop-ai-functions-example`, `update-provider-models` and `workflow`; assistant-coupled wording in `internal-dev-workbench`.
@@ -85,13 +86,13 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **skills**: Add session-commit skill: commit this session's edits in logical batches, immediately, vendor-neutral
 - **hooks**: Per-session scoped auto-commit: `session-ledger` (records edited files, commits only those) and `ai-hook-adapter` (Claude Code, Gemini CLI, Cursor payloads)
 - **sync**: Documented the macOS LaunchAgent that runs auto-core-pull every 15 minutes (setup, verification and removal) in the auto-core-pull skill and the hub guide
-- **docs**: SDD spec tracks guide (docs/sdd-spec-tracks.md): when to use SDD lite or OpenSpec, skills per step and workflow
+- **docs**: SDD spec tracks guide (docs/reference/sdd-spec-tracks.md): when to use SDD lite or OpenSpec, skills per step and workflow
 - **skills**: Import 13 OpenSpec skills from Fission-AI/OpenSpec (remote) into the sdd profile
-- **docs**: OpenSpec usage guide (docs/openspec-usage-guide.md): setup, daily loop, example and process options
-- **docs**: Cross-repository SDD plan (docs/cross-repo-sdd-plan.md): research, options and phased plan for tokens and web components
+- **docs**: OpenSpec usage guide (docs/guides/openspec-usage-guide.md): setup, daily loop, example and process options
+- **docs**: Cross-repository SDD plan (spec/cross-repo-sdd/plan.md): research, options and phased plan for tokens and web components
 - **skills**: repo-bridge: get, create, update, deprecate and feedback between paired repositories through GitHub issues (dry run by default)
-- **docs**: Branch protection guide (docs/branch-protection-guide.md): settings for main with one owner, required CI, no required approval
-- **docs**: Delivery workflow agents: inventory, gaps, options and recommendation (docs/agent-delivery-workflow-options.md)
+- **docs**: Branch protection guide (docs/guides/branch-protection-guide.md): settings for main with one owner, required CI, no required approval
+- **docs**: Delivery workflow agents: inventory, gaps, options and recommendation (docs/architecture/agent-delivery-workflow-options.md)
 - **skills**: create-pull-request, local-ci and merge-pull-request in the minimal profile
 - **release**: Add private Changesets config, package.json version SSOT, sync-version.py, and .changeset/*.md naming exceptions
 - **governance**: add Context & File Governance section, governance.json schema, single-template adapters, docs/adr/README.md, and blocking document location check (#72)
@@ -134,8 +135,11 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **governance**: SDD lite specs go in spec/<feature>/spec.md; changelog, changeset and archive go in the implementation pull request; spec and implementation use separate pull requests.
 
 ### Fixed
-- **docs**: Corrected how Orca chooses the worktree command source in `docs/orca-guide.md`, and the settings path in the setup script comment.
-- **docs**: Corrected where the Orca worktree setup script and bot permissions are set in `docs/orca-guide.md`.
+- **docs**: Fixed relative links broken by the docs-by-type move: `check-docs-links.py` now maps old to new paths (the previous map was an identity), skips `origin: remote` skills by `target_path`, and only checks moved-doc paths. Regenerated the attach and sync snapshot baselines from the committed tree.
+- **skills**: `wai-aria-apg` resolves relative APG links against each page's source URL (`sync_aria.py` now joins every relative `href`, not only `#` anchors), and its `SOURCE.json` hashes were updated.
+- **repo**: Added `LICENSE.md` (proprietary license) and pointed the README license link at it.
+- **docs**: Corrected how Orca chooses the worktree command source in `docs/guides/orca-guide.md`, and the settings path in the setup script comment.
+- **docs**: Corrected where the Orca worktree setup script and bot permissions are set in `docs/guides/orca-guide.md`.
 - **changelog**: `changelog add` keeps wrapped lines and the existing section order; it no longer rewrites other sections (regression tests in `tests/test_changelog.py`).
 - **security**: Validated all mounted AI config paths (not only .agents/) in _check_target_npm_leaks when checking .npmignore.
 - **doctor**: Doctor secret scan no longer flags task-name filename templates (sk- matched inside 'task-desc'); requires a non-alphanumeric boundary before sk-
@@ -147,5 +151,6 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 ## [1.0.0] - 2026-12-01
 
 ### Added
+- **docs**: Organized `docs/` by type (`guides/`, `reference/`, `architecture/`, `adr/`, `product/`, `archive/`), added `docs/README.md` and per-folder `README.md` indexes, moved `cross-repo-sdd-plan.md` to `spec/cross-repo-sdd/plan.md`, added `.agents/scripts/check-docs-links.py`, and enforced `docs/` index completeness and allowed type folders in `.agents/scripts/check-document-locations.py` (Closes #78, #79, #80).
 - **Initial Private Hub Architecture**: Evolved repository into `ai-frontend-core` with the global `ai-core` CLI, `register`, `cores`, `install-cli`, `attach`, `detach`, `pull`, `promote`, and `status`.
 - **Zero-Leak IP Protection**: Implemented local `<git-dir>/info/exclude` isolation, the `.agents/hooks/prevent-ai-ip-leak` pre-commit guardrail, and `bootstrap-core.sh` for remote environments.

@@ -8,12 +8,12 @@ A [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#dialog) is a w
 
 Like non-modal dialogs, modal dialogs contain their tab sequence. That is, `Tab` and `Shift` + `Tab` do not move focus outside the dialog. However, unlike most non-modal dialogs, modal dialogs do not provide means for moving keyboard focus outside the dialog window without closing the dialog.
 
-The [alertdialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#alertdialog) role is a special-case dialog role designed specifically for dialogs that divert users' attention to a brief, important message. Its usage is described in the [Alert Dialog Pattern](../alertdialog/alertdialog-pattern.html).
+The [alertdialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#alertdialog) role is a special-case dialog role designed specifically for dialogs that divert users' attention to a brief, important message. Its usage is described in the [Alert Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/alertdialog-pattern.html).
 
 ## Examples
 
-- [Modal Dialog Example](examples/dialog.html): Demonstrates multiple layers of modal dialogs with both small and large amounts of content.
-- [Date Picker Dialog Example](examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
+- [Modal Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog.html): Demonstrates multiple layers of modal dialogs with both small and large amounts of content.
+- [Date Picker Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
 
 ## Keyboard Interaction
 
@@ -33,7 +33,7 @@ In the following description, the term tabbable element refers to any element wi
 1. When a dialog opens, focus moves to an element contained in the dialog. Generally, focus is initially set on the first focusable element. However, the most appropriate focus placement will depend on the nature and size of the content. Examples include:
   - If the dialog content includes semantic structures, such as lists, tables, or multiple paragraphs, that need to be perceived in order to easily understand the content, i.e., if the content would be difficult to understand when announced as a single unbroken string, then it is advisable to add `tabindex="-1"` to a static element at the start of the content and initially focus that element. This makes it easier for assistive technology users to read the content by navigating the semantic structures. Additionally, it is advisable to omit applying `aria-describedby` to the dialog container in this scenario.
   - If content is large enough that focusing the first interactive element could cause the beginning of content to scroll out of view, it is advisable to add `tabindex="-1"` to a static element at the top of the dialog, such as the dialog title or first paragraph, and initially focus that element.
-  - If a dialog contains the final step in a process that is not easily reversible, such as deleting data or completing a financial transaction, it may be advisable to set focus on the least destructive action, especially if undoing the action is difficult or impossible. The [Alert Dialog Pattern](../alertdialog/alertdialog-pattern.html) is often employed in such circumstances.
+  - If a dialog contains the final step in a process that is not easily reversible, such as deleting data or completing a financial transaction, it may be advisable to set focus on the least destructive action, especially if undoing the action is difficult or impossible. The [Alert Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/alertdialog-pattern.html) is often employed in such circumstances.
   - If a dialog is limited to interactions that either provide additional information or continue processing, it may be advisable to set focus to the element that is likely to be most frequently used, such as an OK or Continue button.
 2. When a dialog closes, focus returns to the element that invoked the dialog unless either:
   - The invoking element no longer exists. Then, focus is set on another element that provides logical work flow.
@@ -71,13 +71,13 @@ In the following description, the term tabbable element refers to any element wi
 
 #### About This Example
 
-The example below includes a date input field and a button that opens a date picker that implements the [Dialog (Modal) Pattern](../dialog-modal-pattern.html). The dialog contains a calendar that uses the [grid pattern](../../grid/grid-pattern.html) to present buttons that enable the user to choose a day from the calendar. Choosing a date from the calendar closes the dialog and populates the date input field. When the dialog is opened, if the input field is empty, or does not contain a valid date, then the current date is focused in the calendar. Otherwise, the focus is placed on the day in the calendar that matches the value of the date input field.
+The example below includes a date input field and a button that opens a date picker that implements the [Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal-pattern.html). The dialog contains a calendar that uses the [grid pattern](https://www.w3.org/WAI/ARIA/apg/grid/grid-pattern.html) to present buttons that enable the user to choose a day from the calendar. Choosing a date from the calendar closes the dialog and populates the date input field. When the dialog is opened, if the input field is empty, or does not contain a valid date, then the current date is focused in the calendar. Otherwise, the focus is placed on the day in the calendar that matches the value of the date input field.
 
 Similar examples include:
 
-- [Alert Dialog Example](../../alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
-- [Modal Dialog Example](dialog.html): An example demonstrating multiple layers of modal dialogs with both small and large amounts of content.
-- [Date Picker Combobox](../../combobox/examples/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
+- [Alert Dialog Example](https://www.w3.org/WAI/ARIA/apg/alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
+- [Modal Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/dialog.html): An example demonstrating multiple layers of modal dialogs with both small and large amounts of content.
+- [Date Picker Combobox](https://www.w3.org/WAI/ARIA/apg/combobox/examples/combobox-datepicker.html): An editable date input combobox that opens a dialog containing a calendar grid and buttons for navigating by month and year.
 
 #### Example
 
@@ -124,8 +124,8 @@ CancelOK
 | Key | Function |
 | --- | --- |
 | `ESC` | Closes the dialog and returns focus to the "Choose Date" button. |
-| `Tab` | Moves focus to next element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](../../grid/grid-pattern.html), only one button in the calendar grid is in the `Tab` sequence. If focus is on the last button (i.e., "OK"), moves focus to the first button (i.e. "Previous Year"). |
-| `Shift` + `Tab` | Moves focus to previous element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](../../grid/grid-pattern.html), only one button in the calendar grid is in the `Tab` sequence. If focus is on the first button (i.e., "Previous Year"), moves focus to the last button (i.e. "OK"). |
+| `Tab` | Moves focus to next element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/grid/grid-pattern.html), only one button in the calendar grid is in the `Tab` sequence. If focus is on the last button (i.e., "OK"), moves focus to the first button (i.e. "Previous Year"). |
+| `Shift` + `Tab` | Moves focus to previous element in the dialog `Tab` sequence. Note that, as specified in the [Grid Pattern](https://www.w3.org/WAI/ARIA/apg/grid/grid-pattern.html), only one button in the calendar grid is in the `Tab` sequence. If focus is on the first button (i.e., "Previous Year"), moves focus to the last button (i.e. "OK"). |
 
 ##### Date Picker Dialog: Month/Year Buttons
 
@@ -191,16 +191,16 @@ CancelOK
 | --- | --- | --- | --- |
 | `grid` |  | `table` | Identifies the `table` element as a `grid` widget. Since the `grid` role is applied to a `table` element, the `row`, `columnheader`, and `gridcell` roles do not need to be specified because they are implied by `tr`, `th`, and `td` tags. |
 |  | `aria-labelledby="ID_REFERENCE"` | `table` | Identifies the element that provides the accessible name for the `grid`. |
-|  | `tabindex="0"` | `td` | Makes the cell focusable and includes it in the dialog `Tab` sequence. Set dynamically by the JavaScript when the element is to be included in the dialog `Tab` sequence. At any given time, only one `gridcell` within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="-1"` | `td` | Makes the cell focusable and excludes it from the dialog `Tab` sequence. Changed dynamically to `0` by the JavaScript when the cell is to be included in the dialog `Tab` sequence. At any given time, only one `gridcell` within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `td` | Makes the cell focusable and includes it in the dialog `Tab` sequence. Set dynamically by the JavaScript when the element is to be included in the dialog `Tab` sequence. At any given time, only one `gridcell` within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `td` | Makes the cell focusable and excludes it from the dialog `Tab` sequence. Changed dynamically to `0` by the JavaScript when the cell is to be included in the dialog `Tab` sequence. At any given time, only one `gridcell` within the grid is in the dialog `Tab` sequence. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-selected="true"` | `td` | Identifies the cell containing the currently selected date, i.e., the date value present in the date input. Only set on the cell containing the currently selected date; no other cells have `aria-selected` specified. |
 
 **Note:** Since the names of the days of the week in the column headers are abbreviated to two characters, they may be difficult to understand when announced by a screen reader. An alternative column header name can be provided to screen readers by applying the `abbr` attribute to the `th` elements. So, each `th` element includes a `abbr` attribute containing the full spelling of the name of the day for that column.
 
 #### JavaScript and CSS Source Code
 
-- CSS: [datepicker-dialog.css](css/datepicker-dialog.css)
-- JavaScript: [datepicker-dialog.js](js/datepicker-dialog.js)
+- CSS: [datepicker-dialog.css](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/css/datepicker-dialog.css)
+- JavaScript: [datepicker-dialog.js](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/js/datepicker-dialog.js)
 
 #### HTML Source Code
 
@@ -216,12 +216,12 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-Following is an example implementation of the [Dialog (Modal) Pattern](../dialog-modal-pattern.html). The below Add Delivery Address button opens a modal dialog that contains two buttons that open other dialogs. The accessibility features section explains the rationale for initial focus placement and use of `aria-describedby` in each dialog.
+Following is an example implementation of the [Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal-pattern.html). The below Add Delivery Address button opens a modal dialog that contains two buttons that open other dialogs. The accessibility features section explains the rationale for initial focus placement and use of `aria-describedby` in each dialog.
 
 Similar examples include:
 
-- [Alert Dialog Example](../../alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
-- [Date Picker Dialog example](datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
+- [Alert Dialog Example](https://www.w3.org/WAI/ARIA/apg/alertdialog/examples/alertdialog.html): A confirmation prompt that demonstrates an alert dialog.
+- [Date Picker Dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
 
 #### Example
 
@@ -333,12 +333,12 @@ Close
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [dialog.css](css/dialog.css)
-- JavaScript: [dialog.js](js/dialog.js), [utils.js](../../../shared/js/utils.js)
+- CSS: [dialog.css](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/css/dialog.css)
+- JavaScript: [dialog.js](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/js/dialog.js), [utils.js](https://www.w3.org/WAI/ARIA/shared/js/utils.js)
 
 #### HTML Source Code
 

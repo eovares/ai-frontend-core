@@ -4,13 +4,13 @@
   "apg_commit": "f14b2490a6728cda85fd7feafbd148b3c3eaf038",
   "overview_url": "https://www.w3.org/WAI/standards-guidelines/aria/",
   "files": {
-    "about.md": "4c82a7f2c0d3c9213b366c884f18285284176aebfc71bd1213389f8a914aa52a",
-    "apg-home.md": "7116052ae196574cfd1a58fff5e2f0029509c4a27642f6bf52457cb37d8beb4b",
+    "about.md": "d9a15e3b99762257a95e005810175bdad11e108c6e7cf4428acc32cf80ee952a",
+    "apg-home.md": "1ecd9ca3308e4018a9178a927718ecbabc5d4d0098814455c091584c1c122834",
     "aria-basics.md": "6948997c7bcc467706992f18d72e0e425976997232ef332d2551a85daaca00ae",
-    "aria-overview.md": "09ebea610ebbe8253159cf04836f55329fc95c750609c546f280700fe0f38208",
-    "example-index.md": "ccc7fe88a5ce59390f7ac3d8b931cf9e2556f18ba53abb4729acbe656c607fbd",
-    "introduction.md": "adac83a396f9f584cd3b661a9fe5280c49b0469e0b980627ea454caa639add47",
-    "patterns-index.md": "9a1b9b2396ee1fd48b99d865e560e4f9e7da573e6d617970331241cfc2f3d121",
-    "practices-index.md": "d909d0f73ee769068f064f6466a44a06ee668086376c134d870fff8ed00cc9a6"
+    "aria-overview.md": "2978d678f8d5133feb368ce80d8294842f14a6e3a753f86ed41edba1b89d0cd6",
+    "example-index.md": "dbbffd87b5a556a49499e3ef972a0481839724934318869b8da01669db1f9076",
+    "introduction.md": "4e74372ac4e765fe88ff6296f71ef9cdff8fd8e45a1b6ffc5c9c9df295cdea97",
+    "patterns-index.md": "cfc5a78f686d1d84befb3076f62a15b437fe12c8a0d1dbdbca0728289ea40e60",
+    "practices-index.md": "688d5b56c617d1869b9b9836c1bc359349ed3fb2cd82a77f9d3584d3d4e453d3"
   }
 }

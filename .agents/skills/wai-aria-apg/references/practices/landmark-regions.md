@@ -74,7 +74,7 @@ If the HTML `header` element technique is not being used, a `role="banner"` attr
 
 #### Examples
 
-[Banner Landmark Example](../../patterns/landmarks/examples/banner.html)
+[Banner Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/banner.html)
 
 ### Complementary
 
@@ -94,7 +94,7 @@ If the HTML `aside` element technique is not being used, use a `role="complement
 
 #### Examples
 
-[Complementary Landmark Example](../../patterns/landmarks/examples/complementary.html)
+[Complementary Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/complementary.html)
 
 ### Contentinfo
 
@@ -121,7 +121,7 @@ If the HTML `footer` element technique is not being used, a `role="contentinfo"`
 
 #### Examples
 
-[Contentinfo Landmark Example](../../patterns/landmarks/examples/contentinfo.html)
+[Contentinfo Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/contentinfo.html)
 
 ### Form
 
@@ -147,7 +147,7 @@ Use the `role="form"` to identify a region of the page; do not use it to identif
 
 #### Examples
 
-[Form Landmark Example](../../patterns/landmarks/examples/form.html)
+[Form Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/form.html)
 
 ### Main
 
@@ -168,7 +168,7 @@ If the HTML `main` element technique is not being used, use a `role="main"` attr
 
 #### Examples
 
-[Main Landmark Example](../../patterns/landmarks/examples/main.html)
+[Main Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/main.html)
 
 ### Navigation
 
@@ -187,7 +187,7 @@ If the HTML `nav` element technique is not being used, use a `role="navigation"`
 
 #### Examples
 
-[Navigation Landmark Example](../../patterns/landmarks/examples/navigation.html)
+[Navigation Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html)
 
 ### Region
 
@@ -207,7 +207,7 @@ If the HTML `section` element technique is not being used, use a `role="region"`
 
 #### Examples
 
-[Region Landmark Example](../../patterns/landmarks/examples/region.html)
+[Region Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/region.html)
 
 ### Search
 
@@ -226,4 +226,4 @@ If the HTML `search` element technique is not being used, use a `role="search"` 
 
 #### Examples
 
-[Search Landmark Example](../../patterns/landmarks/examples/search.html)
+[Search Landmark Example](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html)

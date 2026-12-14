@@ -19,7 +19,7 @@ To optimize the benefit of toolbar widgets:
 
 ## Example
 
-[Toolbar Example](examples/toolbar.html): A toolbar that uses roving tabindex to manage focus and contains several types of controls, including toggle buttons, radio buttons, a menu button, a spin button, a checkbox, and a link.
+[Toolbar Example](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar.html): A toolbar that uses roving tabindex to manage focus and contains several types of controls, including toggle buttons, radio buttons, a menu button, a spin button, a checkbox, and a link.
 
 ## Keyboard Interaction
 
@@ -37,7 +37,7 @@ To optimize the benefit of toolbar widgets:
 1. If the items in a toolbar are arranged vertically:
   1. `Down Arrow` performs as `Right Arrow` is described above.
   2. `Up Arrow` performs as `Left Arrow` is described above.
-2. Typically, disabled elements are not focusable when navigating with a keyboard. However, in circumstances where discoverability of a function is crucial, it may be helpful if disabled controls are focusable so screen reader users are more likely to be aware of their presence. For additional guidance, see [Focusability of disabled controls](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_disabled_controls).
+2. Typically, disabled elements are not focusable when navigating with a keyboard. However, in circumstances where discoverability of a function is crucial, it may be helpful if disabled controls are focusable so screen reader users are more likely to be aware of their presence. For additional guidance, see [Focusability of disabled controls](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_disabled_controls).
 3. In applications where quick access to a toolbar is important, such as accessing an editor's toolbar from its text area, a documented shortcut key for moving focus from the relevant context to its corresponding toolbar is recommended.
 
 ## WAI-ARIA Roles, States, and Properties
@@ -56,7 +56,7 @@ To optimize the benefit of toolbar widgets:
 
 #### About This Example
 
-Learn more about toolbar behaviors by reading the [ARIA Authoring Practices Guide](../toolbar-pattern.html).
+Learn more about toolbar behaviors by reading the [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar-pattern.html).
 
 <!-- Source: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar/ -->
 
@@ -64,7 +64,7 @@ Learn more about toolbar behaviors by reading the [ARIA Authoring Practices Guid
 
 #### About This Example
 
-The following example of an editor toolbar implements the [Toolbar Pattern](../toolbar-pattern.html) and demonstrates how a toolbar can group a set of interactive widgets into a single tab stop. For illustrative and interoperability assessment purposes, this implementation includes a diverse set of widgets, some of which may not be ordinarily grouped in the same toolbar. For instance, it includes both a checkbox and toggle buttons. In a typical implementation, the design would use either one or the other but not both. Similarly, the edit field is included to help simulate actual implementation and is not intended to represent an actual rich text editor. This example also illustrates the practice of [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex).
+The following example of an editor toolbar implements the [Toolbar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar-pattern.html) and demonstrates how a toolbar can group a set of interactive widgets into a single tab stop. For illustrative and interoperability assessment purposes, this implementation includes a diverse set of widgets, some of which may not be ordinarily grouped in the same toolbar. For instance, it includes both a checkbox and toggle buttons. In a typical implementation, the design would use either one or the other but not both. Similarly, the edit field is included to help simulate actual implementation and is not intended to represent an actual rich text editor. This example also illustrates the practice of [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex).
 
 #### Example
 
@@ -84,7 +84,7 @@ SANS-SERIF
 
 14pt
 
-Night Mode[Help](help.html)
+Night Mode[Help](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/help.html)
 
 Text Sample 
  Abraham Lincoln's Gettysburg Address Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation, so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this. But, in a larger sense, we can not dedicate, we can not consecrate, we can not hallow, this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us, that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion, that we here highly resolve that these dead shall not have died in vain, that this nation, under God, shall have a new birth of freedom, and that government of the people, by the people, for the people, shall not perish from the earth.
@@ -93,8 +93,8 @@ Text Sample
 
 ##### Keyboard Features
 
-- When tabbing into the toolbar, focus returns to the control that last had focus. Focus movement inside the toolbar implements the practice of [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex).
-- When any of the cut, copy and paste buttons are disabled they remain focusable to ensure screen reader users are aware of their presence. For additional guidance, see [Focusability of disabled controls](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_disabled_controls).
+- When tabbing into the toolbar, focus returns to the control that last had focus. Focus movement inside the toolbar implements the practice of [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex).
+- When any of the cut, copy and paste buttons are disabled they remain focusable to ensure screen reader users are aware of their presence. For additional guidance, see [Focusability of disabled controls](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_disabled_controls).
 - `Left Arrow` and `Right Arrow` navigate among elements in the toolbar so `Up Arrow` and `Down Arrow` are available to:
   - Navigate among radios in the text alignment group. For instance, `Down Arrow` moves focus from last to first member in the group.
   - Open the font menu button, which can also be opened with `Enter`.
@@ -117,7 +117,7 @@ The bold, italic, underline, and text align buttons have popup labels that imple
 
 ##### Toolbar
 
-The toolbar provides the following keyboard support described in the [toolbar pattern](../toolbar-pattern.html#keyboard_interaction).
+The toolbar provides the following keyboard support described in the [toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -130,7 +130,7 @@ The toolbar provides the following keyboard support described in the [toolbar pa
 
 ##### Toggle Buttons (Bold, Italic, Underline)
 
-The toggle buttons for choosing to apply **Bold**, *Italic*, and Underline styling provide the following keyboard support described in the [Button Pattern](../../button/button-pattern.html#keyboard_interaction).
+The toggle buttons for choosing to apply **Bold**, *Italic*, and Underline styling provide the following keyboard support described in the [Button Pattern](https://www.w3.org/WAI/ARIA/apg/button/button-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -138,7 +138,7 @@ The toggle buttons for choosing to apply **Bold**, *Italic*, and Underline styli
 
 ##### Radio Group (Text Alignment)
 
-The buttons for choosing left, center, or right text alignment are styled like toggle buttons. However, since pressing one toggles off another so that only one button in the group is in the pressed state, the toggles behave like radio buttons. Because ARIA is designed to inform assistive technologies about UI semantics and behaviors, not styling, the alignment toggles provide the following keyboard support described in the [Radio Group Pattern](../../radio/radio-group-pattern.html#keyboard_interaction). As described in the pattern, nesting a radio group in a toolbar calls for an important behavioral difference compared to radios outside a toolbar: moving focus inside the group does not automatically change which button is checked. In addition, because `Left Arrow` and `Right Arrow` are needed by the parent toolbar, they are not captured by the radio group. The toolbar thus provides navigation into, inside, and out of the nested radio group.
+The buttons for choosing left, center, or right text alignment are styled like toggle buttons. However, since pressing one toggles off another so that only one button in the group is in the pressed state, the toggles behave like radio buttons. Because ARIA is designed to inform assistive technologies about UI semantics and behaviors, not styling, the alignment toggles provide the following keyboard support described in the [Radio Group Pattern](https://www.w3.org/WAI/ARIA/apg/radio/radio-group-pattern.html#keyboard_interaction). As described in the pattern, nesting a radio group in a toolbar calls for an important behavioral difference compared to radios outside a toolbar: moving focus inside the group does not automatically change which button is checked. In addition, because `Left Arrow` and `Right Arrow` are needed by the parent toolbar, they are not captured by the radio group. The toolbar thus provides navigation into, inside, and out of the nested radio group.
 
 | Key | Function |
 | --- | --- |
@@ -148,7 +148,7 @@ The buttons for choosing left, center, or right text alignment are styled like t
 
 ##### Button (Cut, Copy, Paste)
 
-The buttons for cut, copy, and paste provide the following keyboard support described in the [Button Pattern](../../button/button-pattern.html#keyboard_interaction). While they are HTML button elements, as described in the accessibility features section above, in order to remain focusable when disabled, they have `aria-disabled` instead of the HTML `disabled` attribute.
+The buttons for cut, copy, and paste provide the following keyboard support described in the [Button Pattern](https://www.w3.org/WAI/ARIA/apg/button/button-pattern.html#keyboard_interaction). While they are HTML button elements, as described in the accessibility features section above, in order to remain focusable when disabled, they have `aria-disabled` instead of the HTML `disabled` attribute.
 
 | Key | Function |
 | --- | --- |
@@ -156,7 +156,7 @@ The buttons for cut, copy, and paste provide the following keyboard support desc
 
 ##### Menu Button (Font Family)
 
-The menu button for opening the font family menu provides the following keyboard support described in the [Menu Button Pattern](../../menu-button/menu-button-pattern.html#keyboard_interaction).
+The menu button for opening the font family menu provides the following keyboard support described in the [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/menu-button/menu-button-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -164,7 +164,7 @@ The menu button for opening the font family menu provides the following keyboard
 
 ##### Menu (Font Family)
 
-The menu for choosing a font family provides the following keyboard support described in the [Menu and Menubar Pattern](../../menubar/menu-and-menubar-pattern.html#keyboard_interaction).
+The menu for choosing a font family provides the following keyboard support described in the [Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/menubar/menu-and-menubar-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -175,7 +175,7 @@ The menu for choosing a font family provides the following keyboard support desc
 
 ##### Spin Button (Font Size)
 
-The spin button for changing font size provides the following keyboard support described in the [Spin Button Pattern](../..//spinbutton/spinbutton-pattern.html#keyboard_interaction).
+The spin button for changing font size provides the following keyboard support described in the [Spin Button Pattern](https://www.w3.org/WAI/ARIA/apg/spinbutton/spinbutton-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -186,7 +186,7 @@ The spin button for changing font size provides the following keyboard support d
 
 ##### Checkbox (Night Mode)
 
-The checkbox for toggling night mode provides the following keyboard support defined in the [Checkbox Pattern](../../checkbox/checkbox-pattern.html#keyboard_interaction). As an HTML input element, the browser provides the keyboard support.
+The checkbox for toggling night mode provides the following keyboard support defined in the [Checkbox Pattern](https://www.w3.org/WAI/ARIA/apg/checkbox/checkbox-pattern.html#keyboard_interaction). As an HTML input element, the browser provides the keyboard support.
 
 | Key | Function |
 | --- | --- |
@@ -194,7 +194,7 @@ The checkbox for toggling night mode provides the following keyboard support def
 
 ##### Link (Help)
 
-The link for opening a help page provides the following keyboard support described in the [Link Pattern](../../link/link-pattern.html#keyboard_interaction). As an HTML link, the keyboard support is provided by the browser.
+The link for opening a help page provides the following keyboard support described in the [Link Pattern](https://www.w3.org/WAI/ARIA/apg/link/link-pattern.html#keyboard_interaction). As an HTML link, the keyboard support is provided by the browser.
 
 | Key | Function |
 | --- | --- |
@@ -204,19 +204,19 @@ The link for opening a help page provides the following keyboard support describ
 
 ##### Toolbar
 
-The toolbar implements the following ARIA attributes described in the [Toolbar Pattern](../toolbar-pattern.html#roles_states_properties).
+The toolbar implements the following ARIA attributes described in the [Toolbar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar-pattern.html#roles_states_properties).
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
-| `toolbar` |  | `div` | Indicates the container is a `toolbar`. The toolbar div is not focusable because it implements the practice of [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+| `toolbar` |  | `div` | Indicates the container is a `toolbar`. The toolbar div is not focusable because it implements the practice of [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-label="Text Formatting"` | `div` | Provides the toolbar with an accessible name of "Text Formatting". |
 |  | `aria-controls="IDREF"` | `div` | Set to a value that references the text area, indicating the toolbar controls the text area. |
-|  | `tabindex="-1"` | `button`, `div`, `input[type="checkbox"]`, `a` | Makes the toolbar item focusable but not part of the page `Tab` sequence. Applied to all toolbar items contained in the toolbar except for one that is included in the page `Tab` sequence. This approach to managing focus is described in the practice of [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
-|  | `tabindex="0"` | `button`, `div`, `input[type="checkbox"]`, `a` | Makes the toolbar item part of the page `Tab` sequence. Set on only one item contained in the toolbar. On page load, set on the first item in the toolbar. Moves with focus inside the toolbar so the most recently focused item is included in the page `Tab` sequence. This approach to managing focus is described in the practice of [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `button`, `div`, `input[type="checkbox"]`, `a` | Makes the toolbar item focusable but not part of the page `Tab` sequence. Applied to all toolbar items contained in the toolbar except for one that is included in the page `Tab` sequence. This approach to managing focus is described in the practice of [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="0"` | `button`, `div`, `input[type="checkbox"]`, `a` | Makes the toolbar item part of the page `Tab` sequence. Set on only one item contained in the toolbar. On page load, set on the first item in the toolbar. Moves with focus inside the toolbar so the most recently focused item is included in the page `Tab` sequence. This approach to managing focus is described in the practice of [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 
 ##### Toggle Buttons (Bold, Italic, Underline)
 
-The toggle buttons for choosing to apply **Bold**, *Italic*, and Underline styling implement the following ARIA attributes described in the [Button Pattern](../../button/button-pattern.html#roles_states_properties).
+The toggle buttons for choosing to apply **Bold**, *Italic*, and Underline styling implement the following ARIA attributes described in the [Button Pattern](https://www.w3.org/WAI/ARIA/apg/button/button-pattern.html#roles_states_properties).
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
@@ -226,7 +226,7 @@ The toggle buttons for choosing to apply **Bold**, *Italic*, and Underline styli
 
 ##### Radio Group (Text Alignment)
 
-The buttons for choosing left, center, or right text alignment are styled like toggle buttons. However, since pressing one toggles off another so that only one button in the group is in the pressed state, the toggles behave like radio buttons. Because ARIA is designed to inform assistive technologies about UI semantics and behavior, not styling, the alignment toggles implement the following ARIA attributes described in the [Radio Group Pattern](../../radio/radio-group-pattern.html#roles_states_properties).
+The buttons for choosing left, center, or right text alignment are styled like toggle buttons. However, since pressing one toggles off another so that only one button in the group is in the pressed state, the toggles behave like radio buttons. Because ARIA is designed to inform assistive technologies about UI semantics and behavior, not styling, the alignment toggles implement the following ARIA attributes described in the [Radio Group Pattern](https://www.w3.org/WAI/ARIA/apg/radio/radio-group-pattern.html#roles_states_properties).
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
@@ -239,7 +239,7 @@ The buttons for choosing left, center, or right text alignment are styled like t
 
 ##### Button (Cut, Copy, Paste)
 
-The buttons for cut, copy, and paste implement the following ARIA attributes described in the [Button Pattern](../../button/button-pattern.html#roles_states_properties). While they are HTML button elements, as described in the accessibility features section above, in order to remain focusable when disabled, they have `aria-disabled` instead of the HTML `disabled` attribute.
+The buttons for cut, copy, and paste implement the following ARIA attributes described in the [Button Pattern](https://www.w3.org/WAI/ARIA/apg/button/button-pattern.html#roles_states_properties). While they are HTML button elements, as described in the accessibility features section above, in order to remain focusable when disabled, they have `aria-disabled` instead of the HTML `disabled` attribute.
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
@@ -248,7 +248,7 @@ The buttons for cut, copy, and paste implement the following ARIA attributes des
 
 ##### Menu Button (Font Family)
 
-The menu button for opening the font family menu implements the following ARIA attributes described in the [Menu Button Pattern.](../../menu-button/menu-button-pattern.html#roles_states_properties)
+The menu button for opening the font family menu implements the following ARIA attributes described in the [Menu Button Pattern.](https://www.w3.org/WAI/ARIA/apg/menu-button/menu-button-pattern.html#roles_states_properties)
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
@@ -260,7 +260,7 @@ The menu button for opening the font family menu implements the following ARIA a
 
 ##### Menu (Font Family)
 
-The menu for choosing a font family implements the following ARIA attributes described in the [Menu and Menubar Pattern](../../menubar/menu-and-menubar-pattern.html#roles_states_properties).
+The menu for choosing a font family implements the following ARIA attributes described in the [Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/menubar/menu-and-menubar-pattern.html#roles_states_properties).
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
@@ -273,7 +273,7 @@ The menu for choosing a font family implements the following ARIA attributes des
 
 ##### Spin Button (Font Size)
 
-The spin button for changing font size implements the following ARIA attributes described in the [Spin Button Pattern](../../spinbutton/spinbutton-pattern.html#roles_states_properties).
+The spin button for changing font size implements the following ARIA attributes described in the [Spin Button Pattern](https://www.w3.org/WAI/ARIA/apg/spinbutton/spinbutton-pattern.html#roles_states_properties).
 
 | Role | Attribute | Element | Usage |
 | --- | --- | --- | --- |
@@ -286,14 +286,14 @@ The spin button for changing font size implements the following ARIA attributes 
 
 #### JavaScript and CSS Source Code
 
-- CSS: [toolbar.css](css/toolbar.css)
-- CSS: [menuButton.css](css/menuButton.css)
-- JavaScript: [FormatToolbar.js](js/FormatToolbar.js)
-- JavaScript: [FormatToolbarItem.js](js/FormatToolbarItem.js)
-- JavaScript: [FontMenuButton.js](js/FontMenuButton.js)
-- JavaScript: [FontMenu.js](js/FontMenu.js)
-- JavaScript: [FontMenuItem.js](js/FontMenuItem.js)
-- JavaScript: [SpinButton.js](js/SpinButton.js)
+- CSS: [toolbar.css](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/css/toolbar.css)
+- CSS: [menuButton.css](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/css/menuButton.css)
+- JavaScript: [FormatToolbar.js](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/js/FormatToolbar.js)
+- JavaScript: [FormatToolbarItem.js](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/js/FormatToolbarItem.js)
+- JavaScript: [FontMenuButton.js](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/js/FontMenuButton.js)
+- JavaScript: [FontMenu.js](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/js/FontMenu.js)
+- JavaScript: [FontMenuItem.js](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/js/FontMenuItem.js)
+- JavaScript: [SpinButton.js](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/js/SpinButton.js)
 
 #### HTML Source Code
 

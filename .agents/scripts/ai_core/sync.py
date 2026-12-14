@@ -223,4 +223,4 @@ def cmd_promote(args: argparse.Namespace) -> None:
     print("[*] Syncing registry.json and running verification in hub...")
     cmd_sync(argparse.Namespace(author=None))
     cmd_verify(argparse.Namespace(fix=False, run_core_hooks=False))
-    print("📝 Reminder (Rule 6): If this is a brand-new resource, update docs/agent-resources-catalog.md in ai-frontend-core.")
+    print("📝 Reminder (Rule 6): If this is a brand-new resource, update docs/reference/agent-resources-catalog.md in ai-frontend-core.")

@@ -196,5 +196,5 @@ Notes:
 
 ## Related
 
-- The phased plan that uses this pattern: `docs/cross-repo-sdd-plan.md` (phase 5).
+- The phased plan that uses this pattern: `spec/cross-repo-sdd/plan.md` (phase 5).
 - Least-privilege notes for `actions/create-github-app-token`: the action's README.

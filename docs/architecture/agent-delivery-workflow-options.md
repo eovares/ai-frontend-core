@@ -2,7 +2,7 @@
 
 What the hub already has for commit, test, lint, CI, pull request, review, merge and release work, what is missing, and which of it should be an agent. Written 2026-12-10. It applies to any repository that uses this hub.
 
-Rule it must respect: `AGENTS.md`, rule 11 (one pull request per repository, CI before merge, the owner merges, no required approval). See also [branch-protection-guide.md](./branch-protection-guide.md).
+Rule it must respect: `AGENTS.md`, rule 11 (one pull request per repository, CI before merge, the owner merges, no required approval). See also [branch-protection-guide.md](../guides/branch-protection-guide.md).
 
 ## 1. What already exists
 
@@ -57,7 +57,7 @@ Commit: keep `session-commit` as the default and `auto-commit` for runners; do n
 
 Merge and publish are never started by an agent on its own: both need the owner's request.
 
-Status: option B is **accepted** (2026-12-10, [ADR-0002](./adr/0002-skills-for-procedures-few-agents.md)). Steps 1 to 3 are built (skills `create-pull-request`, `local-ci`, `merge-pull-request`, in the `minimal` profile). Steps 4 to 6 are not.
+Status: option B is **accepted** (2026-12-10, [ADR-0002](../adr/0002-skills-for-procedures-few-agents.md)). Steps 1 to 3 are built (skills `create-pull-request`, `local-ci`, `merge-pull-request`, in the `minimal` profile). Steps 4 to 6 are not.
 
 ## 5. Decisions for the owner
 

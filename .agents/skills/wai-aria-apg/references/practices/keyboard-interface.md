@@ -19,7 +19,7 @@ This section covers:
 
 ARIA roles, states, and properties model accessibility behaviors and features shared among GUI components of popular desktop GUIs, including Microsoft Windows, macOS, and GNOME. Similarly, ARIA design patterns borrow user expectations and keyboard conventions from those platforms, consistently incorporating common conventions with the aim of facilitating easy learning and efficient operation of keyboard interfaces across the web.
 
-For a web page to be accessible, all interactive elements must be operable via the keyboard. In addition, consistent application of the common GUI keyboard interface conventions described in the [APG patterns](../../patterns/patterns.html) is important, especially for assistive technology users. Consider, for example, a screen reader user operating a tree. Just as familiar visual styling helps users discover how to expand a tree branch with a mouse, ARIA attributes give the tree the sound and feel of a tree in a desktop application. So, screen reader users will commonly expect that pressing the right arrow key will expand a collapsed node. Because the screen reader knows the element is a tree, it also has the ability to instruct a novice user how to operate it. Similarly, voice recognition software can implement commands for expanding and collapsing branches because it recognizes the element as a tree and can execute appropriate keyboard commands. All this is only possible if the tree implements the GUI keyboard conventions as described in the [Tree View Pattern](../../patterns/treeview/treeview-pattern.html).
+For a web page to be accessible, all interactive elements must be operable via the keyboard. In addition, consistent application of the common GUI keyboard interface conventions described in the [APG patterns](https://www.w3.org/WAI/ARIA/apg/patterns/patterns.html) is important, especially for assistive technology users. Consider, for example, a screen reader user operating a tree. Just as familiar visual styling helps users discover how to expand a tree branch with a mouse, ARIA attributes give the tree the sound and feel of a tree in a desktop application. So, screen reader users will commonly expect that pressing the right arrow key will expand a collapsed node. Because the screen reader knows the element is a tree, it also has the ability to instruct a novice user how to operate it. Similarly, voice recognition software can implement commands for expanding and collapsing branches because it recognizes the element as a tree and can execute appropriate keyboard commands. All this is only possible if the tree implements the GUI keyboard conventions as described in the [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-pattern.html).
 
 A primary keyboard navigation convention common across all platforms is that the `tab` and `shift` + `tab` keys move focus from one UI component to another while other keys, primarily the arrow keys, move focus inside of components that include multiple focusable elements. The path that the focus follows when pressing the `tab` key is known as the tab sequence or tab ring.
 
@@ -27,15 +27,15 @@ Common examples of UI components that contain multiple focusable elements are ra
 
 The ARIA specification refers to a discrete UI component that contains multiple focusable elements as a [composite](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#composite) widget. The process of controlling focus movement inside a composite is called managing focus. Following are some ARIA design patterns with example implementations that demonstrate focus management:
 
-- [Combobox](../../patterns/combobox/combobox-pattern.html)
-- [Grid](../../patterns/grid/grid-pattern.html)
-- [Listbox](../../patterns/listbox/listbox-pattern.html)
-- [Menu and Menubar](../../patterns/menubar/menu-and-menubar-pattern.html)
-- [Radio Group](../../patterns/radio/radio-group-pattern.html)
-- [Tabs](../../patterns/tabs/tabs-pattern.html)
-- [Toolbar](../../patterns/toolbar/toolbar-pattern.html)
-- [Treegrid](../../patterns/treegrid/treegrid-pattern.html)
-- [Tree View](../../patterns/treeview/treeview-pattern.html)
+- [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/combobox-pattern.html)
+- [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/grid-pattern.html)
+- [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/listbox-pattern.html)
+- [Menu and Menubar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menu-and-menubar-pattern.html)
+- [Radio Group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/radio-group-pattern.html)
+- [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-pattern.html)
+- [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/toolbar-pattern.html)
+- [Treegrid](https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/treegrid-pattern.html)
+- [Tree View](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-pattern.html)
 
 ## Discernible and Predictable Keyboard Focus
 
@@ -103,7 +103,7 @@ The values of the `tabindex` attribute have the following effects.
 
 ## Keyboard Navigation Inside Components
 
-As described in section [Fundamental Keyboard Navigation Conventions](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_generalnav), the tab sequence should include only one focusable element of a composite UI component. Once a composite contains focus, keys other than `Tab` and `Shift` + `Tab` enable the user to move focus among its focusable elements. Authors are free to choose which keys move focus inside of a composite, but they are strongly advised to use the same key bindings as similar components in common GUI operating systems as demonstrated in [APG Patterns](../../patterns/patterns.html).
+As described in section [Fundamental Keyboard Navigation Conventions](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_generalnav), the tab sequence should include only one focusable element of a composite UI component. Once a composite contains focus, keys other than `Tab` and `Shift` + `Tab` enable the user to move focus among its focusable elements. Authors are free to choose which keys move focus inside of a composite, but they are strongly advised to use the same key bindings as similar components in common GUI operating systems as demonstrated in [APG Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/patterns.html).
 
 The convention for where focus lands in a composite when it receives focus as a result of a `Tab` key event depends on the type of composite. It is typically one of the following.
 
@@ -155,21 +155,21 @@ This guidance focuses specifically on keyboard interaction. However, authors als
 
 ## Focusability of disabled controls
 
-Browsers remove HTML input elements with the `disabled` attribute from the tab sequence. However, there are some contexts where it is useful for an element to convey a disabled state while remaining focusable, especially inside of composite widgets. This can be accomplished by applying the state `aria-disabled="true"`. For example, as demonstrated in the [menu and menubar pattern](../../patterns/menubar/menu-and-menubar-pattern.html), disabled items are focusable when navigating through a menu with the arrow keys.
+Browsers remove HTML input elements with the `disabled` attribute from the tab sequence. However, there are some contexts where it is useful for an element to convey a disabled state while remaining focusable, especially inside of composite widgets. This can be accomplished by applying the state `aria-disabled="true"`. For example, as demonstrated in the [menu and menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menu-and-menubar-pattern.html), disabled items are focusable when navigating through a menu with the arrow keys.
 
 Removing focusability from disabled elements can offer users both advantages and disadvantages. Allowing keyboard users to skip disabled elements usually reduces the number of key presses required to complete a task. However, screen reader users are far less likely to discover disabled elements that are not focusable because moving focus is one of their primary methods of discovery.
 
 Authors are encouraged to adopt consistent pattern-based conventions for the focusability of disabled elements. The examples in this guide adopt the following conventions, which both reflect common practice and attempt to balance competing concerns.
 
 1. When users can reasonably infer the presence of a disabled element from nearby focusable elements, it is removed from the keyboard focus order using the HTML `disabled` attribute. For example:
-  - In the [“Scrollable Search Results” grid example](../../patterns/grid/examples/layout-grids.html#ex3_label), when the grid is showing the first page and the “Next” button receives focus, users can infer that the “Previous” button is disabled.
+  - In the [“Scrollable Search Results” grid example](https://www.w3.org/WAI/ARIA/apg/patterns/grid/examples/layout-grids.html#ex3_label), when the grid is showing the first page and the “Next” button receives focus, users can infer that the “Previous” button is disabled.
   - A toolbar with buttons for moving, removing, and adding items in a list includes buttons for "Up", "Down", "Add", and "Remove". The "Up" button is disabled and its focusability is removed when the first item in the list is selected. Given the presence of the "Down" button, discoverability of the "Up" button is not a concern.
 2. When a disabled element *does* need to remain discoverable, `aria-disabled="true"` is applied so that it will remain focusable. For example:
-  - The “Copy”, “Cut”, and “Paste” buttons in the [Toolbar](../../patterns/toolbar/examples/toolbar.html). The discoverability of these features relies on their focusability even when they are not immediately applicable (i.e., when no text is selected in the editor and/or when the clipboard is empty).
-  - Options in a [Listbox](../../patterns/listbox/listbox-pattern.html)
-  - Menu items in a [Menu or menu bar](../../patterns/menubar/menu-and-menubar-pattern.html)
-  - Tab elements in a set of [Tabs](../../patterns/tabs/tabs-pattern.html)
-  - Tree items in a [Tree View](../../patterns/treeview/treeview-pattern.html)
+  - The “Copy”, “Cut”, and “Paste” buttons in the [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar.html). The discoverability of these features relies on their focusability even when they are not immediately applicable (i.e., when no text is selected in the editor and/or when the clipboard is empty).
+  - Options in a [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/listbox-pattern.html)
+  - Menu items in a [Menu or menu bar](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/menu-and-menubar-pattern.html)
+  - Tab elements in a set of [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-pattern.html)
+  - Tree items in a [Tree View](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/treeview-pattern.html)
 
 One design technique for mitigating the impact of including disabled elements in the path of keyboard focus is employing appropriate keyboard shortcuts as described in [Keyboard Shortcuts](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#kbd_shortcuts).
 

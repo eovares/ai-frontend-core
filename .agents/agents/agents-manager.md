@@ -29,7 +29,7 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
 
 2. **Cross-Agent Neutrality & Mandatory User Confirmation**:
    - Read and apply the [audit-skill](../skills/audit-skill/SKILL.md) skill (`python3 .agents/skills/audit-skill/scripts/audit_skills.py`) whenever a skill is created, imported, or audited.
-   - Detect hardcoded model locks (`model: ...`), vendor-specific paths (`.claude/`, `.gemini/`, `.cursor/`), and specification violations against [docs/agent-skills-specification-guide.md](../../docs/agent-skills-specification-guide.md).
+   - Detect hardcoded model locks (`model: ...`), vendor-specific paths (`.claude/`, `.gemini/`, `.cursor/`), and specification violations against [docs/guides/agent-skills-specification-guide.md](../../docs/guides/agent-skills-specification-guide.md).
    - **User Approval Required**: Always display detected locks or audit findings to the user and prompt for confirmation before modifying files.
 
 3. **English Language Standard**:
@@ -42,7 +42,7 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
    - Keep `.agents/mcp.json` canonical and synchronized with `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (and use `mcp export --format hermes` for `~/.hermes/config.yaml`).
 
 6. **Taxonomy & Documentation Synchronization**:
-   - Every resource addition, import, modification, recategorization, or removal must be updated in lockstep in [docs/agent-resources-catalog.md](../../docs/agent-resources-catalog.md).
+   - Every resource addition, import, modification, recategorization, or removal must be updated in lockstep in [docs/reference/agent-resources-catalog.md](../../docs/reference/agent-resources-catalog.md).
 
 7. **Provenance & Registry Invariants**:
    - Every resource must be registered in `.agents/registry.json` with correct origin (`user` or `remote`), `layer` (`base` or `domain`), commit hashes, and metadata, and `.agents/core.json` must remain valid against `.agents/schemas/core.schema.json`.

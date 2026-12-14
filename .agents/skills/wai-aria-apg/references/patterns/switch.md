@@ -4,7 +4,7 @@
 
 ## About This Pattern
 
-A [switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/#switch) is an input widget that allows users to choose one of two values: on or off. Switches are similar to [checkboxes](../checkbox/checkbox-pattern.html) and [toggle buttons](../button/button-pattern.html), which can also serve as binary inputs. One difference, however, is that switches can only be used for binary input while checkboxes and toggle buttons allow implementations the option of supporting a third middle state. Checkboxes can be checked or not checked and can optionally also allow for a partially checked state. Toggle buttons can be pressed or not pressed and can optionally allow for a partially pressed state.
+A [switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/#switch) is an input widget that allows users to choose one of two values: on or off. Switches are similar to [checkboxes](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/checkbox-pattern.html) and [toggle buttons](https://www.w3.org/WAI/ARIA/apg/patterns/button/button-pattern.html), which can also serve as binary inputs. One difference, however, is that switches can only be used for binary input while checkboxes and toggle buttons allow implementations the option of supporting a third middle state. Checkboxes can be checked or not checked and can optionally also allow for a partially checked state. Toggle buttons can be pressed or not pressed and can optionally allow for a partially pressed state.
 
 Since switch, checkbox, and toggle button all offer binary input, they are often functionally interchangeable. Choose the role that best matches both the visual design and semantics of the user interface. For instance, there are some circumstances where the semantics of on or off would be easier for assistive technology users to understand than the semantics of checked or unchecked, and vice versa. Consider a widget for turning lights on or off. In this case, screen reader output of Lights switch on is more user friendly than Lights checkbox checked. However, if the same input were in a group of inputs labeled Which of the following must be included in your pre-takeoff procedures?, Lights checkbox checked would make more sense.
 
@@ -12,9 +12,9 @@ Since switch, checkbox, and toggle button all offer binary input, they are often
 
 ## Examples
 
-- [Switch Example](examples/switch.html): A switch based on a `div` element that turns a notification preference on and off.
-- [Switch Example Using HTML Button](examples/switch-button.html): A group of 2 switches based on HTML `button` elements that turn lights on and off.
-- [Switch Example Using HTML Checkbox Input](examples/switch-checkbox.html): A group of 2 switches based on HTML `input[type="checkbox"]` elements that turn accessibility preferences on and off.
+- [Switch Example](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch.html): A switch based on a `div` element that turns a notification preference on and off.
+- [Switch Example Using HTML Button](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-button.html): A group of 2 switches based on HTML `button` elements that turn lights on and off.
+- [Switch Example Using HTML Checkbox Input](https://www.w3.org/WAI/ARIA/apg/patterns/switch/examples/switch-checkbox.html): A group of 2 switches based on HTML `input[type="checkbox"]` elements that turn accessibility preferences on and off.
 
 ## Keyboard Interaction
 
@@ -46,12 +46,12 @@ Since switch, checkbox, and toggle button all offer binary input, they are often
 
 #### About This Example
 
-This example illustrates implementing the [Switch Pattern](../switch-pattern.html) with an HTML `button` as a switch element and using an `SVG` element to provide graphical rendering of switch states. It also demonstrates using the `group` role to present multiple switches in a labeled group.
+This example illustrates implementing the [Switch Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch-pattern.html) with an HTML `button` as a switch element and using an `SVG` element to provide graphical rendering of switch states. It also demonstrates using the `group` role to present multiple switches in a labeled group.
 
 Similar examples include:
 
-- [Switch Example](switch.html): A switch based on a `div` element that turns a notification preference on and off.
-- [Switch Example Using HTML Checkbox Input](switch-checkbox.html): A group of 2 switches based on HTML `input[type="checkbox"]` elements that turn accessibility preferences on and off.
+- [Switch Example](https://www.w3.org/WAI/ARIA/apg/patterns/switch/switch.html): A switch based on a `div` element that turns a notification preference on and off.
+- [Switch Example Using HTML Checkbox Input](https://www.w3.org/WAI/ARIA/apg/patterns/switch/switch-checkbox.html): A group of 2 switches based on HTML `input[type="checkbox"]` elements that turn accessibility preferences on and off.
 
 #### Example
 
@@ -95,12 +95,12 @@ Living Room Lights On Off Outdoor Lights On Off
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [switch-button.css](css/switch-button.css)
-- JavaScript: [switch-button.js](js/switch-button.js)
+- CSS: [switch-button.css](https://www.w3.org/WAI/ARIA/apg/patterns/switch/css/switch-button.css)
+- JavaScript: [switch-button.js](https://www.w3.org/WAI/ARIA/apg/patterns/switch/js/switch-button.js)
 
 #### HTML Source Code
 
@@ -116,12 +116,12 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example illustrates implementing the [Switch Pattern](../switch-pattern.html) with an HTML `input[type="checkbox"]` as the switch element and using CSS borders to provide graphical rendering of switch states. It also demonstrates using the HTML `fieldset` and `legend` elements to present multiple switches in a labeled group.
+This example illustrates implementing the [Switch Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch-pattern.html) with an HTML `input[type="checkbox"]` as the switch element and using CSS borders to provide graphical rendering of switch states. It also demonstrates using the HTML `fieldset` and `legend` elements to present multiple switches in a labeled group.
 
 Similar examples include:
 
-- [Switch Example](switch.html): A switch based on a `div` element that turns a notification preference on and off.
-- [Switch Example Using HTML Button](switch-button.html): A group of 2 switches based on HTML `button` elements that turn lights on and off.
+- [Switch Example](https://www.w3.org/WAI/ARIA/apg/patterns/switch/switch.html): A switch based on a `div` element that turns a notification preference on and off.
+- [Switch Example Using HTML Button](https://www.w3.org/WAI/ARIA/apg/patterns/switch/switch-button.html): A group of 2 switches based on HTML `button` elements that turn lights on and off.
 
 #### Example
 
@@ -157,8 +157,8 @@ Accessibility Preferences Reduced motion On Off Show captions On Off
 
 #### JavaScript and CSS Source Code
 
-- CSS: [switch-checkbox.css](css/switch-checkbox.css)
-- JavaScript: [switch-checkbox.js](js/switch-checkbox.js)
+- CSS: [switch-checkbox.css](https://www.w3.org/WAI/ARIA/apg/patterns/switch/css/switch-checkbox.css)
+- JavaScript: [switch-checkbox.js](https://www.w3.org/WAI/ARIA/apg/patterns/switch/js/switch-checkbox.js)
 
 #### HTML Source Code
 
@@ -174,12 +174,12 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example illustrates implementation of the [Switch Pattern](../switch-pattern.html) for a notification preferences control. It uses a `div` element for the switch and CSS borders to provide graphical rendering of switch states.
+This example illustrates implementation of the [Switch Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch-pattern.html) for a notification preferences control. It uses a `div` element for the switch and CSS borders to provide graphical rendering of switch states.
 
 Similar examples include:
 
-- [Switch Example Using HTML Button](switch-button.html): A group of 2 switches based on HTML `button` elements that turn lights on and off.
-- [Switch Example Using HTML Checkbox Input](switch-checkbox.html): A group of 2 switches based on HTML `input[type="checkbox"]` elements that turn accessibility preferences on and off.
+- [Switch Example Using HTML Button](https://www.w3.org/WAI/ARIA/apg/patterns/switch/switch-button.html): A group of 2 switches based on HTML `button` elements that turn lights on and off.
+- [Switch Example Using HTML Checkbox Input](https://www.w3.org/WAI/ARIA/apg/patterns/switch/switch-checkbox.html): A group of 2 switches based on HTML `input[type="checkbox"]` elements that turn accessibility preferences on and off.
 
 #### Example
 
@@ -217,12 +217,12 @@ Notifications OnOff
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [switch.css](css/switch.css)
-- JavaScript: [switch.js](js/switch.js)
+- CSS: [switch.css](https://www.w3.org/WAI/ARIA/apg/patterns/switch/css/switch.css)
+- JavaScript: [switch.js](https://www.w3.org/WAI/ARIA/apg/patterns/switch/js/switch.js)
 
 #### HTML Source Code
 

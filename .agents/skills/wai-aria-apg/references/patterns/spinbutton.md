@@ -12,7 +12,7 @@ If the range is large, a spinbutton may support changing the value in both small
 
 ## Example
 
-[Quantity Spin Button Example:](examples/quantity-spinbutton.html) A set of three spin buttons to collect the quantities of adults, children, and animals for a hotel reservation.
+[Quantity Spin Button Example:](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton.html) A set of three spin buttons to collect the quantities of adults, children, and animals for a hotel reservation.
 
 ## Keyboard Interaction
 
@@ -57,14 +57,14 @@ If the range is large, a spinbutton may support changing the value in both small
 
 ##### Deprecation Warning
 
-This pattern has been deprecated, and will be removed in a future version of the ARIA Authoring Practices. The [Quantity Spin Button](../../spinbutton/examples/quantity-spinbutton.html) should be used as an alternative to this pattern.
+This pattern has been deprecated, and will be removed in a future version of the ARIA Authoring Practices. The [Quantity Spin Button](https://www.w3.org/WAI/ARIA/apg/spinbutton/examples/quantity-spinbutton.html) should be used as an alternative to this pattern.
 
-The following example uses the [Spin Button Pattern](../spinbutton-pattern.html) to implement a date picker. It includes three spin buttons: one for setting the day, a second for month, and a third for year.
+The following example uses the [Spin Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton-pattern.html) to implement a date picker. It includes three spin buttons: one for setting the day, a second for month, and a third for year.
 
 Similar examples include:
 
-- [Toolbar Example](../../toolbar/examples/toolbar.html): A toolbar that contains a spin button for setting font size.
-- [Date Picker Dialog Example](../../dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
+- [Toolbar Example](https://www.w3.org/WAI/ARIA/apg/toolbar/examples/toolbar.html): A toolbar that contains a spin button for setting font size.
+- [Date Picker Dialog Example](https://www.w3.org/WAI/ARIA/apg/dialog-modal/examples/datepicker-dialog.html): Demonstrates a dialog containing a calendar grid for choosing a date.
 
 #### Example
 
@@ -101,7 +101,7 @@ July
 
 #### Keyboard Support
 
-The spin buttons provide the following keyboard support described in the [Spin Button Pattern](../spinbutton-pattern.html#keyboard_interaction).
+The spin buttons provide the following keyboard support described in the [Spin Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -130,10 +130,10 @@ The spin buttons provide the following keyboard support described in the [Spin B
 
 #### JavaScript and CSS Source Code
 
-- CSS: [datepicker-spinbuttons.css](css/datepicker-spinbuttons.css)
+- CSS: [datepicker-spinbuttons.css](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/css/datepicker-spinbuttons.css)
 - JavaScript:
-  - [datepicker-spinbuttons.js](js/datepicker-spinbuttons.js)
-  - [spinbutton-date.js](js/spinbutton-date.js)
+  - [datepicker-spinbuttons.js](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/js/datepicker-spinbuttons.js)
+  - [spinbutton-date.js](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/js/spinbutton-date.js)
 
 #### HTML Source Code
 
@@ -149,11 +149,11 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The following example uses the [Spin Button Pattern](../spinbutton-pattern.html) to implement three quantity inputs.
+The following example uses the [Spin Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton-pattern.html) to implement three quantity inputs.
 
 Similar examples include:
 
-- [Toolbar Example](../../toolbar/examples/toolbar.html): A toolbar that contains a spin button for setting font size.
+- [Toolbar Example](https://www.w3.org/WAI/ARIA/apg/toolbar/examples/toolbar.html): A toolbar that contains a spin button for setting font size.
 
 #### Example
 
@@ -186,7 +186,7 @@ Guests Adults − + Must be between 1 and 8 1 to 8 Kids − + Must be between 0 
 
 #### Keyboard Support
 
-The spin buttons provide the following keyboard support described in the [Spin Button Pattern](../spinbutton-pattern.html#keyboard_interaction).
+The spin buttons provide the following keyboard support described in the [Spin Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton-pattern.html#keyboard_interaction).
 
 | Key | Function |
 | --- | --- |
@@ -215,9 +215,9 @@ The spin buttons provide the following keyboard support described in the [Spin B
 
 #### JavaScript and CSS Source Code
 
-- CSS: [quantity-spinbutton.css](css/quantity-spinbutton.css)
+- CSS: [quantity-spinbutton.css](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/css/quantity-spinbutton.css)
 - JavaScript:
-  - [quantity-spinbutton.js](js/quantity-spinbutton.js)
+  - [quantity-spinbutton.js](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/js/quantity-spinbutton.js)
 
 #### HTML Source Code
 

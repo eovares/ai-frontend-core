@@ -12,10 +12,10 @@ Some users of touch-based assistive technologies may experience difficulty utili
 
 ## Examples
 
-- [Color Viewer Slider Example](examples/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
-- [Vertical Temperature Slider Example](examples/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
-- [Rating Slider Example](examples/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
-- [Media Seek Slider Example](examples/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
+- [Color Viewer Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
+- [Vertical Temperature Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
+- [Rating Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
+- [Media Seek Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
 
 ## Keyboard Interaction
 
@@ -57,14 +57,14 @@ Some users of touch-based assistive technologies may experience difficulty utili
 
 Some users of touch-based assistive technologies may experience difficulty utilizing widgets that implement this slider pattern because the gestures their assistive technology provides for operating sliders may not yet generate the necessary output. To change the slider value, touch-based assistive technologies need to respond to user gestures for increasing and decreasing the value by synthesizing key events. This is a new convention that may not be fully implemented by some assistive technologies. Authors should fully test slider widgets using assistive technologies on devices where touch is a primary input mechanism before considering incorporation into production systems.
 
-Following is an example of a color viewer that demonstrates the [Slider Pattern](../slider-pattern.html). Change the background of the color view box by adjusting the sliders for red, green, and blue values. The HEX and RGB values of the chosen color are displayed by the color view box.
+Following is an example of a color viewer that demonstrates the [Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-pattern.html). Change the background of the color view box by adjusting the sliders for red, green, and blue values. The HEX and RGB values of the chosen color are displayed by the color view box.
 
 Similar examples include:
 
-- [Vertical Temperature Slider Example](slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
-- [Rating Slider Example](slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
-- [Media Seek Slider Example](slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
-- [Horizontal Multi-Thumb Slider Example](../../slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
+- [Vertical Temperature Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
+- [Rating Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
+- [Media Seek Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
+- [Horizontal Multi-Thumb Slider Example](https://www.w3.org/WAI/ARIA/apg/slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
 
 #### Example
 
@@ -116,12 +116,12 @@ Color (HEX): Color (RGB):
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [slider-color-viewer.css](css/slider-color-viewer.css)
-- JavaScript: [slider-color-viewer.js](js/slider-color-viewer.js)
+- CSS: [slider-color-viewer.css](https://www.w3.org/WAI/ARIA/apg/patterns/slider/css/slider-color-viewer.css)
+- JavaScript: [slider-color-viewer.js](https://www.w3.org/WAI/ARIA/apg/patterns/slider/js/slider-color-viewer.js)
 
 #### HTML Source Code
 
@@ -141,15 +141,15 @@ To copy the following HTML code, please open it in CodePen.
 
 Some users of touch-based assistive technologies may experience difficulty utilizing widgets that implement this slider pattern because the gestures their assistive technology provides for operating sliders may not yet generate the necessary output. To change the slider value, touch-based assistive technologies need to respond to user gestures for increasing and decreasing the value by synthesizing key events. This is a new convention that may not be fully implemented by some assistive technologies. Authors should fully test slider widgets using assistive technologies on devices where touch is a primary input mechanism before considering incorporation into production systems.
 
-Following is an example of a rating input that demonstrates the [Slider Pattern](../slider-pattern.html). This rating widget employs a slider because it enables users to choose from ten rating values, which is a relatively large number of choices for users to navigate. For inputs with seven or fewer choices, another pattern that could be used is radio group as demonstrated by the [Rating Radio Group Example](../../radio/examples/radio-rating.html). However, when there are more than seven choices, other patterns provide additional keyboard commands that significantly increase efficiency for users who rely on keyboard navigation to perceive options and make a selection. These include [slider](../slider-pattern.html), [spin button](../../spinbutton/spinbutton-pattern.html), [combobox](../../combobox/combobox-pattern.html), and [listbox](../../listbox/listbox-pattern.html).
+Following is an example of a rating input that demonstrates the [Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-pattern.html). This rating widget employs a slider because it enables users to choose from ten rating values, which is a relatively large number of choices for users to navigate. For inputs with seven or fewer choices, another pattern that could be used is radio group as demonstrated by the [Rating Radio Group Example](https://www.w3.org/WAI/ARIA/apg/radio/examples/radio-rating.html). However, when there are more than seven choices, other patterns provide additional keyboard commands that significantly increase efficiency for users who rely on keyboard navigation to perceive options and make a selection. These include [slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider-pattern.html), [spin button](https://www.w3.org/WAI/ARIA/apg/spinbutton/spinbutton-pattern.html), [combobox](https://www.w3.org/WAI/ARIA/apg/combobox/combobox-pattern.html), and [listbox](https://www.w3.org/WAI/ARIA/apg/listbox/listbox-pattern.html).
 
 Similar examples include:
 
-- [Rating Radio Group Example](../../radio/examples/radio-rating.html): Radio group that provides input for a five star rating scale.
-- [Color Viewer Slider Example](slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
-- [Vertical Temperature Slider Example](slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
-- [Media Seek Slider Example](slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
-- [Horizontal Multi-Thumb Slider Example](../../slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
+- [Rating Radio Group Example](https://www.w3.org/WAI/ARIA/apg/radio/examples/radio-rating.html): Radio group that provides input for a five star rating scale.
+- [Color Viewer Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
+- [Vertical Temperature Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
+- [Media Seek Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
+- [Horizontal Multi-Thumb Slider Example](https://www.w3.org/WAI/ARIA/apg/slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
 
 #### Example
 
@@ -190,8 +190,8 @@ Rate your satisfaction with the service you received
 
 #### JavaScript and CSS Source Code
 
-- CSS: [slider-rating.css](css/slider-rating.css)
-- JavaScript: [slider-rating.js](js/slider-rating.js)
+- CSS: [slider-rating.css](https://www.w3.org/WAI/ARIA/apg/patterns/slider/css/slider-rating.css)
+- JavaScript: [slider-rating.js](https://www.w3.org/WAI/ARIA/apg/patterns/slider/js/slider-rating.js)
 
 #### HTML Source Code
 
@@ -211,14 +211,14 @@ To copy the following HTML code, please open it in CodePen.
 
 Some users of touch-based assistive technologies may experience difficulty utilizing widgets that implement this slider pattern because the gestures their assistive technology provides for operating sliders may not yet generate the necessary output. To change the slider value, touch-based assistive technologies need to respond to user gestures for increasing and decreasing the value by synthesizing key events. This is a new convention that may not be fully implemented by some assistive technologies. Authors should fully test slider widgets using assistive technologies on devices where touch is a primary input mechanism before considering incorporation into production systems.
 
-The following example of the [Slider Pattern](../slider-pattern.html) illustrates a seek control that could be used to move the current play position in an audio or video media player. The example demonstrates how to use `aria-valuetext` to provide assistive technology users with meaningful names for numeric values. In this case, the value of the control is the position in seconds. For example, if the play position were 4 minutes and 3 seconds from the start, the slider value is 243. If `aria-valuetext` were not used, assistive technology users would be told that the position is 243, which is significantly more difficult to comprehend than 4 minutes, 3 seconds. So, the code converts the slider value to a string that communicates the position in minutes and seconds and provides that value via `aria-valuetext`.
+The following example of the [Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-pattern.html) illustrates a seek control that could be used to move the current play position in an audio or video media player. The example demonstrates how to use `aria-valuetext` to provide assistive technology users with meaningful names for numeric values. In this case, the value of the control is the position in seconds. For example, if the play position were 4 minutes and 3 seconds from the start, the slider value is 243. If `aria-valuetext` were not used, assistive technology users would be told that the position is 243, which is significantly more difficult to comprehend than 4 minutes, 3 seconds. So, the code converts the slider value to a string that communicates the position in minutes and seconds and provides that value via `aria-valuetext`.
 
 Similar examples include:
 
-- [Color Viewer Slider Example](slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
-- [Vertical Temperature Slider Example](slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
-- [Rating Slider Example](slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
-- [Horizontal Multi-Thumb Slider Example](../../slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
+- [Color Viewer Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
+- [Vertical Temperature Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-temperature.html): Demonstrates using `aria-orientation` to specify vertical orientation and `aria-valuetext` to communicate unit of measure for a temperature input.
+- [Rating Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
+- [Horizontal Multi-Thumb Slider Example](https://www.w3.org/WAI/ARIA/apg/slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
 
 #### Example
 
@@ -260,12 +260,12 @@ Seek
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [slider-seek.css](css/slider-seek.css)
-- JavaScript: [slider-seek.js](js/slider-seek.js)
+- CSS: [slider-seek.css](https://www.w3.org/WAI/ARIA/apg/patterns/slider/css/slider-seek.css)
+- JavaScript: [slider-seek.js](https://www.w3.org/WAI/ARIA/apg/patterns/slider/js/slider-seek.js)
 
 #### HTML Source Code
 
@@ -285,14 +285,14 @@ To copy the following HTML code, please open it in CodePen.
 
 Some users of touch-based assistive technologies may experience difficulty utilizing widgets that implement this slider pattern because the gestures their assistive technology provides for operating sliders may not yet generate the necessary output. To change the slider value, touch-based assistive technologies need to respond to user gestures for increasing and decreasing the value by synthesizing key events. This is a new convention that may not be fully implemented by some assistive technologies. Authors should fully test slider widgets using assistive technologies on devices where touch is a primary input mechanism before considering incorporation into production systems.
 
-The following example is a vertically oriented temperature control that implements the [Slider Pattern](../slider-pattern.html). The slider illustrates use of `aria-orientation` to specify vertical orientation and use of `aria-valuetext` to convey unit of measure for numeric values to assistive technology users by appending degrees Celsius to the current value.
+The following example is a vertically oriented temperature control that implements the [Slider Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-pattern.html). The slider illustrates use of `aria-orientation` to specify vertical orientation and use of `aria-valuetext` to convey unit of measure for numeric values to assistive technology users by appending degrees Celsius to the current value.
 
 Similar examples include:
 
-- [Color Viewer Slider Example](slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
-- [Rating Slider Example](slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
-- [Media Seek Slider Example](slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
-- [Horizontal Multi-Thumb Slider Example](../../slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
+- [Color Viewer Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-color-viewer.html): Basic horizontal sliders that illustrate setting numeric values for a color picker.
+- [Rating Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-rating.html): Horizontal slider that demonstrates using `aria-valuetext` to make it easy for assistive technology users to understand the meaning of the current value chosen on a ten-point satisfaction scale.
+- [Media Seek Slider Example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/slider-seek.html): Horizontal slider that demonstrates using `aria-valuetext` to communicate current and maximum values of time in media to make the values easy to understand for assistive technology users by converting the total number of seconds to minutes and seconds.
+- [Horizontal Multi-Thumb Slider Example](https://www.w3.org/WAI/ARIA/apg/slider-multithumb/examples/slider-multithumb.html): Demonstrates using sliders with two thumbs to provide inputs for numeric ranges, such as for searching in a price range.
 
 #### Example
 
@@ -334,12 +334,12 @@ Temperature
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [slider-temperature.css](css/slider-temperature.css)
-- JavaScript: [slider-temperature.js](js/slider-temperature.js)
+- CSS: [slider-temperature.css](https://www.w3.org/WAI/ARIA/apg/patterns/slider/css/slider-temperature.css)
+- JavaScript: [slider-temperature.js](https://www.w3.org/WAI/ARIA/apg/patterns/slider/js/slider-temperature.js)
 
 #### HTML Source Code
 

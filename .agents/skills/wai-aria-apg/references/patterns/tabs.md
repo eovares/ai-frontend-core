@@ -21,8 +21,8 @@ When a tabbed interface is initialized, one tab panel is displayed and its assoc
 
 ## Examples
 
-- [Tabs With Automatic Activation](examples/tabs-automatic.html): A tabs widget where tabs are automatically activated and their panel is displayed when they receive focus.
-- [Tabs With Manual Activation](examples/tabs-manual.html): A tabs widget where users activate a tab and display its panel by pressing `Space` or `Enter`.
+- [Tabs With Automatic Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic.html): A tabs widget where tabs are automatically activated and their panel is displayed when they receive focus.
+- [Tabs With Manual Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual.html): A tabs widget where users activate a tab and display its panel by pressing `Space` or `Enter`.
 
 ## Keyboard Interaction
 
@@ -43,7 +43,7 @@ For the tab list:
 
 ### Note
 
-1. It is recommended that tabs activate automatically when they receive focus as long as their associated tab panels are displayed without noticeable latency. This typically requires tab panel content to be preloaded. Otherwise, automatic activation slows focus movement, which significantly hampers users' ability to navigate efficiently across the tab list. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+1. It is recommended that tabs activate automatically when they receive focus as long as their associated tab panels are displayed without noticeable latency. This typically requires tab panel content to be preloaded. Otherwise, automatic activation slows focus movement, which significantly hampers users' ability to navigate efficiently across the tab list. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 2. When a tab list has its [aria-orientation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/#aria-orientation) set to `vertical`:
   1. `Down Arrow` performs as `Right Arrow` is described above.
   2. `Up Arrow` performs as `Left Arrow` is described above.
@@ -74,14 +74,14 @@ For the tab list:
 
 This is an experimental implementation of the [draft specification of the aria-actions attribute](https://pr-preview.s3.amazonaws.com/w3c/aria/pull/1805.html#aria-actions). The `aria-actions` property enables an element to reference another interactive element that can be activated to perform an action on the referencing element. In this example, each tab element references a menu button that opens a menu of actions that apply to the referencing tab. The relationship provided by `aria-actions` enables an assistive technology to both communicate the availability of the action button and provide a command for activating the button while focus is on the tab.
 
-The below example demonstrates a tabs widget that implements the [Tabs Pattern](../tabs-pattern.html). In this example, a panel is displayed when users activate its tab with either `Space`, `Enter`, or a mouse click. So, for keyboard users, activating a tab requires two steps: 1) focus the tab, and 2) activate the tab. This two-step process is referred to as manual activation. Manual activation of tabs is recommended unless panels can be displayed instantly, i.e., all the panel content is present in the DOM. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+The below example demonstrates a tabs widget that implements the [Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs-pattern.html). In this example, a panel is displayed when users activate its tab with either `Space`, `Enter`, or a mouse click. So, for keyboard users, activating a tab requires two steps: 1) focus the tab, and 2) activate the tab. This two-step process is referred to as manual activation. Manual activation of tabs is recommended unless panels can be displayed instantly, i.e., all the panel content is present in the DOM. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 
 This example also demonstrates how to provide buttons that provide contextual actions for the tab. Each tab has an associated context actions menu button. The menu button is referenced by `aria-actions`, which enables it to be activated by an assistive technology user while focus is on the tab.
 
 Similar examples include:
 
-- [Example of Tabs with Manual Activation](tabs-manual.html): A tabs widget where users activate a tab and display its panel by pressing `Space` or `Enter`.
-- [Example of Tabs with Automatic Activation](tabs-automatic.html): A tabs widget where tabs are automatically activated and their panel is displayed when they receive focus.
+- [Example of Tabs with Manual Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-manual.html): A tabs widget where users activate a tab and display its panel by pressing `Space` or `Enter`.
+- [Example of Tabs with Automatic Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-automatic.html): A tabs widget where tabs are automatically activated and their panel is displayed when they receive focus.
 
 #### Experimental Example
 
@@ -148,7 +148,7 @@ The [goblin shark](https://en.wikipedia.org/wiki/Goblin_shark) (Mitsukurina owst
 
 ##### Menu Button
 
-Keyboard support for each `tab`’s associated menu button is documented in [Menu Button Pattern](../../menu-button/examples/menu-button-actions.html#kbd_label).
+Keyboard support for each `tab`’s associated menu button is documented in [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/menu-button/examples/menu-button-actions.html#kbd_label).
 
 #### Role, Property, State, and Tabindex Attributes
 
@@ -159,7 +159,7 @@ Keyboard support for each `tab`’s associated menu button is documented in [Men
 | `tab` |  | `button` | Indicates the element serves as a tab control. Provides a title for its associated `tabpanel`. |
 |  | `aria-selected="true"` | `button` | Indicates the tab control is activated and its associated panel is displayed. Set when a user activates a tab. Does not change when focus moves in the `tablist`. |
 |  | `aria-selected="false"` | `button` | Indicates the tab control is not active and its associated panel is **NOT** displayed. Set for all tab elements in the tab set except the active tab; the one associated with the currently displayed panel. |
-|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected (active) tab is in the page `Tab` sequence. Since an HTML `button` element is used for the tab, it is not necessary to set `tabindex="0"` on the selected (active) tab element. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected (active) tab is in the page `Tab` sequence. Since an HTML `button` element is used for the tab, it is not necessary to set `tabindex="0"` on the selected (active) tab element. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-controls="ID_REFERENCE"` | `button` | Refers to the `tabpanel` element associated with the tab. |
 |  | `aria-actions="ID_REFERENCE"` | `button` | Refers to the context actions menu `button` element associated with the tab. |
 | `tabpanel` |  | `div` | Indicates the element serves as a container for tab panel content. Is hidden unless its associated `tab` control is activated. |
@@ -167,9 +167,9 @@ Keyboard support for each `tab`’s associated menu button is documented in [Men
 
 #### JavaScript and CSS Source Code
 
-- CSS: [tabs-actions.css](css/tabs-actions.css)
-- JavaScript: [tabs-actions.js](js/tabs-actions.js)
-- JavaScript: [menu-button-actions.js](../../menu-button/examples/js/menu-button-actions.js)
+- CSS: [tabs-actions.css](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/css/tabs-actions.css)
+- JavaScript: [tabs-actions.js](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/js/tabs-actions.js)
+- JavaScript: [menu-button-actions.js](https://www.w3.org/WAI/ARIA/apg/menu-button/examples/js/menu-button-actions.js)
 
 #### HTML Source Code
 
@@ -185,11 +185,11 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-This example section demonstrates a tabs widget that implements the [Tabs Pattern](../tabs-pattern.html). In this example, a tab is automatically activated and its associated panel is displayed when the tab receives focus. It is recommended that authors consider implementing automatic activation of tabs **only in** circumstances where panels can be displayed instantly, i.e., all panel content is present in the DOM. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+This example section demonstrates a tabs widget that implements the [Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs-pattern.html). In this example, a tab is automatically activated and its associated panel is displayed when the tab receives focus. It is recommended that authors consider implementing automatic activation of tabs **only in** circumstances where panels can be displayed instantly, i.e., all panel content is present in the DOM. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 
 Similar examples include:
 
-- [Example of Tabs with Manual Activation](tabs-manual.html): A tabs widget where users activate a tab and display its panel by pressing `Space` or `Enter`.
+- [Example of Tabs with Manual Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-manual.html): A tabs widget where users activate a tab and display its panel by pressing `Space` or `Enter`.
 
 #### Example
 
@@ -233,7 +233,7 @@ Peter Erasmus Lange-Müller (1 December 1850 – 26 February 1926) was a Danish 
 | `tab` |  | `button` | Indicates the element serves as a tab control. When focused, it is automatically activated, causing its associated `tabpanel` to be displayed. Provides a label for its associated `tabpanel`. |
 |  | `aria-selected="true"` | `button` | Indicates the tab is selected and its associated tabpanel is displayed. Set when a tab receives focus. |
 |  | `aria-selected="false"` | `button` | Indicates the tab is not selected and its associated tabpanel is **NOT** displayed. Set for all tab elements in the tab set except the tab that is selected. |
-|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected tab is in the page `Tab` sequence. Since an HTML `button` element is used for the tab, it is not necessary to set `tabindex="0"` on the selected (active) tab element. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected tab is in the page `Tab` sequence. Since an HTML `button` element is used for the tab, it is not necessary to set `tabindex="0"` on the selected (active) tab element. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-controls="ID_REFERENCE"` | `button` | Refers to the element with `role=tabpanel` associated with the tab. |
 | `tabpanel` |  | `div` | Indicates the element serves as a container for tab panel content. Is hidden unless its associated `tab` control is activated. |
 |  | `aria-labelledby="ID_REFERENCE"` | `div` | Refers to the `tab` element that controls the panel. Provides an accessible name for the tab panel. |
@@ -241,8 +241,8 @@ Peter Erasmus Lange-Müller (1 December 1850 – 26 February 1926) was a Danish 
 
 #### JavaScript and CSS Source Code
 
-- CSS: [tabs.css](css/tabs.css)
-- JavaScript: [tabs-automatic.js](js/tabs-automatic.js)
+- CSS: [tabs.css](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/css/tabs.css)
+- JavaScript: [tabs-automatic.js](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/js/tabs-automatic.js)
 
 #### HTML Source Code
 
@@ -258,11 +258,11 @@ To copy the following HTML code, please open it in CodePen.
 
 #### About This Example
 
-The below example section demonstrates a tabs widget that implements the [Tabs Pattern](../tabs-pattern.html). In this example, a panel is displayed when users activate its tab with either `Space`, `Enter`, or a mouse click. So, for keyboard users, activating a tab requires two steps: 1) focus the tab, and 2) activate the tab. This two-step process is referred to as manual activation. Manual activation of tabs is recommended unless panels can be displayed instantly, i.e., all the panel content is present in the DOM. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
+The below example section demonstrates a tabs widget that implements the [Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs-pattern.html). In this example, a panel is displayed when users activate its tab with either `Space`, `Enter`, or a mouse click. So, for keyboard users, activating a tab requires two steps: 1) focus the tab, and 2) activate the tab. This two-step process is referred to as manual activation. Manual activation of tabs is recommended unless panels can be displayed instantly, i.e., all the panel content is present in the DOM. For additional guidance, see [Deciding When to Make Selection Automatically Follow Focus](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_selection_follows_focus).
 
 Similar examples include:
 
-- [Example of Tabs with Automatic Activation](tabs-automatic.html): A tabs widget where tabs are automatically activated and their panel is displayed when they receive focus.
+- [Example of Tabs with Automatic Activation](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/tabs-automatic.html): A tabs widget where tabs are automatically activated and their panel is displayed when they receive focus.
 
 #### Example
 
@@ -307,19 +307,19 @@ Maria Ahlefeldt Carl Andersen Ida da Fonseca Peter Müller
 | `tab` |  | `button` | Indicates the element serves as a tab control. Provides a title for its associated `tabpanel`. |
 |  | `aria-selected="true"` | `button` | Indicates the tab control is activated and its associated panel is displayed. Set when a user activates a tab. Does not change when focus moves in the `tablist`. |
 |  | `aria-selected="false"` | `button` | Indicates the tab control is not active and its associated panel is **NOT** displayed. Set for all tab elements in the tab set except the active tab; the one associated with the currently displayed panel. |
-|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected (active) tab is in the page `Tab` sequence. Since an HTML `button` element is used for the tab, it is not necessary to set `tabindex="0"` on the selected (active) tab element. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](../../../practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
+|  | `tabindex="-1"` | `button` | Removes the element from the page `Tab` sequence. Set when a tab is not selected so that only the selected (active) tab is in the page `Tab` sequence. Since an HTML `button` element is used for the tab, it is not necessary to set `tabindex="0"` on the selected (active) tab element. This approach to managing focus is described in the section on [Managing Focus Within Components Using a Roving tabindex](https://www.w3.org/WAI/ARIA/practices/keyboard-interface/keyboard-interface-practice.html#kbd_roving_tabindex). |
 |  | `aria-controls="ID_REFERENCE"` | `button` | Refers to the `tabpanel` element associated with the tab. |
 | `tabpanel` |  | `div` | Indicates the element serves as a container for tab panel content. Is hidden unless its associated `tab` control is activated. |
 |  | `aria-labelledby="ID_REFERENCE"` | `div` | Refers to the `tab` element that controls the panel. Provides an accessible name for the tab panel. |
 
 #### Assistive Technology Support
 
-[Learn how to interpret and use assistive technology support data](../../../about/at-support-tables/at-support-tables.html)
+[Learn how to interpret and use assistive technology support data](https://www.w3.org/WAI/ARIA/about/at-support-tables/at-support-tables.html)
 
 #### JavaScript and CSS Source Code
 
-- CSS: [tabs.css](css/tabs.css)
-- JavaScript: [tabs-manual.js](js/tabs-manual.js)
+- CSS: [tabs.css](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/css/tabs.css)
+- JavaScript: [tabs-manual.js](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/js/tabs-manual.js)
 
 #### HTML Source Code
 

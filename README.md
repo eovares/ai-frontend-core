@@ -3,7 +3,7 @@
 A private, canonical **AI Orchestration Hub & Multi-Project Injection Core** for universal AI coding assistants (**Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Codex / OpenAI**, **Gemini CLI**, **OpenCode**, **Qwen Code**, **Kimi Code CLI**, **Hermes Agent**, and **Grok via host adapters**), engineered for Frontend, Design Tokens (W3C DTCG), Web Components (Lit 3), Figma MCP, and Playwright QA workflows.
 
 > 🔒 **Zero-Leak IP Protection**: Inject your private `.agents/` skills, agents, instructions, hooks, and MCP configs into any public or private repository via the global **`ai-core`** CLI — invisible to Git via `.git/info/exclude` and guarded by an automated `pre-commit` IP-leak blocker.
-> 📖 See **[AI Frontend Core Guide](./docs/ai-frontend-core-guide.md)** for full multi-machine (`symlink` / `copy`) and bidirectional sync (`pull` / `promote`) workflows.
+> 📖 See **[AI Frontend Core Guide](./docs/guides/ai-frontend-core-guide.md)** for full multi-machine (`symlink` / `copy`) and bidirectional sync (`pull` / `promote`) workflows.
 
 ---
 
@@ -103,19 +103,19 @@ Instead of maintaining fragmented vendor rules (`.cursor/`, `.claude/`, `.gemini
 | :--- | :--- | :--- | :--- |
 | **Antigravity** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Reads `.agents/` & workspace MCP |
 | **Claude Code** | [`CLAUDE.md`](./CLAUDE.md) | Lightweight Shim | `.mcp.json` & `.claudeignore` |
-| **Cursor** | [`.cursorrules`](./.cursorrules) | Lightweight Shim | `.mcp.json` & `.cursorignore` |
-| **GitHub Copilot** | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Lightweight Shim | `.vscode/mcp.json` |
-| **Windsurf** (Cascade) | [`.windsurfrules`](./.windsurfrules) | Lightweight Shim | Standard workspace MCP |
+| **Cursor** | [`.cursorrules`](.cursorrules) | Lightweight Shim | `.mcp.json` & `.cursorignore` |
+| **GitHub Copilot** | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Lightweight Shim | `.vscode/mcp.json` |
+| **Windsurf** (Cascade) | [`.windsurfrules`](.windsurfrules) | Lightweight Shim | Standard workspace MCP |
 | **Codex / OpenAI** | [`AGENTS.md`](./AGENTS.md) | Native Standard | Direct consumption |
 | **Gemini CLI** | [`GEMINI.md`](./GEMINI.md) | Lightweight Shim | Reads `AGENTS.md` & `.agents/` |
 | **OpenCode** | [`AGENTS.md`](./AGENTS.md) + [`opencode.json`](./opencode.json) | Native + MCP Adapter | `opencode.json` (`mcp` schema) & `.agents/skills/` |
-| **Qwen Code** | [`QWEN.md`](./QWEN.md) | Lightweight Shim | [`.qwen/settings.json`](./.qwen/settings.json) (`httpUrl`) & [`.qwenignore`](./.qwenignore) |
+| **Qwen Code** | [`QWEN.md`](./QWEN.md) | Lightweight Shim | [`.qwen/settings.json`](.qwen/settings.json) (`httpUrl`) & [`.qwenignore`](.qwenignore) |
 | **Kimi Code CLI** | [`AGENTS.md`](./AGENTS.md) | Native Standard | `.agents/skills/` natively; configure MCP via `/mcp-config` |
 | **Hermes Agent** | [`AGENTS.md`](./AGENTS.md) | Native Standard | Export global `~/.hermes/config.yaml` via `mcp export --format hermes` |
 | **Grok (xAI)** | [`AGENTS.md`](./AGENTS.md) (via host) | Host-Adapter | No official standalone CLI config; route Grok models via OpenCode, Cursor, or Windsurf |
 
 ### 2. Autonomous MCP Tool Synchronization
-Model Context Protocol (MCP) servers are configured once in [`.agents/mcp.json`](./.agents/mcp.json). Running the syncer mirrors this configuration in lockstep to all client-specific adapters:
+Model Context Protocol (MCP) servers are configured once in [`.agents/mcp.json`](.agents/mcp.json). Running the syncer mirrors this configuration in lockstep to all client-specific adapters:
 * **VS Code & GitHub Copilot**: Synchronized into `.vscode/mcp.json`.
 * **Claude Code & Cursor**: Synchronized into `.mcp.json`.
 * **OpenCode**: Translated into `opencode.json` (`local`/`remote` schema).
@@ -128,7 +128,7 @@ python3 .agents/scripts/agents-manager.py mcp sync
 
 ### 3. Unified AI Context Exclusions (`aiignore`)
 Security credentials, build outputs, and large data dumps are excluded across all tools simultaneously:
-* **Canonical SSOT**: [`.agents/aiignore`](./.agents/aiignore)
+* **Canonical SSOT**: [`.agents/aiignore`](.agents/aiignore)
 * **Client Adapters**: Auto-synced to `.cursorignore`, `.claudeignore`, and `.qwenignore` via:
 ```bash
 python3 .agents/scripts/agents-manager.py ignore sync
@@ -136,7 +136,7 @@ python3 .agents/scripts/agents-manager.py ignore sync
 
 ### 4. Lightweight Workspace Profile Isolation
 Prevent extension bloat and CPU/RAM overhead by isolating project-specific extensions into dedicated VS Code profiles.
-* 📖 See **[VS Code Profiles Setup Guide](./docs/vscode-profiles.md)** for step-by-step instructions.
+* 📖 See **[VS Code Profiles Setup Guide](./docs/reference/vscode-profiles.md)** for step-by-step instructions.
 
 ---
 
@@ -194,7 +194,7 @@ ai-core detach
 
 The bundled utility `.agents/scripts/agents-manager.py` manages the entire lifecycle of agent resources across all 9 types (skills, agents, instructions, plugins, prompts, schemas, scripts, hooks, and MCP servers).
 
-> 📖 **Detailed Lifecycle Guide:** See the **[Agent Resources Lifecycle & Provenance Guide](./docs/agent-resources-lifecycle.md)** for architecture, schema specifications, and workflow examples.
+> 📖 **Detailed Lifecycle Guide:** See the **[Agent Resources Lifecycle & Provenance Guide](./docs/architecture/agent-resources-lifecycle.md)** for architecture, schema specifications, and workflow examples.
 
 ```bash
 # 🚀 Init: Initialize workspace context and project goals in AGENTS.md
@@ -252,4 +252,4 @@ python3 .agents/scripts/agents-manager.py info <name>
 
 ## License
 
-This project is licensed under the terms described in the [LICENSE](./LICENSE) file.
+This project is licensed under the terms described in the [LICENSE](./LICENSE.md) file.

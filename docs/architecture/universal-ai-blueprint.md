@@ -44,7 +44,7 @@ flowchart TD
 
 ### Core Governance Rules & SSOT Hierarchy (Ordered by Precedence)
 
-All AI assistants and contributors must strictly adhere to the 10 canonical governance rules defined in [AGENTS.md](../AGENTS.md), ordered by precedence:
+All AI assistants and contributors must strictly adhere to the 10 canonical governance rules defined in [AGENTS.md](../../AGENTS.md), ordered by precedence:
 
 | # | Rule | Scope / Domain | Key Description & Invariant |
 | :-: | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ All AI assistants and contributors must strictly adhere to the 10 canonical gove
 | **3** | **English for All AI Artifacts** | 🔤 Language Standard | All AI configurations, instructions, rules, prompts, and skills must be written strictly in English for optimal tokenization and instruction following across modern LLMs. |
 | **4** | **AI Exclusions & Security SSOT** | 🔒 Security & Privacy | `.agents/aiignore` is the canonical exclusion source, synchronized in lockstep with `.cursorignore`, `.claudeignore`, and `.qwenignore` to prevent leaking credentials or indexing lockfiles. |
 | **5** | **Agentic Mode MCP Synchronization** | 🔌 Tooling & Protocol | `.agents/mcp.json` is the canonical MCP SSOT, automatically synchronized to `.vscode/mcp.json`, `.mcp.json`, `opencode.json`, and `.qwen/settings.json` (plus `mcp export --format hermes` for Hermes Agent) without diverging tool configurations. |
-| **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Documentation | Whenever any agent resource is created, imported, modified, recategorized, or deleted, [docs/agent-resources-catalog.md](./agent-resources-catalog.md) must be updated immediately in lockstep. |
+| **6** | **Mandatory Documentation & Taxonomy Synchronization** | 📚 Living Documentation | Whenever any agent resource is created, imported, modified, recategorized, or deleted, [docs/reference/agent-resources-catalog.md](../reference/agent-resources-catalog.md) must be updated immediately in lockstep. |
 | **7** | **Provenance Tracking: User-Created Resources (`origin: "user"`)** | 🏷️ Local Provenance | All user-authored resources must be recorded in `.agents/registry.json` tracking author, creation timestamp, target path, and description. |
 | **8** | **Provenance Tracking: Remote Resources (`origin: "remote"`)** | 🔗 Remote Provenance | All external Git resources must be recorded in `.agents/registry.json` tracking upstream repository URL, subpath, pinned commit SHA, and installation path. |
 | **9** | **Canonical Automation Tooling & Specialized Agent** | ⚙️ Tooling & Operations | All resource discovery, MCP configuration, scaffolding, verification, and updates must be executed via `.agents/agents/agents-manager.md` and `.agents/scripts/agents-manager.py` (or `ai-core`). |
@@ -164,7 +164,7 @@ All agent resources must reside under `.agents/` (never vendor-specific folders)
 Guidelines for Claude Code.
 
 All architectural, code style, lifecycle, and component standards are defined in:
-👉 **[AGENTS.md](./AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 
 ## Claude Code Specific Notes
 
@@ -180,7 +180,7 @@ All architectural, code style, lifecycle, and component standards are defined in
 Instructions for Antigravity in this workspace.
 
 All architectural guidelines, lifecycle rules, and standards are centralized in:
-👉 **[AGENTS.md](./AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 
 ## Antigravity-Specific Notes
 
@@ -193,7 +193,7 @@ All architectural guidelines, lifecycle rules, and standards are centralized in:
 # GitHub Copilot Instructions
 
 All project standards, architectural rules, and code conventions are centralized in:
-👉 **[AGENTS.md](../AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 
 ## Core Rules for Copilot
 
@@ -220,7 +220,7 @@ In `.vscode/settings.json`, register the instruction file:
 Instructions for Cursor.
 
 All architectural guidelines, project rules, and conventions are centralized in:
-👉 [AGENTS.md](./AGENTS.md)
+👉 [AGENTS.md](../../AGENTS.md)
 
 ## Cursor-Specific Notes
 
@@ -236,7 +236,7 @@ All architectural guidelines, project rules, and conventions are centralized in:
 Instructions for Qwen Code in this workspace.
 
 All architectural guidelines, project rules, and conventions are centralized in:
-👉 **[AGENTS.md](./AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 
 ## Qwen Code-Specific Notes
 
@@ -406,27 +406,27 @@ cat << 'EOF' > CLAUDE.md
 # CLAUDE.md
 Guidelines for Claude Code.
 All standards and conventions are defined in:
-👉 **[AGENTS.md](./AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 EOF
 
 cat << 'EOF' > GEMINI.md
 # GEMINI.md
 Instructions for Antigravity.
 All standards and conventions are defined in:
-👉 **[AGENTS.md](./AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 EOF
 
 cat << 'EOF' > .github/copilot-instructions.md
 # GitHub Copilot Instructions
 All standards and conventions are defined in:
-👉 **[AGENTS.md](../AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 EOF
 
 cat << 'EOF' > .cursorrules
 # .cursorrules
 Instructions for Cursor.
 All standards and conventions are defined in:
-👉 **[AGENTS.md](./AGENTS.md)**
+👉 **[AGENTS.md](../../AGENTS.md)**
 EOF
 
 # 4. Create generic VS Code configuration

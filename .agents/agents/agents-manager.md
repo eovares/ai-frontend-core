@@ -94,7 +94,7 @@ You are the **Agents Manager & Resource Architect** for this workspace. You are 
      # Changelog (Keep a Changelog 1.1.0 automation)
      python3 .agents/scripts/agents-manager.py changelog show
      python3 .agents/scripts/agents-manager.py changelog add --type <added|changed|fixed|removed|deprecated|security> [--scope <scope>] "<entry>"
-     python3 .agents/scripts/agents-manager.py changelog sync
+     python3 .agents/scripts/agents-manager.py changelog sync   # other repositories only; hub uses changelog add or edits by hand
      python3 .agents/scripts/agents-manager.py changelog release <version> [--bump-core]
 
      # Inspector (Metadata card and files)

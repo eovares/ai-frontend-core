@@ -18,7 +18,7 @@ UNCLOSED_HTML_COMMENT_RE = re.compile(r"<!--.*$", re.DOTALL)
 def _extract_fields(body: str, field_name: str) -> list[str]:
     """Extract all values of a markdown field like 'Track: ...' or '- **Track**: ...'."""
     pattern = re.compile(
-        rf"^\s*(?:[-*]\s*)?(?:\*\*)?{re.escape(field_name)}(?:\*\*)?\s*:\s*(.*)$",
+        rf"^\s*(?:[-*]\s*)?(?:\*\*)?{re.escape(field_name)}(?:\*\*)?\s*:[ \t]*(.*)$",
         re.IGNORECASE | re.MULTILINE,
     )
     values: list[str] = []

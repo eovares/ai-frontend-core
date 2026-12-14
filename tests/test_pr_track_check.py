@@ -92,6 +92,19 @@ class TestPrTrackCheck(unittest.TestCase):
         warnings = mod.validate_pr_body(body)
         self.assertTrue(any("Multiple Track" in w for w in warnings))
 
+    def test_empty_spec_followed_by_heading_warns(self):
+        mod = load_module()
+        body = "Track: SDD lite\nSpec:\n\n## Checklist\n- [x] Done"
+        warnings = mod.validate_pr_body(body)
+        self.assertTrue(any("Missing Spec link" in w for w in warnings))
+
+    def test_empty_track_followed_by_spec_warns_missing_track(self):
+        mod = load_module()
+        body = "Track:\nSpec: spec/agents-governance/spec.md"
+        warnings = mod.validate_pr_body(body)
+        self.assertTrue(any("Missing Track" in w for w in warnings))
+        self.assertFalse(any("Invalid Track" in w for w in warnings))
+
 
 if __name__ == "__main__":
     unittest.main()

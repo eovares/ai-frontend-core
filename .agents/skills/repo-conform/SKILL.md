@@ -12,7 +12,7 @@ Safely conform an existing repository to `ai-frontend-core` governance rules acr
 
 ## Workflow
 
-1. **Worktree check**: Detect active worktrees (`git worktree list`, `ORCA_*`) and warn before doing anything. Never touch another worktree's folder.
+1. **Worktree check**: Detect active worktrees (`git worktree list`, `ORCA_*`) and warn before doing anything (passing `-y`/`--yes` accepts active worktree warnings without pausing). Never touch another worktree's folder.
 2. **Report mode (`ai-core conform --report`)**: Analyze without making changes and write a report to `.agents/context/conform/report-<date>.md` with proposed destinations and alternatives.
 3. **Approval**: Obtain per-file or per-area approval before executing.
 4. **Execute (`ai-core conform --execute`)**:

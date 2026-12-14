@@ -422,6 +422,33 @@ def conform_repo(
             "context_audit": ctx_audit,
         }
 
+    if _is_git_repo(target):
+        status_res = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=target,
+            env=_clean_git_env(),
+            capture_output=True,
+            text=True,
+        )
+        dirty_lines = [line for line in status_res.stdout.splitlines() if line.strip()]
+        if dirty_lines:
+            print("[ERROR] Working tree is dirty. Commit or stash changes before running conform --execute:")
+            for dl in dirty_lines:
+                print(f"  {dl}")
+            return {
+                "executed": False,
+                "aborted_reason": "dirty_working_tree",
+                "dirty_paths": [dl[3:] if len(dl) > 3 else dl for dl in dirty_lines],
+                "worktree_warnings": worktree_warnings,
+                "proposals": proposals,
+                "report_markdown": report_markdown,
+                "context_audit": ctx_audit,
+            }
+
+    pre_existing_broken = {
+        (bl["file"], bl["link"]) for bl in _check_broken_links(target)
+    }
+
     conform_dir.mkdir(parents=True, exist_ok=True)
     report_path.write_text(report_markdown, encoding="utf-8")
 
@@ -517,7 +544,11 @@ def conform_repo(
         link_rewrites.extend(_rewrite_markdown_links(target, src_rel, dst_rel))
         _write_undo_manifest(undo_path, undo_data)
 
-    broken_links = _check_broken_links(target)
+    all_broken_links = _check_broken_links(target)
+    broken_links = [
+        bl for bl in all_broken_links
+        if (bl["file"], bl["link"]) not in pre_existing_broken
+    ]
     if broken_links:
         for bl in broken_links:
             print(f"[ERROR] Broken link in {bl['file']}: {bl['link']}")
@@ -529,7 +560,8 @@ def conform_repo(
             if m["destination"] not in touched_paths:
                 touched_paths.append(m["destination"])
             if m["source"] not in touched_paths:
-                touched_paths.append(m["source"])
+                if m.get("tracked") == "True" or (target / m["source"]).exists():
+                    touched_paths.append(m["source"])
         for lr in link_rewrites:
             if lr["file"] not in touched_paths:
                 touched_paths.append(lr["file"])

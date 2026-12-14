@@ -244,8 +244,8 @@ class TestIssues81To83RepoConform(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)
             _init_git_repo(target)
-            (target / "README.md").write_text("See [missing](./does-not-exist.md).\n", encoding="utf-8")
-            (target / "GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            (target / "README.md").write_text("# Root\n", encoding="utf-8")
+            (target / "GUIDE.md").write_text("See [README](./README.md).\n", encoding="utf-8")
             old_ts = time.time() - (48 * 3600)
             os.utime(target / "GUIDE.md", (old_ts, old_ts))
 
@@ -253,6 +253,63 @@ class TestIssues81To83RepoConform(unittest.TestCase):
             self.assertTrue(res["executed"])
             self.assertTrue(res["broken_links"])
             self.assertFalse(res["committed"])
+
+    def test_untracked_context_file_commits(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            ctx = target / ".agents" / "context"
+            ctx.mkdir(parents=True)
+            (ctx / "README.md").write_text("# Context Index\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+
+            unindexed = ctx / "unindexed-topic.md"
+            unindexed.write_text("# Old Topic\n", encoding="utf-8")
+            old_ts = time.time() - 48 * 3600
+            os.utime(unindexed, (old_ts, old_ts))
+
+            res = conform_repo(target, execute=True, approve_all=True)
+            self.assertTrue(res["executed"])
+            self.assertTrue(res["committed"])
+            self.assertFalse(unindexed.exists())
+
+    def test_dirty_working_tree_aborts_before_checkout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "README.md").write_text("See [Guide](./GUIDE.md).\n", encoding="utf-8")
+            (target / "GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+
+            old_ts = time.time() - 48 * 3600
+            os.utime(target / "GUIDE.md", (old_ts, old_ts))
+
+            # Unrelated uncommitted edit in README.md
+            (target / "README.md").write_text("See [Guide](./GUIDE.md).\nUnrelated edit.\n", encoding="utf-8")
+
+            res = conform_repo(target, execute=True, approve_all=True)
+            self.assertFalse(res["executed"])
+            self.assertEqual(res.get("aborted_reason"), "dirty_working_tree")
+            self.assertIn("README.md", res.get("dirty_paths", []))
+
+    def test_pre_existing_broken_link_still_commits(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "README.md").write_text("Broken [Missing](./does-not-exist.md).\n", encoding="utf-8")
+            (target / "GUIDE.md").write_text("# Guide\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=target, env=_clean_git_env(), check=True, capture_output=True)
+
+            old_ts = time.time() - 48 * 3600
+            os.utime(target / "GUIDE.md", (old_ts, old_ts))
+
+            res = conform_repo(target, execute=True, approve_all=True)
+            self.assertTrue(res["executed"])
+            self.assertEqual(res["broken_links"], [])
+            self.assertTrue(res["committed"])
 
 
 if __name__ == "__main__":

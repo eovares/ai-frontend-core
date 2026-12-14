@@ -24,8 +24,9 @@ jobs:
           fetch-depth: 0
 
       - name: Check for Changeset File
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          BASE_REF="${{ github.base_ref }}"
           CHANGED=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- '.changeset/*.md' ':!.changeset/README.md')
           if [ -z "$CHANGED" ]; then
             echo "::warning title=Missing changeset::No changeset file found in .changeset/. Add one if this PR should trigger a version bump."

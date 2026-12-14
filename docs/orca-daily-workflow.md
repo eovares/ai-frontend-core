@@ -86,6 +86,27 @@ orca worktree create --repo name:<repo> --name issue-<N> --issue <N> --base-bran
 
 Run tasks in parallel only when they do not touch the same files. Two at once is a reasonable limit.
 
+### Order of work and sub-issues
+
+Nothing moves to the next task by itself: each one starts when the owner asks for it or picks a button.
+
+| Run | When |
+|---|---|
+| In parallel | The tasks do not share files and neither needs the other's result |
+| One after another | They share files, or one needs the other. Start the next one after the first is **merged**, because it branches from `origin/main` |
+
+For work that is too large for one pull request:
+
+1. The parent Issue describes the whole feature. If it needs a spec, merge the spec first.
+2. Split it into [sub-issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues), one per repository or independent part. In each one, write which sub-issues it depends on.
+3. Add `accepted` only to the sub-issues that can start now.
+4. Each sub-issue follows the cycle in section 3, with its own worktree and pull request.
+5. Close the parent after every sub-issue is merged.
+
+Example: the tokens go first in `design-tokens`, then the component that uses them in `design-system-web-components`. Two components that share no files can run at the same time.
+
+This sub-issue routine has not been run yet.
+
 ## 5. Handoffs between bots
 
 When a bot finishes its step, it offers the next one as a **Needs you** item with buttons. Nothing is sent until you pick the option.

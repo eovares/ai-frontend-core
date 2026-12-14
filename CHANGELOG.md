@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- Documented the order of work with Orca bots: parallel or one after another, and sub-issues.
 - Orca bots offer the next step with buttons and send it into a new chat of another bot only after the owner picks it.
 - Design System project: added the In Review status, turned off Auto-close issue and linked both repositories.
 - Documented how to open a chat with an Orca bot in the daily workflow guide.

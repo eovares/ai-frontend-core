@@ -53,6 +53,17 @@
       "updated_at": "2026-12-10T23:50:00+00:00",
       "description": "Read-only PR reviewer (ADR-0002): reports findings, never edits, approves, comments or merges"
     },
+    "bot-fix-engineer": {
+      "name": "bot-fix-engineer",
+      "type": "agent",
+      "layer": "base",
+      "origin": "user",
+      "author": "Edward Ovares",
+      "target_path": ".agents/agents/bot-fix-engineer.md",
+      "created_at": "2026-12-13T00:00:00+00:00",
+      "updated_at": "2026-12-13T00:00:00+00:00",
+      "description": "Orca bot role: fixes review findings, failed checks and accepted bugs; never merges or approves"
+    },
     "bot-product-owner": {
       "name": "bot-product-owner",
       "type": "agent",

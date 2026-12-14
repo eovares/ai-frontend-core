@@ -92,13 +92,15 @@ Settings of the Orca bots as of 2026-12-13. Role definitions are in `.agents/age
 | Bot Design Systems Engineer | Antigravity, Gemini 4 Hydrogen | Low | `design-tokens` | Active |
 | Bot UI Engineer | Antigravity, Gemini 4 Hydrogen | Low | `design-system-web-components` | Active |
 | Bot AI Tooling Engineer | Antigravity, Gemini 4 Hydrogen | Low | `ai-frontend-core` | Active |
+| Bot Fix Engineer | Antigravity | Medium | None (standalone) | Active |
 | Bot Analyst | Claude Code, Haiku 5.5 | Medium | `design-tokens` | Paused |
 | Bot Tech Writer | Claude Code, Haiku 5.5 | Low | `design-tokens` | Paused |
 
-The Product Owner, Reviewer, Analyst and Tech Writer cover `design-tokens`, `design-system-web-components` and `ai-frontend-core`. The three engineer bots run Memory upkeep every 7 days.
+The Product Owner, Reviewer, Analyst and Tech Writer cover `design-tokens`, `design-system-web-components` and `ai-frontend-core`. The four engineer bots, including the Fix Engineer, run Memory upkeep every 7 days.
 
-All bots use **Approve for me** permissions, which the app describes as "Reviews approval requests for you", and have **Look around** off. Do not use **Full access**: the `main` ruleset requires a pull request and CI but no approval, so a bot's instructions are what stop it from merging. Set permissions in **Settings > Bots**, choose the bot, then **Permissions**.
+All bots use **Approve for me** permissions, which the app describes as "Reviews approval requests for you", and have **Look around** off. Do not use **Full access**: the `main` ruleset requires a pull request and CI but no approval, so a bot's instructions are what stop it from merging. The Reviewer merges, and the Product Owner adds `accepted`, only after the owner picks that button ([daily workflow](orca-daily-workflow.md#buttons-that-act-for-you)). Set permissions in **Settings > Bots**, choose the bot, then **Permissions**.
 
+- The Fix Engineer is standalone, not bound to a project, because it works in all three repositories.
 - The engineers write code with Gemini and the reviewer checks it with Claude, so one model does not review its own work.
 - After changing a bot's agent, check the effort in the chat bar. Switching to Antigravity set it to High.
 - Start a new chat for each task. Haiku 5.5 costs five times more on prompts over 100,000 tokens ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
@@ -112,9 +114,10 @@ All bots use **Approve for me** permissions, which the app describes as "Reviews
 | Analysis and specs | Analyst (paused) | Claude |
 | Code implementation | Design Systems Engineer, UI Engineer and AI Tooling Engineer | Antigravity |
 | Pull request review | Reviewer | Claude |
+| Fixes: findings, failed checks, conflicts and accepted bugs | Fix Engineer | Antigravity |
 | Documentation | Tech Writer (paused) | Claude |
 
-The flow is: **Claude plans → Gemini implements → Claude reviews → the owner merges**. Which changes need a spec first is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md).
+The flow is: **Claude plans → Gemini implements → Claude reviews → Gemini fixes → the owner approves the merge**. Which changes need a spec first is defined in [`sdd-spec-tracks.md`](sdd-spec-tracks.md).
 
 ## 9. App settings
 

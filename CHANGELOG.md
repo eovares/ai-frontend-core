@@ -90,6 +90,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 - **docs**: Branch protection guide (docs/branch-protection-guide.md): settings for main with one owner, required CI, no required approval
 - **docs**: Delivery workflow agents: inventory, gaps, options and recommendation (docs/agent-delivery-workflow-options.md)
 - **skills**: create-pull-request, local-ci and merge-pull-request in the minimal profile
+- **release**: Add private Changesets config, package.json version SSOT, sync-version.py, and .changeset/*.md naming exceptions
 
 ### Changed
 - **skills**: `internal-dev-workbench` no longer names a specific assistant, so the audit reports no warning.

@@ -376,6 +376,7 @@ Every resource is tracked in the provenance registry [`.agents/registry.json`](.
 | **Script** | `ai_core` | `.agents/scripts/ai_core/` | Modular stdlib Python package (`config`, `manifest`, `registry`, `mcp`, `ignore`, `verify`, `discover`, `doctor`, `attach`, `sync`, `cli`) powering the core orchestration engine. |
 | **Script** | `ai-core` | `.agents/scripts/ai-core` | Global `PATH` CLI launcher for `ai-frontend-core` resolving `AI_CORE_HOME` or `~/.config/ai-core/config.json` while preserving target repository `cwd`. |
 | **Script** | `bootstrap-core.sh` | `.agents/scripts/bootstrap-core.sh` | Multi-machine and remote-agent bootstrapper that clones/updates the private core hub, installs `ai-core`, and optionally attaches to a target repository. |
+| **Script** | `sync-version.py` | `.agents/scripts/sync-version.py` | Syncs `package.json` version into `.agents/core.json` and moves `[Unreleased]` entries in `CHANGELOG.md` under the new version. |
 
 #### 5.3. Provenance Schemas, Injection Profiles & Resource Registry
 | Type | Resource / File | Location | Specialization & Functional Description |

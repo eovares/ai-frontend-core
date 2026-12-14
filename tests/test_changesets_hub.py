@@ -1,0 +1,92 @@
+"""Tests for hub private Changesets configuration and version sync (Issue #70)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestChangesetsHubConfig(unittest.TestCase):
+    def test_package_json_is_private_and_matches_core_json(self) -> None:
+        pkg_path = ROOT / "package.json"
+        self.assertTrue(pkg_path.exists(), "package.json must exist at repo root")
+        pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+        self.assertTrue(pkg.get("private"), "package.json must be private: true")
+        self.assertIn("version", pkg)
+
+        core = json.loads((ROOT / ".agents" / "core.json").read_text(encoding="utf-8"))
+        self.assertEqual(pkg["version"], core["version"])
+
+    def test_changeset_config_is_private_and_no_changelog(self) -> None:
+        cfg_path = ROOT / ".changeset" / "config.json"
+        self.assertTrue(cfg_path.exists(), ".changeset/config.json must exist")
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        self.assertIs(cfg.get("changelog"), False)
+        self.assertEqual(
+            cfg.get("privatePackages"),
+            {"version": True, "tag": True},
+        )
+        self.assertFalse((ROOT / ".changeset" / "pre.json").exists())
+
+    def test_sync_version_script_updates_core_and_changelog(self) -> None:
+        script_path = ROOT / ".agents" / "scripts" / "sync-version.py"
+        self.assertTrue(script_path.exists(), "sync-version.py must exist")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / ".agents").mkdir()
+            (tmp_root / "package.json").write_text(
+                json.dumps({"name": "ai-frontend-core", "version": "1.2.3", "private": True}),
+                encoding="utf-8",
+            )
+            (tmp_root / ".agents" / "core.json").write_text(
+                json.dumps({"name": "frontend", "version": "1.0.0"}),
+                encoding="utf-8",
+            )
+            (tmp_root / "CHANGELOG.md").write_text(
+                "# Changelog\n\n## [Unreleased]\n\n### Added\n\n- Test entry.\n",
+                encoding="utf-8",
+            )
+
+            result = subprocess.run(
+                [sys.executable, str(script_path), "--root", str(tmp_root)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, msg=result.stderr or result.stdout)
+
+            updated_core = json.loads(
+                (tmp_root / ".agents" / "core.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(updated_core["version"], "1.2.3")
+
+            updated_changelog = (tmp_root / "CHANGELOG.md").read_text(encoding="utf-8")
+            self.assertIn("## [1.2.3]", updated_changelog)
+            self.assertIn("- Test entry.", updated_changelog)
+
+    def test_check_document_locations_allows_changeset_markdown(self) -> None:
+        sys.path.insert(0, str(ROOT / ".agents" / "scripts"))
+        import importlib
+
+        cdl = importlib.import_module("check-document-locations")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / ".changeset").mkdir()
+            original = cdl.tracked_files
+            cdl.tracked_files = lambda _root: [".changeset/funny-foxes-jump.md", ".changeset/README.md"]
+            try:
+                self.assertEqual(cdl.problems(tmp_root), [])
+            finally:
+                cdl.tracked_files = original
+
+
+if __name__ == "__main__":
+    unittest.main()

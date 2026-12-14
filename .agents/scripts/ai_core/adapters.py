@@ -23,7 +23,7 @@ def render_adapter(adapter: Dict[str, Any]) -> str:
     verified = adapter.get("verified", True)
 
     lines = [
-        "<!-- DO NOT EDIT: Generated from the canonical adapter template. -->",
+        "<!-- DO NOT EDIT: Canonical adapter forwarder; verified against the template in .agents/scripts/ai_core/adapters.py. -->",
         f"# {tool}",
         "",
         f"All project rules, architecture, and workflows for {tool} live in `AGENTS.md`.",

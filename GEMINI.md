@@ -1,4 +1,4 @@
-<!-- DO NOT EDIT: Generated from the canonical adapter template. -->
+<!-- DO NOT EDIT: Canonical adapter forwarder; verified against the template in .agents/scripts/ai_core/adapters.py. -->
 # Antigravity
 
 All project rules, architecture, and workflows for Antigravity live in `AGENTS.md`.

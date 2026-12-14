@@ -154,7 +154,7 @@ Each attached repository has a versioned `PROJECT.md` at its root (allowed root 
 
 ### Local Context & File Levels
 
-- **`.agents/context/`**: Local memory shared by all tools—`README.md` (index, always read), `environment.md`, `handoff.md` (read at start, updated at close), one folder or kebab-case file per topic, and `archive/` (not read). Holds no secrets, no decisions (those go to `docs/adr/`), and no project knowledge (that goes to `PROJECT.md`).
+- **`.agents/context/`**: Local memory shared by all tools—`README.md` (index, always read), `environment.md`, `handoff.md` (read at start, updated at close), one folder or kebab-case file per topic, and `archive/` (not read; these files are created in T5). Holds no secrets, no decisions (those go to `docs/adr/`), and no project knowledge (that goes to `PROJECT.md`).
 - **Topic lifecycle**: Each topic has a header with `status`, `created`, `tool`, and `promote-to`. A closed topic moves whole to `archive/<yyyy-mm>/`.
 - **File levels**: Session scratch goes in a temporary folder; work in progress goes in `.agents/context/`; permanent work goes in `spec/<feature>/`, `docs/adr/`, or `docs/`. Never write outside the project unless the user asks.
 

@@ -79,6 +79,28 @@ class TestGovernanceT1(unittest.TestCase):
             claude_results = [r for r in results if "CLAUDE.md" in r[2]]
             self.assertTrue(any(r[0] in ("WARN", "FAIL") for r in claude_results))
 
+    def test_governance_json_matches_schema(self):
+        gov = json.loads((REPO_ROOT / ".agents" / "governance.json").read_text(encoding="utf-8"))
+        schema = json.loads(
+            (REPO_ROOT / ".agents" / "schemas" / "governance.schema.json").read_text(encoding="utf-8")
+        )
+        for req in schema.get("required", []):
+            self.assertIn(req, gov, f"governance.json missing required key: {req}")
+        self.assertIsInstance(gov["folders"], list)
+        self.assertIsInstance(gov["adapters"], list)
+        self.assertIsInstance(gov["tools"], list)
+        self.assertIsInstance(gov["documentTypes"], dict)
+        for adapter in gov["adapters"]:
+            for req in ("tool", "path", "verified"):
+                self.assertIn(req, adapter)
+            self.assertIsInstance(adapter["verified"], bool)
+        try:
+            import jsonschema
+
+            jsonschema.validate(instance=gov, schema=schema)
+        except ImportError:
+            pass
+
     def test_attach_includes_governance_json(self):
         import argparse
         import contextlib

@@ -9,7 +9,7 @@ metadata:
 
 # repo-bridge
 
-Operations as an API between two paired repositories. Every write is an issue or a comment in the repository that owns the request. The skill never edits the other repository's files and never copies a spec across. Workflow and rules: `spec/cross-repo-sdd/plan.md` and `docs/reference/sdd-spec-tracks.md` in the hub.
+Operations as an API between two paired repositories. Every write is an issue or a comment in the repository that owns the request. The skill never edits the other repository's files and never copies a spec across. Workflow and rules: `spec/cross-repo-sdd/plan.md` and `.agents/instructions/sdd-spec-tracks.md` in the hub.
 
 ## Setup
 

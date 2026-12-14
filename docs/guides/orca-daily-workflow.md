@@ -75,7 +75,7 @@ flowchart TD
 
 Buttons are described in [section 5](#5-handoffs-between-bots). Bots start by reading and reporting. When one reports its plan, tell it in the chat that it may make the changes.
 
-Which changes need a spec is defined in [`sdd-spec-tracks.md`](../reference/sdd-spec-tracks.md): OpenSpec when behaviour or a contract must stay true, SDD lite when it is worth writing down, otherwise the Issue and pull request only.
+Which changes need a spec is defined in [`sdd-spec-tracks.md`](../../.agents/instructions/sdd-spec-tracks.md): OpenSpec when behaviour or a contract must stay true, SDD lite when it is worth writing down, otherwise the Issue and pull request only.
 
 ## 4. Worktrees
 

@@ -48,7 +48,7 @@ Auto-add only picks up items created or updated after it was turned on. Add olde
 
 1. Open an Issue with acceptance criteria. For a spec, open a parent Issue and one sub-issue per task.
 2. The owner adds the `accepted` label.
-3. Write the spec first if the change needs one (see [`sdd-spec-tracks.md`](../reference/sdd-spec-tracks.md)), in its own pull request.
+3. Write the spec first if the change needs one (see [`sdd-spec-tracks.md`](../../.agents/instructions/sdd-spec-tracks.md)), in its own pull request.
 4. Set the Issue to In Progress and implement it on a branch.
 5. Open a pull request with `Closes #N`. The Issue moves to In Review.
 6. Someone other than the implementer reviews it, and the checks pass.

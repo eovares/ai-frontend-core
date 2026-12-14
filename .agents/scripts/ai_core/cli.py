@@ -4,6 +4,7 @@ Argparse CLI parser and dispatcher for ai_core / agents-manager.py.
 
 import argparse
 
+from .agents_md import cmd_generate_agents_md
 from .attach import cmd_attach, cmd_detach, cmd_profile, cmd_status
 from .changelog import cmd_changelog
 from .config import cmd_cores, cmd_install_cli, cmd_register
@@ -213,6 +214,11 @@ def build_parser() -> argparse.ArgumentParser:
     verify_p.add_argument("--fix", action="store_true", help="Automatically resolve repairable issues (such as executable permissions)")
     verify_p.add_argument("--run-core-hooks", action="store_true", help="Also execute domain extra_verify_commands declared in .agents/core.json")
     verify_p.set_defaults(func=cmd_verify)
+
+    # GENERATE AGENTS.MD
+    gen_agents_p = subparsers.add_parser("generate-agents-md", help="Generate or check AGENTS.md from shared-rules.md and PROJECT.md.")
+    gen_agents_p.add_argument("--check", action="store_true", help="Exit non-zero if AGENTS.md differs from its sources")
+    gen_agents_p.set_defaults(func=cmd_generate_agents_md)
 
     # ANALYZE / INSPECT
     analyze_p = subparsers.add_parser("analyze", help="Deep inspection of token size, line count, and cross-agent compatibility.")

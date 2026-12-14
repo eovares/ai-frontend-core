@@ -125,16 +125,21 @@ def migrate_agents_to_project(
 
     raw = agents_md.read_text(encoding="utf-8")
     backup_path = target / "AGENTS.md.bak"
-    backup_path.write_text(raw, encoding="utf-8")
+    if not backup_path.exists():
+        backup_path.write_text(raw, encoding="utf-8")
 
     # Separate project content from hub/template content by splitting on H2 headings
     sections = re.split(r"(?m)^(?=## )", raw)
     project_chunks: List[str] = []
+    conflicts: List[str] = []
     for chunk in sections:
         stripped = chunk.strip()
         if not stripped or stripped.startswith("# AGENTS.md"):
             continue
-        if any(marker in stripped.lower() for marker in HUB_MARKERS):
+        matched_markers = [m for m in HUB_MARKERS if m in stripped.lower()]
+        if matched_markers:
+            heading = stripped.splitlines()[0]
+            conflicts.append(f"Skipped section '{heading}' containing hub marker(s): {', '.join(matched_markers)}")
             continue
         project_chunks.append(stripped)
 
@@ -142,7 +147,6 @@ def migrate_agents_to_project(
     if not preview.endswith("\n"):
         preview += "\n"
 
-    conflicts: List[str] = []
     project_md = target / "PROJECT.md"
     if project_md.exists():
         conflicts.append("PROJECT.md already exists and would be overwritten.")
@@ -231,26 +235,82 @@ def audit_context(target: Path) -> Dict[str, Any]:
 
 
 def _rewrite_markdown_links(target: Path, old_rel: str, new_rel: str) -> List[Dict[str, str]]:
-    """Rewrite markdown links pointing to old_rel across tracked/root md files."""
+    """Rewrite markdown links pointing to old_rel (including anchors, ../, and reference-style)."""
     rewrites: List[Dict[str, str]] = []
     old_name = Path(old_rel).name
+    escaped_rel = re.escape(old_rel)
+    escaped_name = re.escape(old_name)
+    # Match inline links ](...) and reference-style links ]: ...
+    if old_rel != old_name:
+        path_alt = f"(?:\\.\\/|\\.\\.\\/)*(?:{escaped_rel}|{escaped_name})"
+    else:
+        path_alt = f"(?:\\.\\/|\\.\\.\\/)*{escaped_rel}"
+
+    inline_pat = re.compile(rf"(\]\()({path_alt})((?:#[^)\s]*)?\))")
+    ref_pat = re.compile(rf"(?m)^(\[[^\]]+\]:\s*)({path_alt})((?:#\S*)?)$")
+
     for md_file in target.rglob("*.md"):
-        if ".git" in md_file.parts or "archive" in md_file.parts:
+        if ".git" in md_file.parts or "archive" in md_file.parts or "node_modules" in md_file.parts:
             continue
         if md_file.relative_to(target).as_posix() in (old_rel, new_rel):
             continue
         content = md_file.read_text(encoding="utf-8", errors="replace")
-        updated = content.replace(f"./{old_rel}", new_rel).replace(f"({old_rel})", f"({new_rel})")
-        if old_rel != old_name:
-            updated = updated.replace(f"({old_name})", f"({new_rel})")
+        file_replacements: List[Dict[str, str]] = []
+
+        def _replace_inline(m: re.Match) -> str:
+            old_full = m.group(0)
+            new_full = f"{m.group(1)}{new_rel}{m.group(3)}"
+            if old_full != new_full:
+                file_replacements.append({"old_text": old_full, "new_text": new_full})
+            return new_full
+
+        def _replace_ref(m: re.Match) -> str:
+            old_full = m.group(0)
+            new_full = f"{m.group(1)}{new_rel}{m.group(3)}"
+            if old_full != new_full:
+                file_replacements.append({"old_text": old_full, "new_text": new_full})
+            return new_full
+
+        updated = inline_pat.sub(_replace_inline, content)
+        updated = ref_pat.sub(_replace_ref, updated)
         if updated != content:
             md_file.write_text(updated, encoding="utf-8")
             rewrites.append({
                 "file": md_file.relative_to(target).as_posix(),
                 "old_rel": old_rel,
                 "new_rel": new_rel,
+                "replacements": file_replacements,
             })
     return rewrites
+
+
+def _check_broken_links(target: Path) -> List[Dict[str, str]]:
+    """Check for broken relative markdown links across the repository (AC4)."""
+    broken: List[Dict[str, str]] = []
+    link_pat = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    for md_file in target.rglob("*.md"):
+        if ".git" in md_file.parts or "archive" in md_file.parts or "node_modules" in md_file.parts:
+            continue
+        content = md_file.read_text(encoding="utf-8", errors="replace")
+        for m in link_pat.finditer(content):
+            raw_link = m.group(1).strip()
+            if not raw_link or raw_link.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            link_path = raw_link.split("#", 1)[0]
+            if not link_path:
+                continue
+            resolved = (md_file.parent / link_path).resolve()
+            if not resolved.exists():
+                broken.append({
+                    "file": md_file.relative_to(target).as_posix(),
+                    "link": raw_link,
+                })
+    return broken
+
+
+def _write_undo_manifest(undo_path: Path, undo_data: Dict[str, Any]) -> None:
+    undo_path.parent.mkdir(parents=True, exist_ok=True)
+    undo_path.write_text(json.dumps(undo_data, indent=2) + "\n", encoding="utf-8")
 
 
 def conform_repo(
@@ -259,6 +319,7 @@ def conform_repo(
     execute: bool = False,
     approve_all: bool = False,
     approved_files: Optional[List[str]] = None,
+    migrate_agents: bool = False,
     input_fn: Callable[[str], str] = input,
 ) -> Dict[str, Any]:
     """Analyze or execute repository conformance (Issues #81-#83 / R1-R7)."""
@@ -269,49 +330,93 @@ def conform_repo(
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     conform_dir = target / ".agents" / "context" / "conform"
-    conform_dir.mkdir(parents=True, exist_ok=True)
     report_path = conform_dir / f"report-{today}.md"
 
     ctx_audit = audit_context(target)
     skipped_paths = {item["path"] for item in ctx_audit["skipped"]}
+    handoff_path = target / ".agents" / "context" / "handoff.md"
+    handoff_text = handoff_path.read_text(encoding="utf-8", errors="replace") if handoff_path.exists() else ""
     now = time.time()
 
     proposals: List[Dict[str, Any]] = []
     allowed_root = {"README.md", "CHANGELOG.md", "LICENSE.md", "NOTICE.md", "AGENTS.md", "PROJECT.md", "CLAUDE.md", "GEMINI.md", "QWEN.md"}
     for item in sorted(target.iterdir()):
         if item.is_file() and item.suffix == ".md" and item.name not in allowed_root:
-            if str(item) in skipped_paths or (now - item.stat().st_mtime) < 24 * 3600:
+            if (now - item.stat().st_mtime) < 24 * 3600:
+                continue
+            meta = _parse_frontmatter(item.read_text(encoding="utf-8", errors="replace"))
+            if meta.get("status", "").lower() == "active":
+                continue
+            if item.name in handoff_text:
                 continue
             dest = f"docs/{item.name.lower()}"
             proposals.append({
+                "area": "docs",
                 "source": item.name,
                 "destination": dest,
                 "alternatives": [f".agents/context/archive/{today[:7]}/{item.name}"],
                 "tracked": _is_tracked(target, item.name),
             })
 
+    # Context migration proposals: archive non-skipped context files that are outside index
+    for outside_str in ctx_audit.get("outside_index", []):
+        if outside_str in skipped_paths:
+            continue
+        outside_path = Path(outside_str)
+        src_rel = outside_path.relative_to(target).as_posix()
+        dst_rel = f".agents/context/archive/{today[:7]}/{outside_path.name}"
+        proposals.append({
+            "area": "context",
+            "source": src_rel,
+            "destination": dst_rel,
+            "alternatives": [],
+            "tracked": _is_tracked(target, src_rel),
+        })
+
+    should_propose_agents = (target / "AGENTS.md").exists() and (migrate_agents or not (target / "PROJECT.md").exists())
+    if should_propose_agents:
+        proposals.append({
+            "area": "agents-to-project",
+            "source": "AGENTS.md",
+            "destination": "PROJECT.md",
+            "alternatives": [],
+            "tracked": _is_tracked(target, "AGENTS.md"),
+        })
+
     report_lines = [f"# Conform Report ({today})", "", "## Worktree Warnings", ""]
     report_lines.extend([f"- {w}" for w in worktree_warnings] or ["- None"])
     report_lines.extend(["", "## Proposed Moves", ""])
     for p in proposals:
-        report_lines.append(f"- `{p['source']}` -> `{p['destination']}` (alternatives: {', '.join(p['alternatives'])})")
+        alts = f" (alternatives: {', '.join(p['alternatives'])})" if p["alternatives"] else ""
+        report_lines.append(f"- [{p['area']}] `{p['source']}` -> `{p['destination']}`{alts}")
     if not proposals:
-        report_lines.append("- No misplaced root markdown files found.")
-    report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+        report_lines.append("- No misplaced files or pending migrations found.")
+    report_markdown = "\n".join(report_lines) + "\n"
 
+    # AC1 wins: report mode (execute=False) changes nothing on disk.
     if not execute:
         return {
             "executed": False,
-            "report_path": str(report_path),
+            "report_markdown": report_markdown,
             "proposals": proposals,
             "worktree_warnings": worktree_warnings,
             "context_audit": ctx_audit,
         }
 
+    conform_dir.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(report_markdown, encoding="utf-8")
+
     branch_name = f"chore/conform-{today}"
     if _is_git_repo(target):
+        exists_res = subprocess.run(
+            ["git", "rev-parse", "--verify", branch_name],
+            cwd=target,
+            env=_clean_git_env(),
+            capture_output=True,
+        )
+        checkout_cmd = ["git", "checkout", branch_name] if exists_res.returncode == 0 else ["git", "checkout", "-b", branch_name]
         subprocess.run(
-            ["git", "checkout", "-B", branch_name],
+            checkout_cmd,
             cwd=target,
             env=_clean_git_env(),
             check=True,
@@ -319,25 +424,52 @@ def conform_repo(
         )
 
     moves: List[Dict[str, str]] = []
-    link_rewrites: List[Dict[str, str]] = []
+    link_rewrites: List[Dict[str, Any]] = []
     notices: List[str] = []
+    conflicts: List[str] = []
+    migrations: List[Dict[str, Any]] = []
+
+    undo_path = conform_dir / f"undo-{today}.json"
+    undo_data: Dict[str, Any] = {
+        "date": today,
+        "branch": branch_name,
+        "moves": moves,
+        "notices": notices,
+        "link_rewrites": link_rewrites,
+    }
+    _write_undo_manifest(undo_path, undo_data)
 
     for p in proposals:
         src_rel = p["source"]
         dst_rel = p["destination"]
         if not approve_all and (not approved_files or src_rel not in approved_files):
-            ans = input_fn(f"Move {src_rel} -> {dst_rel}? [y/N]: ").strip().lower()
+            ans = input_fn(f"Apply {p['area']}: {src_rel} -> {dst_rel}? [y/N]: ").strip().lower()
             if ans not in ("y", "yes"):
                 continue
 
+        if p["area"] == "agents-to-project":
+            mig_res = migrate_agents_to_project(target, approve=True if approve_all else None, input_fn=input_fn)
+            migrations.append({
+                "area": "agents-to-project",
+                "written": mig_res["written"],
+                "conflicts": mig_res["conflicts"],
+            })
+            continue
+
         src_path = target / src_rel
         dst_path = target / dst_rel
+
+        # Blocker 1: never overwrite an existing destination file (R4 / AC3)
+        if dst_path.exists() and src_path.resolve() != dst_path.resolve():
+            conflicts.append(f"Refused to overwrite existing destination: {dst_rel}")
+            continue
+
         dst_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Secret / hub-IP check before versioning (R7)
+        # Blocker 2: secret / hub-IP check before versioning (R7) — never bypassed by -y/--yes
         text = src_path.read_text(encoding="utf-8", errors="replace")
         sec = _scan_secrets_and_hub_ip(text)
-        if sec and not approve_all:
+        if sec:
             ans = input_fn(f"Security/hub-IP findings in {src_rel}: {sec}. Continue? [y/N]: ").strip().lower()
             if ans not in ("y", "yes"):
                 continue
@@ -352,32 +484,58 @@ def conform_repo(
             )
         else:
             archive_copy = target / ".agents" / "context" / "archive" / today[:7] / src_path.name
-            archive_copy.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src_path, archive_copy)
+            if src_path.resolve() != archive_copy.resolve():
+                archive_copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_path, archive_copy)
             shutil.move(str(src_path), str(dst_path))
 
-        # Leave notice at old path (R3)
-        src_path.write_text(f"Moved to [{dst_rel}](./{dst_rel}).\n", encoding="utf-8")
-        notices.append(src_rel)
+        # Leave notice at old path (R3) for docs moves
+        if p["area"] == "docs":
+            src_path.write_text(f"Moved to [{dst_rel}](./{dst_rel}).\n", encoding="utf-8")
+            notices.append(src_rel)
+
         moves.append({"source": src_rel, "destination": dst_rel, "tracked": str(p["tracked"])})
         link_rewrites.extend(_rewrite_markdown_links(target, src_rel, dst_rel))
+        _write_undo_manifest(undo_path, undo_data)
 
-    undo_path = conform_dir / f"undo-{today}.json"
-    undo_data = {
-        "date": today,
-        "branch": branch_name,
-        "moves": moves,
-        "notices": notices,
-        "link_rewrites": link_rewrites,
-    }
-    undo_path.write_text(json.dumps(undo_data, indent=2) + "\n", encoding="utf-8")
+    broken_links = _check_broken_links(target)
+
+    committed = False
+    if _is_git_repo(target) and (moves or migrations):
+        status_res = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=target,
+            env=_clean_git_env(),
+            capture_output=True,
+            text=True,
+        )
+        if status_res.stdout.strip():
+            subprocess.run(
+                ["git", "add", "-A"],
+                cwd=target,
+                env=_clean_git_env(),
+                check=True,
+                capture_output=True,
+            )
+            subprocess.run(
+                ["git", "commit", "-m", f"chore(conform): apply governance conformance ({today})"],
+                cwd=target,
+                env=_clean_git_env(),
+                check=True,
+                capture_output=True,
+            )
+            committed = True
 
     return {
         "executed": True,
         "branch": branch_name,
+        "committed": committed,
         "report_path": str(report_path),
         "undo_manifest": str(undo_path),
         "moves": moves,
+        "migrations": migrations,
+        "conflicts": conflicts,
+        "broken_links": broken_links,
         "worktree_warnings": worktree_warnings,
     }
 
@@ -389,12 +547,18 @@ def undo_conform(target: Path, manifest_path: Path) -> None:
         f = target / rw["file"]
         if f.exists():
             txt = f.read_text(encoding="utf-8")
-            f.write_text(txt.replace(rw["new_rel"], f"./{rw['old_rel']}"), encoding="utf-8")
+            replacements = rw.get("replacements")
+            if replacements:
+                for rep in replacements:
+                    txt = txt.replace(rep["new_text"], rep["old_text"])
+            else:
+                txt = txt.replace(rw["new_rel"], rw["old_rel"])
+            f.write_text(txt, encoding="utf-8")
     for notice_rel in data.get("notices", []):
         p = target / notice_rel
         if p.exists():
             p.unlink()
-    for mv in data.get("moves", []):
+    for mv in reversed(data.get("moves", [])):
         dst = target / mv["destination"]
         src = target / mv["source"]
         if dst.exists():
@@ -412,6 +576,7 @@ def cmd_conform(args: argparse.Namespace) -> None:
         target,
         execute=bool(getattr(args, "execute", False)),
         approve_all=bool(getattr(args, "yes", False)),
+        migrate_agents=bool(getattr(args, "migrate_agents", False)),
     )
     print(json.dumps(res, indent=2, default=str))
 

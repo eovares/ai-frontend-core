@@ -114,6 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
     conf_p.add_argument("target", nargs="?", help="Target repository directory (defaults to current working directory)")
     conf_p.add_argument("--report", action="store_true", help="Report mode only (default; changes nothing)")
     conf_p.add_argument("--execute", action="store_true", help="Execute approved moves on chore/conform-<date>")
+    conf_p.add_argument("--migrate-agents", action="store_true", help="Include AGENTS.md -> PROJECT.md migration")
     conf_p.add_argument("--undo", help="Undo an executed conform run using its manifest JSON")
     conf_p.add_argument("-y", "--yes", action="store_true", help="Approve all proposed moves without prompting")
     conf_p.set_defaults(func=cmd_conform)

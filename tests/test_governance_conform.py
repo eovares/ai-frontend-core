@@ -98,7 +98,7 @@ class TestIssues81To83RepoConform(unittest.TestCase):
         skill = Path(__file__).resolve().parent.parent / ".agents" / "skills" / "repo-conform" / "SKILL.md"
         self.assertTrue(skill.exists(), "repo-conform SKILL.md must exist")
 
-    def test_report_mode_changes_nothing_and_writes_report(self) -> None:
+    def test_report_mode_changes_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)
             _init_git_repo(target)
@@ -111,7 +111,9 @@ class TestIssues81To83RepoConform(unittest.TestCase):
             (ctx / "notes.md").write_text("Some notes.\n", encoding="utf-8")
 
             report = conform_repo(target, execute=False)
-            self.assertTrue(Path(report["report_path"]).exists())
+            self.assertFalse(report["executed"])
+            self.assertIn("Conform Report", report["report_markdown"])
+            self.assertFalse((target / ".agents" / "context" / "conform").exists())
             self.assertTrue((ctx / "notes.md").exists())
 
     def test_skip_rules_24h_active_and_handoff(self) -> None:
@@ -166,6 +168,35 @@ class TestIssues81To83RepoConform(unittest.TestCase):
             target = Path(tmp)
             findings = check_active_worktrees(target)
             self.assertTrue(any(status == "WARN" and "worktree" in msg.lower() for status, _, msg in findings))
+
+    def test_execute_refuses_overwrite_and_requires_secret_confirmation_even_with_yes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            _init_git_repo(target)
+            (target / "docs").mkdir()
+            (target / "docs" / "existing.md").write_text("Original destination\n", encoding="utf-8")
+            (target / "EXISTING.md").write_text("New source\n", encoding="utf-8")
+            (target / "SECRET.md").write_text("token = ghp_1234567890123456789012345\n", encoding="utf-8")
+            old_ts = time.time() - (48 * 3600)
+            os.utime(target / "EXISTING.md", (old_ts, old_ts))
+            os.utime(target / "SECRET.md", (old_ts, old_ts))
+
+            res = conform_repo(target, execute=True, approve_all=True, input_fn=lambda _: "n")
+            self.assertEqual((target / "docs" / "existing.md").read_text(encoding="utf-8"), "Original destination\n")
+            self.assertTrue(any("Refused to overwrite" in c for c in res["conflicts"]))
+            self.assertFalse((target / "docs" / "secret.md").exists())
+
+    def test_migrate_flags_hub_markers_and_preserves_existing_backup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            (target / "AGENTS.md.bak").write_text("ORIGINAL BACKUP\n", encoding="utf-8")
+            (target / "AGENTS.md").write_text(
+                "# AGENTS.md\n\n## Hub Section\nai-frontend-core internal\n\n## 1. Project\nApp.\n",
+                encoding="utf-8",
+            )
+            res = migrate_agents_to_project(target, approve=True)
+            self.assertEqual((target / "AGENTS.md.bak").read_text(encoding="utf-8"), "ORIGINAL BACKUP\n")
+            self.assertTrue(any("hub marker" in c.lower() for c in res["conflicts"]))
 
 
 if __name__ == "__main__":

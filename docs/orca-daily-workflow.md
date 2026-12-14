@@ -88,16 +88,39 @@ Run tasks in parallel only when they do not touch the same files. Two at once is
 
 ## 5. Handoffs between bots
 
-One bot can reach another. These commands come from the CLI help and have not been run.
+When a bot finishes its step, it offers the next one as a **Needs you** item with buttons. Nothing is sent until you pick the option.
 
-| Kind | Command | Effect |
+| Bot that finishes | Next step | Offer it when |
 |---|---|---|
-| Handoff | `orca orchestration send --to bot:<name> --type handoff --subject "<task>" --body "<limits and expected result>"` | The other bot takes over and answers in its own chat |
-| Question | `orca orchestration send --to bot:<name> --type question --subject "<question>"` | The answer comes back and the first bot finishes the job |
+| Product Owner | Analyst, or the engineer of the repository | The Issue already has `accepted`; Analyst only if it needs a spec |
+| Engineer | Reviewer | The pull request is open |
+| Reviewer | The engineer | There are blockers |
+| Reviewer | Tech Writer | No blockers, and the change needs documentation after you merge it |
+| Tech Writer | Reviewer | The documentation pull request is open |
+| Analyst | None | You review and merge the spec yourself |
 
-The Orca documentation also describes reassigning an open item to another bot.
+The bot that finishes does this, from its own chat:
 
-A handoff is not your approval. The bots' instructions say not to change anything until the owner allows it, and the gates stay yours: the `accepted` label and every merge.
+1. Add an item and mark it as needing you. The comment carries the context and the prompt, so you can copy it if the send fails.
+
+```bash
+orca bot item add --title "<next step>" --link <pull request or issue URL>
+orca bot item set <n> --status needs-you --comment "<context and the prompt>" --ask "Send it to <Bot>?" --option "Send to <Bot>" --option "Not now"
+```
+
+2. Only if you pick the send option, create the request for the other bot and close the item:
+
+```bash
+orca bot item add --for "bot:Bot <name>" --title "<task>" --description "<objective, expected result, links, limits>"
+orca bot item set <n> --status done
+```
+
+Rules:
+
+- The request states the objective, the expected result, the links and what not to do.
+- Never offer a button for adding `accepted` or for merging. Those are yours, on GitHub.
+- A paused bot does not work on a request until you resume it.
+- One offer per step. If there is no next step, report and stop.
 
 ## 6. GitHub Projects
 
@@ -111,16 +134,16 @@ The bots do not edit Projects. Built-in GitHub workflows move the cards.
 | Option | How | Good | Bad |
 |---|---|---|---|
 | A. You pass each step | Section 3 | Most control | More clicks |
-| B. Bots hand off | Section 5 | Less manual work | Untested, spends more tokens |
+| B. Bots offer the next step | Section 5 | Less manual work | Untested, spends more tokens |
 | C. GitHub events | A label or a pull request starts a bot | Hands off | Needs the GitHub connector and an awake computer, spends tokens unattended |
 | D. A coordinator bot | It splits work among workers | Parallel work | Orchestration is experimental in Orca |
 
-**Decided:** run A until one Issue has gone through the whole cycle. Then try B, starting with engineer to Reviewer; that needs a change in the bots' instructions first. Consider C later, only for pull request review. Do not use D for now.
+**Decided:** use B, with the copied prompt of A as the fallback. Consider C later, only for pull request review. Do not use D for now.
 
 ## 8. Not verified yet
 
 - The full cycle on a real Issue.
-- Any handoff or question between bots.
+- Whether every bot follows the handoff rule, and whether the receiving bot takes the request as your permission.
 - Which model and permission mode a worker uses, and whether it reads the bot's instructions. The Orca documentation does not say.
 - The GitHub connector: no bot has it.
 

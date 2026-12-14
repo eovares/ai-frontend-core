@@ -95,11 +95,54 @@ class TestChangesetsHubConfig(unittest.TestCase):
         self.assertIn("pull-requests: write", content)
         self.assertIn("changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d", content)
         self.assertNotIn("@latest", content)
-        self.assertIn("@changesets/cli@3.2.0 version", content)
-        self.assertIn("npm run version", content)
-        self.assertIn("publish:", content)
-        self.assertIn("@changesets/cli@3.2.0 tag", content)
-        self.assertIn("git push --follow-tags", content)
+        self.assertIn("npm run release:version", content)
+        self.assertIn("npm run release:tag", content)
+
+    def test_release_workflow_version_is_single_command(self) -> None:
+        workflow_path = ROOT / ".github" / "workflows" / "release.yml"
+        content = workflow_path.read_text(encoding="utf-8")
+        version_lines = [
+            line.strip()
+            for line in content.splitlines()
+            if line.strip().startswith("version:")
+        ]
+        self.assertEqual(len(version_lines), 1, "Expected exactly one version: input")
+        version_cmd = version_lines[0].split("version:", 1)[1].strip()
+        for op in ("&&", "||", ";", "|"):
+            self.assertNotIn(
+                op,
+                version_cmd,
+                f"changesets/action runs version without a shell; found {op!r} in {version_cmd!r}",
+            )
+
+        pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        scripts = pkg.get("scripts", {})
+        self.assertIn("release:version", scripts)
+        self.assertIn("@changesets/cli@3.2.0 version", scripts["release:version"])
+        self.assertIn("npm run version", scripts["release:version"])
+
+    def test_release_workflow_publish_is_single_command(self) -> None:
+        workflow_path = ROOT / ".github" / "workflows" / "release.yml"
+        content = workflow_path.read_text(encoding="utf-8")
+        publish_lines = [
+            line.strip()
+            for line in content.splitlines()
+            if line.strip().startswith("publish:")
+        ]
+        self.assertEqual(len(publish_lines), 1, "Expected exactly one publish: input")
+        publish_cmd = publish_lines[0].split("publish:", 1)[1].strip()
+        for op in ("&&", "||", ";", "|"):
+            self.assertNotIn(
+                op,
+                publish_cmd,
+                f"changesets/action runs publish without a shell; found {op!r} in {publish_cmd!r}",
+            )
+
+        pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        scripts = pkg.get("scripts", {})
+        self.assertIn("release:tag", scripts)
+        self.assertIn("@changesets/cli@3.2.0 tag", scripts["release:tag"])
+        self.assertIn("git push --follow-tags", scripts["release:tag"])
 
     def test_missing_changeset_workflow_exists_and_is_non_blocking(self) -> None:
         workflow_path = ROOT / ".github" / "workflows" / "changeset-check.yml"

@@ -11,19 +11,30 @@ Results of checking whether each assistant loads the rules delivered in an attac
 
 ## Results
 
+First round (file reads not disabled):
+
 | Tool | Installed | Quoted the sentence | Control | Notes |
 | --- | --- | --- | --- | --- |
-| Claude Code | yes | yes | `NONE` | Probe ran in print mode with file reads not forbidden by the tool. |
-| GitHub Copilot CLI | yes | yes | `NONE` | Probe ran with `--allow-all-tools`, so it could read the file. |
-| Antigravity (`agy`) | yes | yes | not run | Probe ran in `plan` mode; no control. |
-| Gemini, Qwen Code, Codex, OpenCode, Cursor, Windsurf, Kimi, Hermes | no | not tested | not tested | Not installed on the verification machine. |
+| Claude Code | yes | yes | `NONE` | Print mode, tools not restricted. |
+| GitHub Copilot CLI | yes | yes | `NONE` | `--allow-all-tools`, so it could read the file. |
+| Antigravity (`agy`) | yes | yes | not run | `plan` mode; no control. |
+
+Second round (no tools; `claude --tools ""`, `copilot --available-tools="" --no-custom-instructions`):
+
+| Tool | Quoted the sentence | Control | Notes |
+| --- | --- | --- | --- |
+| Claude Code | yes, and cited `AGENTS.md` by name | `NONE` | Answered with no tool calls, so the rules were already in context. |
+| GitHub Copilot CLI | no (`NONE`) | not run | With `--no-custom-instructions` the rules are not loaded. The earlier pass therefore depended on custom instructions being read. |
+| Antigravity (`agy`) | not run | not run | No flag found that disables its tools. |
+
+Not installed on the verification machine: Gemini, Qwen Code, Codex, OpenCode, Cursor, Windsurf, Kimi, Hermes.
 
 ## Limits
 
-The probes cannot separate "rules loaded into context" from "the tool read `AGENTS.md` itself", because file reads were not disabled. A result is evidence that the rules reach the tool, not proof of how.
+The first round could not separate "rules loaded" from "the tool read `AGENTS.md`". The second round can, for Claude Code: it answered with no tools available. For Copilot, the rules reach it through custom instructions. Antigravity is still unresolved.
 
 ## Next steps
 
-- Re-run with file reads disabled for Claude Code, Copilot and Antigravity, and add the control for Antigravity.
+- Find a way to disable Antigravity's tools, and run its control.
 - Test the remaining tools once installed.
 - Only then change `verified` flags in `.agents/governance.json`.

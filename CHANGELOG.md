@@ -9,6 +9,7 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 ## [Unreleased]
 
 ### Added
+- **agents**: Bot Fix Engineer role: fixes review findings, failed checks and accepted bugs in the three repositories.
 - **ci(sdd)**: Added `.github/pull_request_template.md` with `Track` (`OpenSpec`, `SDD lite`, or `Issue and PR only`) and `Spec` fields, plus non-blocking PR track check (`.github/workflows/pr-track-check.yml`, `.github/scripts/check-pr-track.py`) and tests (`tests/test_pr_track_check.py`).
 - **ci(release)**: Added GitHub Actions release workflow (`.github/workflows/release.yml`), non-blocking missing-changeset PR warning check (`.github/workflows/changeset-check.yml`), and initial 1.1.0 changeset (`.changeset/initial-release-1-1-0.md`).
 - Orca bots offer a next step for every result, including fixes, conflicts, failures and recovery.
@@ -96,7 +97,6 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 - **governance**: add Context & File Governance section, governance.json schema, single-template adapters, docs/adr/README.md, and blocking document location check (#72)
 - **ai-core**: Generate local AGENTS.md from hub rules + PROJECT.md in attach and sync with .core-state.json fingerprint, pre-commit regeneration, and doctor warning
 - **verify**: Enforce closed .agents/ folder list from governance.json in verify and CI (#73)
-- **agents**: Bot Fix Engineer role: fixes review findings, failed checks and accepted bugs in the three repositories.
 
 ### Changed
 - **skills**: `internal-dev-workbench` no longer names a specific assistant, so the audit reports no warning.

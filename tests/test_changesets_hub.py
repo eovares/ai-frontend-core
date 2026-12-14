@@ -87,6 +87,33 @@ class TestChangesetsHubConfig(unittest.TestCase):
             finally:
                 cdl.tracked_files = original
 
+    def test_release_workflow_exists_and_is_configured(self) -> None:
+        workflow_path = ROOT / ".github" / "workflows" / "release.yml"
+        self.assertTrue(workflow_path.exists(), ".github/workflows/release.yml must exist")
+        content = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("contents: write", content)
+        self.assertIn("pull-requests: write", content)
+        self.assertIn("changesets/action@", content)
+        self.assertIn("@changesets/cli@latest version", content)
+        self.assertIn("npm run version", content)
+        self.assertNotIn("publish:", content)
+
+    def test_missing_changeset_workflow_exists_and_is_non_blocking(self) -> None:
+        workflow_path = ROOT / ".github" / "workflows" / "changeset-check.yml"
+        self.assertTrue(workflow_path.exists(), ".github/workflows/changeset-check.yml must exist")
+        content = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("pull_request:", content)
+        self.assertIn("::warning", content)
+        self.assertNotIn("exit 1", content)
+
+    def test_first_release_changeset_exists(self) -> None:
+        changeset_files = [
+            p for p in (ROOT / ".changeset").glob("*.md") if p.name != "README.md"
+        ]
+        self.assertTrue(changeset_files, "At least one .changeset/*.md file must exist for 1.1.0")
+        combined = "\n".join(p.read_text(encoding="utf-8") for p in changeset_files)
+        self.assertIn('"ai-frontend-core": minor', combined)
+
 
 if __name__ == "__main__":
     unittest.main()

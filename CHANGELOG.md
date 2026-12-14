@@ -9,6 +9,7 @@ Entries are maintained via `python3 .agents/scripts/agents-manager.py changelog`
 ## [Unreleased]
 
 ### Added
+- **ci(release)**: Added GitHub Actions release workflow (`.github/workflows/release.yml`), non-blocking missing-changeset PR warning check (`.github/workflows/changeset-check.yml`), and initial 1.1.0 changeset (`.changeset/initial-release-1-1-0.md`).
 - Orca bots offer a next step for every result, including fixes, conflicts, failures and recovery.
 - Orca buttons let the owner add `accepted` (Product Owner) and merge a reviewed pull request (Reviewer).
 - **tests**: Added `tests/test_attach_sync_snapshots.py` and `tests/snapshots/` to verify deterministic `attach` and `pull` (`sync`) file lists and content hashes across all profiles.

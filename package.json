@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "version": "python3 .agents/scripts/sync-version.py"
+    "version": "python3 .agents/scripts/sync-version.py",
+    "release:version": "npx --yes @changesets/cli@3.2.0 version && npm run version"
   }
 }

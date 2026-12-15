@@ -3,7 +3,7 @@
 
 All project rules, architecture, and workflows for GitHub Copilot live in `AGENTS.md`.
 
-[AGENTS.md](./AGENTS.md)
+[AGENTS.md](../AGENTS.md)
 
 ## Specific Notes
 

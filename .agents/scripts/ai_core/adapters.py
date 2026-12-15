@@ -8,6 +8,15 @@ from typing import Any, Dict, List, Tuple
 
 from .config import AGENTS_DIR
 
+SPECIFIC_NOTES_LINES = [
+    "[AGENTS.md](./AGENTS.md)",
+    "",
+    "## Specific Notes",
+    "",
+    "- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.",
+    "- Store any agent resources (skills, agents, instructions, prompts, hooks, scripts, plugins, context) inside `.agents/`.",
+]
+
 
 def load_governance_adapters() -> List[Dict[str, Any]]:
     """Load adapter definitions from .agents/governance.json."""
@@ -32,6 +41,7 @@ def render_adapter(adapter: Dict[str, Any]) -> str:
         lines.append(f"Note: {tool} adapter behavior is not verified until tested.")
     if import_line:
         lines.extend(["", import_line])
+    lines.extend(["", *SPECIFIC_NOTES_LINES])
     lines.append("")
     return "\n".join(lines)
 

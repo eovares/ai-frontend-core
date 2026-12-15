@@ -2,3 +2,10 @@
 # GitHub Copilot
 
 All project rules, architecture, and workflows for GitHub Copilot live in `AGENTS.md`.
+
+[AGENTS.md](./AGENTS.md)
+
+## Specific Notes
+
+- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.
+- Store any agent resources (skills, agents, instructions, prompts, hooks, scripts, plugins, context) inside `.agents/`.

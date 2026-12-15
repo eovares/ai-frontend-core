@@ -8,6 +8,9 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 
 ## [Unreleased]
 
+### Changed
+- **ai-core**: Adapter forwarders (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) now end with a `Specific Notes` block that points to `AGENTS.md` and `.agents/`. The template in `adapters.py` is the source; the files were regenerated from it.
+
 ## [1.2.0] - 2026-12-14
 
 ### Changed

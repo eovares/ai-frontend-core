@@ -8,6 +8,18 @@ from typing import Any, Dict, List, Tuple
 
 from .config import AGENTS_DIR
 
+SPECIFIC_NOTES_BULLETS = [
+    "- Always follow project architecture, guidelines, and standards in accordance with `AGENTS.md`.",
+    "- Store any agent resources (skills, agents, instructions, prompts, hooks, scripts, plugins, context) inside `.agents/`.",
+]
+
+
+def _specific_notes_lines(rel_path: str) -> List[str]:
+    """Build the Specific Notes block; the AGENTS.md link is relative to the adapter's folder."""
+    depth = len(Path(rel_path).parent.parts)
+    target = "../" * depth + "AGENTS.md" if depth else "./AGENTS.md"
+    return [f"[AGENTS.md]({target})", "", "## Specific Notes", "", *SPECIFIC_NOTES_BULLETS]
+
 
 def load_governance_adapters() -> List[Dict[str, Any]]:
     """Load adapter definitions from .agents/governance.json."""
@@ -32,6 +44,7 @@ def render_adapter(adapter: Dict[str, Any]) -> str:
         lines.append(f"Note: {tool} adapter behavior is not verified until tested.")
     if import_line:
         lines.extend(["", import_line])
+    lines.extend(["", *_specific_notes_lines(adapter["path"])])
     lines.append("")
     return "\n".join(lines)
 

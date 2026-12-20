@@ -8,6 +8,10 @@ Entries in this hub are hand-written under `## [Unreleased]` and released with C
 
 ## [Unreleased]
 
+### Added
+- **popover**: Add ds-popover with directional placements, accessible dialog semantics, focus management, and dismissal behavior.
+- **components**: Add ds-dropdown with keyboard navigation, status messaging, and option selection.
+
 ### Changed
 - **ai-core**: Adapter forwarders (`CLAUDE.md`, `GEMINI.md`, `QWEN.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`) now end with a `Specific Notes` block that points to `AGENTS.md` and `.agents/`. The template in `adapters.py` is the source; the files were regenerated from it.
 
